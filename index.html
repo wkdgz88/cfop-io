@@ -316,6 +316,16 @@ body.running .bar{visibility:hidden}
 .btn{box-shadow:0 1px 2px rgb(0 0 0/.12),0 4px 12px -4px rgb(0 0 0/.25)}
 .tile,.hart,.seed{box-shadow:0 6px 16px -8px rgb(0 0 0/.5)}
 @media(prefers-reduced-motion:reduce){.hstep:hover,.mi:hover,.ctile:hover{transform:none}}
+@media(prefers-reduced-motion:no-preference){
+ #main.nav-fwd>*{animation:navf .32s cubic-bezier(.2,.8,.2,1) both}#main.nav-back>*{animation:navb .32s cubic-bezier(.2,.8,.2,1) both}
+ @keyframes navf{from{opacity:0;transform:translateX(18px)}}@keyframes navb{from{opacity:0;transform:translateX(-18px)}}
+ #main.nav-fwd .hstep,#main.nav-back .hstep,#main.nav-fwd .mi,#main.nav-back .mi{animation:rise .4s cubic-bezier(.2,.8,.2,1) both}
+ #main .hstep:nth-child(2),#main .mi:nth-child(2){animation-delay:.05s}#main .hstep:nth-child(3),#main .mi:nth-child(3){animation-delay:.1s}#main .mi:nth-child(4){animation-delay:.15s}#main .mi:nth-child(5){animation-delay:.2s}
+ @keyframes rise{from{opacity:0;transform:translateY(12px) scale(.98)}}
+ .sheet.on>div{animation:sheetin .28s cubic-bezier(.2,.8,.2,1)}@keyframes sheetin{from{opacity:0;transform:translateY(16px) scale(.98)}}
+ .sheet.on{animation:fadein .2s ease-out}@keyframes fadein{from{opacity:0}}
+ .lxs.enter>*{animation:stepin .26s cubic-bezier(.2,.8,.2,1) both}@keyframes stepin{from{opacity:0;transform:translateY(8px)}}
+}
 @media(prefers-reduced-motion:no-preference){.pop{animation:pop .22s ease-out}@keyframes pop{from{transform:scale(.96);opacity:.5}}}
 </style></head><body>
 <header class="bar"><div>
@@ -640,7 +650,7 @@ function lxView(k){const L=LX[k];if(!L.built)lxBuild(k);
   ${lxAlg(k,it.alg,L.mi)}</div></div>
   <p class="sub2 c">${L.stuck?'No problem. Practise it a little more and try again.':'How did that feel?'}</p>
   <div class="lxrate2">${RATES.map((r,i)=>`<button class="${i===sg?'sug':''}" data-r="${r[0]}"><b>${r[1]}</b><small>${lxIv(k,r[0])}</small><kbd>${i+1}</kbd></button>`).join('')}</div>`}
- return `<div class="lx" id="lx">${lxRail(k)}<div class="lxs ${L.step}">${body}</div></div>`}
+ const ent=L.shown!==L.step+'|'+(L.cur&&L.cur.n)+'|'+L.reps;L.shown=L.step+'|'+(L.cur&&L.cur.n)+'|'+L.reps;return `<div class="lx" id="lx">${lxRail(k)}<div class="lxs ${L.step}${ent?' enter':''}">${body}</div></div>`}
 function lxBind(k){const L=LX[k],g=$('lxgo');if(g)g.onclick=()=>lxAdvance(k);const s=$('lxstuck');if(s)s.onclick=()=>lxReveal(k,true);
  const rp=$('lxrep');if(rp)rp.onclick=()=>lxAdvance(k);const ts=$('lxtest');if(ts)ts.onclick=()=>lxTest(k);
  document.querySelectorAll('[data-r]').forEach(x=>x.onclick=()=>lxRate(k,x.dataset.r));
@@ -748,11 +758,11 @@ function qlDrill(id){const k=QL.k;closeSheet();
  else{const st=G[k],set=SETS[k],c=gcase(k,id);if(st.n!=null)st.prev={n:st.n,slot:st.cur};st.n=id;if(k==='f2l')st.cur=st.slot==='any'?rnd(['FR','FL','BR','BL']):st.slot;st.scr=set.scr(c,st.cur);st.show=false}
  render()}
 
-let mode='home';
+let mode='home',NAVDIR='';
 const PNAME={home:'Home',oll:'OLL',f2l:'F2L',pll:'PLL'};const MNAME={coll:'COLL'};Object.values(SECT).forEach(x=>x.modes.forEach(([m,t])=>MNAME[m]=t));
 function render(){const [v,b]=MODES[mode];const sec=SECT[mode]?mode:SECT[PARENT[mode]]?PARENT[mode]:'';document.querySelectorAll('.nav button').forEach(x=>x.dataset.go===sec?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));const par=PARENT[mode]||'home';
- $('main').innerHTML=(mode==='home'||SECT[mode]?'':`<div class="top"><button class="back" data-go="${par}" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>${PNAME[par]}<kbd>Esc</kbd></button>${SECT[mode]?'':`<span class="crumb">${MNAME[mode]||''}</span>`}<div class="grow"></div><span class="ctr" id="ctr"></span></div>`)+v();b();document.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>x.classList.contains('back')?back():go(x.dataset.go));}
-function go(m,how){if(!MODES[m])m='home';['oll','f2l','pll'].forEach(x=>{if(LX[x].raf)lxStop(x);if(LX[x].step==='run')LX[x].step='ready'});if(T.st!=='idle'){cancelAnimationFrame(T.raf);clearTimeout(T.hto);T.st='idle';document.body.classList.remove('running')}if(mode==='scan'&&m!=='scan')stopLive();if(m==='time')useT('oll');else if(m==='f2l-time')useT('f2l');else if(m==='pll-time')useT('pll');const prevMode=mode;mode=m;{const sk=SECT[m]?m:PARENT[m]&&SECT[PARENT[m]]?PARENT[m]:'';if(sk&&S.last!==sk){S.last=sk;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}}try{if(how==='pop'){}else if(how==='init'||!history.state)history.replaceState({m,d:0},'','#'+m);else if(m!==prevMode)history.pushState({m,d:(history.state.d||0)+1},'','#'+m)}catch(e){}render();window.scrollTo(0,0)}
+ $('main').innerHTML=(mode==='home'||SECT[mode]?'':`<div class="top"><button class="back" data-go="${par}" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>${PNAME[par]}<kbd>Esc</kbd></button>${SECT[mode]?'':`<span class="crumb">${MNAME[mode]||''}</span>`}<div class="grow"></div><span class="ctr" id="ctr"></span></div>`)+v();b();if(NAVDIR){const mn=$('main');mn.classList.remove('nav-fwd','nav-back');void mn.offsetWidth;mn.classList.add('nav-'+NAVDIR);NAVDIR=''}document.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>x.classList.contains('back')?back():go(x.dataset.go));}
+function go(m,how){if(!MODES[m])m='home';['oll','f2l','pll'].forEach(x=>{if(LX[x].raf)lxStop(x);if(LX[x].step==='run')LX[x].step='ready'});if(T.st!=='idle'){cancelAnimationFrame(T.raf);clearTimeout(T.hto);T.st='idle';document.body.classList.remove('running')}if(mode==='scan'&&m!=='scan')stopLive();if(m==='time')useT('oll');else if(m==='f2l-time')useT('f2l');else if(m==='pll-time')useT('pll');const prevMode=mode;NAVDIR=m===prevMode?'':(how==='pop'||how==='replace'||PARENT[prevMode]===m||m==='home')?'back':'fwd';mode=m;{const sk=SECT[m]?m:PARENT[m]&&SECT[PARENT[m]]?PARENT[m]:'';if(sk&&S.last!==sk){S.last=sk;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}}try{if(how==='pop'){}else if(how==='init'||!history.state)history.replaceState({m,d:0},'','#'+m);else if(m!==prevMode)history.pushState({m,d:(history.state.d||0)+1},'','#'+m)}catch(e){}render();window.scrollTo(0,0)}
 function back(){if($('sheet').classList.contains('on')){closeSheet();return}const par=PARENT[mode]||'home';if(mode==='home')return;
  try{if(history.state&&history.state.d>0&&history.state.prevOk!==false){const want=par;const onpop=()=>{window.removeEventListener('popstate',onpop);clearTimeout(fb);if(mode!==want)go(want,'replace')};const fb=setTimeout(()=>{window.removeEventListener('popstate',onpop);if(mode!==want)go(want,'replace')},250);window.addEventListener('popstate',onpop);history.back();return}}catch(e){}
  go(par,'replace')}
