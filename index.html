@@ -311,20 +311,20 @@ body.running .bar{visibility:hidden}
 :root{--s1:light-dark(rgb(0 0 0/.05),rgb(0 0 0/.5));--s2:light-dark(rgb(0 0 0/.12),rgb(0 0 0/.6));--s3:light-dark(rgb(0 0 0/.2),rgb(0 0 0/.75));--sh:0 1px 2px var(--s1),0 6px 20px -6px var(--s2);--sh2:0 2px 4px var(--s1),0 14px 34px -10px var(--s3)}
 .hstep,.today,.mi,.streak,.ctile,.stat,.see,.lxrate2 button,.btn2,details.help,.search{box-shadow:var(--sh);border-color:transparent}
 .hstep,.mi,.ctile{transition:box-shadow .2s,transform .2s}
-.hstep:hover,.mi:hover,.ctile:hover{box-shadow:var(--sh2);transform:translateY(-2px);border-color:transparent}
+.hstep:hover,.mi:hover,.ctile:hover{box-shadow:var(--sh2);transform:translateY(-1px);border-color:transparent}
 .mi.big,.plastic{box-shadow:0 18px 40px -18px rgb(0 0 0/.45)}
 .btn{box-shadow:0 1px 2px rgb(0 0 0/.12),0 4px 12px -4px rgb(0 0 0/.25)}
 .tile,.hart,.seed{box-shadow:0 6px 16px -8px rgb(0 0 0/.5)}
 @media(prefers-reduced-motion:reduce){.hstep:hover,.mi:hover,.ctile:hover{transform:none}}
 @media(prefers-reduced-motion:no-preference){
- #main.nav-fwd>*{animation:navf .32s cubic-bezier(.2,.8,.2,1) both}#main.nav-back>*{animation:navb .32s cubic-bezier(.2,.8,.2,1) both}
- @keyframes navf{from{opacity:0;transform:translateX(18px)}}@keyframes navb{from{opacity:0;transform:translateX(-18px)}}
- #main.nav-fwd .hstep,#main.nav-back .hstep,#main.nav-fwd .mi,#main.nav-back .mi{animation:rise .4s cubic-bezier(.2,.8,.2,1) both}
- #main .hstep:nth-child(2),#main .mi:nth-child(2){animation-delay:.05s}#main .hstep:nth-child(3),#main .mi:nth-child(3){animation-delay:.1s}#main .mi:nth-child(4){animation-delay:.15s}#main .mi:nth-child(5){animation-delay:.2s}
- @keyframes rise{from{opacity:0;transform:translateY(12px) scale(.98)}}
- .sheet.on>div{animation:sheetin .28s cubic-bezier(.2,.8,.2,1)}@keyframes sheetin{from{opacity:0;transform:translateY(16px) scale(.98)}}
+ #main.nav-fwd>*{animation:navf .36s cubic-bezier(.25,.1,.25,1) both}#main.nav-back>*{animation:navb .36s cubic-bezier(.25,.1,.25,1) both}
+ @keyframes navf{from{opacity:0;transform:translateX(6px)}}@keyframes navb{from{opacity:0;transform:translateX(-6px)}}
+ #main.nav-fwd .hstep,#main.nav-back .hstep,#main.nav-fwd .mi,#main.nav-back .mi{animation:rise .4s cubic-bezier(.25,.1,.25,1) both}
+ #main .hstep:nth-child(2),#main .mi:nth-child(2){animation-delay:.03s}#main .hstep:nth-child(3),#main .mi:nth-child(3){animation-delay:.06s}#main .mi:nth-child(4){animation-delay:.09s}#main .mi:nth-child(5){animation-delay:.12s}
+ @keyframes rise{from{opacity:0;transform:translateY(5px)}}
+ .sheet.on>div{animation:sheetin .28s cubic-bezier(.2,.8,.2,1)}@keyframes sheetin{from{opacity:0;transform:translateY(6px)}}
  .sheet.on{animation:fadein .2s ease-out}@keyframes fadein{from{opacity:0}}
- .lxs.enter>*{animation:stepin .26s cubic-bezier(.2,.8,.2,1) both}@keyframes stepin{from{opacity:0;transform:translateY(8px)}}
+ .lxs.enter>*{animation:stepin .26s cubic-bezier(.2,.8,.2,1) both}@keyframes stepin{from{opacity:0;transform:translateY(3px)}}
 }
 @media(prefers-reduced-motion:no-preference){.pop{animation:pop .22s ease-out}@keyframes pop{from{transform:scale(.96);opacity:.5}}}
 </style></head><body>
