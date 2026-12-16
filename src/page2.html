@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>cfop.io · Free F2L, OLL and PLL trainer</title>
 <meta name="description" content="Learn and drill F2L, OLL and PLL for the CFOP method on the 3x3 cube. Spaced-repetition Learn mode, endless scrambles, a timer and a full case library. Free, no account.">
-<meta name="claude:search" content="A CFOP practice hub for the 3x3 Rubik's cube with F2L, OLL and PLL sections. F2L and PLL have endless scramble drills and case libraries. Learn mode is a spaced-repetition flashcard deck of top-face sticker patterns; Time mode gives scrambles from solved with a timer and shows the solution; Scan mode reads the top of a real cube with the camera and finds the case; Library lists every case by stage with algorithms.">
+<meta name="claude:search" content="A CFOP practice hub for the 3x3 Rubik's cube with F2L, OLL and PLL sections. F2L and PLL have endless scramble drills and case libraries. Learn mode is a spaced-repetition flashcard deck of top-face sticker patterns; Time mode gives scrambles from solved with a timer and shows the solution; Library lists every case by stage with algorithms.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a quiet practice tool; nothing on screen you don't need right now.
@@ -304,6 +304,7 @@ body.running .bar{visibility:hidden}
 .mi.big{min-height:170px}.mi.big .btn{margin-top:14px;background:var(--y);color:#16171b;min-height:40px;padding:0 20px;border-radius:8px;display:inline-flex;align-items:center;font-size:15px;font-weight:600}
 @media(max-width:640px){.mi.big{grid-template-columns:minmax(0,1fr) 96px}.mi.big .tile{width:96px;height:96px;padding:8px}.mi{min-height:104px}.mi .tile{width:72px;height:72px}}
 .mi .tile{box-shadow:none}
+@media(min-width:641px){.sect .menu{grid-template-columns:repeat(3,minmax(0,1fr))}.sect .mi:not(.big){grid-template-columns:1fr;align-content:start;min-height:0;gap:12px}.sect .mi:not(.big) .tile{order:-1;width:64px;height:64px;padding:6px}}
 .tease{display:inline-flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin:32px 0 8px;padding:12px 18px;min-height:0;color:var(--mute);font-size:15px;text-align:left;background:var(--card);border-radius:99px;box-shadow:var(--sh)}
 .tease:hover{box-shadow:var(--sh2)}
 .tease b{color:var(--ink);font-weight:600}.tease i{font-style:normal;color:#16171b;background:var(--y);border-radius:99px;padding:3px 10px;font-size:13px;font-weight:600}
@@ -685,7 +686,7 @@ function lxKey(k,e){const L=LX[k];
 /* ---------- hub ---------- */
 const SECT={
  f2l:{t:'F2L',c:'#2f9e5b',tag:'Pair and insert. 41 cases in every slot.',art:()=>f2lSvg(F2L[0].d,true),modes:[['f2l-learn','Learn','',()=>f2lSvg(F2L[0].d,true)],['f2l-unl','Unlimited','Endless scrambles. Essentials (basic inserts) or your picks, any slot',()=>f2lSvg(F2L[12].d)],['f2l-time','Time','Timed solves, with the solution shown after each one',()=>f2lSvg(F2L[5].d)],['f2l-lib','Library','All 41 cases with their algorithms',()=>f2lSvg(F2L[30].d)]]},
- oll:{t:'OLL',c:'#ffd21f',tag:'Make the top yellow. 57 cases.',art:()=>svg(C[27].p,true),modes:[['learn','Learn','',()=>svg(C[LX.oll.cur?LX.oll.cur.n:27].p,true)],['unl','Unlimited','Endless scrambles. Essential 7 (2-look OLL) or your own picks',()=>svg(C[57].p)],['time','Time','Timed solves, with the solution shown after each one',()=>svg(C[45].p)],['scan','Scan','Show the camera your cube top',()=>svg(C[33].p)],['library','Library','All 57 cases by stage, with algs and tips',()=>svg(C[21].p)]]},
+ oll:{t:'OLL',c:'#ffd21f',tag:'Make the top yellow. 57 cases.',art:()=>svg(C[27].p,true),modes:[['learn','Learn','',()=>svg(C[LX.oll.cur?LX.oll.cur.n:27].p,true)],['unl','Unlimited','Endless scrambles. Essential 7 (2-look OLL) or your own picks',()=>svg(C[57].p)],['time','Time','Timed solves, with the solution shown after each one',()=>svg(C[45].p)],['library','Library','All 57 cases by stage, with algs and tips',()=>svg(C[21].p)]]},
  pll:{t:'PLL',c:'#2f6fd6',tag:'Finish the cube. 21 cases.',art:()=>pllSvg(PLLC.find(c=>c.n==='T').p,true),modes:[['pll-learn','Learn','',()=>pllSvg(PLLC.find(c=>c.n==='T').p,true)],['pll-unl','Unlimited','Endless scrambles. Essentials (2-look PLL) or your picks',()=>pllSvg(PLLC.find(c=>c.n==='Ua').p)],['pll-time','Time','Timed solves, with the solution shown after each one',()=>pllSvg(PLLC.find(c=>c.n==='Y').p)],['pll-lib','Library','All 21 cases by type',()=>pllSvg(PLLC.find(c=>c.n==='Jb').p)]]}};
 const STEPN={f2l:2,oll:3,pll:4},STEPT={f2l:'Pair a corner with its edge and insert them into a slot.',oll:'Orient the last layer so the whole top is yellow.',pll:'Permute the last layer to finish the cube.'};
 const LEARNM={f2l:'f2l-learn',oll:'learn',pll:'pll-learn'},TOTAL={f2l:41,oll:57,pll:21};
@@ -725,9 +726,9 @@ function sectView(k){const s=SECT[k],l=nlearned(k),t=TOTAL[k];
  <div class="menu">${s.modes.map(([m,t,dsc,art],i)=>{const big=i===0,d=big?learnSub():SHORT2[m]||dsc;
   return `<button class="mi${big?' big':''}" data-go="${m}"><div><b>${t}</b><span>${d}</span>${big?`<em class="btn">Start</em>`:''}</div><div class="tile">${art()}</div></button>`}).join('')}</div>
  </div>${footer()}`}
-const PARENT={coll:'home',oll:'home',f2l:'home',pll:'home',learn:'oll',unl:'oll',time:'oll',scan:'oll',library:'oll','f2l-unl':'f2l','f2l-lib':'f2l','pll-unl':'pll','pll-lib':'pll','f2l-learn':'f2l','pll-learn':'pll','f2l-time':'f2l','pll-time':'pll'};
+const PARENT={coll:'home',oll:'home',f2l:'home',pll:'home',learn:'oll',unl:'oll',time:'oll',library:'oll','f2l-unl':'f2l','f2l-lib':'f2l','pll-unl':'pll','pll-lib':'pll','f2l-learn':'f2l','pll-learn':'pll','f2l-time':'f2l','pll-time':'pll'};
 const MODES={home:[homeView,homeBind],coll:[collView,()=>{}],oll:[()=>sectView('oll'),()=>{}],f2l:[()=>sectView('f2l'),()=>{}],pll:[()=>sectView('pll'),()=>{}],
- unl:[unlView,unlBind],learn:[()=>lxView('oll'),()=>lxBind('oll')],time:[timeView,timeBind],scan:[scanView,scanBind],library:[libView,libBind],
+ unl:[unlView,unlBind],learn:[()=>lxView('oll'),()=>lxBind('oll')],time:[timeView,timeBind],library:[libView,libBind],
  'f2l-learn':[()=>lxView('f2l'),()=>lxBind('f2l')],'pll-learn':[()=>lxView('pll'),()=>lxBind('pll')],'f2l-time':[timeView,timeBind],'pll-time':[timeView,timeBind],'f2l-unl':[()=>gUnlView('f2l'),()=>gUnlBind('f2l')],'pll-unl':[()=>gUnlView('pll'),()=>gUnlBind('pll')],'f2l-lib':[()=>gLibView('f2l'),()=>gLibBind('f2l')],'pll-lib':[()=>gLibView('pll'),()=>gLibBind('pll')]};
 /* ---------- quick library overlay (inside Unlimited) ---------- */
 let QL={k:null,q:'',det:null};
