@@ -243,7 +243,7 @@ body.running .bar{visibility:hidden}
 .hlinks{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px}
 .hlinks button{min-height:32px;padding:0;border-radius:0;font-size:15px;border-bottom:1px solid var(--line)}
 .hlinks button:first-child{font-weight:600;border-color:var(--ink)}.hlinks button:hover{border-color:var(--ink)}
-.hnote{color:var(--mute);font-size:14px;max-width:620px;margin:24px 0 0}
+.hnote{color:var(--mute);font-size:14px;max-width:620px;margin:20px 0 0}
 .foot{margin:clamp(40px,8vw,80px) 0 0;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--mute)}
 .foot a{color:inherit;text-decoration:none}.foot a:hover{color:var(--ink)}
 .sect{max-width:760px;margin:0}
@@ -304,6 +304,9 @@ body.running .bar{visibility:hidden}
 .mi.big{min-height:170px}.mi.big .btn{margin-top:14px;background:var(--y);color:#16171b;min-height:40px;padding:0 20px;border-radius:8px;display:inline-flex;align-items:center;font-size:15px;font-weight:600}
 @media(max-width:640px){.mi.big{grid-template-columns:minmax(0,1fr) 96px}.mi.big .tile{width:96px;height:96px;padding:8px}.mi{min-height:104px}.mi .tile{width:72px;height:72px}}
 .mi .tile{box-shadow:none}
+.tease{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;margin:28px 0 0;padding:0;min-height:0;color:var(--mute);font-size:15px;text-align:left}
+.tease b{color:var(--ink);font-weight:600}.tease i{font-style:normal;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}.tease:hover i{text-decoration-color:var(--ink)}
+.soon h1{font-size:clamp(30px,4vw,40px);margin:clamp(0px,2vw,16px) 0 12px}.lead2{color:var(--mute);font-size:17px;max-width:620px;margin:0 0 14px}
 @media(prefers-reduced-motion:no-preference){.pop{animation:pop .22s ease-out}@keyframes pop{from{transform:scale(.96);opacity:.5}}}
 </style></head><body>
 <header class="bar"><div>
@@ -687,8 +690,13 @@ function homeView(){
   return `<button class="hstep" data-go="${k}"><span class="hband" style="background:${s.c}"><span class="hart">${s.art()}</span></span><div class="hbody"><h2>${s.t}</h2><p>${STEPT[k]}</p>
   </div></button>`}).join('')}</div>
  ${todayLine()}
+ <button class="tease" data-go="coll"><span>Done the basics?</span> <b>Looking for COLL?</b> <i>See what’s next →</i></button>
  <p class="hnote">Free, no account, and your progress is saved in this browser. CFOP is cross, F2L, OLL, PLL. You solve the cross on your own; this site trains the three steps after it. Each step has a Learn mode that teaches a few cases a day and brings them back before you forget.</p></div>${footer()}`}
 function homeBind(){}
+function collView(){return `<div class="sect soon"><h1>COLL is coming</h1>
+ <p class="lead2">COLL solves the last-layer corners in one alg when your top edges are already oriented. That leaves only a quick edge PLL (Ua, Ub, H or Z), so it's a natural next step once F2L, OLL and PLL feel solid.</p>
+ <p class="lead2">It's about 40 cases, and it will work just like the rest of the site: Learn a few a day, drill them, time them.</p>
+ <div class="row" style="justify-content:flex-start"><button class="btn" data-go="${S.last==='f2l'?'f2l':S.last==='pll'?'pll':'oll'}">Keep practising the basics</button></div></div>${footer()}`}
 function gLearnSub(k){const q=gqueue(k),due=q.due.length+q.fresh.length;return due?`${q.fresh.length?q.fresh.length+' new':''}${q.fresh.length&&q.due.length?' and ':''}${q.due.length?q.due.length+' to review':''} today`:'All done for today'}
 const SHORT2={unl:'Endless scrambles',time:'Timed solves',scan:'Point your camera at the top',library:'All 57 cases','f2l-unl':'Endless scrambles','f2l-time':'Timed solves','f2l-lib':'All 41 cases','pll-unl':'Endless scrambles','pll-time':'Timed solves','pll-lib':'All 21 cases'};
 function sectView(k){const s=SECT[k],l=nlearned(k),t=TOTAL[k];
@@ -698,8 +706,8 @@ function sectView(k){const s=SECT[k],l=nlearned(k),t=TOTAL[k];
  <div class="menu">${s.modes.map(([m,t,dsc,art],i)=>{const big=i===0,d=big?learnSub():SHORT2[m]||dsc;
   return `<button class="mi${big?' big':''}" data-go="${m}"><div><b>${t}</b><span>${d}</span>${big?`<em class="btn">Start</em>`:''}</div><div class="tile">${art()}</div></button>`}).join('')}</div>
  </div>${footer()}`}
-const PARENT={oll:'home',f2l:'home',pll:'home',learn:'oll',unl:'oll',time:'oll',scan:'oll',library:'oll','f2l-unl':'f2l','f2l-lib':'f2l','pll-unl':'pll','pll-lib':'pll','f2l-learn':'f2l','pll-learn':'pll','f2l-time':'f2l','pll-time':'pll'};
-const MODES={home:[homeView,homeBind],oll:[()=>sectView('oll'),()=>{}],f2l:[()=>sectView('f2l'),()=>{}],pll:[()=>sectView('pll'),()=>{}],
+const PARENT={coll:'home',oll:'home',f2l:'home',pll:'home',learn:'oll',unl:'oll',time:'oll',scan:'oll',library:'oll','f2l-unl':'f2l','f2l-lib':'f2l','pll-unl':'pll','pll-lib':'pll','f2l-learn':'f2l','pll-learn':'pll','f2l-time':'f2l','pll-time':'pll'};
+const MODES={home:[homeView,homeBind],coll:[collView,()=>{}],oll:[()=>sectView('oll'),()=>{}],f2l:[()=>sectView('f2l'),()=>{}],pll:[()=>sectView('pll'),()=>{}],
  unl:[unlView,unlBind],learn:[()=>lxView('oll'),()=>lxBind('oll')],time:[timeView,timeBind],scan:[scanView,scanBind],library:[libView,libBind],
  'f2l-learn':[()=>lxView('f2l'),()=>lxBind('f2l')],'pll-learn':[()=>lxView('pll'),()=>lxBind('pll')],'f2l-time':[timeView,timeBind],'pll-time':[timeView,timeBind],'f2l-unl':[()=>gUnlView('f2l'),()=>gUnlBind('f2l')],'pll-unl':[()=>gUnlView('pll'),()=>gUnlBind('pll')],'f2l-lib':[()=>gLibView('f2l'),()=>gLibBind('f2l')],'pll-lib':[()=>gLibView('pll'),()=>gLibBind('pll')]};
 /* ---------- quick library overlay (inside Unlimited) ---------- */
@@ -732,7 +740,7 @@ function qlDrill(id){const k=QL.k;closeSheet();
  render()}
 
 let mode='home';
-const PNAME={home:'Home',oll:'OLL',f2l:'F2L',pll:'PLL'};const MNAME={};Object.values(SECT).forEach(x=>x.modes.forEach(([m,t])=>MNAME[m]=t));
+const PNAME={home:'Home',oll:'OLL',f2l:'F2L',pll:'PLL'};const MNAME={coll:'COLL'};Object.values(SECT).forEach(x=>x.modes.forEach(([m,t])=>MNAME[m]=t));
 function render(){const [v,b]=MODES[mode];const sec=SECT[mode]?mode:SECT[PARENT[mode]]?PARENT[mode]:'';document.querySelectorAll('.nav button').forEach(x=>x.dataset.go===sec?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));const par=PARENT[mode]||'home';
  $('main').innerHTML=(mode==='home'||SECT[mode]?'':`<div class="top"><button class="back" data-go="${par}" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>${PNAME[par]}<kbd>Esc</kbd></button>${SECT[mode]?'':`<span class="crumb">${MNAME[mode]||''}</span>`}<div class="grow"></div><span class="ctr" id="ctr"></span></div>`)+v();b();document.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>x.classList.contains('back')?back():go(x.dataset.go));}
 function go(m,how){if(!MODES[m])m='home';['oll','f2l','pll'].forEach(x=>{if(LX[x].raf)lxStop(x);if(LX[x].step==='run')LX[x].step='ready'});if(T.st!=='idle'){cancelAnimationFrame(T.raf);clearTimeout(T.hto);T.st='idle';document.body.classList.remove('running')}if(mode==='scan'&&m!=='scan')stopLive();if(m==='time')useT('oll');else if(m==='f2l-time')useT('f2l');else if(m==='pll-time')useT('pll');const prevMode=mode;mode=m;{const sk=SECT[m]?m:PARENT[m]&&SECT[PARENT[m]]?PARENT[m]:'';if(sk&&S.last!==sk){S.last=sk;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}}try{if(how==='pop'){}else if(how==='init'||!history.state)history.replaceState({m,d:0},'','#'+m);else if(m!==prevMode)history.pushState({m,d:(history.state.d||0)+1},'','#'+m)}catch(e){}render();window.scrollTo(0,0)}
