@@ -222,11 +222,11 @@ body.running .bar{visibility:hidden}
 .btn:hover{opacity:.88}
 .home2{padding-top:clamp(8px,4vw,40px)}
 .home2 h1{font-size:clamp(28px,4.2vw,40px);line-height:1.12;font-weight:700;letter-spacing:-.015em;margin:0 0 8px;max-width:640px;text-wrap:balance}
-.home2 .lead{color:var(--mute);margin:0 0 clamp(24px,4vw,40px);font-size:16px}
+.home2 .lead{color:var(--mute);margin:0 0 clamp(24px,4vw,40px);font-size:17px}.quote{font-style:italic}
 .today{display:flex;align-items:center;gap:16px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 12px 12px 18px;margin-bottom:clamp(28px,5vw,48px)}
 .today>div{flex:1}.today b{font-weight:600;margin-right:10px}.today span{color:var(--mute)}
-.hsteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
-.hstep{padding:28px 28px 32px 0;display:flex;flex-direction:column;gap:8px}.hstep+.hstep{padding-left:28px;border-left:1px solid var(--line)}
+.hsteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.hstep{padding:24px;display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px}
 .hart{width:76px;height:76px;padding:9px;background:var(--pl);border-radius:14px;margin-bottom:8px;min-height:0;display:block}.hart svg{display:block;width:100%;height:100%}
 .hart.sm{width:64px;height:64px;padding:8px;margin:0;flex:none}
 .hn{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
@@ -237,7 +237,7 @@ body.running .bar{visibility:hidden}
 .hlinks{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px}
 .hlinks button{min-height:32px;padding:0;border-radius:0;font-size:15px;border-bottom:1px solid var(--line)}
 .hlinks button:first-child{font-weight:600;border-color:var(--ink)}.hlinks button:hover{border-color:var(--ink)}
-.hnote{color:var(--mute);font-size:14px;max-width:620px;margin:8px 0 0}
+.hnote{color:var(--mute);font-size:14px;max-width:620px;margin:24px 0 0}
 .foot{margin:clamp(40px,8vw,80px) 0 0;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--mute)}
 .foot a{color:inherit;text-decoration:none}.foot a:hover{color:var(--ink)}
 .sect{max-width:760px;margin:0}
@@ -257,11 +257,10 @@ body.running .bar{visibility:hidden}
 .search{border-radius:10px}
 @media(max-width:760px){
  .hsteps{grid-template-columns:1fr}
- .hstep{display:grid;grid-template-columns:60px minmax(0,1fr);column-gap:16px;row-gap:4px;padding:20px 0;border-bottom:1px solid var(--line)}
- .hstep+.hstep{padding-left:0;border-left:0}.hstep>*{grid-column:2}
+ .hsteps{gap:12px}.hstep{display:grid;grid-template-columns:60px minmax(0,1fr);column-gap:16px;row-gap:4px;padding:18px}
+ .hstep>*{grid-column:2}
  .hart{width:60px;height:60px;padding:7px;border-radius:12px;grid-column:1;grid-row:1/span 7;margin:0}
  .hstep p{min-height:0;font-size:14px}.hlinks{gap:2px 16px;margin-top:6px}.hlinks button{min-height:36px}
- .hsteps{border-top:0}
  .today{flex-direction:column;align-items:stretch;padding:14px}.today .btn{justify-content:center;min-height:48px}
  .today b{display:block;margin:0 0 2px}
 }
@@ -668,14 +667,16 @@ function todayLine(){const q={};['f2l','oll','pll'].forEach(k=>q[k]=dueOf(k));
  const k=rev.includes(S.last)?S.last:rev[0]||(S.last&&has(S.last)?S.last:['f2l','oll','pll'].find(has));
  return `<div class="today"><div><b>Today</b><span>${parts.join(' · ')}</span></div><button class="btn" data-go="${LEARNM[k]}">Learn ${SECT[k].t}</button></div>`}
 function footer(){return `<footer class="foot"><span>© ${new Date().getFullYear()} cfop.io</span><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="https://github.com/wkdgz88/cfop-io/issues" rel="noopener">Feedback</a></footer>`}
+const QUOTES=["Slow is smooth, and smooth is fast.","Look ahead, not down.","Every sub-10 solver once looked up what R U R' meant.","Learn it slowly once, and it stays fast forever.","Three cases a day is a full OLL in under three weeks.","Turn less, look more.","The pause between steps is where the seconds hide.","Today's hard case is tomorrow's easy one.","Drill the case you avoid.","Good fingertricks beat fast fingers.","One clean solve teaches more than ten rushed ones.","Recognition first, speed second.","You don't rise to the timer. You fall to your practice.","Consistency beats your best single.","Every algorithm was new to someone once.","Lookahead is a habit, not a talent.","Small sessions, every day.","Your PB is just a checkpoint."];
+const QUOTE=QUOTES[Math.floor(Math.random()*QUOTES.length)];
 function homeView(){
- return `<div class="home2"><h1>Learn and drill the last three steps of CFOP.</h1><p class="lead">Free, no account. Your progress is saved in this browser.</p>
+ return `<div class="home2"><h1>Learn and drill the last three steps of CFOP.</h1><p class="lead quote">${QUOTE}</p>
  ${todayLine()}
  <div class="hsteps">${['f2l','oll','pll'].map(k=>{const s=SECT[k],l=nlearned(k),t=TOTAL[k];
   return `<section class="hstep"><button class="hart" data-go="${k}" aria-label="${s.t}">${s.art()}</button><h2><button data-go="${k}">${s.t}</button></h2><p>${STEPT[k]}</p>
   <div class="hbar"><i style="width:${l/t*100}%"></i></div><div class="hpr">${l} of ${t} learned</div>
   <div class="hlinks">${s.modes.filter(x=>x[0]!=='scan').map(([m,tt])=>`<button data-go="${m}">${tt}</button>`).join('')}</div></section>`}).join('')}</div>
- <p class="hnote">CFOP is cross, F2L, OLL, PLL. You solve the cross on your own; this site trains the three steps after it. Each step has a Learn mode that teaches a few cases a day and brings them back before you forget.</p></div>${footer()}`}
+ <p class="hnote">Free, no account, and your progress is saved in this browser. CFOP is cross, F2L, OLL, PLL. You solve the cross on your own; this site trains the three steps after it. Each step has a Learn mode that teaches a few cases a day and brings them back before you forget.</p></div>${footer()}`}
 function homeBind(){}
 function gLearnSub(k){const q=gqueue(k),due=q.due.length+q.fresh.length;return due?`${q.fresh.length?q.fresh.length+' new':''}${q.fresh.length&&q.due.length?' and ':''}${q.due.length?q.due.length+' to review':''} today`:'All done for today'}
 function sectView(k){const s=SECT[k],l=nlearned(k),t=TOTAL[k];
