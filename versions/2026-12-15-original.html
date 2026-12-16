@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>cfop.io</title>
+<meta name="claude:search" content="A CFOP practice hub for the 3x3 Rubik's cube with F2L, OLL and PLL sections. F2L and PLL have endless scramble drills and case libraries. Learn mode is a spaced-repetition flashcard deck of top-face sticker patterns; Time mode gives scrambles from solved with a timer and shows the solution; Scan mode reads the top of a real cube with the camera and finds the case; Library lists every case by stage with algorithms.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quiet practice tool; nothing on screen you don't need right now.
+   IDEA: a speedcube on the desk: black plastic, yellow stickers.
+   PICTURE: in every mode the cube top is the biggest thing on screen.
+   COLOUR and TYPE: warm paper or night, charcoal plastic, sticker yellow, red only for focus. Rubik.
+   LAYOUT: sticky bar with four modes, one centred workspace, keys shown beside buttons. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f1eb,#111216);--ink:light-dark(#16171b,#ecebe6);--mute:light-dark(#6a6c73,#9a9ca5);--line:light-dark(#e0ddd4,#272930);--card:light-dark(#fff,#1a1c21);--soft:light-dark(#ebe8e0,#22242b);--pl:#1c1e24;--pl2:#272a32;--y:#ffd21f;--g:#464953;--red:#e23b2e;--ok:#2f9e5b;--warm:#f08a24}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;border-radius:12px;min-height:44px;padding:0 16px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+kbd{font:500 11px/1 Rubik,sans-serif;border:1px solid currentColor;border-radius:5px;padding:2px 5px;opacity:.55;margin-left:6px}
+@media(hover:none){kbd{display:none}}
+.bar{position:sticky;top:0;z-index:4;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar>div{max-width:1080px;margin:0 auto;padding:10px max(3vw,12px);display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:18px;white-space:nowrap}
+.logo svg{width:26px;height:26px}
+.modes{display:flex;background:var(--soft);border-radius:14px;padding:4px;gap:2px;margin:0 auto}
+.modes button{min-height:38px;padding:0 14px;border-radius:10px;font-weight:500;color:var(--mute)}
+.modes button[aria-current=page]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0002}
+.prog{display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:14px;color:var(--mute)}
+.prog b{color:var(--ink)}.ring{width:30px;height:30px}
+.gear{min-height:40px;width:40px;padding:0;display:grid;place-items:center;border-radius:10px}.gear:hover{background:var(--soft)}
+main{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,34px) max(3vw,12px) 60px}
+.plastic{background:var(--pl);color:#f0efe9;border-radius:24px;box-shadow:0 24px 50px -30px #000a}
+.cube svg{display:block;width:100%;height:auto}
+.front{text-align:center;font-size:12px;color:#8d909a;margin-top:4px;letter-spacing:.02em}
+/* learn */
+.learn{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,48px);padding:clamp(20px,3.5vw,40px);align-items:center;min-height:440px}
+.meta{display:flex;gap:8px;align-items:center;font-size:13px;color:#a9abb3;flex-wrap:wrap}
+.tag{background:#ffffff14;border-radius:99px;padding:3px 10px;color:#e6e5df}.tag.new{background:var(--y);color:#16171b;font-weight:700}
+.learn h2{font-size:clamp(30px,4vw,42px);line-height:1.05;margin:10px 0 2px;font-weight:800}
+.fam{color:#9fa1aa;font-size:15px}
+.ans{margin-top:22px;min-height:150px}
+.alg{font-size:clamp(21px,2.6vw,27px);font-weight:500;word-spacing:.22em;line-height:1.35;background:#00000040;border:1px solid #ffffff12;border-radius:14px;padding:14px 18px}
+.veil{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:62px;border:1.5px dashed #ffffff30;border-radius:14px;color:#c9cad0;font-size:17px}
+.veil:hover{border-color:var(--y);color:#fff}
+.tip{color:#cfd0d6;margin:12px 0 0;font-size:15px}.sub{color:#8d909a;font-size:13px;margin:6px 0 0}
+.rate{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:22px}
+.rate button{background:var(--pl2);color:#fff;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;padding:6px}
+.rate button:hover{background:#353944}.rate small{font-size:12px;color:#a9abb3;margin-top:3px}
+.rate .r1{box-shadow:inset 0 -3px 0 var(--red)}.rate .r2{box-shadow:inset 0 -3px 0 var(--warm)}.rate .r3{box-shadow:inset 0 -3px 0 var(--ok)}.rate .r4{box-shadow:inset 0 -3px 0 #5aa7ff}
+.strip{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;color:var(--mute);font-size:14px}
+.done{text-align:center;max-width:440px;margin:0 auto}.done h2{font-size:34px;margin:14px 0 6px;line-height:1.1}.done p{color:#b9bbc3;margin:0 0 20px}
+.yb{background:var(--y);color:#16171b;font-weight:700}.yb:hover{filter:brightness(1.05)}
+.gb{background:var(--pl2);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+/* learn v2 */
+.lx{min-height:calc(100vh - 140px);display:flex;flex-direction:column;gap:clamp(18px,3vw,30px)}
+.rail{display:grid;gap:10px}.rbar{height:6px;background:var(--soft);border-radius:99px;overflow:hidden}.rbar i{display:block;height:100%;background:var(--ink);border-radius:99px;transition:width .3s}
+.rinfo{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mute)}.rinfo .pills{display:flex;gap:6px;flex:1;justify-content:center}
+.pill{padding:4px 12px;border-radius:99px;background:var(--soft);color:var(--mute);font-size:13px}.pill.on{background:var(--ink);color:var(--bg);font-weight:600}.pill.past{color:var(--ink);text-decoration:line-through;text-decoration-color:#0003}
+.rinfo .tag{background:var(--soft);color:var(--ink)}.rinfo .tag.new{background:var(--y);color:#16171b}
+.lxs{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(14px,2.4vw,24px)}
+.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.lxlead{margin:0;color:var(--mute);font-size:clamp(15px,1.6vw,18px);max-width:640px}
+.lxscr{font-size:clamp(32px,5.6vw,64px);font-weight:700;word-spacing:.25em;line-height:1.2;max-width:1000px;text-wrap:balance}
+.see{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 20px 12px 12px;text-align:left;max-width:560px}
+.see b{display:block;font-size:17px}.see span{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.seed{width:96px;flex:none;background:var(--pl);border-radius:16px;padding:10px}.seed svg{display:block;width:100%;height:auto}
+.seed.big2{width:clamp(150px,22vw,230px);border-radius:22px;padding:16px}
+.fam2{color:var(--mute);font-size:14px}
+.lxgo{min-height:54px;padding:0 26px;font-size:17px}
+.study{display:flex;gap:clamp(18px,3vw,40px);align-items:center;text-align:left;max-width:940px;width:100%}
+.sinfo{flex:1;min-width:0}.sinfo h2{margin:0 0 4px;font-size:clamp(28px,3.4vw,40px);font-weight:800;line-height:1.05}.sinfo h2 span{font-weight:500;color:var(--mute);font-size:.6em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{display:flex;flex-direction:column;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px 6px}
+.chip .mv{display:flex;gap:2px}.chip b{font-size:clamp(22px,2.6vw,30px);font-weight:700;padding:0 5px;border-radius:8px;cursor:pointer}.chip b.on{background:var(--y);color:#16171b}
+.chip small{font-size:11px;color:var(--mute);letter-spacing:.04em;margin-top:2px}
+.tip2{margin:14px 0 0;font-size:15px}.sub2{color:var(--mute);font-size:13px;margin:8px 0 0}.sub2.c{text-align:center;margin:0}
+.reps{display:flex;gap:16px;align-items:center;background:var(--pl);color:#f0efe9;border-radius:20px;padding:14px 16px 14px 20px;text-align:left;max-width:940px;width:100%}
+.reps>div:nth-child(2){flex:1}.reps b{display:block;font-weight:500;font-size:16px}.reps span{display:block;color:#a9abb3;font-size:13px;margin-top:3px}.reps .again{display:inline;color:var(--y);font-weight:700;font-size:17px;word-spacing:.15em}
+.dots{display:flex;gap:6px}.dots i{width:12px;height:12px;border-radius:50%;background:#ffffff22}.dots i.on{background:var(--y)}
+.lxclock{font-size:clamp(80px,16vw,170px)}
+.lxrate{max-width:640px;width:100%;margin-top:0}.lxrate .sug{outline:3px solid var(--y);outline-offset:2px}
+.gb2b{background:var(--soft);color:var(--ink)}
+.lxdone{max-width:620px;margin:auto;text-align:center;display:grid;gap:12px;justify-items:center}.lxdone h2{font-size:clamp(32px,4vw,44px);margin:0}.lxdone p{margin:0;color:var(--mute)}
+.lxlog{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+.lg{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 10px 6px 6px;font-size:13px}.lg svg{width:30px;height:30px;background:var(--pl);border-radius:6px;padding:2px}.lg i{font-style:normal;color:var(--mute)}
+.lg.r1{border-color:var(--red)}.lg.r2{border-color:var(--warm)}
+@media(max-width:640px){.study{flex-direction:column;text-align:center}.chips{justify-content:center}.reps{flex-wrap:wrap}.see{padding-right:14px}.rinfo .pills{order:3;flex:1 1 100%;justify-content:flex-start}.pill{white-space:nowrap}.reps{flex-direction:column;align-items:stretch;text-align:center}.reps .dots{justify-content:center}.lxscr{font-size:clamp(28px,9vw,44px)}}
+/* time */
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{min-height:36px;padding:0 12px;font-size:14px;border-radius:9px;color:var(--mute)}.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0002}
+.tog{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);cursor:pointer;min-height:40px;padding:0 4px}
+.tog input[type=checkbox]{appearance:none;width:36px;height:22px;border-radius:99px;background:var(--line);position:relative;margin:0;cursor:pointer;transition:background .15s}
+.tog input[type=checkbox]::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
+.tog input[type=checkbox]:checked{background:var(--ok)}.tog input[type=checkbox]:checked::after{left:17px}
+.time{padding:clamp(18px,3vw,32px)}
+.scr{font-size:clamp(24px,3.6vw,38px);font-weight:500;word-spacing:.22em;line-height:1.45;text-align:center;max-width:820px;margin:0 auto}
+.lbl{font-size:12px;color:#8d909a;text-align:center;margin-bottom:6px}
+.clock{font-size:clamp(64px,13vw,132px);font-weight:800;text-align:center;line-height:1;padding:clamp(26px,5vw,46px) 0;font-variant-numeric:tabular-nums;cursor:pointer;user-select:none;border-radius:18px;margin:16px 0 0;transition:background .15s}
+.clock:hover{background:#ffffff06}.clock.run{color:#6be39a}
+.hint{text-align:center;font-size:14px;color:#a9abb3;min-height:22px}
+.sol{display:grid;grid-template-columns:132px minmax(0,1fr);gap:20px;align-items:center;border-top:1px solid #ffffff14;margin-top:20px;padding-top:20px}
+.sol h3{margin:0 0 8px;font-size:20px}.sol .alg{font-size:21px}
+.peek{display:block;margin:16px auto 0;color:#a9abb3;min-height:40px}.peek:hover{color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.stat b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.stat span{font-size:13px;color:var(--mute)}
+.log{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.log span{font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-variant-numeric:tabular-nums}
+/* scan */
+.scan{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(16px,3vw,30px);padding:clamp(16px,3vw,28px)}
+.view{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:4/3;display:grid;place-items:center}
+.view canvas{width:100%;height:100%;object-fit:contain;display:block;touch-action:none}
+.view .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#a9abb3}
+.status{display:flex;align-items:center;gap:8px;font-size:14px;color:#cfd0d6;margin:12px 0 6px}.dot{width:10px;height:10px;border-radius:50%;background:#666}.dot.on{background:#6be39a;box-shadow:0 0 0 4px #6be39a33}.dot.wait{background:var(--y)}
+.g3{display:grid;grid-template-columns:repeat(3,48px);gap:5px;padding:8px;background:#00000040;border-radius:12px;width:max-content}
+.g3 button{min-height:48px;padding:0;border-radius:7px}
+.match{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center;background:#ffffff0a;border-radius:14px;padding:10px;margin-top:8px;text-align:left;width:100%;color:inherit}
+.match:hover{background:#ffffff14}.match b{display:block}.match .a{font-size:15px;word-spacing:.15em;color:#e6e5df}.match .s{font-size:12px;color:#8d909a}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.file{position:relative;overflow:hidden;display:inline-flex;align-items:center;cursor:pointer;border-radius:12px;min-height:44px;padding:0 16px}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+input[type=range]{accent-color:var(--y)}
+/* library */
+.lt{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.search{flex:1 1 220px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:16px}
+details.help{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0 6px}
+details.help summary{cursor:pointer;padding:12px 16px;font-weight:500}
+details.help div{padding:0 16px 14px;display:grid;gap:8px;font-size:15px}
+.st{margin-top:26px}.st h3{font-size:18px;margin:0;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.st h3 span{font-size:14px;font-weight:400;color:var(--mute)}
+.here{background:var(--y);color:#16171b;font-size:12px;font-weight:700;border-radius:99px;padding:2px 8px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin-top:10px}
+.ctile{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:8px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:0;width:auto;height:auto;aspect-ratio:auto}
+.ctile:hover{border-color:var(--mute)}
+.ctile svg{display:block;width:100%;height:auto;background:var(--pl);border-radius:10px;padding:5px}
+.ctile b{font-size:14px;font-weight:500;color:var(--ink);display:flex;justify-content:space-between;gap:6px;align-items:center}
+.sd{width:9px;height:9px;border-radius:50%;flex:none;background:var(--line)}.sd.l1{background:var(--warm)}.sd.l2{background:var(--ok)}
+.empty{color:var(--mute);padding:20px 0}
+.sheet.qlon>div{max-width:1000px;padding-top:0}
+.sheet.qlon .x{position:sticky;float:right;top:clamp(14px,2.4vw,22px);margin:clamp(14px,2.4vw,22px) 0 -60px;z-index:3}
+.qlh{position:sticky;top:0;z-index:2;background:var(--pl);padding:clamp(18px,3vw,26px) 0 12px;display:grid;gap:12px}
+.qlh h2{margin:0;font-size:24px;padding-right:110px}.qlh h2 span{font-size:15px;color:#a9abb3;font-weight:400;margin-left:6px}
+.qlh .search{background:#00000040;border-color:#ffffff1a;color:#fff}.qlh .search::placeholder{color:#8b8d96}
+.qlg h3{margin:16px 0 8px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#a9abb3;font-weight:500}
+.qlt{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:8px}
+.qc{background:#ffffff08;border:1px solid #ffffff10;border-radius:14px;padding:8px 10px 8px 8px;display:flex;gap:10px;align-items:center;text-align:left;color:#f0efe9;min-height:0}
+.qc:hover,.qc:focus-visible{background:#ffffff14;border-color:#ffffff30}
+.qc svg{width:62px;height:62px;flex:none;display:block}
+.qc b{display:block;font-size:14px;font-weight:500}.qc i{display:block;font-style:normal;font-size:12.5px;color:#a9abb3;word-spacing:.12em;line-height:1.35;margin-top:2px}
+.qlbk{background:transparent;color:#a9abb3;padding:0 10px 0 4px;min-height:38px;justify-self:start}.qlbk:hover{color:#fff}
+.qld{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(16px,3vw,30px);align-items:start;padding-bottom:6px}
+.qld .cube svg{width:100%;height:auto}
+@media(max-width:640px){.qld{grid-template-columns:1fr}.qld .cube{max-width:220px;margin:auto}}
+/* sheet */
+.sheet{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:14px;z-index:9}.sheet.on{display:flex}
+.sheet>div{width:100%;max-width:760px;max-height:92vh;overflow:auto;position:relative;padding:clamp(18px,3vw,30px)}
+.sheet .learn{padding:0;min-height:0}
+.x{position:absolute;top:10px;right:10px;background:var(--pl2);color:#fff;min-height:38px;z-index:1}
+.set{display:grid;gap:16px}.set h2{margin:0 0 4px;font-size:24px}
+.step{display:flex;align-items:center;gap:10px}.step button{background:var(--pl2);color:#fff;width:44px;padding:0;font-size:20px}.step b{min-width:28px;text-align:center;font-size:20px}
+.sl{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.danger{background:transparent;border:1px solid #e23b2e88;color:#ff8c82}
+body.focus .bar{display:none}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:clamp(14px,3vw,28px);min-height:44px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--mute);padding:0 12px 0 6px}.back:hover{color:var(--ink);background:var(--soft)}
+.top .grow{flex:1}.top .ctr{font-size:14px;color:var(--mute)}
+.home h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:8px 0 6px;font-weight:800;text-wrap:balance}
+.home .lead{color:var(--mute);margin:0 0 26px;font-size:17px}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mi{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;min-height:150px}
+.mi:hover{border-color:var(--ink)}.mi b{font-size:22px;display:block}.mi span{color:var(--mute);font-size:15px;display:block;margin-top:4px}.mi em{font-style:normal;display:inline-block;margin-top:10px;font-size:13px;font-weight:700;background:var(--y);color:#16171b;border-radius:99px;padding:2px 10px}
+.mi>svg{width:92px;height:92px}
+.mi.big{grid-column:1/-1;background:var(--pl);color:#f0efe9;border:0;min-height:190px;grid-template-columns:minmax(0,1fr) auto}.mi.big span{color:#a9abb3}.mi.big>svg{width:140px;height:140px}
+.clock.hold{color:#ff6b5e}.clock.ready{color:#6be39a}
+.last{border-top:1px solid #ffffff14;margin-top:20px;padding-top:16px}.last .lbl{text-align:left}
+@media(max-width:640px){.menu{grid-template-columns:1fr}.mi.big{grid-template-columns:minmax(0,1fr) 100px}.mi.big .tile{width:100px;height:100px}}
+body.running .hide-run,body.running .top{visibility:hidden}
+.clock{touch-action:none}
+.unl{min-height:calc(100vh - 140px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px;cursor:pointer;user-select:none;padding:20px 0}
+.unl .big{font-size:clamp(30px,5.4vw,60px);font-weight:700;word-spacing:.25em;line-height:1.25;max-width:1000px;text-wrap:balance}
+.links{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;color:var(--mute);font-size:15px}
+.links button{color:var(--mute);min-height:40px;padding:0 12px}.links button:hover{color:var(--ink);background:var(--soft)}
+.ansu{display:flex;gap:16px;align-items:center;background:var(--pl);color:#f0efe9;border-radius:18px;padding:12px 18px 12px 12px;text-align:left;max-width:640px}
+.ansu svg{width:84px;height:84px;flex:none}.ansu b{display:block}.ansu .a{font-size:19px;word-spacing:.18em;margin-top:2px}
+.lastu{font-size:14px;color:var(--mute)}.lastu b{color:var(--ink);font-weight:500}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:12px}
+.pk{background:#ffffff08;border:2px solid transparent;border-radius:12px;padding:5px;color:#a9abb3;font-size:12px;display:flex;flex-direction:column;gap:3px;min-height:0;opacity:.45}
+.pk svg{width:100%;height:auto}.pk[aria-pressed=true]{border-color:var(--y);opacity:1;color:#fff}
+.grp{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.grp span{display:inline-flex;align-items:center;gap:2px;background:#ffffff0d;border-radius:10px;padding:0 0 0 10px;font-size:13px}
+.grp button{min-height:34px;padding:0 9px;font-size:13px;color:#cfd0d6}.grp button:hover{color:var(--y)}
+.hub{max-width:1000px;margin:0 auto;text-align:center;padding-top:clamp(8px,3vw,30px)}
+.hubhead{position:relative}.hubhead h1{font-size:clamp(38px,6vw,60px);line-height:1;margin:14px 0 8px;font-weight:800;letter-spacing:-.01em}.hubhead p{margin:0;color:var(--mute);font-size:17px}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(24px,4vw,44px);text-align:left}
+.game{padding:0;border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.game:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px #0007}
+.art{height:200px;display:grid;place-items:center;padding:22px}.art .tile{width:150px;height:150px}
+.gb2{padding:18px 20px 20px;display:flex;flex-direction:column;gap:4px;flex:1}.gb2 b{font-size:26px;font-weight:800}.gb2 span{color:var(--mute)}.gb2 small{font-size:13px;color:var(--mute);margin-top:6px}
+.gb2 em{font-style:normal;align-self:flex-start;margin-top:14px;background:var(--ink);color:var(--bg);font-weight:700;border-radius:99px;padding:8px 26px}
+.hubnote{color:var(--mute);margin-top:28px;font-size:15px}
+.tile{background:var(--pl);border-radius:18px;display:grid;place-items:center;padding:12px;box-shadow:0 10px 22px -12px #0008;aspect-ratio:1}.tile svg{width:100%;height:100%;display:block}
+.sect{max-width:960px;margin:0 auto}.shead{display:flex;align-items:center;gap:16px;margin-bottom:20px}.dotc{width:18px;height:18px;border-radius:6px;flex:none}
+.shead h1{font-size:clamp(40px,6vw,56px);margin:0;line-height:1;font-weight:800}.shead p{margin:6px 0 0;color:var(--mute);font-size:17px}
+.mi .tile{width:92px;height:92px;padding:8px}.mi.big .tile{width:150px;height:150px;background:#ffffff0d;box-shadow:none}.mi.big em{border:0}
+.sectold{}
+.mlist{display:grid;gap:10px;margin-top:16px}.mrow{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 24px;align-items:center;gap:14px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;min-height:72px}
+.mrow:hover{border-color:var(--ink)}.mrow b{font-size:19px}.mrow span{color:var(--mute)}
+@media(max-width:760px){.games{grid-template-columns:1fr}.game{flex-direction:row}.art{height:auto;width:130px;flex:none;padding:14px}.art .tile{width:100px;height:100px}.mrow{grid-template-columns:minmax(0,1fr) 24px}.mrow span{grid-column:1;grid-row:2}.mrow svg{grid-row:1/3;grid-column:2}.sart svg{width:90px;height:90px}}
+@media(max-width:760px){.logo span{display:none}.prog .t{display:none}}
+@media(max-width:640px){.bar>div{flex-wrap:wrap}.modes{order:3;width:100%;margin:0}.modes button{flex:1;padding:0 6px}.logo span{display:inline}.prog{margin-left:auto}
+ .learn,.scan{grid-template-columns:1fr}.learn .cube{max-width:250px;margin:0 auto;width:100%}.rate{grid-template-columns:repeat(2,minmax(0,1fr))}.sol{grid-template-columns:90px minmax(0,1fr)}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .22s ease-out}@keyframes pop{from{transform:scale(.96);opacity:.5}}}
+</style></head><body>
+<div class="bar"><div>
+ <div class="logo"><svg viewBox="0 0 26 26"><rect width="26" height="26" rx="6" fill="#1c1e24"/><g fill="#ffd21f"><rect x="4" y="4" width="5" height="5" rx="1"/><rect x="10.5" y="4" width="5" height="5" rx="1" fill="#464953"/><rect x="17" y="4" width="5" height="5" rx="1"/><rect x="4" y="10.5" width="5" height="5" rx="1" fill="#464953"/><rect x="10.5" y="10.5" width="5" height="5" rx="1"/><rect x="17" y="10.5" width="5" height="5" rx="1" fill="#464953"/><rect x="4" y="17" width="5" height="5" rx="1"/><rect x="10.5" y="17" width="5" height="5" rx="1" fill="#464953"/><rect x="17" y="17" width="5" height="5" rx="1"/></g></svg><span>cfop.io</span></div>
+ <div style="flex:1"></div>
+ <div class="prog"><svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--line)" stroke-width="5"/><circle id="ringv" cx="18" cy="18" r="15" fill="none" stroke="var(--y)" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 100" transform="rotate(-90 18 18)" pathLength="100"/></svg><div><b id="pl">0</b><span class="t"> / 57 learned</span></div></div>
+ <button class="gear" id="gear" aria-label="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+</div></div>
+<main id="main"></main>
+<div class="sheet" id="sheet"><div class="plastic" id="sb"></div></div>
+<script>
+{
+const D={"cases":[{"n":1,"name":"Runway","fam":"Dot","alg":"R U2 R2 F R F' U2 R' F R F'","setup":"F R' F' R U2 F R' F' R2 U2 R'","tip":"R U2 R2, then F R F', U2, then R' F R F'.","p":"0010010001101011000100100"},{"n":2,"name":"Zamboni","fam":"Dot","alg":"F R U R' U' F' f R U R' U' f'","setup":"f U R U' R' f' F U R U' R' F'","tip":"T alg (F R U R' U' F'), then the same with wide f.","p":"0011010000101011000000110"},{"n":3,"name":"Anti-Mouse","fam":"Dot","alg":"f R U R' U' f' U' F R U R' U' F'","setup":"F U R U' R' F' U f U R U' R' f'","tip":"Wide f sexy f', then U', then the T alg.","p":"0110000001101011001000100"},{"n":4,"name":"Mouse","fam":"Dot","alg":"f R U R' U' f' U F R U R' U' F'","setup":"F U R U' R' F' U' f U R U' R' f'","tip":"Same as Anti-Mouse, but U instead of U' in the middle.","p":"0010010010101010000101100"},{"n":5,"name":"Lefty Square","fam":"Square","alg":"r' U2 R U R' U r","setup":"r' U' R U' R' U2 r","tip":"Righty Square's mirror feel: r' U2 R U R' U r.","p":"0110000001101101011000000"},{"n":6,"name":"Righty Square","fam":"Square","alg":"r U2 R' U' R U' r'","setup":"r U R' U R U2 r'","tip":"A wide Antisune shape: r U2 R' U' R U' r'.","p":"0000010110101100000101100"},{"n":7,"name":"Fat Sune","fam":"Lightning","alg":"r U R' U R U2 r'","setup":"r U2 R' U' R U' r'","tip":"Sune with a wide r at the start and end.","p":"0100000101011010100000110"},{"n":8,"name":"Fat Antisune","fam":"Lightning","alg":"l' U' L U' L' U2 l","setup":"l' U2 L U L' U l","tip":"Left-hand fat Sune. Same rhythm as Sune, all with the left hand.","p":"0001010100101100001001100"},{"n":9,"name":"Kite","fam":"Fish","alg":"R U R' U' R' F R2 U R' U' F'","setup":"F U R U' R2 F' R U R U' R'","tip":"Sexy move (R U R' U'), then R' F R2 U R' U' F'.","p":"0001010100011010001001100"},{"n":10,"name":"Anti-Kite","fam":"Fish","alg":"R U R' U R' F R F' R U2 R'","setup":"R U2 R' F R' F' R U' R U' R'","tip":"Start like Sune (R U R' U), sledgehammer (R' F R F'), finish R U2 R'.","p":"0110000010011011010000010"},{"n":11,"name":"Downstairs","fam":"Lightning","alg":"r U R' U R' F R F' R U2 r'","setup":"r U2 R' F R' F' R U' R U' r'","tip":"Anti-Kite with wide r at the very start and very end.","p":"0100000110011011000000110"},{"n":12,"name":"Upstairs","fam":"Lightning","alg":"M' R' U' R U' R' U2 R U' M","setup":"M' U R' U2 R U R' U R M","tip":"M', an Antisune-style middle (R' U' R U' R' U2 R), then U' M.","p":"0001001100101100000101100"},{"n":13,"name":"Gun","fam":"Knight move","alg":"r U' r' U' r U r' F' U F","setup":"F' U' F r U' r' U r U r'","tip":"r U' r' U' r U r', then F' U F.","p":"0110000001011100100000110"},{"n":14,"name":"Anti-Gun","fam":"Knight move","alg":"R' F R U R' F' R F U' F'","setup":"F U F' R' F R U' R' F' R","tip":"R' F R U R' F' R, then F U' F'.","p":"0011010000011100001001100"},{"n":15,"name":"Squeegee","fam":"Knight move","alg":"r' U' r R' U' R U r' U r","setup":"r' U' r U' R' U R r' U r","tip":"Three triggers: r' U' r, then R' U' R U, then r' U r.","p":"0110000001011101001000100"},{"n":16,"name":"Anti-Squeegee","fam":"Knight move","alg":"r U r' R U R' U' r U' r'","setup":"r U r' U R U' R' r U' r'","tip":"Mirror of Squeegee: r U r', then R U R' U', then r U' r'.","p":"0010010010011100000101100"},{"n":17,"name":"Slash","fam":"Dot","alg":"R U R' U R' F R F' U2 R' F R F'","setup":"F R' F' R U2 F R' F' R U' R U' R'","tip":"Anti-Kite opening (R U R' U R' F R F'), U2, then R' F R F'.","p":"0011001000101011001000100"},{"n":18,"name":"Crown","fam":"Dot","alg":"r U R' U R U2 r2 U' R U' R' U2 r","setup":"r' U2 R U R' U r2 U2 R' U' R U' r'","tip":"Fat Sune straight into a backwards fat Sune. The two r' merge into r2.","p":"0010001010101010000001110"},{"n":19,"name":"Bunny","fam":"Dot","alg":"r' R U R U R' U' r R2 F R F'","setup":"F R' F' R2 r' U R U' R' U' R' r","tip":"r' R U R U R' U', then r R2 F R F'.","p":"0010001010101011000100100"},{"n":20,"name":"Checkers","fam":"Dot","alg":"r U R' U' M2 U R U' R' U' M'","setup":"M U R U R' U' M2 U R U' r'","tip":"r U R' U', M2, U R U' R', U' M'. Learn it last.","p":"0010001010101010101000100"},{"n":21,"name":"Double Headlights","fam":"Cross (OCLL)","alg":"R U2 R' U' R U R' U' R U' R'","setup":"R U R' U R U' R' U R U2 R'","tip":"R U2 R', then U' R U R', then U' R U' R'.","p":"0101000100011100010001010"},{"n":22,"name":"Pi","fam":"Cross (OCLL)","alg":"R U2 R2 U' R2 U' R2 U2 R","setup":"R' U2 R2 U R2 U R2 U2 R'","tip":"R U2 R2, then R2 again twice with U' between: R U2 R2 U' R2 U' R2 U2 R.","p":"0001010100011101010000010"},{"n":23,"name":"Headlights","fam":"Cross (OCLL)","alg":"R2 D' R U2 R' D R U2 R","setup":"R' U2 R' D' R U2 R' D R2","tip":"R2 D' R U2 R' D R U2 R. Do D and D' with your left ring finger.","p":"0101000100011100111000000"},{"n":24,"name":"Hammerhead","fam":"Cross (OCLL)","alg":"r U R' U' r' F R F'","setup":"F R' F' r U R U' r'","tip":"Wide sexy (r U R' U'), then r' F R F'.","p":"0100000110011100011001000"},{"n":25,"name":"Bowtie","fam":"Cross (OCLL)","alg":"F' r U R' U' r' F R","setup":"R' F' r U R U' r' F","tip":"F', then the Hammerhead shape: r U R' U' r' F R.","p":"0000010110011100110000010"},{"n":26,"name":"Antisune","fam":"Cross (OCLL)","alg":"R U2 R' U' R U' R'","setup":"R U R' U R U2 R'","tip":"Sune backwards: R U2 R' U' R U' R'.","p":"0000010110011100010101000"},{"n":27,"name":"Sune","fam":"Cross (OCLL)","alg":"R U R' U R U2 R'","setup":"R U2 R' U' R U' R'","tip":"The classic: R U R' U R U2 R'.","p":"0100000101011100110000010"},{"n":28,"name":"Stealth","fam":"Corners done","alg":"r U R' U' r' R U R U' R'","setup":"R U R' U' R' r U R U' r'","tip":"Wide sexy, r', then R U R U' R'.","p":"0000001110011010101000100"},{"n":29,"name":"Spotted Chameleon","fam":"Awkward","alg":"R U R' U' R U' R' F' U' F R U R'","setup":"R U' R' F' U F R U R' U R U' R'","tip":"R U R' U' R U' R', then F' U' F R U R'.","p":"0100000110011010001001100"},{"n":30,"name":"Anti-Spotted Chameleon","fam":"Awkward","alg":"F R' F R2 U' R' U' R U R' F2","setup":"F2 R U' R' U R U R2 F' R F'","tip":"F R' F R2 U' R' U' R U R' F2.","p":"0000010101011010101000100"},{"n":31,"name":"Couch","fam":"P","alg":"R' U' F U R U' R' F' R","setup":"R' F R U R' U' F' U R","tip":"R' U' F U R U' R' F' R.","p":"0100000110101100001001100"},{"n":32,"name":"Anti-Couch","fam":"P","alg":"L U F' U' L' U L F L'","setup":"L F' L' U' L U F U' L'","tip":"Couch done with the left hand: L U F' U' L' U L F L'.","p":"0001001100011010100000110"},{"n":33,"name":"Key","fam":"T","alg":"R U R' U' R' F R F'","setup":"F R' F' R U R U' R'","tip":"Sexy move, then sledgehammer: R U R' U' R' F R F'.","p":"0110000010011100001001100"},{"n":34,"name":"City","fam":"C","alg":"R U R2 U' R' F R U R U' F'","setup":"F U R' U' R' F' R U R2 U' R'","tip":"R U R2 U' R' F R U R U' F'.","p":"0010010001011100101000100"},{"n":35,"name":"Fish Salad","fam":"Fish","alg":"R U2 R2 F R F' R U2 R'","setup":"R U2 R' F R' F' R2 U2 R'","tip":"R U2 R2, then F R F', then R U2 R'.","p":"0010001001101100011001000"},{"n":36,"name":"Sea Mew","fam":"W","alg":"L' U' L U' L' U L U L F' L' F","setup":"F' L F L' U' L' U' L U L' U L","tip":"Mario done with the left hand.","p":"0001001100101101001000100"},{"n":37,"name":"Mounted Fish","fam":"Fish","alg":"F R' F' R U R U' R'","setup":"R U R' U' R' F R F'","tip":"F R' F' R, then U R U' R'.","p":"0000001101011010001001100"},{"n":38,"name":"Mario","fam":"W","alg":"R U R' U R U' R' U' R' F R F'","setup":"F R' F' R U R U R' U' R U' R'","tip":"R U R' U R U' R' U', then sledgehammer R' F R F'.","p":"0100000110011010100100100"},{"n":39,"name":"Fung","fam":"Lightning","alg":"L F' L' U' L U F U' L'","setup":"L U F' U' L' U L F L'","tip":"Left hand: L F' L' U' L U F U' L'.","p":"0110000010011100100100100"},{"n":40,"name":"Anti-Fung","fam":"Lightning","alg":"R' F R U R' U' F' U R","setup":"R' U' F U R U' R' F' R","tip":"R' F R U R' U' F' U R.","p":"0011001000011101001000100"},{"n":41,"name":"Awkward Fish","fam":"Awkward","alg":"R U R' U R U2 R' F R U R' U' F'","setup":"F U R U' R' F' R U2 R' U' R U' R'","tip":"Sune, then the T alg (F R U R' U' F').","p":"0101000100011010101000100"},{"n":42,"name":"Anti-Awkward Fish","fam":"Awkward","alg":"R' U' R U' R' U2 R F R U R' U' F'","setup":"F U R U' R' F' R' U2 R U R' U R","tip":"R' U' R U' R' U2 R, then the T alg.","p":"0010001010011010010001010"},{"n":43,"name":"Anti-P","fam":"P","alg":"R' U' F' U F R","setup":"R' F' U' F U R","tip":"R' U' F' U F R. Feels like P backwards.","p":"0000001110011010000001110"},{"n":44,"name":"P","fam":"P","alg":"F U R U' R' F'","setup":"F R U R' U' F'","tip":"T alg with the sexy move swapped for U R U' R'.","p":"0000001101011010100100100"},{"n":45,"name":"T","fam":"T","alg":"F R U R' U' F'","setup":"F U R U' R' F'","tip":"F, sexy move, F'.","p":"0010010010011101001000100"},{"n":46,"name":"Seein' Headlights","fam":"C","alg":"R' U' R' F R F' U R","setup":"R' U' F R' F' R U R","tip":"R' U', sledgehammer (R' F R F'), then U R.","p":"0000001101101010110100000"},{"n":47,"name":"Anti-Breakneck","fam":"L","alg":"R' U' R' F R F' R' F R F' U R","setup":"R' U' F R' F' R F R' F' R U R","tip":"Like 46 but with the sledgehammer twice.","p":"0100000101101100000101100"},{"n":48,"name":"Breakneck","fam":"L","alg":"F R U R' U' R U R' U' F'","setup":"F U R U' R' U R U' R' F'","tip":"F, sexy move twice, F'.","p":"0001010100011011000000110"},{"n":49,"name":"Right Back Squeezy","fam":"L","alg":"r U' r2 U r2 U r2 U' r","setup":"r' U r2 U' r2 U' r2 U r'","tip":"r U' r2 U r2 U r2 U' r. Three r2 in a row.","p":"0001010100101101000000110"},{"n":50,"name":"Right Front Squeezy","fam":"L","alg":"r' U r2 U' r2 U' r2 U r'","setup":"r U' r2 U r2 U r2 U' r","tip":"Opposite rhythm of 49: r' U r2 U' r2 U' r2 U r'.","p":"0011010000101101010000010"},{"n":51,"name":"Bottlecap","fam":"I","alg":"F U R U' R' U R U' R' F'","setup":"F R U R' U' R U R' U' F'","tip":"F, then U R U' R' twice, then F'.","p":"0110000001011100000101100"},{"n":52,"name":"Rice Cooker","fam":"I","alg":"R U R' U R U' B U' B' R'","setup":"R B U B' U R' U' R U' R'","tip":"R U R' U R U' B U' B' R'.","p":"0100000101101010010101000"},{"n":53,"name":"Frying Pan","fam":"L","alg":"r' U' R U' R' U R U' R' U2 r","setup":"r' U2 R U R' U' R U R' U r","tip":"r' U' R U' R' U R U' R' U2 r.","p":"0010010001101101010100000"},{"n":54,"name":"Anti-Frying Pan","fam":"L","alg":"r U R' U R U' R' U R U2 r'","setup":"r U2 R' U' R U R' U' R U' r'","tip":"r U R' U R U' R' U R U2 r'.","p":"0000010101101101000100100"},{"n":55,"name":"Highway","fam":"I","alg":"R U2 R2 U' R U' R' U2 F R F'","setup":"F R' F' U2 R U R' U R2 U2 R'","tip":"R U2 R2 U' R U' R' U2, then F R F'.","p":"0000010101101011010100000"},{"n":56,"name":"Streetlights","fam":"I","alg":"r U r' U R U' R' U R U' R' r U' r'","setup":"r U r' R U R' U' R U R' U' r U' r'","tip":"r U r', then U R U' R' twice, then r U' r'.","p":"0010010001011101000100100"},{"n":57,"name":"H (edges only)","fam":"Corners done","alg":"R U R' U' M' U R U' r'","setup":"r U R' U' M U R U' R'","tip":"Sexy move, M', U R U' r'. Close cousin of Checkers.","p":"0010001010011100101000100"}],"stages":[{"t":"Cross cases (the 2-look corner algs)","ids":[27,26,21,22,23,24,25]},{"t":"T, P and C: short and friendly","ids":[45,33,44,43,31,32,34,46]},{"t":"Squares and lightning bolts","ids":[6,5,7,8,40,39,11,12]},{"t":"Fish and knight moves","ids":[37,35,10,9,16,15,13,14]},{"t":"W, L and I shapes","ids":[38,36,48,47,51,52,55,56,54,53,50,49]},{"t":"Awkward and edges-only","ids":[57,28,41,42,29,30]},{"t":"Dot cases","ids":[2,4,3,1,17,18,19,20]}]};
+const PLL={"T": "R U R' U' R' F R2 U' R' U' R U R' F'", "Jb": "R U R' F' R U R' U' R' F R2 U' R'", "Y": "F R U' R' U' R U R' F' R U R' U' R' F R F'", "Ua": "R U' R U R U R U' R' U' R2", "Ub": "R2 U R U R' U' R' U' R' U R'", "Ja": "L' U' L F L' U' L U L F' L2 U L", "Ra": "R U' R' U' R U R D R' U' R D' R' U2 R'", "Rb": "R2 F R U R U' R' F' R U2 R' U2 R", "V": "R' U R' U' R D' R' D R' U D' R2 U' R2 D R2", "F": "R' U' F' R U R' U' R' F R2 U' R' U' R U R' U R", "Na": "R U R' U R U R' F' R U R' U' R' F R2 U' R' U2 R U' R'", "Nb": "R' U R U' R' F' U' F R U R' F R' F' R U' R", "Gb": "R' U' R U D' R2 U R' U R U' R U' R2 D", "Ga": "R2 U R' U R' U' R U' R2 U' D R' U R D'", "Gc": "R2 U' R U' R U R' U R2 U D' R U' R' D", "Gd": "R U R' U' D R2 U' R U' R' U R' U R2 D'"};
+const C={};D.cases.forEach(c=>C[c.n]=c);
+const order=D.stages.flatMap(s=>s.ids);
+const IV=[0,1,2,4,7,14,30,60];
+const today=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)};
+const KEY='oll57-v1',$=id=>document.getElementById(id);
+let S={cards:{},perDay:3,newDay:-1,newCount:0,knows2look:false,u:0,times:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.cards)S=Object.assign(S,s)}catch(e){}
+let docRef=null,saving=false,again=false;
+function save(){S.u=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}push()}
+async function push(){if(!docRef)return;if(saving){again=true;return}saving=true;try{await docRef.set(JSON.parse(JSON.stringify(S)))}catch(e){}saving=false;if(again){again=false;push()}}
+function svg(p,big){const s=big?20:10,g=big?3:1.5,t=big?7:3.5;let o='';const W=3*s+2*t+4*g;const pos=k=>k==0?0:k==4?t+g+3*(s+g):t+g+(k-1)*(s+g);
+ for(let r=0;r<5;r++)for(let c=0;c<5;c++){const ir=r>0&&r<4,ic=c>0&&c<4;if(!ir&&!ic)continue;
+  o+=`<rect x="${pos(c)+g/2}" y="${pos(r)+g/2}" width="${ic?s:t}" height="${ir?s:t}" rx="${big?3:1.5}" fill="${p[r*5+c]=='1'?'var(--y)':'var(--g)'}"/>`}
+ return `<svg viewBox="${-g} ${-g} ${W+2*g} ${W+2*g}" role="img" aria-label="OLL case pattern">${o}</svg>`}
+const card=n=>S.cards[n];
+const learned=()=>Object.values(S.cards).filter(c=>c.b>=3).length;
+const status=n=>{const c=card(n);return !c?0:c.b>=3?2:1};
+function stageNow(){for(let i=0;i<D.stages.length;i++)if(D.stages[i].ids.some(n=>!card(n)))return i;return D.stages.length-1}
+function prog(){const l=learned();$('pl').textContent=l;$('ringv').setAttribute('stroke-dasharray',`${l/57*100} 100`)}
+
+/* ---------- learn ---------- */
+function queue(){const t=today();if(S.newDay!==t){S.newDay=t;S.newCount=0}
+ const due=Object.entries(S.cards).filter(([n,c])=>c.due<=t).sort((a,b)=>a[1].due-b[1].due||a[1].b-b[1].b).map(([n])=>+n);
+ const fresh=order.filter(n=>!card(n)).slice(0,Math.max(0,S.perDay-S.newCount));return{due,fresh}}
+function build(){LX.oll.built=false;lxBuild('oll')}
+/* ---------- time ---------- */
+const TOK=/([RLUDFBMrludfb])(2|')?/g;
+const mvs=s=>[...s.matchAll(TOK)].map(m=>[m[1],m[2]==='2'?2:m[2]==="'"?3:1]);
+const AXS={U:0,D:0,R:1,L:1,F:2,B:2},FO='URFDLB';
+function merge(a){let cur=a;for(;;){const o=[];let i=0;while(i<cur.length){let j=i;const acc={};while(j<cur.length&&AXS[cur[j][0]]===AXS[cur[i][0]]){acc[cur[j][0]]=((acc[cur[j][0]]||0)+cur[j][1])%4;j++}
+ Object.keys(acc).sort((x,y)=>FO.indexOf(x)-FO.indexOf(y)).forEach(f=>{if(acc[f])o.push([f,acc[f]])});i=j}
+ if(o.length===cur.length&&o.every((m,k)=>m[0]===cur[k][0]&&m[1]===cur[k][1]))return o;cur=o}}
+const fmtm=a=>a.map(([f,n])=>f+(n===2?'2':n===3?"'":'')).join(' ');
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const SHORT={"1": ["F R' F' R U2 F R' F' R2 U2 R'"], "2": ["B L U L' U' F B' U R U' R' F'", "R U' R2 D' L F' L' D R2 U R' U"], "3": ["F U R U' R' F' U B L U L' U' B'", "R L' B' L U2 L' B' R B' R2 L U'"], "4": ["F U R U' R' F' U' B L U L' U' B'", "F U R U' R' F' U F R U R' U' F' U2"], "5": ["R' F' L F' L' F2 R U2", "L' B' R B' R' B2 L"], "6": ["L F R' F R F2 L'"], "7": ["L F2 R' F' R F' L'"], "8": ["R' F2 L F L' F R", "L' B2 R B R' B L U2"], "9": ["F U R U' R2 F' R U R U' R'"], "10": ["R U2 R' F R' F' R U' R U' R'"], "11": ["R L' B' R B2 R' B' R B' R2 L U2", "L F2 R' D R' D' R F' R F' L'"], "12": ["R' L F R' F2 R F R' F R2 L'"], "13": ["F' U' F L F' L' U L F L'", "F R U' R' U R U2 R' U' F'"], "14": ["F U F' R' F R U' R' F' R"], "15": ["L' B' L U' R' U R L' B L", "R' F' R U' L' U R' L F R U2"], "16": ["L F L' U R U' R' L F' L'"], "17": ["F R' F' R U2 F R' F' R U' R U' R'", "R L' B R B R' B' R2 L F R F' U2"], "18": ["L' B2 R B R' B L2 F2 R' F' R F' L'", "L F R' F' R L' U2 F R' F' R2 U2 R' U'"], "19": ["F R' F' R2 L' B R B' R' B' R' L", "R' F' U2 F2 U R U' R' F' U2 R"], "20": ["L F R' F' R2 L2 B R B' R' B' R' L", "R L' B R B R' B' R2 L2 F R F' L'"], "21": ["R U R' U R U' R' U R U2 R'", "R U2 R' U' R U R' U' R U' R' U"], "22": ["R' U2 R2 U R2 U R2 U2 R'"], "23": ["R U2 R D R' U2 R D' R2 U2", "R' U2 R' D' R U2 R' D R2"], "24": ["F R' F' L F R F' L'", "F' L F R' F' L' F R U2"], "25": ["R' F' L F R F' L' F", "L F R' F' L' F R F' U"], "26": ["R' U2 R U R' U R U", "R U R' U R U2 R'", "L' U2 L U L' U L U'"], "27": ["R U2 R' U' R U' R'"], "28": ["R U R' U' R' L F R F' L'"], "29": ["R U' R' F' U F R U R' U R U' R'", "L' B L U L2 U' L B' L' U L2 U"], "30": ["F U R U2 R' U R U2 R' U' F'", "F2 R U' R' U R U R2 F' R F'", "L F' L' U' L F L2 F' L U L' F L U'"], "31": ["R' F R U R' U' F' U R"], "32": ["B U' F' U L U L' U' F B' U2", "R B' R' U' R U B U' R' U2", "L F' L' U' L U F U' L'"], "33": ["F R' F' R U R U' R'"], "34": ["F U R' U' R' F' R U R2 U' R'"], "35": ["R U2 R' F R' F' R2 U2 R'"], "36": ["F' L F L' U' L' U' L U L' U L"], "37": ["F R U' R' U R U R' F'", "R U R' U' R' F R F'"], "38": ["F R' F' R U R U R' U' R U' R'"], "39": ["L U F' U' L' U L F L'", "R U2 R' U' F' U F R U' R' U2"], "40": ["R' U' F U R U' R' F' R"], "41": ["F U R U' R' F' R U2 R' U' R U' R'"], "42": ["F U R U' R' F' R' U2 R U R' U R", "R' U' F' U F R U' R' U2 R U R' U R"], "43": ["R' F' U' F U R"], "44": ["F R U R' U' F'", "B L U L' U' B' U2"], "45": ["F U R U' R' F'"], "46": ["R' U' F R' F' R U R"], "47": ["R' U' F R' F' R F R' F' R U R", "R U2 R' U' R U R' U2 R' F R F' U", "F' U' L' U L U' L' U L F"], "48": ["F U R U' R' U R U' R' F'"], "49": ["L' B L2 F' L2 B' L2 F L'", "R' F R2 B' R2 F' R2 B R' U2"], "50": ["L F' L2 B L2 F L2 B' L", "R B' R2 F R2 B R2 F' R U2"], "51": ["F R U R' U' R U R' U' F'", "B L U L' U' L U L' U' B' U2"], "52": ["R B U B' U R' U' R U' R'", "R' U' R U' R' U F' U F R U2"], "53": ["R' F2 L F L' F' L F L' F R U2", "L' B' R B' R' B R B' R' B2 L U'", "L' B2 R B R' B' R B R' B L"], "54": ["L F R' F R F' R' F R F2 L' U", "L F2 R' F' R F R' F' R F' L'"], "55": ["R U' R' U' R U R2 F R2 U R' U' R' F' R U", "L F L' U R U' R2 L F R F2 L' U", "F R' F' U2 R U R' U R2 U2 R'"], "56": ["L F R L' U R' U' R U R' U' L F' L'", "F R' F' L F R F' L' F U R U' R' F'", "L F R F' L' F R' U R U' R' F'"], "57": ["L F R' F' R L' U R U' R'"]};
+function scramble(n){const u=()=>{const k=Math.floor(Math.random()*4);return k?[['U',k]]:[]};return fmtm(merge([...u(),...mvs(rnd(SHORT[n]))]))}
+let T={k:'oll',pool:'started',recap:false,show:false,deck:[],n:null,scr:'',t0:0,st:'idle',raf:0,hto:0,log:[],prev:null,peek:false};
+const OLLPOOLS={started:['Started',()=>Object.keys(S.cards).map(Number)],learned:['Learned',()=>Object.keys(S.cards).filter(n=>S.cards[n].b>=3).map(Number)],stage:['This stage',()=>D.stages[stageNow()].ids.slice()],all:['All 57',()=>order.slice()]};
+const gcards=k=>S['cards_'+k]||(S['cards_'+k]={});
+const GPOOLS=k=>({ess:['Essentials',()=>ESSG[k].slice()],picked:['My picks',()=>gpicks(k)],started:['Started',()=>Object.keys(gcards(k)).map(x=>isNaN(+x)?x:+x)],learned:['Learned',()=>Object.entries(gcards(k)).filter(([a,c])=>c.b>=3).map(([x])=>isNaN(+x)?x:+x)],all:['All '+SETS[k].cases.length,()=>SETS[k].cases.map(SETS[k].id)]});
+let pools=OLLPOOLS;
+const TS={oll:T,f2l:{k:'f2l',pool:'picked',recap:false,show:false,deck:[],n:null,scr:'',t0:0,st:'idle',raf:0,hto:0,log:[],prev:null,peek:false},pll:{k:'pll',pool:'picked',recap:false,show:false,deck:[],n:null,scr:'',t0:0,st:'idle',raf:0,hto:0,log:[],prev:null,peek:false}};
+function useT(k){T=TS[k];pools=k==='oll'?OLLPOOLS:GPOOLS(k)}
+function poolIds(){const ids=pools[T.pool][1]();if(ids.length)return ids;return T.k==='oll'?D.stages[stageNow()].ids.slice():gsel(T.k)}
+const tcase=(k,n)=>k==='oll'?C[n]:gcase(k,n);
+const tdraw=(k,c,b)=>k==='oll'?svg(c.p,b):SETS[k].draw(c,b);
+const tname=(k,c)=>k==='oll'?c.name:SETS[k].label(c);
+const tsub=(k,c)=>k==='oll'?'OLL '+c.n:c.fam;
+const talg=(k,c,sl)=>k==='oll'?c.alg:SETS[k].sol(c,sl||'FR').main;
+const ttimes=k=>k==='oll'?(S.times||(S.times={})):(S['times_'+k]||(S['times_'+k]={}));
+function newCase(){if(T.recap){if(!T.deck.length)T.deck=poolIds().sort(()=>Math.random()-.5);T.n=T.deck.pop()}else{const ids=poolIds();let n;do{n=rnd(ids)}while(ids.length>1&&n===T.n);T.n=n}
+ if(T.k==='oll')T.scr=scramble(T.n);else{T.slot=T.k==='f2l'?(G.f2l.slot==='any'?rnd(['FR','FL','BR','BL']):G.f2l.slot):'FR';T.scr=SETS[T.k].scr(tcase(T.k,T.n),T.slot)}T.peek=false}
+const fmtT=ms=>(ms/1000).toFixed(2);
+function tick(){const e=$('clk');if(e&&T.st==='run'){e.textContent=fmtT(performance.now()-T.t0);T.raf=requestAnimationFrame(tick)}}
+function clockCls(){const e=$('clk');if(e)e.className='clock '+({hold:'hold',ready:'ready',run:'run'}[T.st]||'');document.body.classList.toggle('running',T.st==='run')}
+function press(){if(T.st==='run'){stopT();return}if(T.st!=='idle')return;T.st='hold';const e=$('clk');if(e)e.textContent='0.00';clockCls();T.hto=setTimeout(()=>{if(T.st==='hold'){T.st='ready';clockCls()}},300)}
+function release(){clearTimeout(T.hto);if(T.st==='ready'){T.st='run';T.t0=performance.now();clockCls();tick()}else if(T.st==='hold'){T.st='idle';clockCls()}}
+function stopT(){cancelAnimationFrame(T.raf);const ms=Math.round(performance.now()-T.t0);T.st='idle';document.body.classList.remove('running');T.log.unshift({n:T.n,ms});T.prev={n:T.n,ms,slot:T.slot};
+ const tt=ttimes(T.k),a=(tt[T.n]||[]).slice(-4);a.push(ms);tt[T.n]=a;save();newCase();render()}
+function timeView(){if(T.n==null)newCase();const k=T.k,c=tcase(k,T.n),ms=T.log.map(l=>l.ms),pv=T.prev&&tcase(k,T.prev.n),pt=T.prev?(ttimes(k)[T.prev.n]||[]):[];
+ const hd=(cc)=>`<h3>${tname(k,cc)} <span style="color:#8d909a;font-weight:400;font-size:15px">${tsub(k,cc)}</span></h3>`;
+ return `<div class="ctrl hide-run"><div class="seg" role="group" aria-label="Which cases">${Object.entries(pools).map(([q,v])=>`<button data-p="${q}" aria-pressed="${T.pool===q}">${v[0]}</button>`).join('')}</div>
+ ${k==='f2l'?`<div class="seg" role="group" aria-label="Slot">${['FR','FL','BR','BL','any'].map(s=>`<button data-sl="${s}" aria-pressed="${G.f2l.slot===s}">${s==='any'?'Any':s}</button>`).join('')}</div>`:''}
+ <label class="tog"><input type="checkbox" id="rc" ${T.recap?'checked':''}>Each case once${T.recap?` (${T.deck.length} left)`:''}</label>
+ <label class="tog"><input type="checkbox" id="ss" ${T.show?'checked':''}>Show solution first</label></div>
+ <section class="plastic time"><div class="hide-run"><div class="lbl">${T.prev?'Next scramble':'Scramble'} · ${k==='f2l'?'white bottom, green front · '+SLOTNAME[T.slot]+' slot':'yellow top, green front'}</div><div class="scr pop">${T.scr}</div></div>
+ <div class="clock" id="clk" role="button" tabindex="0" aria-label="Timer. Hold, then release to start">${T.prev?fmtT(T.prev.ms):'0.00'}</div>
+ <div class="hint hide-run">${ms.length?'':'Hold Space (or press and hold here) until it turns green, let go to start, press Space to stop'}</div>
+ <div class="hide-run">${T.show||T.peek?`<div class="sol pop"><div class="cube">${tdraw(k,c,true)}</div><div>${hd(c)}<div class="alg">${talg(k,c,T.slot)}</div></div></div>`:`<button class="peek" id="peek">Show solution for this scramble<kbd>S</kbd></button>`}
+ ${pv?`<div class="last"><div class="lbl">Last case · ${fmtT(T.prev.ms)}</div><div class="sol" style="border:0;margin:0;padding:6px 0 0;grid-template-columns:96px minmax(0,1fr)"><div class="cube">${tdraw(k,pv,true)}</div><div>${hd(pv)}<div class="alg">${talg(k,pv,T.prev.slot)}</div>${pt.length>1?`<p class="sub">Your last ${pt.length}: ${pt.map(fmtT).join(' · ')}</p>`:''}</div></div></div>`:''}</div>
+ </section>
+ ${ms.length?`<div class="hide-run"><div class="stats"><div class="stat"><b>${ms.length}</b><span>solves</span></div><div class="stat"><b>${fmtT(ms.reduce((a,b)=>a+b,0)/ms.length)}</b><span>average</span></div><div class="stat"><b>${fmtT(Math.min(...ms))}</b><span>best</span></div></div>
+ <div class="log">${T.log.slice(0,12).map(l=>`<span>${tname(k,tcase(k,l.n))} ${fmtT(l.ms)}</span>`).join('')}</div></div>`:''}`}
+function timeBind(){document.querySelectorAll('[data-sl]').forEach(b=>b.onclick=()=>{G.f2l.slot=b.dataset.sl;S.f2lslot=G.f2l.slot;save();newCase();render()});document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{T.pool=b.dataset.p;T.deck=[];newCase();render()});
+ $('rc').onchange=e=>{T.recap=e.target.checked;T.deck=[];newCase();render()};$('ss').onchange=e=>{T.show=e.target.checked;render()};
+ const k=$('clk');k.onpointerdown=e=>{e.preventDefault();press()};k.onpointerup=release;k.onpointerleave=()=>{if(T.st==='hold'){clearTimeout(T.hto);T.st='idle';clockCls()}};
+ const p=$('peek');if(p)p.onclick=()=>{T.peek=true;render()}}
+/* ---------- scan ---------- */
+const rot=p=>{let o='';for(let i=0;i<5;i++)for(let j=0;j<5;j++)o+=p[(4-j)*5+i];return o};
+const inner=p=>[6,7,8,11,12,13,16,17,18].map(i=>p[i]).join('');
+const AUF=['','U\' ','U2 ','U '];
+let img=null,box=null,grid=null,live=null,liveRaf=0,lastG='',stable=0,lastT=0,camErr='';
+const srcW=()=>img.videoWidth||img.width,srcH=()=>img.videoHeight||img.height;
+function scanView(){return `<section class="plastic scan"><div><div class="view"><canvas id="cv" width="640" height="480"></canvas>${img?'':`<div class="ph"><div>Hold the cube yellow side up under the camera,<br>front toward the bottom of the screen.</div></div>`}</div>
+ <div class="tools">${live?`<button class="gb" id="lv">Stop camera</button>`:`<button class="yb" id="lv">Start camera</button>`}<label class="file gb">Photo<input type="file" accept="image/*" capture="environment" id="ph"></label>
+ <label class="tog" style="color:#a9abb3;flex:1">Size<input type="range" id="sz" min="20" max="100" value="${box?box.pct:60}" style="flex:1"></label></div>
+ ${camErr?`<p class="sub" style="color:#ffb3ab">${camErr}</p>`:''}</div>
+ <div><div class="status"><span class="dot ${live?(stable>=4?'on':'wait'):''}" id="dot"></span><span id="lk">${live?'Reading…':grid?'Tap a sticker to fix it':'Waiting for the camera'}</span></div>
+ <div class="g3" id="g3"></div><div id="res"></div></div></section>`}
+function scanBind(){$('lv').onclick=()=>live?stopLive(true):startLive();
+ $('ph').onchange=e=>{const f=e.target.files[0];if(!f)return;stopLive();const im=new Image();im.onload=()=>{img=im;fitBox();render();detect()};im.src=URL.createObjectURL(f)};
+ $('sz').oninput=e=>{if(!img)return;box.pct=+e.target.value;box.s=Math.min(srcW(),srcH())*box.pct/100;if(!live){drawCam();detect()}};
+ const cv=$('cv');let drag=false;const mv=e=>{if(!drag||!img)return;const r=cv.getBoundingClientRect(),k=srcW()/r.width;box.x=(e.clientX-r.left)*k;box.y=(e.clientY-r.top)*k;if(!live)drawCam()};
+ cv.onpointerdown=e=>{drag=true;cv.setPointerCapture(e.pointerId);mv(e)};cv.onpointermove=mv;cv.onpointerup=()=>{drag=false;if(!live)detect()};
+ drawGrid();showMatches();if(img)drawCam();if(!live&&!img&&!camErr&&!scanTried){scanTried=true;startLive()}}
+let scanTried=false;
+function fitBox(){const p=box?box.pct:60;box={x:srcW()/2,y:srcH()/2,s:Math.min(srcW(),srcH())*p/100,pct:p}}
+async function startLive(){try{if(!navigator.mediaDevices)throw 0;const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280}},audio:false});
+ const v=document.createElement('video');v.muted=true;v.playsInline=true;v.srcObject=st;await v.play();live=st;img=v;camErr='';fitBox();stable=0;lastG='';if(mode==='scan')render();loop()}
+ catch(e){live=null;camErr='The camera is blocked in this window. For live video, open the downloaded cfop.io.html in Chrome. A photo works here too.';if(mode==='scan')render()}}
+function stopLive(re){if(live)live.getTracks().forEach(t=>t.stop());live=null;cancelAnimationFrame(liveRaf);if(re&&mode==='scan')render()}
+function loop(){if(!live||mode!=='scan'){stopLive();return}drawCam();const t=performance.now();
+ if(t-lastT>140){lastT=t;const g=readGrid();if(g===lastG)stable++;else{stable=0;lastG=g}
+  if(stable===4&&g!==grid){grid=g;drawGrid();showMatches()}
+  const lk=$('lk'),d=$('dot');if(lk)lk.textContent=stable>=4?'Locked on':'Hold still…';if(d)d.className='dot '+(stable>=4?'on':'wait')}
+ liveRaf=requestAnimationFrame(loop)}
+function drawCam(){const cv=$('cv');if(!cv||!img)return;const W=640,H=Math.round(W*srcH()/srcW());if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}const x=cv.getContext('2d');x.drawImage(img,0,0,W,H);
+ const k=W/srcW(),s=box.s*k,l=box.x*k-s/2,t=box.y*k-s/2;x.fillStyle='#0007';x.fillRect(0,0,W,t);x.fillRect(0,t+s,W,H-t-s);x.fillRect(0,t,l,s);x.fillRect(l+s,t,W-l-s,s);
+ x.lineWidth=3;x.strokeStyle=stable>=4&&live?'#6be39a':'#ffd21f';x.strokeRect(l,t,s,s);x.lineWidth=1;x.strokeStyle='#fff9';for(let i=1;i<3;i++){x.beginPath();x.moveTo(l+s*i/3,t);x.lineTo(l+s*i/3,t+s);x.moveTo(l,t+s*i/3);x.lineTo(l+s,t+s*i/3);x.stroke()}}
+function hsv(r,g,b){r/=255;g/=255;b/=255;const M=Math.max(r,g,b),m=Math.min(r,g,b),d=M-m;let h=0;if(d){h=M===r?((g-b)/d)%6:M===g?(b-r)/d+2:(r-g)/d+4;h*=60;if(h<0)h+=360}return[h,M?d/M:0,M]}
+function detect(){if(!img)return;grid=readGrid();drawGrid();showMatches()}
+function readGrid(){const c=document.createElement('canvas');c.width=c.height=90;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,box.x-box.s/2,box.y-box.s/2,box.s,box.s,0,0,90,90);const d=x.getImageData(0,0,90,90).data;
+ const cell=[];for(let r=0;r<3;r++)for(let q=0;q<3;q++){let R=0,G=0,B=0,n=0;for(let y=r*30+9;y<r*30+21;y++)for(let z=q*30+9;z<q*30+21;z++){const i=(y*90+z)*4;R+=d[i];G+=d[i+1];B+=d[i+2];n++}cell.push(hsv(R/n,G/n,B/n))}
+ const ref=cell[4],near=(a,b)=>Math.min(Math.abs(a-b),360-Math.abs(a-b));
+ return cell.map(([h,s,v],i)=>i===4||(near(h,ref[0])<14&&h>=38&&h<=80&&s>Math.max(.25,ref[1]*.55)&&v>ref[2]*.45)?'1':'0').join('')}
+function drawGrid(){const g=$('g3');if(!g)return;const v=grid||'000010000';g.innerHTML=[...v].map((c,i)=>`<button data-i="${i}" aria-label="sticker ${i+1} ${c==='1'?'yellow':'not yellow'}" style="background:${c==='1'?'var(--y)':'var(--g)'}"></button>`).join('');
+ g.querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===4)return;const a=[...(grid||'000010000')];a[i]=a[i]==='1'?'0':'1';grid=a.join('');drawGrid();showMatches()})}
+function showMatches(){const el=$('res');if(!el)return;if(!grid){el.innerHTML='<p class="sub">The case and its alg show up here. You can also tap stickers to set the top by hand.</p>';return}
+ if(grid==='111111111'){el.innerHTML='<p class="tip" style="color:#6be39a"><b>Already oriented.</b> Skip to PLL.</p>';return}
+ const out=[];D.cases.forEach(c=>{let p=c.p;const seen=new Set();for(let k=0;k<4;k++){if(inner(p)===grid&&!seen.has(p)){seen.add(p);out.push({c,p,k})}p=rot(p)}});
+ el.innerHTML=out.length?`<p class="sub" style="margin:12px 0 0">${out.length===1?'Match':out.length+' cases share this top. Pick the one whose sides match your cube.'}</p>`+out.map(o=>`<button class="match" data-n="${o.c.n}">${svg(o.p)}<div><b>${o.c.name} <span class="s">OLL ${o.c.n}</span></b><div class="a">${AUF[o.k]?`<span style="color:var(--y)">${AUF[o.k]}</span>`:''}${o.c.alg}</div></div></button>`).join(''):'<p class="sub" style="margin-top:12px">No OLL case has this top, so a sticker was misread. Tap it to fix.</p>';
+ el.querySelectorAll('.match').forEach(b=>b.onclick=()=>openCase(+b.dataset.n))}
+
+
+/* ---------- unlimited ---------- */
+let U={n:null,scr:'',show:false,prev:null};
+const ESS=[27,26,21,22,23,24,25];
+const sel=()=>{if(S.useEss)return ESS;const s=(S.sel&&S.sel.length?S.sel:order).filter(n=>C[n]);return s.length?s:order};
+function unext(){if(U.n!=null)U.prev=U.n;const ids=sel();let n;do{n=rnd(ids)}while(ids.length>1&&n===U.n);U.n=n;U.scr=scramble(n);U.show=false}
+function unlView(){if(U.n==null)unext();const c=C[U.n],pv=U.prev&&C[U.prev];
+ return `<div class="unl" id="unl"><div class="big">${U.scr}</div>
+ ${U.show?`<div class="ansu pop">${svg(c.p,true)}<div><b>${c.name} · OLL ${c.n}</b><div class="a">${c.alg}</div></div></div>`:''}
+ <div class="seg" role="group" aria-label="Case set"><button id="ue" aria-pressed="${!!S.useEss}">Essential 7<kbd>E</kbd></button><button id="up" aria-pressed="${!S.useEss}">My picks (${(S.sel&&S.sel.length?S.sel:order).length})</button></div>
+ <div class="links"><button id="nx">Next<kbd>Space</kbd></button><button id="sh">${U.show?'Hide':'Show'} solution<kbd>S</kbd></button><button id="ch">Choose cases<kbd>C</kbd></button><button id="lb">Library<kbd>L</kbd></button></div>
+ ${pv?`<div class="lastu">Last: <b>${pv.name}</b> · ${pv.alg}</div>`:''}</div>`}
+function unlBind(){const u=$('unl');u.onclick=e=>{if(e.target.closest('button'))return;unext();render()};
+ $('nx').onclick=()=>{unext();render()};$('sh').onclick=()=>{U.show=!U.show;render()};$('ch').onclick=openPicker;$('lb').onclick=()=>openQL('oll');$('ue').onclick=()=>setEss(true);$('up').onclick=()=>setEss(false)}
+function setEss(v){S.useEss=v;save();U.n=null;U.prev=null;render()}
+function openPicker(){const cur=new Set(S.sel&&S.sel.length?S.sel:order);
+ const groups=[['All 57',order],['Essential 7',ESS],['Started',Object.keys(S.cards).map(Number)],['Learned',Object.keys(S.cards).filter(n=>S.cards[n].b>=3).map(Number)],...D.stages.map((s,i)=>['Stage '+(i+1),s.ids]),...[...new Set(D.cases.map(c=>c.fam))].map(f=>[f,D.cases.filter(c=>c.fam===f).map(c=>c.n)])];
+ const draw=()=>{openSheet(`<div class="set"><h2>Choose cases <span style="font-size:15px;color:#a9abb3;font-weight:400">${cur.size} selected</span></h2>
+ <div class="grp">${groups.map((g,i)=>`<span>${g[0]}<button data-ga="${i}">All</button><button data-gn="${i}">None</button></span>`).join('')}</div>
+ <div class="pick">${order.slice().sort((a,b)=>a-b).map(n=>`<button class="pk" data-k="${n}" aria-pressed="${cur.has(n)}">${svg(C[n].p)}<span>${n} ${C[n].name}</span></button>`).join('')}</div>
+ <div class="row" style="justify-content:flex-start"><button class="yb" id="pd">Done</button></div></div>`);
+  const commit=()=>{S.sel=[...cur];save()};
+  document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const n=+b.dataset.k;cur.has(n)?cur.delete(n):cur.add(n);b.setAttribute('aria-pressed',cur.has(n));commit();document.querySelector('.set h2 span').textContent=cur.size+' selected'});
+  document.querySelectorAll('[data-ga]').forEach(b=>b.onclick=()=>{groups[+b.dataset.ga][1].forEach(n=>cur.add(n));commit();const y=$('sb').scrollTop;draw();$('sb').scrollTop=y});
+  document.querySelectorAll('[data-gn]').forEach(b=>b.onclick=()=>{groups[+b.dataset.gn][1].forEach(n=>cur.delete(n));commit();const y=$('sb').scrollTop;draw();$('sb').scrollTop=y});
+  $('pd').onclick=()=>{closeSheet();S.useEss=false;save();if(!sel().includes(U.n)){U.n=null;U.prev=null}if(mode==='unl')render()}};draw()}
+/* ---------- library ---------- */
+let L={q:'',f:'all'};
+function libView(){const sn=stageNow(),q=L.q.trim().toLowerCase();
+ const ok=c=>(L.f==='all'||(L.f==='new'&&status(c.n)===0)||(L.f==='learning'&&status(c.n)===1)||(L.f==='learned'&&status(c.n)===2))&&(!q||(c.name+' '+c.fam+' '+c.n+' '+c.alg).toLowerCase().includes(q));
+ const body=D.stages.map((s,i)=>{const cs=s.ids.map(n=>C[n]).filter(ok);if(!cs.length)return'';const dn=s.ids.filter(n=>status(n)===2).length;
+  return `<div class="st"><h3>Stage ${i+1}: ${s.t} <span>${dn} of ${s.ids.length} learned</span>${i===sn?'<span class="here">You are here</span>':''}</h3><div class="tiles">${cs.map(c=>`<button class="ctile" data-n="${c.n}">${svg(c.p)}<b><span>${c.name}</span><i class="sd l${status(c.n)}" title="${['Not started','Learning','Learned'][status(c.n)]}"></i></b></button>`).join('')}</div></div>`}).join('');
+ return `<div class="lt"><input class="search" id="q" type="search" placeholder="Search by name, number or move" value="${L.q.replace(/"/g,'&quot;')}"><div class="seg" role="group" aria-label="Filter">${[['all','All'],['new','New'],['learning','Learning'],['learned','Learned']].map(([k,v])=>`<button data-f="${k}" aria-pressed="${L.f===k}">${v}</button>`).join('')}</div></div>
+ <details class="help"><summary>How to read the diagrams and the notation</summary><div>
+ <p style="margin:0"><b>Diagram.</b> The big squares are the top of the cube, yellow side up. The thin bars are the side stickers of the top layer. The bottom of the picture is the side facing you.</p>
+ <p style="margin:0"><b>Wide moves.</b> Lowercase letters turn two layers together: r is R plus the middle slice, l is L plus the middle slice, f is F plus the slice behind it. M is the middle slice, turning like L.</p>
+ <p style="margin:0"><b>Building blocks.</b> Sexy move R U R' U'. Sledgehammer R' F R F'. Sune R U R' U R U2 R'. T alg F R U R' U' F'. Spot these inside long algs and you only remember the glue.</p>
+ <p style="margin:0;color:var(--mute);font-size:14px">Every alg here was checked on a cube simulator against the speedcube.quest list. If you already use a different alg for a case, keep yours.</p></div></details>
+ ${body||'<p class="empty">No cases match.</p>'}`}
+function libBind(){const q=$('q');q.oninput=e=>{L.q=e.target.value;const pos=q.selectionStart;render();const n=$('q');n.focus();n.setSelectionRange(pos,pos)};
+ document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{L.f=b.dataset.f;render()});document.querySelectorAll('.ctile').forEach(b=>b.onclick=()=>openCase(+b.dataset.n))}
+
+/* ---------- sheets ---------- */
+function openSheet(html){$('sb').innerHTML=`<button class="x" id="cl">Close<kbd>Esc</kbd></button>`+html;$('sheet').classList.add('on');$('cl').onclick=closeSheet;$('cl').focus()}
+function closeSheet(){const s=$('sheet');if(!s.classList.contains('on'))return;s.classList.remove('on','qlon');try{if(history.state&&history.state.ov)history.back()}catch(e){}}
+function openCase(n){const c=C[n],t=(S.times||{})[n]||[];openSheet(`<div class="learn" style="grid-template-columns:minmax(0,2fr) minmax(0,3fr)"><div><div class="cube">${svg(c.p,true)}</div><div class="front">front of the cube</div></div><div>
+ <div class="meta"><span class="tag">${['Not started','Learning','Learned'][status(n)]}</span><span>OLL ${c.n} · ${c.fam}</span></div><h2 style="margin-top:8px">${c.name}</h2>
+ <div class="alg" style="margin-top:16px">${c.alg}</div><p class="tip">${c.tip}</p><p class="sub">Set it up from solved: ${c.setup}</p>${t.length?`<p class="sub">Recent times: ${t.map(fmtT).join(' · ')}</p>`:''}
+ <div class="row" style="justify-content:flex-start;margin-top:18px"><button class="yb" id="dl">Learn it now</button><button class="gb" id="dt">Time it</button></div></div></div>`);
+ $('dl').onclick=()=>{closeSheet();lxFocus('oll',n)};
+ $('dt').onclick=()=>{closeSheet();T.n=n;T.scr=scramble(n);T.peek=false;T.st='idle';go('time')}}
+function openSettings(){const draw=()=>{openSheet(`<div class="set"><h2>Settings</h2>
+ <div class="sl"><div><b>New cases per day</b><div class="sub">${Math.ceil(57/S.perDay)} days to see all 57</div></div><div class="step"><button id="dm" aria-label="Fewer">−</button><b>${S.perDay}</b><button id="dp" aria-label="More">+</button></div></div>
+ <label class="sl tog" style="color:inherit"><div><b>I already know 2-look OLL</b><div class="sub">Counts the 7 cross cases plus T and P as started</div></div><input type="checkbox" id="k2" ${S.knows2look?'checked':''}></label>
+ <div class="sub" id="sync">${docRef?'Progress saves to your account and follows you to other devices.':'Progress saves in this browser.'}</div>
+ <div><button class="danger" id="reset">Reset all progress</button></div></div>`);
+ const set=v=>{S.perDay=Math.max(1,Math.min(10,v));save();build();draw();if(mode==='learn')render()};
+ $('dm').onclick=()=>set(S.perDay-1);$('dp').onclick=()=>set(S.perDay+1);
+ $('k2').onchange=e=>{S.knows2look=e.target.checked;const t=today();if(S.knows2look)[21,22,23,24,25,26,27,44,45].forEach(n=>{if(!card(n))S.cards[n]={b:2,due:t,seen:0}});save();build();prog();render()};
+ let armed=false;$('reset').onclick=e=>{if(!armed){armed=true;e.target.textContent='Tap again to erase everything';return}S.cards={};S.times={};S.newCount=0;['f2l','pll'].forEach(k=>{S['cards_'+k]={};S['new_'+k]={day:-1,count:0};S['times_'+k]={};LX[k].built=false});S.knows2look=false;save();build();prog();closeSheet();render()}};draw()}
+$('gear').onclick=openSettings;$('sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};
+
+/* ---------- shell ---------- */
+/* ---------- F2L + PLL sets ---------- */
+const F2L=[{"alg": "R U R'", "fo": "R U R'", "alts": [], "desc": "Corner on top, white facing right. Edge on top.", "d": "xgxxxxxxrxxgggxggxwxxxrrxrr", "src": "CubeSkills sheet", "n": 1, "name": "F2L 1", "fam": "Basic inserts"}, {"alg": "y' R' U' R", "fo": "F' U' F", "alts": ["y L' U' L", "F' U' F"], "desc": "Corner on top, white facing front. Edge on top.", "d": "xxxrxxxxgxxwggxggxrxxxrrxrr", "src": "CubeSkills sheet", "n": 2, "name": "F2L 2", "fam": "Basic inserts"}, {"alg": "U R U' R'", "fo": "U R U' R'", "alts": ["U' R U' R'", "R' F R F'"], "desc": "Corner on top, white facing front. Edge on top.", "d": "xxxxxgxxgxxwggxggxrrxxrrxrr", "src": "CubeSkills sheet", "n": 3, "name": "F2L 3", "fam": "Basic inserts"}, {"alg": "y U' L' U L", "fo": "U' F' U F", "alts": ["F' U F", "U' F' U F"], "desc": "Corner on top, white facing right. Edge on top.", "d": "xxxxxxxrrxggggxggxwxxxrrxrr", "src": "CubeSkills sheet", "n": 4, "name": "F2L 4", "fam": "Basic inserts"}, {"alg": "y' R' U R U2 y R U R'", "fo": "F' U F U2 R U R'", "alts": ["F' U F U2 R U R'", "F2 L F L' F U2 F' U F"], "desc": "Corner on top, white facing front. Edge on top.", "d": "xxxxxxxggxrwggxggxrxxxrrxrr", "src": "CubeSkills sheet", "n": 5, "name": "F2L 5", "fam": "Both on top, white to the side"}, {"alg": "R' U2 R2 U R2 U R", "fo": "R' U2 R2 U R2 U R", "alts": ["y' U R' U2 R U' y R U R'"], "desc": "Corner on top, white facing right. Edge on top.", "d": "xxxxxxxgrxrgggxggxwxxxrrxrr", "src": "CubeSkills sheet", "n": 6, "name": "F2L 6", "fam": "Both on top, white to the side"}, {"alg": "R U' R' U2 y' R' U' R", "fo": "R U' R' U2 F' U' F", "alts": ["R U' R' U2 F' U' F"], "desc": "Corner on top, white facing right. Edge on top.", "d": "xxxxxrxxrxxgggxggxwgxxrrxrr", "src": "CubeSkills sheet", "n": 7, "name": "F2L 7", "fam": "Both on top, white to the side"}, {"alg": "U' R U R' U2 R U' R'", "fo": "U' R U R' U2 R U' R'", "alts": [], "desc": "Corner on top, white facing front. Edge on top.", "d": "xgxxxxxxgxxwggxggxrxxxrrxrr", "src": "CubeSkills sheet", "n": 8, "name": "F2L 8", "fam": "Both on top, white to the side"}, {"alg": "U' R U2 R' U2 R U' R'", "fo": "U' R U2 R' U2 R U' R'", "alts": [], "desc": "Corner on top, white facing front. Edge on top.", "d": "xxxgxxxxgxxwggxggxrxxxrrxrr", "src": "CubeSkills sheet, other-slot version, written for front-right", "n": 9, "name": "F2L 9", "fam": "Both on top, white to the side"}, {"alg": "U' R U R' U R U R'", "fo": "U' R U R' U R U R'", "alts": [], "desc": "Corner on top, white facing right. Edge on top.", "d": "xxxgxxxxrxxgggxggxwxxxrrxrr", "src": "CubeSkills sheet", "n": 10, "name": "F2L 10", "fam": "Both on top, white to the side"}, {"alg": "y' U R' U R U' R' U' R", "fo": "U F' U F U' F' U' F", "alts": ["U F' U F U' F' U' F"], "desc": "Corner on top, white facing front. Edge on top.", "d": "xxxxxxxrgxgwggxggxrxxxrrxrr", "src": "CubeSkills sheet", "n": 11, "name": "F2L 11", "fam": "Both on top, white to the side"}, {"alg": "U' R U2 R' U y' R' U' R", "fo": "U' R U2 R' U F' U' F", "alts": ["U' R U2 R' d R' U' R", "F U2 F2 U' F2 U' F'"], "desc": "Corner on top, white facing front. Edge on top.", "d": "xxxxxrxxgxxwggxggxrgxxrrxrr", "src": "CubeSkills sheet", "n": 12, "name": "F2L 12", "fam": "Both on top, white to the side"}, {"alg": "d R' U2 R U2 R' U R", "fo": "U F' U2 F U2 F' U F", "alts": ["U F' U2 F U2 F' U F"], "desc": "Corner on top, white facing right. Edge on top.", "d": "xrxxxxxxrxxgggxggxwxxxrrxrr", "src": "CubeSkills sheet", "n": 13, "name": "F2L 13", "fam": "Both on top, white to the side"}, {"alg": "y' U R' U' R U2 R' U R", "fo": "U F' U' F U2 F' U F", "alts": ["d R' U' R U2 R' U R", "L F' R' F R F L'"], "desc": "Corner on top, white facing right. Edge on top.", "d": "xxxrxxxxrxxgggxggxwxxxrrxrr", "src": "CubeSkills sheet", "n": 14, "name": "F2L 14", "fam": "Both on top, white to the side"}, {"alg": "U' R U' R' U y' R' U' R", "fo": "U' R U' R' U F' U' F", "alts": ["y' U R' U' R U' R' U' R", "U F' U' F U' F' U' F"], "desc": "Corner on top, white facing front. Edge on top.", "d": "xrxxxxxxgxxwggxggxrxxxrrxrr", "src": "CubeSkills sheet", "n": 15, "name": "F2L 15", "fam": "Both on top, white to the side"}, {"alg": "U' R U' R' U R U R'", "fo": "U' R U' R' U R U R'", "alts": [], "desc": "Corner on top, white facing right. Edge on top.", "d": "xxxxxgxxrxxgggxggxwrxxrrxrr", "src": "CubeSkills sheet", "n": 16, "name": "F2L 16", "fam": "Both on top, white to the side"}, {"alg": "R U2 R' U' R U R'", "fo": "R U2 R' U' R U R'", "alts": [], "desc": "Corner on top, white facing up. Edge on top.", "d": "xxxxxgxxwxxrggxggxgrxxrrxrr", "src": "CubeSkills sheet, other-slot version, written for front-right", "n": 17, "name": "F2L 17", "fam": "Both on top, white facing up"}, {"alg": "F' U2 F U F' U' F", "fo": "F' U2 F U F' U' F", "alts": [], "desc": "Corner on top, white facing up. Edge on top.", "d": "xxxxxxxrwxgrggxggxgxxxrrxrr", "src": "CubeSkills sheet, other-slot version, written for front-right", "n": 18, "name": "F2L 18", "fam": "Both on top, white facing up"}, {"alg": "y' U2 R' U' R U' R' U R", "fo": "U2 F' U' F U' F' U F", "alts": ["F' L' U2 L F", "U2 F' U' F U' F' U F"], "desc": "Corner on top, white facing up. Edge on top.", "d": "xrxxxxxxwxxrggxggxgxxxrrxrr", "src": "CubeSkills sheet", "n": 19, "name": "F2L 19", "fam": "Both on top, white facing up"}, {"alg": "U' F' U2 F U' F' U F", "fo": "U' F' U2 F U' F' U F", "alts": [], "desc": "Corner on top, white facing up. Edge on top.", "d": "xxxrxxxxwxxrggxggxgxxxrrxrr", "src": "CubeSkills sheet, other-slot version, written for front-right", "n": 20, "name": "F2L 20", "fam": "Both on top, white facing up"}, {"alg": "U R U2 R' U R U' R'", "fo": "U R U2 R' U R U' R'", "alts": [], "desc": "Corner on top, white facing up. Edge on top.", "d": "xgxxxxxxwxxrggxggxgxxxrrxrr", "src": "CubeSkills sheet, other-slot version, written for front-right", "n": 21, "name": "F2L 21", "fam": "Both on top, white facing up"}, {"alg": "U2 R U R' U R U' R'", "fo": "U2 R U R' U R U' R'", "alts": ["R U' R' U2 R U R'", "R B U2 B' R'"], "desc": "Corner on top, white facing up. Edge on top.", "d": "xxxgxxxxwxxrggxggxgxxxrrxrr", "src": "CubeSkills sheet", "n": 22, "name": "F2L 22", "fam": "Both on top, white facing up"}, {"alg": "U R U' R' U' R U' R' U R U' R'", "fo": "U R U' R' U' R U' R' U R U' R'", "alts": ["R U R' U2 R U R' U' R U R'", "F' U' F U' R U' R' U R U' R'"], "desc": "Corner on top, white facing up. Edge on top.", "d": "xxxxxxxgwxrrggxggxgxxxrrxrr", "src": "CubeSkills sheet", "n": 23, "name": "F2L 23", "fam": "Both on top, white facing up"}, {"alg": "y' U' R' U R U R' U R U' R' U R", "fo": "U' F' U F U F' U F U' F' U F", "alts": ["F U R U' R' F' R U' R'", "U' F' U F U F' U F U' F' U F"], "desc": "Corner on top, white facing up. Edge on top.", "d": "xxxxxrxxwxxrggxggxggxxrrxrr", "src": "CubeSkills sheet", "n": 24, "name": "F2L 24", "fam": "Both on top, white facing up"}, {"alg": "R U R' U' R U R'", "fo": "R U R' U' R U R'", "alts": ["F R' F' R F R' F' R"], "desc": "Corner in the slot, white facing right. Edge on top.", "d": "xxxxxgxxxxxxggxggrxrxxrrwrr", "src": "CubeSkills sheet, other-slot version, written for front-right", "n": 25, "name": "F2L 25", "fam": "Corner in place, edge in U face"}, {"alg": "R U' R' U R U' R'", "fo": "R U' R' U R U' R'", "alts": [], "desc": "Corner in the slot, white facing front. Edge on top.", "d": "xxxxxgxxxxxxggxggwxrxxrrgrr", "src": "CubeSkills sheet, other-slot version, written for front-right", "n": 26, "name": "F2L 26", "fam": "Corner in place, edge in U face"}, {"alg": "y' R' U' R U R' U' R", "fo": "F' U' F U F' U' F", "alts": ["F' U' F U F' U' F"], "desc": "Corner in the slot, white facing front. Edge on top.", "d": "xxxxxxxrxxgxggxggwxxxxrrgrr", "src": "CubeSkills sheet", "n": 27, "name": "F2L 27", "fam": "Corner in place, edge in U face"}, {"alg": "F' U F U' F' U F", "fo": "F' U F U' F' U F", "alts": [], "desc": "Corner in the slot, white facing right. Edge on top.", "d": "xxxxxxxrxxgxggxggrxxxxrrwrr", "src": "CubeSkills sheet, other-slot version, written for front-right", "n": 28, "name": "F2L 28", "fam": "Corner in place, edge in U face"}, {"alg": "U R U' R' y' U' R' U R", "fo": "U R U' R' U' F' U F", "alts": ["U R U' R' U' F' U F", "U R U' R' F R' F' R"], "desc": "Corner in the slot, white facing down. Edge on top.", "d": "xxxxxxxrxxgxggxgggxxxxrrrrr", "src": "CubeSkills sheet", "n": 29, "name": "F2L 29", "fam": "Corner in place, edge in U face"}, {"alg": "U' F' R U R' U' R' F R", "fo": "U' F' R U R' U' R' F R", "alts": ["R' F' R U R U' R' F", "F' R U R' U' R' F R"], "desc": "Corner in the slot, white facing down. Edge on top.", "d": "xxxxxgxxxxxxggxgggxrxxrrrrr", "src": "CubeSkills sheet", "n": 30, "name": "F2L 30", "fam": "Corner in place, edge in U face"}, {"alg": "R U R' F R' F' R", "fo": "R U R' F R' F' R", "alts": [], "desc": "Corner on top, white facing back. Edge in the slot, flipped.", "d": "gxxxxxxxxxxxggrggxxxxgrrxrr", "src": "Computer search", "n": 31, "name": "F2L 31", "fam": "Edge in place, corner in U face"}, {"alg": "R U' R' U y' R' U R", "fo": "R U' R' U F' U F", "alts": ["F' U F' L F L' F", "F' U F U' R U' R'"], "desc": "Corner on top, white facing up. Edge in the slot, flipped.", "d": "xxxxxxxxwxxrggrggxgxxgrrxrr", "src": "CubeSkills sheet", "n": 32, "name": "F2L 32", "fam": "Edge in place, corner in U face"}, {"alg": "U' R U' R' U2 R U' R'", "fo": "U' R U' R' U2 R U' R'", "alts": [], "desc": "Corner on top, white facing front. Edge in the slot, correct.", "d": "xxxxxxxxgxxwgggggxrxxrrrxrr", "src": "CubeSkills sheet, other-slot version, written for front-right", "n": 33, "name": "F2L 33", "fam": "Edge in place, corner in U face"}, {"alg": "U' R U R' d R' U' R", "fo": "U' R U R' U F' U' F", "alts": ["U' R U R' U F' U' F", "U2 R U R' U' F' U F"], "desc": "Corner on top, white facing front. Edge in the slot, flipped.", "d": "xxxxxxxxgxxwggrggxrxxgrrxrr", "src": "CubeSkills sheet", "n": 34, "name": "F2L 34", "fam": "Edge in place, corner in U face"}, {"alg": "U F' U' F U' R U R'", "fo": "U F' U' F U' R U R'", "alts": ["U2 F' U F U R U R'"], "desc": "Corner on top, white facing right. Edge in the slot, flipped.", "d": "xxxxxxxxrxxgggrggxwxxgrrxrr", "src": "CubeSkills sheet", "n": 35, "name": "F2L 35", "fam": "Edge in place, corner in U face"}, {"alg": "U' F' U F U' F' U F U' F' U F", "fo": "U' F' U F U' F' U F U' F' U F", "alts": ["U R U' R' U R U' R' U R U' R'"], "desc": "Corner on top, white facing up. Edge in the slot, correct.", "d": "xxxxxxxxwxxrgggggxgxxrrrxrr", "src": "CubeSkills sheet, other-slot version, written for front-right", "n": 36, "name": "F2L 36", "fam": "Edge in place, corner in U face"}, {"alg": "R U R' U' R U' R' U2 y' R' U' R", "fo": "R U R' U' R U' R' U2 F' U' F", "alts": ["F' U F U F' U F U' R U R'", "R U' R' U2 F' U' F U' F' U F"], "desc": "Corner in the slot, white facing right. Edge in the slot, flipped.", "d": "xxxxxxxxxxxxggrggrxxxgrrwrr", "src": "CubeSkills sheet", "n": 37, "name": "F2L 37", "fam": "Edge and corner in place"}, {"alg": "F' U F U2 R U R' U R U' R'", "fo": "F' U F U2 R U R' U R U' R'", "alts": ["R U' R' F R U R' U' F' R U' R'"], "desc": "Corner in the slot, white facing front. Edge in the slot, flipped.", "d": "xxxxxxxxxxxxggrggwxxxgrrgrr", "src": "CubeSkills sheet", "n": 38, "name": "F2L 38", "fam": "Edge and corner in place"}, {"alg": "R U' R' U' R U R' U2 R U' R'", "fo": "R U' R' U' R U R' U2 R U' R'", "alts": ["R U R' U' R U2 R' U' R U R'"], "desc": "Corner in the slot, white facing front. Edge in the slot, correct.", "d": "xxxxxxxxxxxxgggggwxxxrrrgrr", "src": "CubeSkills sheet", "n": 39, "name": "F2L 39", "fam": "Edge and corner in place"}, {"alg": "F' U F U' R U2 R' U2 R U' R'", "fo": "F' U F U' R U2 R' U2 R U' R'", "alts": [], "desc": "Corner in the slot, white facing down. Edge in the slot, flipped.", "d": "xxxxxxxxxxxxggrgggxxxgrrrrr", "src": "CubeSkills sheet, other-slot version, written for front-right", "n": 40, "name": "F2L 40", "fam": "Edge and corner in place"}, {"alg": "R U' R' U R U2 R' U R U' R'", "fo": "R U' R' U R U2 R' U R U' R'", "alts": ["R U R' U2 R U' R' U R U R'", "F' U' F U F' U2 F U F' U' F"], "desc": "Corner in the slot, white facing right. Edge in the slot, correct.", "d": "xxxxxxxxxxxxgggggrxxxrrrwrr", "src": "CubeSkills sheet", "n": 41, "name": "F2L 41", "fam": "Edge and corner in place"}], PLLC=[{"n": "Aa", "name": "Aa perm", "fam": "Corners only", "alg": "x R' U R' D2 R U' R' D2 R2 x'", "scr": "R2 B2 R F R' B2 R F' R", "p": ".rbr.byyygoyyyroyyyo.ggb."}, {"n": "Ab", "name": "Ab perm", "fam": "Corners only", "alg": "x R2 D2 R U R' D2 R U' R x'", "scr": "R' F R' B2 R F' R' B2 R2", "p": ".gbo.ryyyboyyyroyyyb.ggr."}, {"n": "E", "name": "E perm", "fam": "Corners only", "alg": "x' R U' R' D R U R' D' R U R' D R U' R' D' x", "scr": "F R B R' F' R B' R' F R B' R' F' R B R'", "p": ".obr.gyyygoyyyrbyyyb.ogr."}, {"n": "H", "name": "H perm", "fam": "Edges only", "alg": "M2 U M2 U2 M2 U M2", "scr": "L R' L R' D' L R' L R' U2 L R' L R' D' L R' L R'", "p": ".bgb.oyyyrryyyooyyyr.gbg."}, {"n": "Ua", "name": "Ua perm", "fam": "Edges only", "alg": "R U' R U R U R U' R' U' R2", "scr": "R2 U R U R' U' R' U' R' U R'", "p": ".bbb.oyyyrgyyyooyyyr.grg."}, {"n": "Ub", "name": "Ub perm", "fam": "Edges only", "alg": "R2 U R U R' U' R' U' R' U R'", "scr": "R U' R U R U R U' R' U' R2", "p": ".bbb.oyyyrryyygoyyyr.gog."}, {"n": "Z", "name": "Z perm", "fam": "Edges only", "alg": "M' U M2 U M2 U M' U2 M2", "scr": "L R' L R' D2 L R' L R' L R' F' L R' L R' B' L R' L R' F' L R' L R' L R'", "p": ".rgr.byyygoyyyrbyyyg.obo."}, {"n": "T", "name": "T perm", "fam": "Adjacent swap", "alg": "R U R' U' R' F R2 U' R' U' R U R' F'", "scr": "F R U' R' U R U R2 F' R U R U' R'", "p": ".bbr.oyyygryyyooyyyb.ggr."}, {"n": "F", "name": "F perm", "fam": "Adjacent swap", "alg": "R' U' F' R U R' U' R' F R2 U' R' U' R U R' U R", "scr": "R' U' R U' R' U R U R2 F' R U R U' R' F U R", "p": ".bgr.oyyygoyyyroyyyb.gbr."}, {"n": "Ja", "name": "Ja perm", "fam": "Adjacent swap", "alg": "L' U' L F L' U' L U L F' L2 U L", "scr": "L' U' L2 F L' U' L' U L F' L' U L", "p": ".goo.ryyybryyyboyyyb.ggr."}, {"n": "Jb", "name": "Jb perm", "fam": "Adjacent swap", "alg": "R U R' F' R U R' U' R' F R2 U' R'", "scr": "R U R2 F' R U R U' R' F R U' R'", "p": ".rrg.byyyobyyyobyyyr.ogg."}, {"n": "Ra", "name": "Ra perm", "fam": "Adjacent swap", "alg": "R U' R' U' R U R D R' U' R D' R' U2 R'", "scr": "R U2 R D R' U R D' R' U' R' U R U R'", "p": ".rbg.byyyoryyygbyyyr.oog."}, {"n": "Rb", "name": "Rb perm", "fam": "Adjacent swap", "alg": "R2 F R U R U' R' F' R U2 R' U2 R", "scr": "R' U2 R U2 R' F R U R' U' R' F' R2", "p": ".oob.gyyyrryyybgyyyo.rgb."}, {"n": "Ga", "name": "Ga perm", "fam": "G perms", "alg": "R2 U R' U R' U' R U' R2 U' D R' U R D'", "scr": "D R' U' R D' U R2 U R' U R U' R U' R2", "p": ".bgr.oyyygbyyyooyyyb.grr."}, {"n": "Gb", "name": "Gb perm", "fam": "G perms", "alg": "R' U' R U D' R2 U R' U R U' R U' R2 D", "scr": "D' R2 U R' U R' U' R U' R2 D U' R' U R", "p": ".bor.oyyygryyygoyyyb.gbr."}, {"n": "Gc", "name": "Gc perm", "fam": "G perms", "alg": "R2 U' R U' R U R' U R2 U D' R U' R' D", "scr": "D' R U R' D U' R2 U' R U' R' U R' U R2", "p": ".brr.oyyyggyyyooyyyb.gbr."}, {"n": "Gd", "name": "Gd perm", "fam": "G perms", "alg": "R U R' U' D R2 U' R U' R' U R' U R2 D'", "scr": "D R2 U' R U' R U R' U R2 D' U R U' R'", "p": ".bgr.oyyygryyyboyyyb.gor."}, {"n": "V", "name": "V perm", "fam": "Diagonal swap", "alg": "R' U R' U' R D' R' D R' U D' R2 U' R2 D R2", "scr": "R2 D' R2 U R2 D U' R D' R D R' U R U' R", "p": ".grb.ryyyroyyyboyyyo.ggb."}, {"n": "Y", "name": "Y perm", "fam": "Diagonal swap", "alg": "F R U' R' U' R U R' F' R U R' U' R' F R F'", "scr": "F R' F' R U R U' R' F R U' R' U R U R' F'", "p": ".gob.ryyyrbyyyroyyyo.ggb."}, {"n": "Na", "name": "Na perm", "fam": "Diagonal swap", "alg": "R U R' U R U R' F' R U R' U' R' F R2 U' R' U2 R U' R'", "scr": "R U R' U2 R U R2 F' R U R U' R' F R U' R' U' R U' R'", "p": ".bbg.oyyyoryyyoryyyr.bgg."}, {"n": "Nb", "name": "Nb perm", "fam": "Diagonal swap", "alg": "R' U R U' R' F' U' F R U R' F R' F' R U' R", "scr": "R' U R' F R F' R U' R' F' U F R U R' U' R", "p": ".gbb.ryyyrryyyooyyyo.ggb."}];
+const CC={g:'#2f9e5b',r:'#e23b2e',b:'#2f6fd6',o:'#f08a24',y:'#ffd21f',w:'#f4f4f0',x:'#4a4d57',k:'#4a4d57'};
+function f2lSvg(d,big){/* U(9) F(9) R(9) isometric */const c=Math.cos(Math.PI/6),s=.5,P=(x,y,z)=>[(x-z)*c,(-y+(x+z)*s)];let o='';const pt=a=>a.map(q=>q.map(v=>(v*10).toFixed(2)).join(',')).join(' ');
+ const quad=(pts,col)=>{o+=`<polygon points="${pt(pts)}" fill="${CC[col]}" stroke="#16171b" stroke-width="${big?.9:1.1}" stroke-linejoin="round"/>`};
+ for(let r=0;r<3;r++)for(let q=0;q<3;q++){const z0=-1.5+r,x0=-1.5+q;quad([P(x0,1.5,z0),P(x0+1,1.5,z0),P(x0+1,1.5,z0+1),P(x0,1.5,z0+1)],d[r*3+q])}
+ for(let r=0;r<3;r++)for(let q=0;q<3;q++){const y0=1.5-r,x0=-1.5+q;quad([P(x0,y0,1.5),P(x0+1,y0,1.5),P(x0+1,y0-1,1.5),P(x0,y0-1,1.5)],d[9+r*3+q])}
+ for(let r=0;r<3;r++)for(let q=0;q<3;q++){const y0=1.5-r,z0=1.5-q;quad([P(1.5,y0,z0),P(1.5,y0,z0-1),P(1.5,y0-1,z0-1),P(1.5,y0-1,z0)],d[18+r*3+q])}
+ return `<svg viewBox="-30 -32 60 63" role="img" aria-label="F2L case">${o}</svg>`}
+function pllSvg(p,big){const s=big?20:10,g=big?3:1.5,t=big?7:3.5;let o='';const W=3*s+2*t+4*g;const pos=k=>k==0?0:k==4?t+g+3*(s+g):t+g+(k-1)*(s+g);
+ for(let r=0;r<5;r++)for(let c=0;c<5;c++){const ir=r>0&&r<4,ic=c>0&&c<4;if(!ir&&!ic)continue;o+=`<rect x="${pos(c)+g/2}" y="${pos(r)+g/2}" width="${ic?s:t}" height="${ir?s:t}" rx="${big?3:1.5}" fill="${CC[p[r*5+c]]||CC.x}"/>`}
+ return `<svg viewBox="${-g} ${-g} ${W+2*g} ${W+2*g}" role="img" aria-label="PLL case">${o}</svg>`}
+const SLOTMAP={FR:null,FL:{R:'F',F:'L',L:'B',B:'R'},BR:{R:'B',F:'R',L:'F',B:'L'},BL:{R:'L',F:'B',L:'R',B:'F'}};
+const SLOTROT={FL:"y'",BR:'y',BL:'y2'},SLOTNAME={FR:'front-right',FL:'front-left',BR:'back-right',BL:'back-left'};
+const relabel=(mv,sl)=>SLOTMAP[sl]?mv.map(([f,n])=>[SLOTMAP[sl][f]||f,n]):mv;
+const invm=a=>a.slice().reverse().map(([f,n])=>[f,(4-n)%4]);
+const SETS={
+ f2l:{key:'f2l',title:'F2L',cases:F2L,id:c=>c.n,draw:(c,b)=>f2lSvg(c.d,b),label:c=>c.name,
+  scr(c,sl){const junk=mvs(rnd(Object.values(SHORT).flat()));const k=Math.floor(Math.random()*4);return fmtm(merge(relabel([...junk,...(k?[['U',k]]:[]),...invm(mvs(c.fo))],sl)))},
+  sol(c,sl){if(sl==='FR')return {main:c.alg,alt:c.fo!==c.alg.replace(/[()]/g,'')?'No rotations: '+c.fo:''};return {main:fmtm(relabel(mvs(c.fo),sl)),alt:`Or turn the cube ${SLOTROT[sl]} so the slot is front-right, then: ${c.alg}`}}},
+ pll:{key:'pll',title:'PLL',cases:PLLC,id:c=>c.n,draw:(c,b)=>pllSvg(c.p,b),label:c=>c.name,
+  scr(c){const u=()=>{const k=Math.floor(Math.random()*4);return k?[['U',k]]:[]};return fmtm(merge([...u(),...mvs(c.scr)]))},sol(c){return {main:c.alg,alt:''}}}
+};
+let G={f2l:{n:null,scr:'',show:false,prev:null,slot:'FR',cur:'FR'},pll:{n:null,scr:'',show:false,prev:null}};
+const ESSG={f2l:[1,2,3,4],pll:['Ua','Ub','H','Z','T','Y']},ESSN={f2l:'Essentials: basic inserts',pll:'Essentials: 2-look PLL'};
+const gpicks=k=>{const all=SETS[k].cases.map(SETS[k].id),s=(S['sel_'+k]||[]).filter(x=>all.includes(x));return s.length?s:all};
+const gsel=k=>{if(S['ess_'+k])return ESSG[k].slice();const all=SETS[k].cases.map(SETS[k].id),s=(S['sel_'+k]||[]).filter(x=>all.includes(x));return s.length?s:all};
+const gcase=(k,id)=>SETS[k].cases.find(c=>SETS[k].id(c)===id);
+function gnext(k){const st=G[k],ids=gsel(k);if(st.n!=null)st.prev={n:st.n,slot:st.cur};let n;do{n=rnd(ids)}while(ids.length>1&&n===st.n);st.n=n;
+ if(k==='f2l')st.cur=st.slot==='any'?rnd(['FR','FL','BR','BL']):st.slot;st.scr=SETS[k].scr(gcase(k,n),st.cur);st.show=false}
+function gUnlView(k){const st=G[k],set=SETS[k];if(st.n==null)gnext(k);const c=gcase(k,st.n),so=set.sol(c,st.cur),pv=st.prev&&gcase(k,st.prev.n);
+ return `<div class="unl" id="unl"><div class="big">${st.scr}</div>
+ ${k==='f2l'?`<div class="lbl" style="color:var(--mute);font-size:14px;margin-top:-8px">Cross on the bottom · pair goes in the ${SLOTNAME[st.cur]} slot</div>`:''}
+ ${st.show?`<div class="ansu pop">${set.draw(c,true)}<div><b>${set.label(c)}${c.fam?' · '+c.fam:''}</b><div class="a">${so.main}</div>${so.alt?`<div class="s" style="font-size:13px;color:#a9abb3;margin-top:4px">${so.alt}</div>`:''}</div></div>`:''}
+ <div class="seg" role="group" aria-label="Case set"><button id="ge" aria-pressed="${!!S['ess_'+k]}">${ESSN[k]} (${ESSG[k].length})<kbd>E</kbd></button><button id="gp" aria-pressed="${!S['ess_'+k]}">My picks (${gpicks(k).length})</button></div>
+ ${k==='f2l'?`<div class="seg" role="group" aria-label="Slot">${['FR','FL','BR','BL','any'].map(s=>`<button data-sl="${s}" aria-pressed="${st.slot===s}">${s==='any'?'Any slot':s}</button>`).join('')}</div>`:''}
+ <div class="links"><button id="nx">Next<kbd>Space</kbd></button><button id="sh">${st.show?'Hide':'Show'} solution<kbd>S</kbd></button><button id="ch">Choose cases<kbd>C</kbd></button><button id="lb">Library<kbd>L</kbd></button></div>
+ ${pv?`<div class="lastu">Last: <b>${set.label(pv)}</b> · ${set.sol(pv,st.prev.slot).main}</div>`:''}</div>`}
+function gUnlBind(k){const st=G[k];$('unl').onclick=e=>{if(e.target.closest('button'))return;gnext(k);render()};$('nx').onclick=()=>{gnext(k);render()};$('sh').onclick=()=>{st.show=!st.show;render()};$('ch').onclick=()=>gPicker(k);$('lb').onclick=()=>openQL(k);$('ge').onclick=()=>gEss(k,true);$('gp').onclick=()=>gEss(k,false);
+ document.querySelectorAll('[data-sl]').forEach(b=>b.onclick=()=>{st.slot=b.dataset.sl;S.f2lslot=st.slot;save();st.n=null;st.prev=null;render()})}
+function gEss(k,v){S['ess_'+k]=v;save();G[k].n=null;G[k].prev=null;render()}
+function gPicker(k){const set=SETS[k],all=set.cases.map(set.id),cur=new Set(gpicks(k));const fams=[...new Set(set.cases.map(c=>c.fam))];
+ const groups=[['All '+all.length,all],['Essentials',ESSG[k]],...fams.map(f=>[f,set.cases.filter(c=>c.fam===f).map(set.id)])];
+ const draw=()=>{openSheet(`<div class="set"><h2>Choose ${set.title} cases <span style="font-size:15px;color:#a9abb3;font-weight:400">${cur.size} selected</span></h2>
+ <div class="grp">${groups.map((g,i)=>`<span>${g[0]}<button data-ga="${i}">All</button><button data-gn="${i}">None</button></span>`).join('')}</div>
+ <div class="pick">${set.cases.map(c=>`<button class="pk" data-k="${set.id(c)}" aria-pressed="${cur.has(set.id(c))}">${set.draw(c)}<span>${set.label(c)}</span></button>`).join('')}</div>
+ <div class="row" style="justify-content:flex-start"><button class="yb" id="pd">Done</button></div></div>`);
+  const commit=()=>{S['sel_'+k]=[...cur];save()};const conv=v=>isNaN(+v)?v:+v;
+  document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const n=conv(b.dataset.k);cur.has(n)?cur.delete(n):cur.add(n);b.setAttribute('aria-pressed',cur.has(n));commit();document.querySelector('.set h2 span').textContent=cur.size+' selected'});
+  document.querySelectorAll('[data-ga]').forEach(b=>b.onclick=()=>{groups[+b.dataset.ga][1].forEach(n=>cur.add(n));commit();const y=$('sb').scrollTop;draw();$('sb').scrollTop=y});
+  document.querySelectorAll('[data-gn]').forEach(b=>b.onclick=()=>{groups[+b.dataset.gn][1].forEach(n=>cur.delete(n));commit();const y=$('sb').scrollTop;draw();$('sb').scrollTop=y});
+  $('pd').onclick=()=>{closeSheet();S['ess_'+k]=false;save();if(!gsel(k).includes(G[k].n)){G[k].n=null;G[k].prev=null}render()}};draw()}
+function gLibView(k){const set=SETS[k],fams=[...new Set(set.cases.map(c=>c.fam))];
+ return (k==='f2l'?`<details class="help"><summary>How to read these</summary><div><p style="margin:0">The picture shows the top, front and right faces with the cross on the bottom. Coloured stickers are your first two layers. Grey is the top layer you don't care about yet. Every alg is written for the front-right slot.</p><p style="margin:0;color:var(--mute);font-size:14px">Algs come from your CubeSkills sheets. Where the front-right text couldn't be read cleanly, the alg is the sheet's other-slot version rewritten for front-right. Case 31 is the shortest solution found by computer search. Every alg was checked on a cube simulator.</p></div></details>`:'')+
+ fams.map(f=>`<div class="st"><h3>${f}</h3><div class="tiles">${set.cases.filter(c=>c.fam===f).map(c=>`<button class="ctile" data-c="${set.id(c)}">${set.draw(c)}<b><span>${set.label(c)}</span></b></button>`).join('')}</div></div>`).join('')}
+function gLibBind(k){document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const v=b.dataset.c,set=SETS[k],c=gcase(k,isNaN(+v)?v:+v),so=set.sol(c,'FR');
+ openSheet(`<div class="learn" style="grid-template-columns:minmax(0,2fr) minmax(0,3fr)"><div><div class="cube">${set.draw(c,true)}</div></div><div><div class="meta"><span class="tag">${c.fam}</span></div><h2 style="margin-top:8px">${set.label(c)}</h2>
+ ${c.desc?`<p class="tip">${c.desc}</p>`:''}<div class="alg" style="margin-top:14px">${so.main}</div>${so.alt?`<p class="sub">${so.alt}</p>`:''}${c.alts&&c.alts.length?`<p class="sub">Alternatives: ${c.alts.join(' · ')}</p>`:''}${c.src?`<p class="sub">Source: ${c.src}</p>`:''}
+ <div class="row" style="justify-content:flex-start;margin-top:18px"><button class="yb" id="dr">Drill it</button></div></div></div>`);
+ $('dr').onclick=()=>{closeSheet();const st=G[k];st.n=c.n;if(k==='f2l')st.cur=st.slot==='any'?'FR':st.slot;st.scr=set.scr(c,st.cur);st.show=false;go(k+'-unl')}})}
+
+
+/* ---------- generic learn (F2L, PLL) ---------- */
+const GORDER={f2l:()=>F2L.map(c=>c.n),pll:()=>['Ua','Ub','H','Z','T','Y','Aa','Ab','Jb','Ja','F','Ra','Rb','V','Na','Nb','E','Ga','Gb','Gc','Gd']};
+function gqueue(k){const t=today(),cs=gcards(k),nw=S['new_'+k]||(S['new_'+k]={day:-1,count:0});if(nw.day!==t){nw.day=t;nw.count=0}
+ const due=Object.entries(cs).filter(([n,c])=>c.due<=t).sort((a,b)=>a[1].due-b[1].due).map(([n])=>isNaN(+n)?n:+n);
+ const fresh=GORDER[k]().filter(n=>!cs[n]).slice(0,Math.max(0,S.perDay-nw.count));return{due,fresh}}
+function glearned(k){return Object.values(gcards(k)).filter(c=>c.b>=3).length}
+/* ---------- learn (redesigned): set up -> learn the moves -> recall from memory ---------- */
+const RATES=[['again','Again','soon'],['hard','Hard','tomorrow'],['good','Good','later'],['easy','Easy','much later']];
+const LXTHR={oll:[3000,7000],f2l:[2500,6000],pll:[4000,9000]};
+const LXHOLD={oll:'Hold a solved cube with yellow on top. Any side can face you.',f2l:'Hold a solved cube with white on the bottom and green facing you.',pll:'Hold a solved cube with yellow on top and green facing you.'};
+const LXSEE={oll:'The bottom of the picture is the side facing you. Turn the top (U) until it matches.',f2l:'The pair sits like this, ready for the front-right slot.',pll:'Turn the top (U) until it matches the picture.'};
+const LXGOAL={oll:'The whole top turns yellow.',f2l:'The pair drops into the front-right slot.',pll:'The cube is solved, maybe after one last U turn.'};
+let LX={oll:{},f2l:{},pll:{}};
+const LXK=m=>({learn:'oll','f2l-learn':'f2l','pll-learn':'pll'})[m];
+const lxStore=k=>k==='oll'?S.cards:gcards(k);
+const lxTotal=k=>k==='oll'?57:SETS[k].cases.length;
+const lxOrder=k=>k==='oll'?order:GORDER[k]();
+const lxLearned=k=>k==='oll'?learned():glearned(k);
+function lxItem(k,n){if(k==='oll'){const c=C[n];return {n,label:'OLL '+n,name:c.name,fam:c.fam,draw:b=>svg(c.p,b),alg:c.alg,alt:'',tip:c.tip,scr:()=>scramble(n)}}
+ const set=SETS[k],c=gcase(k,n),so=set.sol(c,'FR');return {n,label:set.label(c),name:k==='pll'?set.label(c):set.label(c),fam:c.fam,draw:b=>set.draw(c,b),alg:so.main,alt:so.alt||(c.alts&&c.alts.length?'Alternatives: '+c.alts.join(' · '):''),tip:c.desc||'',scr:()=>set.scr(c,'FR')}}
+function lxBuild(k){const L=LX[k],q=k==='oll'?queue():gqueue(k);L.session=[...q.fresh.map(n=>({n,isNew:true})),...q.due.map(n=>({n,isNew:false}))];L.total=L.session.length;L.idx=0;L.log=[];L.built=true;lxStart(k,L.session.shift()||null)}
+function lxStart(k,item){const L=LX[k];lxStop(k);L.cur=item;L.reps=0;L.mi=-1;L.ms=0;L.stuck=false;if(!item){L.step='done';return}L.step=item.isNew?'setup':'ready';L.scr=lxItem(k,item.n).scr()}
+function lxFocus(k,n){const L=LX[k];if(!L.built)lxBuild(k);if(L.cur)L.session.unshift(L.cur);L.total=(L.total||0)+1;lxStart(k,{n,isNew:!lxStore(k)[n]});go(k==='oll'?'learn':k+'-learn')}
+function lxStop(k){const L=LX[k];if(L.raf)cancelAnimationFrame(L.raf);L.raf=0;document.body.classList.remove('running')}
+function lxTick(k){const L=LX[k],e=$('lxclk');if(e&&L.step==='run')e.textContent=fmtT(performance.now()-L.t0);if(L.step==='run')L.raf=requestAnimationFrame(()=>lxTick(k))}
+function lxSuggest(k){const L=LX[k],t=LXTHR[k];const s=L.stuck?0:L.ms<=t[0]?3:L.ms<=t[1]?2:1;return L.cur&&L.cur.isNew&&!lxStore(k)[L.cur.n]?Math.min(s,2):s}
+/* split an alg into chunks: brackets first, then known triggers, then short runs */
+const TRIG=[["R U R' U R U2 R'",'Sune'],["R' U' R U' R' U2 R",'Antisune'],["R U2 R' U' R U' R'",'Antisune'],["F R U R' U' F'",'T alg'],["R U R' U'",'sexy move'],["R' F R F'",'sledgehammer'],["F R' F' R",'hedgeslammer'],["R' U' R U",'reverse sexy'],["L' U' L U",'left sexy'],["r U R' U'",'wide sexy'],["R U R'",'insert'],["R U' R'",'insert'],["R' U R",'insert'],["R' U' R",'insert'],["L' U L",'insert'],["L' U' L",'insert'],["L U L'",'insert'],["L U' L'",'insert'],["F' U F",'insert'],["F U F'",'insert']].map(([a,n])=>[a.split(' '),n]);
+function lxChunks(alg){const raw=alg.trim();if(/[()]/.test(raw)){return raw.split(/(\([^)]*\))/).map(s=>s.replace(/[()]/g,'').trim()).filter(Boolean).map(s=>({m:s.split(/\s+/),n:''}))}
+ const t=raw.split(/\s+/),out=[];let i=0,run=[];const flush=()=>{while(run.length){out.push({m:run.splice(0,run.length===5?3:4),n:''})}};
+ while(i<t.length){const hit=TRIG.find(([a])=>a.every((x,j)=>t[i+j]===x));if(hit){flush();out.push({m:t.slice(i,i+hit[0].length),n:hit[1]});i+=hit[0].length}else{if(/^[xyz]/.test(t[i])){flush();out.push({m:[t[i]],n:'rotate'});i++}else{run.push(t[i]);i++}}}
+ flush();return out}
+function lxAlg(k,alg,mi){let idx=0;const ch=lxChunks(alg);return `<div class="chips">${ch.map(c=>`<span class="chip"><span class="mv">${c.m.map(m=>`<b class="${idx++===mi?'on':''}">${m}</b>`).join('')}</span>${c.n?`<small>${c.n}</small>`:''}</span>`).join('')}</div>`}
+function lxMoves(alg){return lxChunks(alg).reduce((a,c)=>a+c.m.length,0)}
+function lxRail(k){const L=LX[k],it=L.cur;const steps=it.isNew?[['setup','Set up'],['study','Learn'],['recall','Recall']]:[['recall','Recall']];
+ const now=L.step==='setup'?'setup':L.step==='study'?'study':'recall';const done=L.total-L.session.length-1;
+ return `<div class="rail"><div class="rbar"><i style="width:${Math.round(done/Math.max(1,L.total)*100)}%"></i></div><div class="rinfo"><span>${done+1} of ${L.total} today</span><span class="pills">${steps.map(([s,t],i)=>`<span class="pill ${s===now?'on':steps.findIndex(x=>x[0]===now)>i?'past':''}">${i+1}. ${t}</span>`).join('')}</span><span class="tag ${it.isNew?'new':''}">${it.isNew?'New case':'Review'}</span></div></div>`}
+function lxView(k){const L=LX[k];if(!L.built)lxBuild(k);
+ if(L.step==='done'){const l=lxLearned(k),tot=lxTotal(k);
+  return `<div class="lx"><div class="lxdone pop"><div class="eyebrow">${k.toUpperCase()} · Learn</div><h2>${l===tot?'All '+tot+' learned':'Done for today'}</h2><p>${l} of ${tot} learned. ${l<tot?`Tomorrow brings your reviews and ${S.perDay} new cases.`:'Keep them sharp in Time mode.'}</p>
+  ${L.log&&L.log.length?`<div class="lxlog">${L.log.map(x=>{const it=lxItem(k,x.n);return `<span class="lg r${x.r+1}">${it.draw()}<b>${it.label}</b><i>${x.stuck?'stuck':fmtT(x.ms)}</i></span>`}).join('')}</div>`:''}
+  <div class="row">${l<tot?`<button class="yb" id="more">Learn ${S.perDay} more now<kbd>N</kbd></button>`:''}<button class="gb2b" id="rnd">Review 15 at random<kbd>R</kbd></button></div></div></div>`}
+ const it=lxItem(k,L.cur.n);let body='';
+ if(L.step==='setup')body=`<div class="eyebrow">Step 1 · Set it up</div><p class="lxlead">${LXHOLD[k]} Then do this:</p>
+  <div class="big lxscr">${L.scr}</div>
+  <div class="see"><div class="seed">${it.draw(true)}</div><div><b>You should now see ${it.label}${it.name!==it.label?' · '+it.name:''}</b><span>${LXSEE[k]}</span><span class="fam2">${it.fam}</span></div></div>
+  <button class="yb lxgo" id="lxgo">I see it<kbd>Space</kbd></button>`;
+ else if(L.step==='study')body=`<div class="eyebrow">Step 2 · Learn the moves</div>
+  <div class="study"><div class="seed big2">${it.draw(true)}</div><div class="sinfo"><h2>${it.label}${it.name!==it.label?` <span>${it.name}</span>`:''}</h2><div class="fam2">${it.fam} · ${lxMoves(it.alg)} moves</div>
+  ${lxAlg(k,it.alg,L.mi)}${it.tip?`<p class="tip2">${it.tip}</p>`:''}${it.alt?`<p class="sub2">${it.alt}</p>`:''}
+  <p class="sub2">Walk through it one move at a time with <kbd style="display:inline">←</kbd> <kbd style="display:inline">→</kbd>, or tap a move.</p></div></div>
+  <div class="reps"><div class="dots">${[0,1,2].map(i=>`<i class="${i<L.reps?'on':''}"></i>`).join('')}</div><div><b>${L.reps===0?'Do the moves on your cube now.':`Nice. Set it up again: <span class="again">${L.scr}</span> then do the moves.`}</b><span>${LXGOAL[k]} Three times locks it in.</span></div>
+  <button class="yb" id="lxgo">${L.reps<2?'Done, again':'Done, test me'}<kbd>Space</kbd></button></div>`;
+ else if(L.step==='ready')body=`<div class="eyebrow">${L.cur.isNew?'Step 3 · From memory':'Review · From memory'}</div><p class="lxlead">${LXHOLD[k]} Set it up, then press Space and solve it without looking.</p>
+  <div class="big lxscr">${L.scr}</div><button class="yb lxgo" id="lxgo">Set up, start the clock<kbd>Space</kbd></button>`;
+ else if(L.step==='run')body=`<div class="eyebrow">Solve it from memory</div><div class="clock lxclock" id="lxclk">0.00</div><p class="lxlead">Space when it's done.</p>
+  <div class="row"><button class="yb" id="lxgo">Done<kbd>Space</kbd></button><button class="gb2b" id="lxstuck">I'm stuck, show me<kbd>H</kbd></button></div>`;
+ else if(L.step==='reveal'){const sg=lxSuggest(k);body=`<div class="eyebrow">${L.stuck?'Here it is':'How did it go?'}</div>
+  <div class="study pop"><div class="seed big2">${it.draw(true)}</div><div class="sinfo"><h2>${it.label}${it.name!==it.label?` <span>${it.name}</span>`:''}</h2><div class="fam2">${it.fam}${L.stuck?'':` · solved in <b class="tm">${fmtT(L.ms)}</b>`}</div>
+  ${lxAlg(k,it.alg,L.mi)}${it.tip?`<p class="tip2">${it.tip}</p>`:''}</div></div>
+  <div class="rate lxrate">${RATES.map((r,i)=>`<button class="r${i+1}${i===sg?' sug':''}" data-r="${r[0]}">${r[1]}<small>${i===2&&L.cur.isNew&&!lxStore(k)[L.cur.n]?'tomorrow':r[2]}<kbd>${i+1}</kbd></small></button>`).join('')}</div>
+  <p class="sub2 c">${L.stuck?'Since you needed a look, it comes back in a few cards.':`Suggested from your time: <b>${RATES[sg][1]}</b>. Space accepts it.`}</p>`}
+ return `<div class="lx" id="lx">${lxRail(k)}<div class="lxs ${L.step}">${body}</div></div>`}
+function lxBind(k){const L=LX[k],g=$('lxgo');if(g)g.onclick=()=>lxAdvance(k);const s=$('lxstuck');if(s)s.onclick=()=>lxReveal(k,true);
+ document.querySelectorAll('[data-r]').forEach(x=>x.onclick=()=>lxRate(k,x.dataset.r));
+ document.querySelectorAll('.chips b').forEach((b,i)=>b.onclick=()=>{L.mi=L.mi===i?-1:i;render()});
+ const m=$('more');if(m)m.onclick=()=>lxMore(k);const r=$('rnd');if(r)r.onclick=()=>lxRnd(k);
+ if(L.step==='run'){document.body.classList.add('running');lxTick(k)}}
+function lxAdvance(k){const L=LX[k];if(!L.cur)return;
+ if(L.step==='setup'){L.step='study'}
+ else if(L.step==='study'){L.reps++;L.mi=-1;if(L.reps>=3){L.step='ready'};L.scr=lxItem(k,L.cur.n).scr()}
+ else if(L.step==='ready'){L.step='run';L.t0=performance.now()}
+ else if(L.step==='run'){lxReveal(k,false);return}
+ else if(L.step==='reveal'){lxRate(k,RATES[lxSuggest(k)][0]);return}
+ render()}
+function lxReveal(k,stuck){const L=LX[k];if(L.step!=='run')return;L.ms=performance.now()-L.t0;L.stuck=stuck;lxStop(k);L.step='reveal';L.mi=-1;render()}
+function lxRate(k,r){const L=LX[k],t=today(),cs=lxStore(k),n=L.cur.n;let c=Object.assign({b:0,due:t,seen:0},cs[n]||{});c.seen++;
+ if(L.cur.isNew&&!cs[n]){if(k==='oll')S.newCount++;else S['new_'+k].count++}
+ if(r==='again'){c.b=0;c.due=t;L.session.splice(Math.min(3,L.session.length),0,{n,isNew:false});L.total++}
+ else if(r==='hard'){c.b=Math.max(1,c.b);c.due=t+1}else{c.b=Math.min(7,c.b+(r==='easy'?2:1));c.due=t+IV[c.b]}
+ cs[n]=c;if(!L.stuck&&L.ms){const tk=k==='oll'?'times':'times_'+k;S[tk]=S[tk]||{};const a=(S[tk][n]=S[tk][n]||[]);a.unshift(Math.round(L.ms));a.length=Math.min(a.length,5)}
+ L.log.push({n,r:RATES.findIndex(x=>x[0]===r),ms:L.ms,stuck:L.stuck});save();if(k==='oll')prog();lxStart(k,L.session.shift()||null);render();window.scrollTo(0,0)}
+function lxMore(k){const L=LX[k],f=lxOrder(k).filter(n=>!lxStore(k)[n]).slice(0,S.perDay);L.session=f.map(n=>({n,isNew:true}));L.total=L.session.length;L.log=[];lxStart(k,L.session.shift()||null);render()}
+function lxRnd(k){const L=LX[k],ids=Object.keys(lxStore(k)).map(x=>isNaN(+x)?x:+x).sort(()=>Math.random()-.5).slice(0,15);if(!ids.length)return lxMore(k);L.session=ids.map(n=>({n,isNew:false}));L.total=L.session.length;L.log=[];lxStart(k,L.session.shift()||null);render()}
+function lxKey(k,e){const L=LX[k];
+ if(L.step==='done'){if(e.key==='n'||e.key==='N'){if(lxLearned(k)<lxTotal(k))lxMore(k)}else if(e.key==='r'||e.key==='R')lxRnd(k);return}
+ if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)lxAdvance(k);return}
+ if(L.step==='run'){if(e.key==='h'||e.key==='H')lxReveal(k,true);return}
+ if(L.step==='reveal'&&'1234'.includes(e.key)&&e.key.length===1){lxRate(k,RATES[+e.key-1][0]);return}
+ if((L.step==='study'||L.step==='reveal')&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();const n=lxMoves(lxItem(k,L.cur.n).alg);L.mi=e.key==='ArrowRight'?Math.min(n-1,L.mi+1):Math.max(-1,L.mi-1);render()}}
+/* ---------- hub ---------- */
+const SECT={
+ f2l:{t:'F2L',c:'#2f9e5b',tag:'Pair and insert. 41 cases in every slot.',art:()=>f2lSvg(F2L[0].d,true),modes:[['f2l-learn','Learn','',()=>f2lSvg(F2L[0].d,true)],['f2l-unl','Unlimited','Endless scrambles. Essentials (basic inserts) or your picks, any slot',()=>f2lSvg(F2L[12].d)],['f2l-time','Time','csTimer-style timer, solution after each solve',()=>f2lSvg(F2L[5].d)],['f2l-lib','Library','All 41 cases with the algs from your sheets',()=>f2lSvg(F2L[30].d)]]},
+ oll:{t:'OLL',c:'#ffd21f',tag:'Make the top yellow. 57 cases.',art:()=>svg(C[27].p,true),modes:[['learn','Learn','',()=>svg(C[LX.oll.cur?LX.oll.cur.n:27].p,true)],['unl','Unlimited','Endless scrambles. Essential 7 or your own picks',()=>svg(C[57].p)],['time','Time','csTimer-style timer, solution after each solve',()=>svg(C[45].p)],['scan','Scan','Show the camera your cube top',()=>svg(C[33].p)],['library','Library','All 57 cases by stage, with algs and tips',()=>svg(C[21].p)]]},
+ pll:{t:'PLL',c:'#2f6fd6',tag:'Finish the cube. 21 cases.',art:()=>pllSvg(PLLC.find(c=>c.n==='T').p,true),modes:[['pll-learn','Learn','',()=>pllSvg(PLLC.find(c=>c.n==='T').p,true)],['pll-unl','Unlimited','Endless scrambles. Essentials (2-look PLL) or your picks',()=>pllSvg(PLLC.find(c=>c.n==='Ua').p)],['pll-time','Time','csTimer-style timer, solution after each solve',()=>pllSvg(PLLC.find(c=>c.n==='Y').p)],['pll-lib','Library','All 21 cases by type',()=>pllSvg(PLLC.find(c=>c.n==='Jb').p)]]}};
+function homeView(){const d=new Date(),l=learned(),q=queue(),due=q.due.length+q.fresh.length;
+ const sub={f2l:`${glearned('f2l')} of 41 learned`,oll:`${l} of 57 learned${due?` · ${due} due today`:''}`,pll:`${glearned('pll')} of 21 learned`};
+ return `<div class="hub"><div class="hubhead"><svg viewBox="0 0 26 26" width="44" height="44"><rect width="26" height="26" rx="6" fill="#1c1e24"/><g><rect x="4" y="4" width="5" height="5" rx="1" fill="#2f9e5b"/><rect x="10.5" y="4" width="5" height="5" rx="1" fill="#ffd21f"/><rect x="17" y="4" width="5" height="5" rx="1" fill="#2f6fd6"/><rect x="4" y="10.5" width="5" height="5" rx="1" fill="#ffd21f"/><rect x="10.5" y="10.5" width="5" height="5" rx="1" fill="#e23b2e"/><rect x="17" y="10.5" width="5" height="5" rx="1" fill="#ffd21f"/><rect x="4" y="17" width="5" height="5" rx="1" fill="#f08a24"/><rect x="10.5" y="17" width="5" height="5" rx="1" fill="#ffd21f"/><rect x="17" y="17" width="5" height="5" rx="1" fill="#f4f4f0"/></g></svg>
+ <button class="gear" id="gear2" aria-label="Settings" style="position:absolute;top:0;right:0">${$('gear').innerHTML}</button><h1>cfop.io</h1><p>${d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</p></div>
+ <div class="games">${['f2l','oll','pll'].map(k=>{const s=SECT[k];return `<button class="game" data-go="${k}"><div class="art" style="background:${s.c}"><div class="tile">${s.art()}</div></div><div class="gb2"><b>${s.t}</b><span>${s.tag}</span><small>${sub[k]}</small><em>Play</em></div></button>`}).join('')}</div>
+ <p class="hubnote">Cross first, then F2L, OLL and PLL. Pick a step to practise.</p></div>`}
+function homeBind(){$('gear2').onclick=openSettings}
+function gLearnSub(k){const q=gqueue(k),due=q.due.length+q.fresh.length;return due?`${q.fresh.length?q.fresh.length+' new':''}${q.fresh.length&&q.due.length?' and ':''}${q.due.length?q.due.length+' to review':''} today`:'All done for today'}
+function sectView(k){const s=SECT[k];let first=true;
+ const learnSub=()=>{const q=queue(),due=q.due.length+q.fresh.length;return due?`${q.fresh.length?q.fresh.length+' new':''}${q.fresh.length&&q.due.length?' and ':''}${q.due.length?q.due.length+' to review':''} today`:'All done for today'};
+ return `<div class="sect"><div class="shead"><span class="dotc" style="background:${s.c}"></span><div><h1>${s.t}</h1><p>${s.tag}</p></div></div>
+ <div class="menu">${s.modes.map(([m,t,dsc,art],i)=>{const big=i===0;const d=m==='learn'?learnSub():m.endsWith('-learn')?gLearnSub(m.slice(0,3)):dsc;
+  return `<button class="mi${big?' big':''}" data-go="${m}"><div><b>${t}</b><span>${d}</span>${big?`<em style="background:${s.c};color:${k==='oll'?'#16171b':'#fff'}">Start</em>`:''}</div><div class="tile">${art()}</div></button>`}).join('')}</div></div>`}
+const PARENT={oll:'home',f2l:'home',pll:'home',learn:'oll',unl:'oll',time:'oll',scan:'oll',library:'oll','f2l-unl':'f2l','f2l-lib':'f2l','pll-unl':'pll','pll-lib':'pll','f2l-learn':'f2l','pll-learn':'pll','f2l-time':'f2l','pll-time':'pll'};
+const MODES={home:[homeView,homeBind],oll:[()=>sectView('oll'),()=>{}],f2l:[()=>sectView('f2l'),()=>{}],pll:[()=>sectView('pll'),()=>{}],
+ unl:[unlView,unlBind],learn:[()=>lxView('oll'),()=>lxBind('oll')],time:[timeView,timeBind],scan:[scanView,scanBind],library:[libView,libBind],
+ 'f2l-learn':[()=>lxView('f2l'),()=>lxBind('f2l')],'pll-learn':[()=>lxView('pll'),()=>lxBind('pll')],'f2l-time':[timeView,timeBind],'pll-time':[timeView,timeBind],'f2l-unl':[()=>gUnlView('f2l'),()=>gUnlBind('f2l')],'pll-unl':[()=>gUnlView('pll'),()=>gUnlBind('pll')],'f2l-lib':[()=>gLibView('f2l'),()=>gLibBind('f2l')],'pll-lib':[()=>gLibView('pll'),()=>gLibBind('pll')]};
+/* ---------- quick library overlay (inside Unlimited) ---------- */
+let QL={k:null,q:'',det:null};
+const qlOpen=()=>$('sheet').classList.contains('qlon');
+function qlData(k){if(k==='oll')return {title:'OLL',groups:D.stages.map((s,i)=>['Stage '+(i+1)+': '+s.t,s.ids]),get:n=>{const c=C[n];return {id:n,name:'OLL '+n+' · '+c.name,fam:c.fam,svg:b=>svg(c.p,b),alg:c.alg,txt:c.tip,more:'Set it up from solved: '+c.setup}}};
+ const set=SETS[k],fams=[...new Set(set.cases.map(c=>c.fam))];
+ return {title:set.title,groups:fams.map(f=>[f,set.cases.filter(c=>c.fam===f).map(set.id)]),get:id=>{const c=gcase(k,id),so=set.sol(c,'FR');return {id,name:set.label(c),fam:c.fam,svg:b=>set.draw(c,b),alg:so.main,txt:c.desc||'',more:[so.alt,c.alts&&c.alts.length?'Alternatives: '+c.alts.join(' · '):''].filter(Boolean).join('<br>')}}}}
+function qlBody(){const d=qlData(QL.k),q=QL.q.trim().toLowerCase();
+ const out=d.groups.map(([t,ids])=>{const cs=ids.map(d.get).filter(c=>!q||(c.name+' '+c.fam+' '+c.alg+' '+c.id).toLowerCase().includes(q));if(!cs.length)return'';
+  return `<div class="qlg"><h3>${t}</h3><div class="qlt">${cs.map(c=>`<button class="qc" data-q="${c.id}">${c.svg()}<span><b>${c.name}</b><i>${c.alg}</i></span></button>`).join('')}</div></div>`}).join('');
+ return out||'<p class="empty" style="color:#a9abb3">No cases match.</p>'}
+function qlBindBody(){document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const v=b.dataset.q;QL.det=isNaN(+v)?v:+v;QL.y=$('sb').scrollTop;qlDraw()})}
+function qlDraw(){const d=qlData(QL.k),n=d.groups.reduce((a,g)=>a+g[1].length,0);
+ if(QL.det==null){openSheet(`<div class="qlh"><h2>${d.title} library<span>${n} cases</span></h2><input class="search" id="qlq" type="search" placeholder="Search name, number or move" value="${QL.q.replace(/"/g,'&quot;')}"></div><div id="qlb">${qlBody()}</div>`);
+  $('qlq').oninput=e=>{QL.q=e.target.value;$('qlb').innerHTML=qlBody();qlBindBody()};qlBindBody();if(QL.y)$('sb').scrollTop=QL.y}
+ else{const c=d.get(QL.det);openSheet(`<div class="qlh"><button class="qlbk" id="qlbk">← All cases<kbd>Backspace</kbd></button></div>
+  <div class="qld pop"><div class="cube">${c.svg(true)}</div><div><div class="meta"><span class="tag">${c.fam}</span></div><h2 style="margin-top:8px">${c.name}</h2>
+  <div class="alg" style="margin-top:14px">${c.alg}</div>${c.txt?`<p class="tip">${c.txt}</p>`:''}${c.more?`<p class="sub">${c.more}</p>`:''}
+  <div class="row" style="justify-content:flex-start;margin-top:18px"><button class="yb" id="qln">Drill this next</button></div></div></div>`);
+  $('qlbk').onclick=qlList;$('qln').onclick=()=>qlDrill(c.id);$('sb').scrollTop=0}
+ $('sheet').classList.add('qlon')}
+function qlList(){QL.det=null;qlDraw()}
+function openQL(k){if(QL.k!==k){QL={k,q:'',det:null}}else QL.det=null;
+ try{if(!(history.state&&history.state.ov))history.pushState(Object.assign({},history.state||{m:mode},{ov:1,d:((history.state&&history.state.d)||0)+1}),'','#'+mode)}catch(e){}
+ qlDraw()}
+function qlDrill(id){const k=QL.k;closeSheet();
+ if(k==='oll'){if(U.n!=null)U.prev=U.n;U.n=id;U.scr=scramble(id);U.show=false}
+ else{const st=G[k],set=SETS[k],c=gcase(k,id);if(st.n!=null)st.prev={n:st.n,slot:st.cur};st.n=id;if(k==='f2l')st.cur=st.slot==='any'?rnd(['FR','FL','BR','BL']):st.slot;st.scr=set.scr(c,st.cur);st.show=false}
+ render()}
+
+let mode='home';
+const PNAME={home:'Home',oll:'OLL',f2l:'F2L',pll:'PLL'};
+function render(){const [v,b]=MODES[mode];document.body.classList.add('focus');const par=PARENT[mode]||'home';
+ $('main').innerHTML=(mode==='home'?'':`<div class="top"><button class="back" data-go="${par}" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>${PNAME[par]}<kbd>Esc</kbd></button><div class="grow"></div><span class="ctr" id="ctr"></span></div>`)+v();b();document.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>x.classList.contains('back')?back():go(x.dataset.go));}
+function go(m,how){if(!MODES[m])m='home';['oll','f2l','pll'].forEach(x=>{if(LX[x].raf)lxStop(x)});if(T.st!=='idle'){cancelAnimationFrame(T.raf);clearTimeout(T.hto);T.st='idle';document.body.classList.remove('running')}if(mode==='scan'&&m!=='scan')stopLive();if(m==='time')useT('oll');else if(m==='f2l-time')useT('f2l');else if(m==='pll-time')useT('pll');const prevMode=mode;mode=m;try{if(how==='pop'){}else if(how==='init'||!history.state)history.replaceState({m,d:0},'','#'+m);else if(m!==prevMode)history.pushState({m,d:(history.state.d||0)+1},'','#'+m)}catch(e){}render();window.scrollTo(0,0)}
+function back(){if($('sheet').classList.contains('on')){closeSheet();return}const par=PARENT[mode]||'home';if(mode==='home')return;
+ try{if(history.state&&history.state.d>0&&history.state.prevOk!==false){const want=par;const onpop=()=>{window.removeEventListener('popstate',onpop);if(mode!==want)go(want,'replace')};window.addEventListener('popstate',onpop);history.back();return}}catch(e){}
+ go(par,'replace')}
+window.addEventListener('popstate',e=>{const m=(e.state&&e.state.m)||location.hash.slice(1)||'home';if($('sheet').classList.contains('on'))closeSheet();if(m!==mode)go(m,'pop')});
+/* edge swipe: from the left edge to the right goes back */
+let sw=null;document.addEventListener('touchstart',e=>{const t=e.touches[0];sw=t.clientX<28?{x:t.clientX,y:t.clientY}:null},{passive:true});
+document.addEventListener('touchend',e=>{if(!sw)return;const t=e.changedTouches[0],dx=t.clientX-sw.x,dy=Math.abs(t.clientY-sw.y);sw=null;if(dx>70&&dy<60&&T.st!=='run')back()},{passive:true});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==mode)go(h,'pop')});
+document.addEventListener('keydown',e=>{const tg=document.activeElement.tagName;
+ if(e.key==='Escape'){if($('sheet').classList.contains('on'))closeSheet();else if(T.st==='run')stopT();else if(mode!=='home')back();return}
+ const UK={'unl':'oll','f2l-unl':'f2l','pll-unl':'pll'}[mode];
+ if(qlOpen()&&tg!=='INPUT'&&!e.metaKey&&!e.ctrlKey&&!e.altKey){if(e.key==='l'||e.key==='L')closeSheet();else if(e.key==='/'){e.preventDefault();$('qlq')?$('qlq').focus():(qlList(),$('qlq').focus())}else if(e.key==='Backspace'&&QL.det!=null){e.preventDefault();qlList()}return}
+ if(UK&&!$('sheet').classList.contains('on')&&tg!=='INPUT'&&(e.key==='l'||e.key==='L')&&!e.metaKey&&!e.ctrlKey&&!e.altKey){openQL(UK);return}
+ if($('sheet').classList.contains('on')||tg==='INPUT'||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(LXK(mode)){lxKey(LXK(mode),e)}
+ else if(mode==='unl'){if(e.key===' '||e.key==='Enter'){e.preventDefault();unext();render()}else if(e.key==='s'||e.key==='S'){U.show=!U.show;render()}else if(e.key==='c'||e.key==='C')openPicker();else if(e.key==='e'||e.key==='E')setEss(!S.useEss)}
+ else if(mode==='f2l-unl'||mode==='pll-unl'){const k=mode.slice(0,3);if(e.key===' '||e.key==='Enter'){e.preventDefault();gnext(k);render()}else if(e.key==='s'||e.key==='S'){G[k].show=!G[k].show;render()}else if(e.key==='c'||e.key==='C')gPicker(k);else if(e.key==='e'||e.key==='E')gEss(k,!S['ess_'+k])}
+ else if(mode==='time'||mode==='f2l-time'||mode==='pll-time'){if(e.key===' '){e.preventDefault();if(!e.repeat)press()}else if(T.st==='run'){stopT()}else if((e.key==='s'||e.key==='S')&&!T.peek){T.peek=true;render()}}});
+document.addEventListener('keyup',e=>{if((mode==='time'||mode==='f2l-time'||mode==='pll-time')&&e.key===' '){e.preventDefault();release()}});
+if(S.f2lslot)G.f2l.slot=S.f2lslot;
+build();prog();go(location.hash.slice(1)||'home','init');
+(async()=>{try{if(!window.claude)return;const db=await claude.use('db');const user=await claude.use('user');if(!db||!user)return;const id=await user.id();if(!id)return;
+ docRef=db.collection('data/users/'+id).doc('progress');const snap=await docRef.get();
+ if(snap.exists){const r=snap.data();if(r&&r.cards&&(r.u||0)>(S.u||0)){S=Object.assign({},S,JSON.parse(JSON.stringify(r)));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}build();prog();if(mode!=='scan')render()}else if(snap.metadata&&snap.metadata.fromCache===false&&Object.keys(S.cards).length)push()}
+ else if(snap.metadata&&snap.metadata.fromCache===false&&Object.keys(S.cards).length)push()}catch(e){}})();
+}
+</script></body></html>
