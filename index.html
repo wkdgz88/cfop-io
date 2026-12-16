@@ -223,16 +223,16 @@ body.running .bar{visibility:hidden}
 .home2{padding-top:clamp(8px,4vw,40px)}
 .home2 h1{font-size:clamp(28px,4.2vw,40px);line-height:1.12;font-weight:700;letter-spacing:-.015em;margin:0 0 8px;max-width:640px;text-wrap:balance}
 .home2 .lead{color:var(--mute);margin:0 0 clamp(24px,4vw,40px);font-size:17px}.quote{font-style:italic}
-.today{display:flex;align-items:center;gap:16px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 12px 12px 18px;margin-bottom:clamp(28px,5vw,48px)}
+.today{display:flex;align-items:center;gap:16px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 12px 12px 18px;margin-top:16px}
 .today>div{flex:1}.today b{font-weight:600;margin-right:10px}.today span{color:var(--mute)}
 .hsteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.hstep{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.hstep{display:flex;flex-direction:column;text-align:left;padding:0;min-height:0;transition:border-color .15s;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .hband{display:grid;place-items:center;height:150px;border-radius:0;padding:0;min-height:0;width:100%}.hband .hart{margin:0;width:96px;height:96px;padding:11px;border-radius:18px}
 .hbody{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
 .hart{width:76px;height:76px;padding:9px;background:var(--pl);border-radius:14px;margin-bottom:8px;min-height:0;display:block}.hart svg{display:block;width:100%;height:100%}
 .hart.sm{width:64px;height:64px;padding:8px;margin:0;flex:none}
 .hn{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-.hstep h2{margin:0;font-size:22px;font-weight:700}.hstep h2 button{min-height:0;padding:0;font-weight:inherit}.hstep h2 button:hover{text-decoration:underline;text-underline-offset:4px}
+.hstep:hover{border-color:var(--ink)}.hstep h2{margin:0;font-size:22px;font-weight:700}.hstep h2 button{min-height:0;padding:0;font-weight:inherit}.hstep h2 button:hover{text-decoration:underline;text-underline-offset:4px}
 .hstep p{margin:0;color:var(--mute);font-size:15px;min-height:3em}
 .hbar{height:3px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}.hbar i{display:block;height:100%;background:var(--ink);border-radius:2px}
 .hpr{font-size:13px;color:var(--mute)}
@@ -671,11 +671,11 @@ const QUOTES=["Slow is smooth, and smooth is fast.","Look ahead, not down.","Eve
 const QUOTE=QUOTES[Math.floor(Math.random()*QUOTES.length)];
 function homeView(){
  return `<div class="home2"><h1>Learn and drill the last three steps of CFOP.</h1><p class="lead quote">${QUOTE}</p>
- ${todayLine()}
  <div class="hsteps">${['f2l','oll','pll'].map(k=>{const s=SECT[k],l=nlearned(k),t=TOTAL[k];
-  return `<section class="hstep"><button class="hband" data-go="${k}" aria-label="${s.t}" style="background:${s.c}"><span class="hart">${s.art()}</span></button><div class="hbody"><h2><button data-go="${k}">${s.t}</button></h2><p>${STEPT[k]}</p>
+  return `<button class="hstep" data-go="${k}"><span class="hband" style="background:${s.c}"><span class="hart">${s.art()}</span></span><div class="hbody"><h2>${s.t}</h2><p>${STEPT[k]}</p>
   <div class="hbar"><i style="width:${l/t*100}%"></i></div><div class="hpr">${l} of ${t} learned</div>
-  <div class="hlinks">${s.modes.filter(x=>x[0]!=='scan').map(([m,tt])=>`<button data-go="${m}">${tt}</button>`).join('')}</div></div></section>`}).join('')}</div>
+  </div></button>`}).join('')}</div>
+ ${todayLine()}
  <p class="hnote">Free, no account, and your progress is saved in this browser. CFOP is cross, F2L, OLL, PLL. You solve the cross on your own; this site trains the three steps after it. Each step has a Learn mode that teaches a few cases a day and brings them back before you forget.</p></div>${footer()}`}
 function homeBind(){}
 function gLearnSub(k){const q=gqueue(k),due=q.due.length+q.fresh.length;return due?`${q.fresh.length?q.fresh.length+' new':''}${q.fresh.length&&q.due.length?' and ':''}${q.due.length?q.due.length+' to review':''} today`:'All done for today'}
@@ -726,7 +726,7 @@ function render(){const [v,b]=MODES[mode];const sec=SECT[mode]?mode:SECT[PARENT[
  $('main').innerHTML=(mode==='home'||SECT[mode]?'':`<div class="top"><button class="back" data-go="${par}" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>${PNAME[par]}<kbd>Esc</kbd></button>${SECT[mode]?'':`<span class="crumb">${MNAME[mode]||''}</span>`}<div class="grow"></div><span class="ctr" id="ctr"></span></div>`)+v();b();document.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>x.classList.contains('back')?back():go(x.dataset.go));}
 function go(m,how){if(!MODES[m])m='home';['oll','f2l','pll'].forEach(x=>{if(LX[x].raf)lxStop(x);if(LX[x].step==='run')LX[x].step='ready'});if(T.st!=='idle'){cancelAnimationFrame(T.raf);clearTimeout(T.hto);T.st='idle';document.body.classList.remove('running')}if(mode==='scan'&&m!=='scan')stopLive();if(m==='time')useT('oll');else if(m==='f2l-time')useT('f2l');else if(m==='pll-time')useT('pll');const prevMode=mode;mode=m;{const sk=SECT[m]?m:PARENT[m]&&SECT[PARENT[m]]?PARENT[m]:'';if(sk&&S.last!==sk){S.last=sk;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}}try{if(how==='pop'){}else if(how==='init'||!history.state)history.replaceState({m,d:0},'','#'+m);else if(m!==prevMode)history.pushState({m,d:(history.state.d||0)+1},'','#'+m)}catch(e){}render();window.scrollTo(0,0)}
 function back(){if($('sheet').classList.contains('on')){closeSheet();return}const par=PARENT[mode]||'home';if(mode==='home')return;
- try{if(history.state&&history.state.d>0&&history.state.prevOk!==false){const want=par;const onpop=()=>{window.removeEventListener('popstate',onpop);if(mode!==want)go(want,'replace')};window.addEventListener('popstate',onpop);history.back();return}}catch(e){}
+ try{if(history.state&&history.state.d>0&&history.state.prevOk!==false){const want=par;const onpop=()=>{window.removeEventListener('popstate',onpop);clearTimeout(fb);if(mode!==want)go(want,'replace')};const fb=setTimeout(()=>{window.removeEventListener('popstate',onpop);if(mode!==want)go(want,'replace')},250);window.addEventListener('popstate',onpop);history.back();return}}catch(e){}
  go(par,'replace')}
 window.addEventListener('popstate',e=>{const m=(e.state&&e.state.m)||location.hash.slice(1)||'home';if($('sheet').classList.contains('on'))closeSheet();if(m!==mode)go(m,'pop')});
 /* edge swipe: from the left edge to the right goes back */
