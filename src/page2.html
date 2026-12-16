@@ -351,7 +351,7 @@ function timeView(){if(T.n==null)newCase();const k=T.k,c=tcase(k,T.n),ms=T.log.m
  <label class="tog"><input type="checkbox" id="ss" ${T.show?'checked':''}>Show solution first</label></div>
  <section class="plastic time"><div class="hide-run"><div class="lbl">${T.prev?'Next scramble':'Scramble'} · ${k==='f2l'?'white bottom, green front · '+SLOTNAME[T.slot]+' slot':'yellow top, green front'}</div><div class="scr pop">${T.scr}</div></div>
  <div class="clock" id="clk" role="button" tabindex="0" aria-label="Timer. Hold, then release to start">${T.prev?fmtT(T.prev.ms):'0.00'}</div>
- <div class="hint hide-run">${ms.length?'':'Hold Space (or press and hold here) until it turns green, let go to start, press Space to stop'}</div>
+ <div class="hint hide-run">${ms.length?'':(matchMedia('(hover:none)').matches?'Press and hold the timer until it turns green, let go to start, tap to stop':'Hold Space until the timer turns green, let go to start, press Space to stop')}</div>
  <div class="hide-run">${T.show||T.peek?`<div class="sol pop"><div class="cube">${tdraw(k,c,true)}</div><div>${hd(c)}<div class="alg">${talg(k,c,T.slot)}</div></div></div>`:`<button class="peek" id="peek">Show solution for this scramble<kbd>S</kbd></button>`}
  ${pv?`<div class="last"><div class="lbl">Last case · ${fmtT(T.prev.ms)}</div><div class="sol" style="border:0;margin:0;padding:6px 0 0;grid-template-columns:96px minmax(0,1fr)"><div class="cube">${tdraw(k,pv,true)}</div><div>${hd(pv)}<div class="alg">${talg(k,pv,T.prev.slot)}</div>${pt.length>1?`<p class="sub">Your last ${pt.length}: ${pt.map(fmtT).join(' · ')}</p>`:''}</div></div></div>`:''}</div>
  </section>
@@ -383,7 +383,7 @@ let scanTried=false;
 function fitBox(){const p=box?box.pct:60;box={x:srcW()/2,y:srcH()/2,s:Math.min(srcW(),srcH())*p/100,pct:p}}
 async function startLive(){try{if(!navigator.mediaDevices)throw 0;const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280}},audio:false});
  const v=document.createElement('video');v.muted=true;v.playsInline=true;v.srcObject=st;await v.play();live=st;img=v;camErr='';fitBox();stable=0;lastG='';if(mode==='scan')render();loop()}
- catch(e){live=null;camErr='The camera is blocked in this window. For live video, open the downloaded cfop.io.html in Chrome. A photo works here too.';if(mode==='scan')render()}}
+ catch(e){live=null;camErr='The camera is not available. Allow camera access for this site in your browser settings, or take a photo instead.';if(mode==='scan')render()}}
 function stopLive(re){if(live)live.getTracks().forEach(t=>t.stop());live=null;cancelAnimationFrame(liveRaf);if(re&&mode==='scan')render()}
 function loop(){if(!live||mode!=='scan'){stopLive();return}drawCam();const t=performance.now();
  if(t-lastT>140){lastT=t;const g=readGrid();if(g===lastG)stable++;else{stable=0;lastG=g}
@@ -459,7 +459,7 @@ function openCase(n){const c=C[n],t=(S.times||{})[n]||[];openSheet(`<div class="
  $('dl').onclick=()=>{closeSheet();lxFocus('oll',n)};
  $('dt').onclick=()=>{closeSheet();T.n=n;T.scr=scramble(n);T.peek=false;T.st='idle';go('time')}}
 function openSettings(){const draw=()=>{openSheet(`<div class="set"><h2>Settings</h2>
- <div class="sl"><div><b>New cases per day</b><div class="sub">${Math.ceil(57/S.perDay)} days to see all 57</div></div><div class="step"><button id="dm" aria-label="Fewer">−</button><b>${S.perDay}</b><button id="dp" aria-label="More">+</button></div></div>
+ <div class="sl"><div><b>New cases per day</b><div class="sub">For each of F2L, OLL and PLL</div></div><div class="step"><button id="dm" aria-label="Fewer">−</button><b>${S.perDay}</b><button id="dp" aria-label="More">+</button></div></div>
  <label class="sl tog" style="color:inherit"><div><b>I already know 2-look OLL</b><div class="sub">Counts the 7 cross cases plus T and P as started</div></div><input type="checkbox" id="k2" ${S.knows2look?'checked':''}></label>
  <div class="sub" id="sync">${docRef?'Progress saves to your account and follows you to other devices.':'Progress saves in this browser.'}</div>
  <div><button class="danger" id="reset">Reset all progress</button></div></div>`);
@@ -527,7 +527,7 @@ function gLibView(k){const set=SETS[k],fams=[...new Set(set.cases.map(c=>c.fam))
  fams.map(f=>`<div class="st"><h3>${f}</h3><div class="tiles">${set.cases.filter(c=>c.fam===f).map(c=>`<button class="ctile" data-c="${set.id(c)}">${set.draw(c)}<b><span>${set.label(c)}</span></b></button>`).join('')}</div></div>`).join('')}
 function gLibBind(k){document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const v=b.dataset.c,set=SETS[k],c=gcase(k,isNaN(+v)?v:+v),so=set.sol(c,'FR');
  openSheet(`<div class="learn" style="grid-template-columns:minmax(0,2fr) minmax(0,3fr)"><div><div class="cube">${set.draw(c,true)}</div></div><div><div class="meta"><span class="tag">${c.fam}</span></div><h2 style="margin-top:8px">${set.label(c)}</h2>
- ${c.desc?`<p class="tip">${c.desc}</p>`:''}<div class="alg" style="margin-top:14px">${so.main}</div>${so.alt?`<p class="sub">${so.alt}</p>`:''}${c.alts&&c.alts.length?`<p class="sub">Alternatives: ${c.alts.join(' · ')}</p>`:''}${c.src?`<p class="sub">Source: ${c.src}</p>`:''}
+ ${c.desc?`<p class="tip">${c.desc}</p>`:''}<div class="alg" style="margin-top:14px">${so.main}</div>${so.alt?`<p class="sub">${so.alt}</p>`:''}${c.alts&&c.alts.length?`<p class="sub">Alternatives: ${c.alts.join(' · ')}</p>`:''}
  <div class="row" style="justify-content:flex-start;margin-top:18px"><button class="yb" id="dr">Drill it</button></div></div></div>`);
  $('dr').onclick=()=>{closeSheet();const st=G[k];st.n=c.n;if(k==='f2l')st.cur=st.slot==='any'?'FR':st.slot;st.scr=set.scr(c,st.cur);st.show=false;go(k+'-unl')}})}
 
@@ -551,7 +551,7 @@ const lxTotal=k=>k==='oll'?57:SETS[k].cases.length;
 const lxOrder=k=>k==='oll'?order:GORDER[k]();
 const lxLearned=k=>k==='oll'?learned():glearned(k);
 function lxItem(k,n){if(k==='oll'){const c=C[n];return {n,label:'OLL '+n,name:c.name,fam:c.fam,draw:b=>svg(c.p,b),alg:c.alg,alt:'',tip:c.tip,scr:()=>scramble(n)}}
- const set=SETS[k],c=gcase(k,n),so=set.sol(c,'FR');return {n,label:set.label(c),name:k==='pll'?set.label(c):set.label(c),fam:c.fam,draw:b=>set.draw(c,b),alg:so.main,alt:so.alt||(c.alts&&c.alts.length?'Alternatives: '+c.alts.join(' · '):''),tip:c.desc||'',scr:()=>set.scr(c,'FR')}}
+ const set=SETS[k],c=gcase(k,n),so=set.sol(c,'FR');return {n,label:set.label(c),name:k==='pll'?set.label(c):set.label(c),fam:c.fam,draw:b=>set.draw(c,b),alg:so.main,alt:so.alt||(c.alts&&c.alts.length?'Alternatives: '+c.alts.join(' · '):''),tip:c.desc||'',scr:()=>k==='pll'?c.scr:set.scr(c,'FR')}}
 function lxBuild(k){const L=LX[k],q=k==='oll'?queue():gqueue(k);L.session=[...q.fresh.map(n=>({n,isNew:true})),...q.due.map(n=>({n,isNew:false}))];L.total=L.session.length;L.idx=0;L.log=[];L.built=true;lxStart(k,L.session.shift()||null)}
 function lxStart(k,item){const L=LX[k];lxStop(k);L.cur=item;L.reps=0;L.mi=-1;L.ms=0;L.stuck=false;if(!item){L.step='done';return}L.step=item.isNew?'setup':'ready';L.scr=lxItem(k,item.n).scr()}
 function lxFocus(k,n){const L=LX[k];if(!L.built)lxBuild(k);if(L.cur)L.session.unshift(L.cur);L.total=(L.total||0)+1;lxStart(k,{n,isNew:!lxStore(k)[n]});go(k==='oll'?'learn':k+'-learn')}
@@ -624,9 +624,9 @@ function lxKey(k,e){const L=LX[k];
  if((L.step==='study'||L.step==='reveal')&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();const n=lxMoves(lxItem(k,L.cur.n).alg);L.mi=e.key==='ArrowRight'?Math.min(n-1,L.mi+1):Math.max(-1,L.mi-1);render()}}
 /* ---------- hub ---------- */
 const SECT={
- f2l:{t:'F2L',c:'#2f9e5b',tag:'Pair and insert. 41 cases in every slot.',art:()=>f2lSvg(F2L[0].d,true),modes:[['f2l-learn','Learn','',()=>f2lSvg(F2L[0].d,true)],['f2l-unl','Unlimited','Endless scrambles. Essentials (basic inserts) or your picks, any slot',()=>f2lSvg(F2L[12].d)],['f2l-time','Time','csTimer-style timer, solution after each solve',()=>f2lSvg(F2L[5].d)],['f2l-lib','Library','All 41 cases with the algs from your sheets',()=>f2lSvg(F2L[30].d)]]},
- oll:{t:'OLL',c:'#ffd21f',tag:'Make the top yellow. 57 cases.',art:()=>svg(C[27].p,true),modes:[['learn','Learn','',()=>svg(C[LX.oll.cur?LX.oll.cur.n:27].p,true)],['unl','Unlimited','Endless scrambles. Essential 7 or your own picks',()=>svg(C[57].p)],['time','Time','csTimer-style timer, solution after each solve',()=>svg(C[45].p)],['scan','Scan','Show the camera your cube top',()=>svg(C[33].p)],['library','Library','All 57 cases by stage, with algs and tips',()=>svg(C[21].p)]]},
- pll:{t:'PLL',c:'#2f6fd6',tag:'Finish the cube. 21 cases.',art:()=>pllSvg(PLLC.find(c=>c.n==='T').p,true),modes:[['pll-learn','Learn','',()=>pllSvg(PLLC.find(c=>c.n==='T').p,true)],['pll-unl','Unlimited','Endless scrambles. Essentials (2-look PLL) or your picks',()=>pllSvg(PLLC.find(c=>c.n==='Ua').p)],['pll-time','Time','csTimer-style timer, solution after each solve',()=>pllSvg(PLLC.find(c=>c.n==='Y').p)],['pll-lib','Library','All 21 cases by type',()=>pllSvg(PLLC.find(c=>c.n==='Jb').p)]]}};
+ f2l:{t:'F2L',c:'#2f9e5b',tag:'Pair and insert. 41 cases in every slot.',art:()=>f2lSvg(F2L[0].d,true),modes:[['f2l-learn','Learn','',()=>f2lSvg(F2L[0].d,true)],['f2l-unl','Unlimited','Endless scrambles. Essentials (basic inserts) or your picks, any slot',()=>f2lSvg(F2L[12].d)],['f2l-time','Time','Timed solves, with the solution shown after each one',()=>f2lSvg(F2L[5].d)],['f2l-lib','Library','All 41 cases with their algorithms',()=>f2lSvg(F2L[30].d)]]},
+ oll:{t:'OLL',c:'#ffd21f',tag:'Make the top yellow. 57 cases.',art:()=>svg(C[27].p,true),modes:[['learn','Learn','',()=>svg(C[LX.oll.cur?LX.oll.cur.n:27].p,true)],['unl','Unlimited','Endless scrambles. Essential 7 (2-look OLL) or your own picks',()=>svg(C[57].p)],['time','Time','Timed solves, with the solution shown after each one',()=>svg(C[45].p)],['scan','Scan','Show the camera your cube top',()=>svg(C[33].p)],['library','Library','All 57 cases by stage, with algs and tips',()=>svg(C[21].p)]]},
+ pll:{t:'PLL',c:'#2f6fd6',tag:'Finish the cube. 21 cases.',art:()=>pllSvg(PLLC.find(c=>c.n==='T').p,true),modes:[['pll-learn','Learn','',()=>pllSvg(PLLC.find(c=>c.n==='T').p,true)],['pll-unl','Unlimited','Endless scrambles. Essentials (2-look PLL) or your picks',()=>pllSvg(PLLC.find(c=>c.n==='Ua').p)],['pll-time','Time','Timed solves, with the solution shown after each one',()=>pllSvg(PLLC.find(c=>c.n==='Y').p)],['pll-lib','Library','All 21 cases by type',()=>pllSvg(PLLC.find(c=>c.n==='Jb').p)]]}};
 const STEPN={f2l:2,oll:3,pll:4},STEPT={f2l:'Pair a corner with its edge and insert them into a slot.',oll:'Orient the last layer so the whole top is yellow.',pll:'Permute the last layer to finish the cube.'};
 const LEARNM={f2l:'f2l-learn',oll:'learn',pll:'pll-learn'},TOTAL={f2l:41,oll:57,pll:21};
 const dueOf=k=>k==='oll'?queue():gqueue(k),nlearned=k=>k==='oll'?learned():glearned(k);
@@ -641,10 +641,10 @@ function homeView(){
  return `<div class="home2"><h1>Learn and drill the last three steps of CFOP.</h1><p class="lead">Free, no account. Your progress is saved in this browser.</p>
  ${todayLine()}
  <div class="hsteps">${['f2l','oll','pll'].map(k=>{const s=SECT[k],l=nlearned(k),t=TOTAL[k];
-  return `<section class="hstep"><button class="hart" data-go="${k}" aria-label="${s.t}">${s.art()}</button><div class="hn">Step ${STEPN[k]}</div><h2><button data-go="${k}">${s.t}</button></h2><p>${STEPT[k]}</p>
+  return `<section class="hstep"><button class="hart" data-go="${k}" aria-label="${s.t}">${s.art()}</button><h2><button data-go="${k}">${s.t}</button></h2><p>${STEPT[k]}</p>
   <div class="hbar"><i style="width:${l/t*100}%"></i></div><div class="hpr">${l} of ${t} learned</div>
   <div class="hlinks">${s.modes.filter(x=>x[0]!=='scan').map(([m,tt])=>`<button data-go="${m}">${tt}</button>`).join('')}</div></section>`}).join('')}</div>
- <p class="hnote">New to CFOP? Solve the cross yourself, then come back for F2L. Each step has a Learn mode that teaches a few cases a day and brings them back before you forget.</p></div>${footer()}`}
+ <p class="hnote">CFOP is cross, F2L, OLL, PLL. You solve the cross on your own; this site trains the three steps after it. Each step has a Learn mode that teaches a few cases a day and brings them back before you forget.</p></div>${footer()}`}
 function homeBind(){}
 function gLearnSub(k){const q=gqueue(k),due=q.due.length+q.fresh.length;return due?`${q.fresh.length?q.fresh.length+' new':''}${q.fresh.length&&q.due.length?' and ':''}${q.due.length?q.due.length+' to review':''} today`:'All done for today'}
 function sectView(k){const s=SECT[k],l=nlearned(k),t=TOTAL[k];
