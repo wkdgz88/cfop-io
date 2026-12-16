@@ -226,7 +226,9 @@ body.running .bar{visibility:hidden}
 .today{display:flex;align-items:center;gap:16px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 12px 12px 18px;margin-bottom:clamp(28px,5vw,48px)}
 .today>div{flex:1}.today b{font-weight:600;margin-right:10px}.today span{color:var(--mute)}
 .hsteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.hstep{padding:24px;display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.hstep{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.hband{display:grid;place-items:center;height:150px;border-radius:0;padding:0;min-height:0;width:100%}.hband .hart{margin:0;width:96px;height:96px;padding:11px;border-radius:18px}
+.hbody{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
 .hart{width:76px;height:76px;padding:9px;background:var(--pl);border-radius:14px;margin-bottom:8px;min-height:0;display:block}.hart svg{display:block;width:100%;height:100%}
 .hart.sm{width:64px;height:64px;padding:8px;margin:0;flex:none}
 .hn{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
@@ -257,9 +259,7 @@ body.running .bar{visibility:hidden}
 .search{border-radius:10px}
 @media(max-width:760px){
  .hsteps{grid-template-columns:1fr}
- .hsteps{gap:12px}.hstep{display:grid;grid-template-columns:60px minmax(0,1fr);column-gap:16px;row-gap:4px;padding:18px}
- .hstep>*{grid-column:2}
- .hart{width:60px;height:60px;padding:7px;border-radius:12px;grid-column:1;grid-row:1/span 7;margin:0}
+ .hsteps{gap:12px}.hstep{flex-direction:row}.hband{width:76px;height:auto;flex:none}.hband .hart{width:56px;height:56px;padding:6px;border-radius:11px}.hbody{padding:14px 14px 12px;gap:4px}.hbody .hlinks{gap:2px 13px}.hbody .hlinks button{font-size:14px}
  .hstep p{min-height:0;font-size:14px}.hlinks{gap:2px 16px;margin-top:6px}.hlinks button{min-height:36px}
  .today{flex-direction:column;align-items:stretch;padding:14px}.today .btn{justify-content:center;min-height:48px}
  .today b{display:block;margin:0 0 2px}
@@ -673,9 +673,9 @@ function homeView(){
  return `<div class="home2"><h1>Learn and drill the last three steps of CFOP.</h1><p class="lead quote">${QUOTE}</p>
  ${todayLine()}
  <div class="hsteps">${['f2l','oll','pll'].map(k=>{const s=SECT[k],l=nlearned(k),t=TOTAL[k];
-  return `<section class="hstep"><button class="hart" data-go="${k}" aria-label="${s.t}">${s.art()}</button><h2><button data-go="${k}">${s.t}</button></h2><p>${STEPT[k]}</p>
+  return `<section class="hstep"><button class="hband" data-go="${k}" aria-label="${s.t}" style="background:${s.c}"><span class="hart">${s.art()}</span></button><div class="hbody"><h2><button data-go="${k}">${s.t}</button></h2><p>${STEPT[k]}</p>
   <div class="hbar"><i style="width:${l/t*100}%"></i></div><div class="hpr">${l} of ${t} learned</div>
-  <div class="hlinks">${s.modes.filter(x=>x[0]!=='scan').map(([m,tt])=>`<button data-go="${m}">${tt}</button>`).join('')}</div></section>`}).join('')}</div>
+  <div class="hlinks">${s.modes.filter(x=>x[0]!=='scan').map(([m,tt])=>`<button data-go="${m}">${tt}</button>`).join('')}</div></div></section>`}).join('')}</div>
  <p class="hnote">Free, no account, and your progress is saved in this browser. CFOP is cross, F2L, OLL, PLL. You solve the cross on your own; this site trains the three steps after it. Each step has a Learn mode that teaches a few cases a day and brings them back before you forget.</p></div>${footer()}`}
 function homeBind(){}
 function gLearnSub(k){const q=gqueue(k),due=q.due.length+q.fresh.length;return due?`${q.fresh.length?q.fresh.length+' new':''}${q.fresh.length&&q.due.length?' and ':''}${q.due.length?q.due.length+' to review':''} today`:'All done for today'}
