@@ -1151,7 +1151,6 @@ function homeView(){
   return `<button class="hstep" data-go="${k}"><span class="hband" style="background:${s.c}"><span class="hart">${s.art()}</span></span><div class="hbody"><h2>${s.t}</h2><p>${STEPT[k]}</p>
   </div></button>`}).join('')}</div>
  <button class="hbeg" data-go="beginner"><span class="hart">${BEGART}</span><span class="hbt"><b>New to the cube?</b><span>Solve it for real with your own cube, one step at a time.</span></span><em>${S.gs&&S.gs.at?'Keep going':'Start here'} →</em></button>
- ${todayLine()}
  <button class="tease" data-go="coll"><span>Done the basics?</span> <b>Looking for COLL?</b> <i>See what’s next →</i></button>
  <p class="hnote">Free, no account, and your progress is saved in this browser. CFOP is cross, F2L, OLL, PLL. You solve the cross on your own; this site trains the three steps after it. Each step has a Learn mode that teaches a few cases a day and brings them back before you forget.</p></div>${footer()}`}
 function homeBind(){ddHomeBind();const j=$('hjoke');if(j)j.onclick=()=>{JOKE=(JOKE+1)%JOKES.length;j.classList.remove('jin');void j.offsetWidth;j.textContent=JOKES[JOKE];j.classList.add('jin')}}
