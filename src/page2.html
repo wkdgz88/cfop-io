@@ -179,6 +179,10 @@ details.help div{padding:0 16px 14px;display:grid;gap:8px;font-size:15px}
 .c3.spin{animation:tspin 6s linear infinite}@keyframes tspin{from{transform:rotateX(-30deg) rotateY(-38deg)}to{transform:rotateX(-30deg) rotateY(322deg)}}
 .tconf{position:absolute;inset:0;pointer-events:none;overflow:visible}.tconf i{position:absolute;top:30%;width:8px;height:12px;border-radius:2px;opacity:0;animation:tconf 1.6s cubic-bezier(.2,.7,.4,1) forwards}@keyframes tconf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),200px) rotate(var(--r))}}
 @media(max-width:640px){.tbar{margin-right:0}.tut{min-height:min(620px,80vh);align-content:start}.tut .tact{margin-top:auto}}
+.hbeg{display:flex;align-items:center;gap:18px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 22px 14px 14px;margin:0 0 16px;box-shadow:var(--sh)}.hbeg .hbt{flex:1;display:flex;flex-direction:column;gap:2px}.hbeg b{font-size:18px}.hbeg .hbt span{color:var(--mute);font-size:15px}.hbeg em{font-style:normal;font-weight:600;font-size:14px;background:var(--y);color:#16171b;border-radius:99px;padding:8px 14px;white-space:nowrap}
+.bart{background:#1c1e24;display:grid!important;place-items:center;overflow:hidden;width:64px;height:64px;padding:0;flex:none;border-radius:14px;margin:0}.bart{position:relative}.bart .c3w.big{position:absolute;left:50%;top:50%;width:0;height:0;display:block}.bart .c3w.big .c3{transform:rotateX(-30deg) rotateY(-38deg) scale(.55)}.hbeg .hart{width:64px;height:64px;padding:8px;margin:0;flex:none}
+.blist{display:grid;gap:10px;margin-top:6px}.bstage{display:flex;align-items:center;gap:16px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-height:0}.bstage:hover{border-color:var(--ink)}.bn{width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--soft);color:var(--ink)}.bstage.done .bn{background:#2f9e5b;color:#fff}.bstage.next{border-color:var(--ink);box-shadow:var(--sh)}.bt{flex:1;display:flex;flex-direction:column;gap:2px}.bt b{font-size:17px}.bt small{color:var(--mute);font-size:14px}.ba{color:var(--mute);font-size:22px}.bstage .btn{font-style:normal;background:var(--y);color:#16171b;border-radius:8px;padding:8px 16px;font-weight:600;font-size:14px}.bnext{margin-top:24px}
+@media(max-width:640px){.hbeg{padding:12px;gap:12px}.hbeg em{display:none}.nav button{padding:0 6px}}
 .sheet .x:focus-visible{outline:2px solid #ffffff66}
 .c3w{width:100px;height:100px;flex:none;display:grid;place-items:center}.c3{position:relative;width:0;height:0;transform-style:preserve-3d;transform:rotateX(-30deg) rotateY(-38deg)}
 .c3 i,.c3l{position:absolute;left:0;top:0;transform-style:preserve-3d}.c3 i b{position:absolute;left:calc(var(--h,11px)*-1);top:calc(var(--h,11px)*-1);width:var(--s,22px);height:var(--s,22px);background:#16171b;backface-visibility:hidden}.c3 i b::after{content:"";position:absolute;inset:1.5px;border-radius:4px;background:var(--c,#16171b)}
@@ -358,7 +362,7 @@ body.running .bar{visibility:hidden}
 </style></head><body>
 <header class="bar"><div>
  <a class="logo" href="#home" data-go="home" aria-label="cfop.io home"><svg viewBox="0 0 26 26"><rect width="26" height="26" rx="6" fill="#1c1e24"/><g fill="#ffd21f"><rect x="4" y="4" width="5" height="5" rx="1"/><rect x="10.5" y="4" width="5" height="5" rx="1" fill="#464953"/><rect x="17" y="4" width="5" height="5" rx="1"/><rect x="4" y="10.5" width="5" height="5" rx="1" fill="#464953"/><rect x="10.5" y="10.5" width="5" height="5" rx="1"/><rect x="17" y="10.5" width="5" height="5" rx="1" fill="#464953"/><rect x="4" y="17" width="5" height="5" rx="1"/><rect x="10.5" y="17" width="5" height="5" rx="1" fill="#464953"/><rect x="17" y="17" width="5" height="5" rx="1"/></g></svg><span>cfop.io</span></a>
- <nav class="nav" aria-label="Steps"><button data-go="f2l">F2L</button><button data-go="oll">OLL</button><button data-go="pll">PLL</button></nav>
+ <nav class="nav" aria-label="Steps"><button data-go="beginner">Beginner</button><button data-go="f2l">F2L</button><button data-go="oll">OLL</button><button data-go="pll">PLL</button></nav>
  <div style="flex:1"></div>
  <button class="gear" id="gear" aria-label="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </div></header>
@@ -733,6 +737,7 @@ function streakLine(){const n=streak(),done=(S.days||[]).slice(-1)[0]===today();
  return `<div class="streak${done?' on':''}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2c1 3.5 5 6 5 11a5 5 0 0 1-10 0c0-2.2 1-3.8 2.3-5 .2 1.6 1 2.8 2.2 3.3C11 8.5 11.3 5 12 2z" fill="currentColor"/></svg>${n?`<b>${n}</b><span>day streak${done?' · practised today':' · practise today to keep it'}</span>`:`<span>Practise today to start a streak</span>`}</div>`}
 function homeView(){
  return `<div class="home2"><div class="hhead"><div><h1>Learn and drill the last three steps of CFOP.</h1><p class="lead quote">${QUOTE}</p></div>${streakLine()}</div>
+ <button class="hbeg" data-go="beginner"><span class="hart">${BEGART}</span><span class="hbt"><b>New to the cube?</b><span>Learn to solve it with the beginner method, in ${BEG.length} short lessons.</span></span><em>${begDone()?`${begDone()} of ${BEG.length} done`:'Start here'} →</em></button>
  <div class="hsteps">${['f2l','oll','pll'].map(k=>{const s=SECT[k],l=nlearned(k),t=TOTAL[k];
   return `<button class="hstep" data-go="${k}"><span class="hband" style="background:${s.c}"><span class="hart">${s.art()}</span></span><div class="hbody"><h2>${s.t}</h2><p>${STEPT[k]}</p>
   </div></button>`}).join('')}</div>
@@ -753,8 +758,8 @@ function sectView(k){const s=SECT[k],l=nlearned(k),t=TOTAL[k];
  <div class="menu">${s.modes.map(([m,t,dsc,art],i)=>{const big=i===0,d=big?learnSub():SHORT2[m]||dsc;
   return `<button class="mi${big?' big':''}" data-go="${m}"><div><b>${t}</b><span>${d}</span>${big?`<em class="btn">Start</em>`:''}</div><div class="tile">${art()}</div></button>`}).join('')}</div>
  </div>${footer()}`}
-const PARENT={coll:'home',oll:'home',f2l:'home',pll:'home',learn:'oll',unl:'oll',time:'oll',library:'oll','f2l-unl':'f2l','f2l-lib':'f2l','pll-unl':'pll','pll-lib':'pll','f2l-learn':'f2l','pll-learn':'pll','f2l-time':'f2l','pll-time':'pll'};
-const MODES={home:[homeView,homeBind],coll:[collView,()=>{}],oll:[()=>sectView('oll'),()=>{}],f2l:[()=>sectView('f2l'),()=>{}],pll:[()=>sectView('pll'),()=>{}],
+const PARENT={beginner:'home',coll:'home',oll:'home',f2l:'home',pll:'home',learn:'oll',unl:'oll',time:'oll',library:'oll','f2l-unl':'f2l','f2l-lib':'f2l','pll-unl':'pll','pll-lib':'pll','f2l-learn':'f2l','pll-learn':'pll','f2l-time':'f2l','pll-time':'pll'};
+const MODES={home:[homeView,homeBind],beginner:[()=>begView(),()=>begBind()],coll:[collView,()=>{}],oll:[()=>sectView('oll'),()=>{}],f2l:[()=>sectView('f2l'),()=>{}],pll:[()=>sectView('pll'),()=>{}],
  unl:[unlView,unlBind],learn:[()=>lxView('oll'),()=>lxBind('oll')],time:[timeView,timeBind],library:[libView,libBind],
  'f2l-learn':[()=>lxView('f2l'),()=>lxBind('f2l')],'pll-learn':[()=>lxView('pll'),()=>lxBind('pll')],'f2l-time':[timeView,timeBind],'pll-time':[timeView,timeBind],'f2l-unl':[()=>gUnlView('f2l'),()=>gUnlBind('f2l')],'pll-unl':[()=>gUnlView('pll'),()=>gUnlBind('pll')],'f2l-lib':[()=>gLibView('f2l'),()=>gLibBind('f2l')],'pll-lib':[()=>gLibView('pll'),()=>gLibBind('pll')]};
 /* ---------- quick library overlay (inside Unlimited) ---------- */
@@ -806,9 +811,9 @@ function openNota(){openSheet(`<div class="nguide"><h2>How to read the moves</h2
 <button class="tstart" id="tstart"><span class="tsi">▶</span><span>${TU.last?`<b>Pick up where you left off</b><small>Step ${TU.last} of ${TUT.length-1}</small>`:'<b>New to this? Try it with your cube</b><small>A 3 minute walk-through. Watch a move, then copy it.</small>'}</span><span class="tsa">→</span></button>
 <div class="nhold"><div class="nhc">${n3('R',1)}<div class="nlab"><span class="t">Top</span><span class="f">Front</span><span class="r">Right</span></div></div><p>Hold the cube with <b>yellow on top</b>. The side facing you is the <b>Front</b>. Each letter means one side: <b>R</b> right, <b>L</b> left, <b>U</b> top (up), <b>D</b> bottom (down), <b>F</b> front, <b>B</b> back. Do the moves in order, left to right.</p></div>
 <div class="nprime"><div class="npair"><span>R</span><i>→</i><span>R<em>'</em></span><i>→</i><span>R<em>2</em></span></div><p>A little mark <em>'</em> means <b>turn the other way</b>. A <em>2</em> means <b>turn it two times</b>. This works for every letter.</p></div>
-<div class="ngrid">${NOTA.map(([m,t,k])=>`<div class="nrow">${n3(k)}<div><b>${m}</b><span>${t}</span></div></div>`).join('')}</div><p class="nlead">The bright part of each cube is the part that turns. The arrow shows which way.</p><p class="nlead">Boxes with a name under them, like <b>insert</b> or <b>sledgehammer</b>, are little patterns that show up a lot. Learn one and you'll spot it everywhere.</p></div>`);TU.on=false;$('tstart').onclick=()=>tuGo(TU.last||0)}
+<div class="ngrid">${NOTA.map(([m,t,k])=>`<div class="nrow">${n3(k)}<div><b>${m}</b><span>${t}</span></div></div>`).join('')}</div><p class="nlead">The bright part of each cube is the part that turns. The arrow shows which way.</p><p class="nlead">Boxes with a name under them, like <b>insert</b> or <b>sledgehammer</b>, are little patterns that show up a lot. Learn one and you'll spot it everywhere.</p></div>`);TU.on=false;$('tstart').onclick=()=>{TUT=TUT_MOVES;tuGo(TU.last||0)}}
 /* step-by-step tutorial inside the guide overlay: a 3D cube that keeps its state */
-const TUT=[{t:'Hold your cube like this',d:'Yellow on top and green facing you. It works best if your cube starts solved.',hold:1},
+const TUT_MOVES=[{t:'Hold your cube like this',d:'Yellow on top and green facing you. It works best if your cube starts solved.',hold:1},
  {m:'R',d:'Turn the right side up, away from you.'},{m:"R'",d:"The little mark means the other way. Turn the right side down. Your cube is back to how it started!"},
  {m:'U',d:'Turn the top to the left.'},{m:"U'",d:'Turn the top to the right. Back again!'},
  {m:'L',d:'Turn the left side down, toward you.'},{m:"L'",d:'Turn the left side up, away from you.'},
@@ -818,7 +823,7 @@ const TUT=[{t:'Hold your cube like this',d:'Yellow on top and green facing you. 
  {seq:"R U R' U'",t:'Your first pattern',d:'Four moves in a row. Watch a move, do it on your cube, then press Next move.',walk:1},
  {seq:"R U R' U'",rep:5,t:'Now do it 5 more times',d:'Follow along. After 6 times in a row your cube is back to how it started. A list of moves like this is called an algorithm. It is like a recipe: same moves, same result.'},
  {done:1,t:'You can read moves!',d:''}];
-let TU={i:0,st:null,tok:0,w:0,on:false,cur:-1,last:0,t0:0,round:0};
+let TUT=TUT_MOVES;let TU={i:0,st:null,tok:0,w:0,on:false,cur:-1,last:0,t0:0,round:0};
 const TN=[[[0,0,1],'translateZ(H)'],[[0,0,-1],'rotateY(180deg) translateZ(H)'],[[1,0,0],'rotateY(90deg) translateZ(H)'],[[-1,0,0],'rotateY(-90deg) translateZ(H)'],[[0,-1,0],'rotateX(90deg) translateZ(H)'],[[0,1,0],'rotateX(-90deg) translateZ(H)']];
 const TCOL=[[0,1,'#f08a24'],[0,-1,'#e23b2e'],[1,-1,'#ffd21f'],[1,1,'#f4f4f0'],[2,1,'#2f9e5b'],[2,-1,'#2f6fd6']];
 function tuSolved(){const a=[];for(let x=-1;x<2;x++)for(let y=-1;y<2;y++)for(let z=-1;z<2;z++){const p=[x,y,z];TCOL.forEach(([ax,v,c])=>{if(p[ax]===v){const n=[0,0,0];n[ax]=v;a.push({p:p.slice(),n,c})}})}return a}
@@ -843,21 +848,72 @@ function tuFade(on){const el=$('tcube');if(el)el.style.opacity=on?1:0}
 async function tuLoop(i){const t=++TU.tok,m=TUT[i].m;await tuSleep(450);while(tuLive(t)){tuState(i);tuDraw(null,m);tuFade(1);TU.cur=0;tuChips();await tuSleep(600);if(!tuLive(t))return;await tuMove(m,900,t);if(!tuLive(t))return;TU.cur=-1;tuChips();await tuSleep(1600);if(!tuLive(t))return;tuFade(0);await tuSleep(260)}}
 async function tuWalk(k){const t=++TU.tok,mv=TUT[TU.i].seq.split(' ');TU.cur=k;tuChips();await tuMove(mv[k],800,t);if(tuLive(t)){TU.cur=-1;tuChips()}}
 async function tuRounds(){const t=++TU.tok,s=TUT[TU.i],mv=s.seq.split(' ');await tuSleep(500);for(let r=1;r<=s.rep;r++){if(!tuLive(t))return;TU.round=r;for(let k=0;k<mv.length;k++){if(!tuLive(t))return;TU.cur=k;tuChips();await tuMove(mv[k],600,t);await tuSleep(200)}TU.cur=-1;tuChips();await tuSleep(800)}}
-function tuState(i){TU.st=tuSolved();for(let k=0;k<i;k++){const s=TUT[k];if(s.m)tuApply(s.m);if(s.seq)for(let r=0;r<(s.rep||1);r++)s.seq.split(' ').forEach(tuApply)}}
+function tuState(i){let b=0;for(let k=i;k>=0;k--)if(TUT[k].setup){b=k;break}TU.st=tuSolved();if(TUT[b].setup)tuInv(TUT[b].setup).forEach(tuApply);for(let k=b;k<i;k++){const s=TUT[k];if(s.m)tuApply(s.m);if(s.seq)for(let r=0;r<(s.rep||1);r++)s.seq.split(' ').forEach(tuApply)}}
 function tuChips(){const el=$('tchips');if(!el)return;const s=TUT[TU.i];const mv=s.m?[s.m]:s.seq?s.seq.split(' '):[];el.innerHTML=mv.map((m,k)=>`<b class="${k===TU.cur?'on':s.walk&&k<TU.w&&k!==TU.cur?'did':''}">${m}</b>`).join('')+(s.rep&&TU.round?`<span>Round ${TU.round} of ${s.rep}</span>`:'')}
 function tuConfetti(){const el=$('tconf');if(!el||TSLOW)return;const C=['#ffd21f','#2f9e5b','#2f6fd6','#e23b2e','#f08a24','#fff'];el.innerHTML=Array.from({length:36},(_,k)=>`<i style="left:${Math.random()*100}%;background:${C[k%6]};animation-delay:${Math.random()*.4}s;--x:${(Math.random()-.5)*120}px;--r:${Math.random()*720-360}deg"></i>`).join('')}
-function tuGo(i){if(i<0||i>=TUT.length)return;TU.tok++;TU.i=i;TU.w=0;TU.cur=-1;TU.round=0;TU.on=true;TU.t0=Date.now();TU.last=TUT[i].done?0:i;tuState(i);const s=TUT[i],last=s.done,touch=matchMedia('(hover:none)').matches;
- openSheet(`<div class="tut" id="tut" tabindex="-1"><button class="tbk" id="tguide">‹ Guide</button><div class="tbar"><i style="width:${Math.round(i/(TUT.length-1)*100)}%"></i></div>
+function tuGo(i){if(i<0||i>=TUT.length)return;TU.tok++;TU.i=i;TU.w=0;TU.cur=-1;TU.round=0;TU.on=true;TU.t0=Date.now();if(TUT===TUT_MOVES)TU.last=TUT[i].done?0:i;else if(TUT[i].done){S.beg=S.beg||{};if(!S.beg[TUT.beg]){S.beg[TUT.beg]=1;markDay();save()}}tuState(i);const s=TUT[i],last=s.done,touch=matchMedia('(hover:none)').matches;
+ openSheet(`<div class="tut" id="tut" tabindex="-1"><button class="tbk" id="tguide">${TUT===TUT_MOVES?'‹ Guide':'‹ All lessons'}</button><div class="tbar"><i style="width:${Math.round(i/(TUT.length-1)*100)}%"></i></div>
  <div class="tmain"><div class="tcw">${s.hold?'<div class="nlab tlab"><span class="t">Top</span><span class="f">Front</span><span class="r">Right</span></div>':''}<div class="c3w huge" id="tcube"></div>${last?'<div class="tconf" id="tconf"></div>':''}</div>
- <div class="ttext"><div class="tchips" id="tchips"></div>${s.t?`<h3>${s.t}</h3>`:''}<p>${last?`You did 24 moves and your cube came back to the start. Every algorithm on this site is just letters like these in a row. Open this guide any time with <b>? ${touch?'Moves':'How to read moves'}</b> at the top${touch?'':', or press X'}.`:s.d}</p></div></div>
+ <div class="ttext"><div class="tchips" id="tchips"></div>${s.t?`<h3>${s.t}</h3>`:''}<p>${last&&TUT===TUT_MOVES?`You did 24 moves and your cube came back to the start. Every algorithm on this site is just letters like these in a row. Open this guide any time with <b>? ${touch?'Moves':'How to read moves'}</b> at the top${touch?'':', or press X'}.`:s.d}</p></div></div>
  <div class="tact">${i>0?'<button class="tsec" id="tprev">Back</button>':''}${s.m||s.seq?`<button class="tsec" id="tshow">Show me again<kbd>S</kbd></button>`:''}<button class="tgo" id="tnext"><span>${last?'Done':s.walk?'Next move':s.hold?'Start':'I did it'}</span><kbd>Space</kbd></button></div></div>`);
- TU.on=true;$('tut').focus({preventScroll:true});tuDraw(null);tuChips();$('tguide').onclick=()=>{TU.tok++;openNota()};$('tnext').onclick=()=>tuNext(true);if($('tprev'))$('tprev').onclick=()=>tuGo(TU.i-1);if($('tshow'))$('tshow').onclick=tuShow;
+ TU.on=true;$('tut').focus({preventScroll:true});tuDraw(null);tuChips();$('tguide').onclick=()=>{TU.tok++;if(TUT===TUT_MOVES)openNota();else{closeSheet();if(mode==='beginner')render()}};$('tnext').onclick=()=>tuNext(true);if($('tprev'))$('tprev').onclick=()=>tuGo(TU.i-1);if($('tshow'))$('tshow').onclick=tuShow;
  if(s.m)tuLoop(i);if(s.walk){TU.w=1;setTimeout(()=>{if(TU.i===i&&TU.on)tuWalk(0)},450)}if(s.rep)tuRounds();if(last)tuConfetti()}
 function tuShow(){const s=TUT[TU.i];if(s.m)tuLoop(TU.i);else if(s.walk){const k=Math.max(0,TU.w-1);tuState(TU.i);const mv=s.seq.split(' ');for(let j=0;j<k;j++)tuApply(mv[j]);tuDraw(null);tuWalk(k)}else if(s.rep){tuState(TU.i);tuDraw(null);tuRounds()}}
-function tuNext(click){if(!click&&Date.now()-TU.t0<350)return;const s=TUT[TU.i];if(s.done){closeSheet();return}
- if(s.walk&&TU.w<4){const mv=s.seq.split(' '),k=TU.w;tuState(TU.i);for(let j=0;j<k;j++)tuApply(mv[j]);tuDraw(null);TU.w++;TU.t0=Date.now();tuWalk(k);if(TU.w===4)$('tnext').firstChild.textContent='Next';return}tuGo(TU.i+1)}
-const PNAME={home:'Home',oll:'OLL',f2l:'F2L',pll:'PLL'};const MNAME={coll:'COLL'};Object.values(SECT).forEach(x=>x.modes.forEach(([m,t])=>MNAME[m]=t));
-function render(){const [v,b]=MODES[mode];const sec=SECT[mode]?mode:SECT[PARENT[mode]]?PARENT[mode]:'';document.querySelectorAll('.nav button').forEach(x=>x.dataset.go===sec?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));const par=PARENT[mode]||'home';
+function tuNext(click){if(!click&&Date.now()-TU.t0<350)return;const s=TUT[TU.i];if(s.done){closeSheet();if(mode==='beginner')render();else if(TUT!==TUT_MOVES)go('beginner');return}
+ if(s.walk&&TU.w<s.seq.split(' ').length){const mv=s.seq.split(' '),k=TU.w;tuState(TU.i);for(let j=0;j<k;j++)tuApply(mv[j]);tuDraw(null);TU.w++;TU.t0=Date.now();tuWalk(k);if(TU.w===s.seq.split(' ').length)$('tnext').firstChild.textContent='Next';return}tuGo(TU.i+1)}
+/* beginner method: lessons on the tutorial cube; each starts from the inverse of its moves so the demo ends solved */
+const BEG=[
+ {t:'Read the moves',s:'What R, U and the little mark mean.',moves:1},
+ {t:'White cross',s:'Make a white plus on the bottom.',steps:[
+  {setup:'F2',t:'Make a white cross',d:'Hold yellow on top. Look for a white edge on the top layer. Edges are the pieces with two colours.'},
+  {m:'F2',d:"Turn the top until the edge's other colour sits above its matching centre. Then turn that side twice. The edge drops onto the bottom. Do this for all four white edges."},
+  {done:1,t:'Cross done!',d:'Now the four sides each show a line that matches its centre. Next: the white corners.'}]},
+ {t:'White corners',s:'Finish the whole white side.',steps:[
+  {setup:"R U R' U' R U R' U' R U R' U'",t:'Put in the white corners',d:'Find a white corner on the top. Turn the top until it sits right above where it belongs, at the front right.'},
+  {seq:"R U R' U'",walk:1,t:'Do these four moves',d:'Watch a move, then copy it.'},
+  {seq:"R U R' U'",rep:2,t:'Repeat until it drops in',d:'Keep doing R U R\' U\' until the corner is in with white on the bottom. It takes 1, 3 or 5 times. Then do the next corner.'},
+  {done:1,t:'First layer done!',d:'The whole bottom is white and the bottom row of every side matches. Next: the middle layer.'}]},
+ {t:'Middle layer',s:'Slot the four middle edges.',steps:[
+  {setup:"U R U' R' U' F' U F",t:'Fill the middle layer',d:'Find an edge on top with no yellow on it. Turn the top until its front colour matches the front centre.'},
+  {seq:"U R U' R' U' F' U F",walk:1,t:'If it goes to the right',d:'Its top colour matches the right side. Do these 8 moves.'},
+  {setup:"U' L' U L U F U' F'",t:'If it goes to the left',d:'Its top colour matches the left side. Line it up the same way.'},
+  {seq:"U' L' U L U F U' F'",walk:1,t:'The mirror moves',d:'It is the same idea, done on the left.'},
+  {done:1,t:'Two layers done!',d:'Only the yellow layer is left. Next: a yellow cross.'}]},
+ {t:'Yellow cross',s:'Make a yellow plus on top.',steps:[
+  {setup:"F R U R' U' F'",t:'Make a yellow cross',d:'Look at the top. You will see a dot, an L, a line or a cross.'},
+  {seq:"F R U R' U' F'",walk:1,t:'Line or L',d:'Hold a line going left to right, or an L at the back left, then do this. For a dot, do it, then look again.'},
+  {done:1,t:'Yellow cross done!',d:'Next: line up its edges with the sides.'}]},
+ {t:'Yellow edges',s:'Match the cross to the sides.',steps:[
+  {setup:"R U R' U R U2 R' U",t:'Match the yellow edges',d:'Turn the top until two edges match the colour of the side under them. Hold those two at the back and right.'},
+  {seq:"R U R' U R U2 R' U",walk:1,t:'Swap the other two',d:'This swaps the front and left edges. If the two matching edges are opposite each other, do it once, then try again.'},
+  {done:1,t:'Edges done!',d:'Only the four yellow corners are left.'}]},
+ {t:'Yellow corners',s:'Move the corners to their spots.',steps:[
+  {setup:"U R U' L' U R' U' L",t:'Put the corners in place',d:'Find a corner that is in the right spot: its colours match the sides around it, even if it is twisted. Hold it at the front right.'},
+  {seq:"U R U' L' U R' U' L",walk:1,t:'Move the other three',d:'This moves the other three corners around. Repeat until all four are in their spots. If none are, do it once from anywhere.'},
+  {done:1,t:'Corners placed!',d:'Last step: twist them so yellow faces up.'}]},
+ {t:'Twist the corners',s:'Solve the cube!',steps:[
+  {setup:"R' D' R D R' D' R D U R' D' R D R' D' R D R' D' R D R' D' R D U'",t:'Twist the last corners',d:'Hold the cube so a corner without yellow on top is at the front right. From now on, never turn the whole cube.'},
+  {seq:"R' D' R D",walk:1,t:'Do these four moves',d:'Watch a move, then copy it.'},
+  {seq:"R' D' R D",rep:1,t:'Again until yellow is on top',d:'Repeat until that corner shows yellow on top. The bottom will look messed up. That is normal, keep going!'},
+  {m:'U',d:'Now turn only the top to bring the next twisted corner to the front right.'},
+  {seq:"R' D' R D",rep:4,t:'Repeat on this corner',d:'Same four moves until this corner shows yellow on top. The bottom fixes itself.'},
+  {m:"U'",d:'Turn the top to line everything up.'},
+  {done:1,t:'You solved the cube!',d:'Next time it will be faster. When you can solve it without looking here, F2L is the next step to get really fast.'}]}];
+BEG.forEach((b,i)=>{if(b.steps)b.steps.beg=i});
+function tuInv(seq){return seq.split(' ').reverse().map(m=>m.includes('2')?m:m.includes("'")?m[0]:m+"'")}
+function begOpen(i){const b=BEG[i];if(b.moves){TUT=TUT_MOVES;tuGo(0);return}TUT=b.steps;tuGo(0)}
+const BEGART='<svg viewBox="0 0 26 26"><rect x="4.0" y="4.0" width="5" height="5" rx="1" fill="#e23b2e"/><rect x="10.5" y="4.0" width="5" height="5" rx="1" fill="#ffd21f"/><rect x="17.0" y="4.0" width="5" height="5" rx="1" fill="#2f6fd6"/><rect x="4.0" y="10.5" width="5" height="5" rx="1" fill="#2f9e5b"/><rect x="10.5" y="10.5" width="5" height="5" rx="1" fill="#f4f4f0"/><rect x="17.0" y="10.5" width="5" height="5" rx="1" fill="#f08a24"/><rect x="4.0" y="17.0" width="5" height="5" rx="1" fill="#ffd21f"/><rect x="10.5" y="17.0" width="5" height="5" rx="1" fill="#2f6fd6"/><rect x="17.0" y="17.0" width="5" height="5" rx="1" fill="#e23b2e"/></svg>';
+const begDone=()=>BEG.filter((b,i)=>S.beg&&S.beg[i]).length;
+function begView(){const n=begDone(),nextI=BEG.findIndex((b,i)=>!(S.beg&&S.beg[i]));
+ return `<div class="sect beg"><div class="shead"><div class="hart sm">${BEGART}</div><div><h1>Beginner method</h1><p>Solve the cube for the first time, one small step at a time.</p></div></div>
+ <div class="hbar"><i style="width:${n/BEG.length*100}%"></i></div><div class="hpr">${n} of ${BEG.length} lessons done</div>
+ <div class="blist">${BEG.map((b,i)=>{const d=S.beg&&S.beg[i];return `<button class="bstage${d?' done':''}${i===nextI?' next':''}" data-bi="${i}"><span class="bn">${d?'✓':i===0?'?':i}</span><span class="bt"><b>${b.t}</b><small>${b.s}</small></span>${i===nextI?'<em class="btn">Start</em>':'<span class="ba">›</span>'}</button>`}).join('')}</div>
+ <button class="tease bnext" data-go="f2l"><span>Can solve it already?</span> <b>Get faster with F2L</b> <i>Next step →</i></button>
+ </div>${footer()}`}
+function begBind(){document.querySelectorAll('[data-bi]').forEach(b=>b.onclick=()=>begOpen(+b.dataset.bi))}
+
+const PNAME={home:'Home',oll:'OLL',f2l:'F2L',pll:'PLL'};const MNAME={coll:'COLL',beginner:'Beginner method'};Object.values(SECT).forEach(x=>x.modes.forEach(([m,t])=>MNAME[m]=t));
+function render(){const [v,b]=MODES[mode];const sec=mode==='beginner'?'beginner':SECT[mode]?mode:SECT[PARENT[mode]]?PARENT[mode]:'';document.querySelectorAll('.nav button').forEach(x=>x.dataset.go===sec?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));const par=PARENT[mode]||'home';
  $('main').innerHTML=(mode==='home'?'':`<div class="top"><button class="back" data-go="${par}" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>${PNAME[par]}<kbd>Esc</kbd></button>${SECT[mode]?'':`<span class="crumb">${MNAME[mode]||''}</span>`}<div class="grow"></div><span class="ctr" id="ctr"></span>${SOLVE.has(mode)?`<button class="nota" id="nota" aria-label="Notation guide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.4"/><circle cx="12" cy="16.9" r=".6" fill="currentColor"/></svg><span class="nl">How to read moves</span><span class="ns">Moves</span><kbd>X</kbd></button>`:''}</div>`)+v();b();if($('nota'))$('nota').onclick=openNota;{const mn=$('main');mn.classList.remove('nav-fwd','nav-back');if(NAVDIR){void mn.offsetWidth;mn.classList.add('nav-'+NAVDIR);NAVDIR=''}}document.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>x.classList.contains('back')?back():go(x.dataset.go));}
 function go(m,how){if(!MODES[m])m='home';['oll','f2l','pll'].forEach(x=>{if(LX[x].raf)lxStop(x);if(LX[x].step==='run')LX[x].step='ready'});if(T.st!=='idle'){cancelAnimationFrame(T.raf);clearTimeout(T.hto);T.st='idle';document.body.classList.remove('running')}if(mode==='scan'&&m!=='scan')stopLive();if(m==='time')useT('oll');else if(m==='f2l-time')useT('f2l');else if(m==='pll-time')useT('pll');const prevMode=mode;NAVDIR=m===prevMode?'':(how==='pop'||how==='replace'||PARENT[prevMode]===m||m==='home')?'back':'fwd';mode=m;{const sk=SECT[m]?m:PARENT[m]&&SECT[PARENT[m]]?PARENT[m]:'';if(sk&&S.last!==sk){S.last=sk;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}}try{if(how==='pop'){}else if(how==='init'||!history.state)history.replaceState({m,d:0},'','#'+m);else if(m!==prevMode)history.pushState({m,d:(history.state.d||0)+1},'','#'+m)}catch(e){}render();window.scrollTo(0,0)}
 function back(){if($('sheet').classList.contains('on')){closeSheet();return}const par=PARENT[mode]||'home';if(mode==='home')return;
