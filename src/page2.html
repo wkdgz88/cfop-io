@@ -181,8 +181,9 @@ details.help div{padding:0 16px 14px;display:grid;gap:8px;font-size:15px}
 @media(max-width:640px){.tbar{margin-right:0}.tut{min-height:min(620px,80vh);align-content:start}.tut .tact{margin-top:auto}}
 .hbeg{display:flex;align-items:center;gap:18px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 22px 14px 14px;margin:16px 0 0;box-shadow:var(--sh)}.hbeg .hbt{flex:1;display:flex;flex-direction:column;gap:2px}.hbeg b{font-size:18px}.hbeg .hbt span{color:var(--mute);font-size:15px}.hbeg em{font-style:normal;font-weight:600;font-size:14px;background:var(--y);color:#16171b;border-radius:99px;padding:8px 14px;white-space:nowrap}
 .bart{background:#1c1e24;display:grid!important;place-items:center;overflow:hidden;width:64px;height:64px;padding:0;flex:none;border-radius:14px;margin:0}.bart{position:relative}.bart .c3w.big{position:absolute;left:50%;top:50%;width:0;height:0;display:block}.bart .c3w.big .c3{transform:rotateX(-30deg) rotateY(-38deg) scale(.55)}.hbeg .hart{width:64px;height:64px;padding:8px;margin:0;flex:none}
-.blist{display:grid;gap:10px;margin-top:6px}.bstage{display:flex;align-items:center;gap:16px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-height:0}.bstage:hover{border-color:var(--ink)}.bn{width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--soft);color:var(--ink)}.bstage.done .bn{background:#2f9e5b;color:#fff}.bstage.next{border-color:var(--ink);box-shadow:var(--sh)}.bt{flex:1;display:flex;flex-direction:column;gap:2px}.bt b{font-size:17px}.bt small{color:var(--mute);font-size:14px}.ba{color:var(--mute);font-size:22px}.bstage .btn{font-style:normal;background:var(--y);color:#16171b;border-radius:8px;padding:8px 16px;font-weight:600;font-size:14px}.bnext{margin-top:24px}
+.blist{display:grid;gap:10px;margin-top:6px}.bstage{display:flex;align-items:center;gap:16px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-height:0}.bstage:hover{border-color:var(--ink)}.bn{width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--soft);color:var(--ink)}.bstage.bdone .bn{background:#2f9e5b;color:#fff}.bstage.next{border-color:var(--ink);box-shadow:var(--sh)}.bt{flex:1;display:flex;flex-direction:column;gap:2px}.bt b{font-size:17px}.bt small{color:var(--mute);font-size:14px}.ba{color:var(--mute);font-size:22px}.bstage .btn{font-style:normal;background:var(--y);color:#16171b;border-radius:8px;padding:8px 16px;font-weight:600;font-size:14px}.bnext{margin-top:24px}
 @media(max-width:640px){.hbeg{padding:12px;gap:12px}.hbeg em{display:none}.nav button{padding:0 6px}}
+.c3.under{transform:rotateX(38deg) rotateY(-38deg)}.ypics{display:flex;gap:14px;margin-top:12px}.ypics span{display:flex;flex-direction:column;align-items:center;gap:4px}.ypics small{font-size:12px;color:#a9abb3}
 .sheet .x:focus-visible{outline:2px solid #ffffff66}
 .c3w{width:100px;height:100px;flex:none;display:grid;place-items:center}.c3{position:relative;width:0;height:0;transform-style:preserve-3d;transform:rotateX(-30deg) rotateY(-38deg)}
 .c3 i,.c3l{position:absolute;left:0;top:0;transform-style:preserve-3d}.c3 i b{position:absolute;left:calc(var(--h,11px)*-1);top:calc(var(--h,11px)*-1);width:var(--s,22px);height:var(--s,22px);background:#16171b;backface-visibility:hidden}.c3 i b::after{content:"";position:absolute;inset:1.5px;border-radius:4px;background:var(--c,#16171b)}
@@ -813,7 +814,7 @@ function openNota(){openSheet(`<div class="nguide"><h2>How to read the moves</h2
 <div class="nprime"><div class="npair"><span>R</span><i>→</i><span>R<em>'</em></span><i>→</i><span>R<em>2</em></span></div><p>A little mark <em>'</em> means <b>turn the other way</b>. A <em>2</em> means <b>turn it two times</b>. This works for every letter.</p></div>
 <div class="ngrid">${NOTA.map(([m,t,k])=>`<div class="nrow">${n3(k)}<div><b>${m}</b><span>${t}</span></div></div>`).join('')}</div><p class="nlead">The bright part of each cube is the part that turns. The arrow shows which way.</p><p class="nlead">Boxes with a name under them, like <b>insert</b> or <b>sledgehammer</b>, are little patterns that show up a lot. Learn one and you'll spot it everywhere.</p></div>`);TU.on=false;$('tstart').onclick=()=>{TUT=TUT_MOVES;tuGo(TU.last||0)}}
 /* step-by-step tutorial inside the guide overlay: a 3D cube that keeps its state */
-const TUT_MOVES=[{t:'Hold your cube like this',d:'Yellow on top and green facing you. It works best if your cube starts solved.',hold:1},
+const TUT_MOVES=[{t:'Hold your cube like this',d:'Yellow on top and green facing you. Any cube works, solved or mixed up.',hold:1},
  {m:'R',d:'Turn the right side up, away from you.'},{m:"R'",d:"The little mark means the other way. Turn the right side down. Your cube is back to how it started!"},
  {m:'U',d:'Turn the top to the left.'},{m:"U'",d:'Turn the top to the right. Back again!'},
  {m:'L',d:'Turn the left side down, toward you.'},{m:"L'",d:'Turn the left side up, away from you.'},
@@ -826,16 +827,16 @@ const TUT_MOVES=[{t:'Hold your cube like this',d:'Yellow on top and green facing
 let TUT=TUT_MOVES;let TU={i:0,st:null,tok:0,w:0,on:false,cur:-1,last:0,t0:0,round:0};
 const TN=[[[0,0,1],'translateZ(H)'],[[0,0,-1],'rotateY(180deg) translateZ(H)'],[[1,0,0],'rotateY(90deg) translateZ(H)'],[[-1,0,0],'rotateY(-90deg) translateZ(H)'],[[0,-1,0],'rotateX(90deg) translateZ(H)'],[[0,1,0],'rotateX(-90deg) translateZ(H)']];
 const TCOL=[[0,1,'#f08a24'],[0,-1,'#e23b2e'],[1,-1,'#ffd21f'],[1,1,'#f4f4f0'],[2,1,'#2f9e5b'],[2,-1,'#2f6fd6']];
-function tuSolved(){const a=[];for(let x=-1;x<2;x++)for(let y=-1;y<2;y++)for(let z=-1;z<2;z++){const p=[x,y,z];TCOL.forEach(([ax,v,c])=>{if(p[ax]===v){const n=[0,0,0];n[ax]=v;a.push({p:p.slice(),n,c})}})}return a}
+function tuSolved(){const a=[];for(let x=-1;x<2;x++)for(let y=-1;y<2;y++)for(let z=-1;z<2;z++){const p=[x,y,z];TCOL.forEach(([ax,v,c])=>{if(p[ax]===v){const n=[0,0,0];n[ax]=v;a.push({p:p.slice(),n,c,h:p.slice()})}})}return a}
 function tuRot(v,ax,a){const c=Math.round(Math.cos(a*Math.PI/180)),s=Math.round(Math.sin(a*Math.PI/180)),[x,y,z]=v;return ax==='x'?[x,y*c-z*s,y*s+z*c]:ax==='y'?[x*c+z*s,y,-x*s+z*c]:[x*c-y*s,x*s+y*c,z]}
 function tuMv(m){const pr=m.includes("'"),dbl=m.includes('2'),[ax,sg,inL]=N3[m[0]];return {ax,ang:(pr?-1:1)*sg*(dbl?180:90),inL}}
 function tuApply(m){const {ax,ang,inL}=tuMv(m);TU.st.forEach(q=>{if(inL(q.p)){q.p=tuRot(q.p,ax,ang);q.n=tuRot(q.n,ax,ang)}})}
 const eq3=(a,b)=>a[0]===b[0]&&a[1]===b[1]&&a[2]===b[2];
 const tuS=()=>innerWidth<640?34:44;
-function tuCub(p,S){return `<i style="transform:translate3d(${p[0]*S}px,${p[1]*S}px,${p[2]*S}px)">${TN.map(([n,t])=>{const k=TU.st.find(q=>eq3(q.p,p)&&eq3(q.n,n));return `<b style="transform:${t.replace('H',S/2+'px')};${k?'--c:'+k.c:''}"></b>`}).join('')}</i>`}
+function tuCub(p,S){return `<i style="transform:translate3d(${p[0]*S}px,${p[1]*S}px,${p[2]*S}px)">${TN.map(([n,t])=>{const k=TU.st.find(q=>eq3(q.p,p)&&eq3(q.n,n));return `<b style="transform:${t.replace('H',S/2+'px')};${k?'--c:'+(TUT.show&&!TUT.show(k.h)?'#5d6069':k.c):''}"></b>`}).join('')}</i>`}
 function tuArrow(m,S){if(!m||m[0]==='B')return '';const [,,,,dir,pos]=N3[m[0]];return `<div class="tua" style="left:${-1.5*S}px;top:${-1.5*S}px;width:${3*S}px;height:${3*S}px;transform:translateZ(${1.5*S+2}px)">${n3arrow(dir,pos,m.includes("'"),m.includes('2'))}</div>`}
 function tuDraw(inL,am){const el=$('tcube');if(!el)return;const S=tuS();let a='',m='';for(let x=-1;x<2;x++)for(let y=-1;y<2;y++)for(let z=-1;z<2;z++){const p=[x,y,z];if(inL&&inL(p))m+=tuCub(p,S);else a+=tuCub(p,S)}
- el.innerHTML=`<div class="c3${TUT[TU.i].done?' spin':''}" style="--s:${S}px;--h:${S/2}px">${a}${inL?`<div class="tl" id="tlay">${m}</div>`:''}${tuArrow(am,S)}</div>`}
+ el.innerHTML=`<div class="c3${TUT[TU.i].done?' spin':TUT[TU.i].view==='under'?' under':''}" style="--s:${S}px;--h:${S/2}px">${a}${inL?`<div class="tl" id="tlay">${m}</div>`:''}${tuArrow(am,S)}</div>`}
 const tuSleep=ms=>new Promise(r=>setTimeout(r,ms));
 const TSLOW=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* one quarter or half turn; does nothing to the state if the step changed meanwhile */
@@ -851,55 +852,70 @@ async function tuRounds(){const t=++TU.tok,s=TUT[TU.i],mv=s.seq.split(' ');await
 function tuState(i){let b=0;for(let k=i;k>=0;k--)if(TUT[k].setup){b=k;break}TU.st=tuSolved();if(TUT[b].setup)tuInv(TUT[b].setup).forEach(tuApply);for(let k=b;k<i;k++){const s=TUT[k];if(s.m)tuApply(s.m);if(s.seq)for(let r=0;r<(s.rep||1);r++)s.seq.split(' ').forEach(tuApply)}}
 function tuChips(){const el=$('tchips');if(!el)return;const s=TUT[TU.i];const mv=s.m?[s.m]:s.seq?s.seq.split(' '):[];el.innerHTML=mv.map((m,k)=>`<b class="${k===TU.cur?'on':s.walk&&k<TU.w&&k!==TU.cur?'did':''}">${m}</b>`).join('')+(s.rep&&TU.round?`<span>Round ${TU.round} of ${s.rep}</span>`:'')}
 function tuConfetti(){const el=$('tconf');if(!el||TSLOW)return;const C=['#ffd21f','#2f9e5b','#2f6fd6','#e23b2e','#f08a24','#fff'];el.innerHTML=Array.from({length:36},(_,k)=>`<i style="left:${Math.random()*100}%;background:${C[k%6]};animation-delay:${Math.random()*.4}s;--x:${(Math.random()-.5)*120}px;--r:${Math.random()*720-360}deg"></i>`).join('')}
-function tuGo(i){if(i<0||i>=TUT.length)return;TU.tok++;TU.i=i;TU.w=0;TU.cur=-1;TU.round=0;TU.on=true;TU.t0=Date.now();if(TUT===TUT_MOVES)TU.last=TUT[i].done?0:i;else if(TUT[i].done){S.beg=S.beg||{};if(!S.beg[TUT.beg]){S.beg[TUT.beg]=1;markDay();save()}}tuState(i);const s=TUT[i],last=s.done,touch=matchMedia('(hover:none)').matches;
+function tuGo(i){if(i<0||i>=TUT.length)return;TU.tok++;TU.i=i;TU.w=0;TU.cur=-1;TU.round=0;TU.on=true;TU.t0=Date.now();if(TUT===TUT_MOVES){TU.last=TUT[i].done?0:i;if(TUT[i].done){S.beg=S.beg||{};if(!S.beg[0]){S.beg[0]=1;save()}}}else if(TUT[i].done){S.beg=S.beg||{};if(!S.beg[TUT.beg]){S.beg[TUT.beg]=1;markDay();save()}}tuState(i);const s=TUT[i],last=s.done,touch=matchMedia('(hover:none)').matches;
  openSheet(`<div class="tut" id="tut" tabindex="-1"><button class="tbk" id="tguide">${TUT===TUT_MOVES?'‹ Guide':'‹ All lessons'}</button><div class="tbar"><i style="width:${Math.round(i/(TUT.length-1)*100)}%"></i></div>
  <div class="tmain"><div class="tcw">${s.hold?'<div class="nlab tlab"><span class="t">Top</span><span class="f">Front</span><span class="r">Right</span></div>':''}<div class="c3w huge" id="tcube"></div>${last?'<div class="tconf" id="tconf"></div>':''}</div>
  <div class="ttext"><div class="tchips" id="tchips"></div>${s.t?`<h3>${s.t}</h3>`:''}<p>${last&&TUT===TUT_MOVES?`You did 24 moves and your cube came back to the start. Every algorithm on this site is just letters like these in a row. Open this guide any time with <b>? ${touch?'Moves':'How to read moves'}</b> at the top${touch?'':', or press X'}.`:s.d}</p></div></div>
- <div class="tact">${i>0?'<button class="tsec" id="tprev">Back</button>':''}${s.m||s.seq?`<button class="tsec" id="tshow">Show me again<kbd>S</kbd></button>`:''}<button class="tgo" id="tnext"><span>${last?'Done':s.walk?'Next move':s.hold?'Start':'I did it'}</span><kbd>Space</kbd></button></div></div>`);
+ <div class="tact">${i>0?'<button class="tsec" id="tprev">Back</button>':''}${s.m||s.seq?`<button class="tsec" id="tshow">Show me again<kbd>S</kbd></button>`:''}<button class="tgo" id="tnext"><span>${last?'Done':s.walk?'Next move':s.hold?'Start':s.m||s.seq?'I did it':'Got it'}</span><kbd>Space</kbd></button></div></div>`);
  TU.on=true;$('tut').focus({preventScroll:true});tuDraw(null);tuChips();$('tguide').onclick=()=>{TU.tok++;if(TUT===TUT_MOVES)openNota();else{closeSheet();if(mode==='beginner')render()}};$('tnext').onclick=()=>tuNext(true);if($('tprev'))$('tprev').onclick=()=>tuGo(TU.i-1);if($('tshow'))$('tshow').onclick=tuShow;
  if(s.m)tuLoop(i);if(s.walk){TU.w=1;setTimeout(()=>{if(TU.i===i&&TU.on)tuWalk(0)},450)}if(s.rep)tuRounds();if(last)tuConfetti()}
 function tuShow(){const s=TUT[TU.i];if(s.m)tuLoop(TU.i);else if(s.walk){const k=Math.max(0,TU.w-1);tuState(TU.i);const mv=s.seq.split(' ');for(let j=0;j<k;j++)tuApply(mv[j]);tuDraw(null);tuWalk(k)}else if(s.rep){tuState(TU.i);tuDraw(null);tuRounds()}}
 function tuNext(click){if(!click&&Date.now()-TU.t0<350)return;const s=TUT[TU.i];if(s.done){closeSheet();if(mode==='beginner')render();else if(TUT!==TUT_MOVES)go('beginner');return}
  if(s.walk&&TU.w<s.seq.split(' ').length){const mv=s.seq.split(' '),k=TU.w;tuState(TU.i);for(let j=0;j<k;j++)tuApply(mv[j]);tuDraw(null);TU.w++;TU.t0=Date.now();tuWalk(k);if(TU.w===s.seq.split(' ').length)$('tnext').firstChild.textContent='Next';return}tuGo(TU.i+1)}
-/* beginner method: lessons on the tutorial cube; each starts from the inverse of its moves so the demo ends solved */
+/* beginner method: lessons on the tutorial cube. Each case starts from the inverse of its moves, so the demo ends solved.
+   Pieces that don't matter yet are grey (show), so the cube never looks closer to solved than it is. */
+const isC=h=>Math.abs(h[0])+Math.abs(h[1])+Math.abs(h[2])===1,isE=h=>Math.abs(h[0])+Math.abs(h[1])+Math.abs(h[2])===2;
+function ypic(on){const Y='#ffd21f',G='#464953',cell=(x,y,f)=>`<rect x="${2+x*10}" y="${2+y*10}" width="8.5" height="8.5" rx="2" fill="${f?Y:G}"/>`;let r='';for(let y=0;y<3;y++)for(let x=0;x<3;x++){const k=y*3+x;r+=cell(x,y,k===4||(k===1&&on.includes('b'))||(k===3&&on.includes('l'))||(k===5&&on.includes('r'))||(k===7&&on.includes('f')))}return `<svg viewBox="0 0 32 32" width="44" height="44">${r}</svg>`}
+const YSHAPES=`<div class="ypics">${[['','Dot'],['bl','L'],['lr','Line'],['blrf','Cross']].map(([o,n])=>`<span>${ypic(o)}<small>${n}</small></span>`).join('')}</div>`;
 const BEG=[
  {t:'Read the moves',s:'What R, U and the little mark mean.',moves:1},
- {t:'White cross',s:'Make a white plus on the bottom.',steps:[
-  {setup:'F2',t:'Make a white cross',d:'Hold yellow on top. Look for a white edge on the top layer. Edges are the pieces with two colours.'},
-  {m:'F2',d:"Turn the top until the edge's other colour sits above its matching centre. Then turn that side twice. The edge drops onto the bottom. Do this for all four white edges."},
-  {done:1,t:'Cross done!',d:'Now the four sides each show a line that matches its centre. Next: the white corners.'}]},
- {t:'White corners',s:'Finish the whole white side.',steps:[
-  {setup:"R U R' U' R U R' U' R U R' U'",t:'Put in the white corners',d:'Find a white corner on the top. Turn the top until it sits right above where it belongs, at the front right.'},
+ {t:'White cross',s:'Make a white plus on the bottom.',show:h=>isC(h)||(h[1]===1&&isE(h)),steps:[
+  {view:'under',t:'The goal',d:'A white plus on the bottom, and each white edge’s other colour matches the centre beside it. Here is the cube from underneath. Grey pieces don’t matter yet.'},
+  {t:'Hold it like this',d:'Turn your cube so white is on the bottom and yellow on top. Find a white edge: a piece with two colours, one of them white. It can be anywhere. Here are the four places it can be.'},
+  {setup:'F2',t:'1. On top, white facing up',d:'Turn the top until its other colour sits above the matching centre. Then turn that side twice.',seq:'F2',walk:1},
+  {setup:"U' R' F R",t:'2. On top, white facing you',d:'Turn the top so the white edge is at the front and its other colour points up. Then do these 4 moves.',seq:"U' R' F R",walk:1},
+  {setup:"R U R' F2",t:'3. In the middle layer',d:'Lift it out: turn that side up, turn the top, then turn the side back. Now it is on top, so use 1 or 2.',seq:"R U R' F2",walk:1},
+  {setup:"F2 U' R' F R",t:'4. On the bottom, but wrong',d:'Turn that side twice to bring it to the top, then use 2.',seq:"F2 U' R' F R",walk:1},
+  {done:1,t:'Cross done!',d:'Check underneath: a white plus, and each side shows a short line matching its centre. If one side does not match, take that edge out (turn its side twice) and put it in again.'}]},
+ {t:'White corners',s:'Finish the whole white side.',show:h=>isC(h)||h[1]===1,steps:[
+  {view:'under',t:'The goal',d:'The whole bottom is white, and the bottom row of every side matches its centre.'},
+  {setup:"R U R' U' R U R' U' R U R' U'",t:'1. Corner on the top',d:'Find a corner with white on it in the top layer. Its other two colours tell you where it goes: between the two centres with those colours. Turn the top until the corner is right above that spot. Then turn the whole cube so that spot is at the front right.'},
   {seq:"R U R' U'",walk:1,t:'Do these four moves',d:'Watch a move, then copy it.'},
-  {seq:"R U R' U'",rep:2,t:'Repeat until it drops in',d:'Keep doing R U R\' U\' until the corner is in with white on the bottom. It takes 1, 3 or 5 times. Then do the next corner.'},
+  {seq:"R U R' U'",rep:2,t:'Repeat until it drops in',d:'Keep going until the corner is in with white on the bottom. It takes 1, 3 or 5 times. That is normal!'},
+  {setup:"R U R' U' R U R' U'",t:'2. In its spot, but twisted',d:'If a white corner is in the right spot but white faces the side, hold it at the front right and repeat the same four moves until it is fixed. It takes 2 or 4 times.',seq:"R U R' U'",rep:2},
+  {t:'3. On the bottom, in the wrong spot',d:'Hold that corner at the front right and do R U R\' U\' once. It pops up to the top. Now use step 1.'},
   {done:1,t:'First layer done!',d:'The whole bottom is white and the bottom row of every side matches. Next: the middle layer.'}]},
- {t:'Middle layer',s:'Slot the four middle edges.',steps:[
-  {setup:"U R U' R' U' F' U F",t:'Fill the middle layer',d:'Find an edge on top with no yellow on it. Turn the top until its front colour matches the front centre.'},
+ {t:'Middle layer',s:'Slot the four middle edges.',show:h=>isC(h)||h[1]>=0||isE(h),steps:[
+  {setup:"U R U' R' U' F' U F",t:'Find a middle edge',d:'Look for an edge on top with no yellow on it. Turn the top until its side colour matches the centre below it. Turn the whole cube so that side faces you.'},
   {seq:"U R U' R' U' F' U F",walk:1,t:'If it goes to the right',d:'Its top colour matches the right side. Do these 8 moves.'},
   {setup:"U' L' U L U F U' F'",t:'If it goes to the left',d:'Its top colour matches the left side. Line it up the same way.'},
-  {seq:"U' L' U L U F U' F'",walk:1,t:'The mirror moves',d:'It is the same idea, done on the left.'},
-  {done:1,t:'Two layers done!',d:'Only the yellow layer is left. Next: a yellow cross.'}]},
+  {seq:"U' L' U L U F U' F'",walk:1,t:'The mirror moves',d:'Same idea, done on the left.'},
+  {setup:"U R U' R' U' F' U F U2 U R U' R' U' F' U F",t:'Stuck in the wrong slot?',d:'If every top edge has yellow, a middle edge is stuck or flipped. Hold it at the front right and do the right-side moves once to kick it out. Then line it up and put it in properly.',seq:"U R U' R' U' F' U F U2 U R U' R' U' F' U F",walk:1},
+  {done:1,t:'Two layers done!',d:'Every side has two full rows that match. Only the yellow layer is left.'}]},
  {t:'Yellow cross',s:'Make a yellow plus on top.',steps:[
-  {setup:"F R U R' U' F'",t:'Make a yellow cross',d:'Look at the top. You will see a dot, an L, a line or a cross.'},
-  {seq:"F R U R' U' F'",walk:1,t:'Line or L',d:'Hold a line going left to right, or an L at the back left, then do this. For a dot, do it, then look again.'},
+  {t:'Look at the top',d:`Only look at the middle edges on top, not the corners. You will see one of these:${YSHAPES}`},
+  {setup:"F R U R' U' F'",t:'Line',d:'Turn the top so the line goes left to right, like here. Then do these 6 moves.',seq:"F R U R' U' F'",walk:1},
+  {setup:"F R U R' U' F' F R U R' U' F'",t:'L shape',d:'Turn the top so the L points to the back and the left, like a clock showing 9 and 12. Do the moves, you get a line. Do them again.',seq:"F R U R' U' F'",walk:1},
+  {seq:"F R U R' U' F'",rep:1,t:'Again for the line',d:'Now it is a line going left to right. Same 6 moves.'},
+  {setup:"F R U R' U' F' U2 F R U R' U' F' F R U R' U' F'",t:'Dot',d:'Only the centre is yellow. Do the 6 moves once from anywhere. Now you have an L: turn the top to put it at the back left, and do the moves twice more.',seq:"F R U R' U' F' U2 F R U R' U' F' F R U R' U' F'",walk:1},
   {done:1,t:'Yellow cross done!',d:'Next: line up its edges with the sides.'}]},
  {t:'Yellow edges',s:'Match the cross to the sides.',steps:[
-  {setup:"R U R' U R U2 R' U",t:'Match the yellow edges',d:'Turn the top until two edges match the colour of the side under them. Hold those two at the back and right.'},
-  {seq:"R U R' U R U2 R' U",walk:1,t:'Swap the other two',d:'This swaps the front and left edges. If the two matching edges are opposite each other, do it once, then try again.'},
-  {done:1,t:'Edges done!',d:'Only the four yellow corners are left.'}]},
+  {setup:"R U R' U R U2 R' U",t:'Match the yellow edges',d:'Turn the top until two edges match the colour of the side under them. Hold those two at the back and right. If all four match, skip to the next lesson!'},
+  {seq:"R U R' U R U2 R' U",walk:1,t:'Swap the other two',d:'This swaps the front and left edges. If the two matching edges are opposite each other, do it once from anywhere, then look again.'},
+  {done:1,t:'Edges done!',d:'Check: the top middle of every side matches its centre. Only the four yellow corners are left.'}]},
  {t:'Yellow corners',s:'Move the corners to their spots.',steps:[
-  {setup:"U R U' L' U R' U' L",t:'Put the corners in place',d:'Find a corner that is in the right spot: its colours match the sides around it, even if it is twisted. Hold it at the front right.'},
-  {seq:"U R U' L' U R' U' L",walk:1,t:'Move the other three',d:'This moves the other three corners around. Repeat until all four are in their spots. If none are, do it once from anywhere.'},
+  {setup:"U R U' L' U R' U' L",t:'Put the corners in place',d:'A corner is in the right spot when its three colours match the three centres it touches, even if it is twisted. Find one and hold it at the front right. If all four are already in place, skip ahead!'},
+  {seq:"U R U' L' U R' U' L",walk:1,t:'Move the other three',d:'This moves the other three corners around. Keep the good corner at the front right and repeat until all four are in their spots. If none are, do it once from anywhere.'},
   {done:1,t:'Corners placed!',d:'Last step: twist them so yellow faces up.'}]},
  {t:'Twist the corners',s:'Solve the cube!',steps:[
-  {setup:"R' D' R D R' D' R D U R' D' R D R' D' R D R' D' R D R' D' R D U'",t:'Twist the last corners',d:'Hold the cube so a corner without yellow on top is at the front right. From now on, never turn the whole cube.'},
+  {setup:"R' D' R D R' D' R D U R' D' R D R' D' R D R' D' R D R' D' R D U'",t:'Twist the last corners',d:'Hold the cube so a corner without yellow on top is at the front right. From now on, never turn the whole cube!'},
   {seq:"R' D' R D",walk:1,t:'Do these four moves',d:'Watch a move, then copy it.'},
-  {seq:"R' D' R D",rep:1,t:'Again until yellow is on top',d:'Repeat until that corner shows yellow on top. The bottom will look messed up. That is normal, keep going!'},
-  {m:'U',d:'Now turn only the top to bring the next twisted corner to the front right.'},
-  {seq:"R' D' R D",rep:4,t:'Repeat on this corner',d:'Same four moves until this corner shows yellow on top. The bottom fixes itself.'},
+  {seq:"R' D' R D",rep:1,t:'Repeat until yellow is on top',d:'It takes 2 or 4 times. The bottom will look messed up. That is normal, keep going!'},
+  {m:'U',d:'Turn only the top (either way) to bring the next twisted corner to the front right.'},
+  {seq:"R' D' R D",rep:4,t:'Same moves on this corner',d:'Repeat until it shows yellow on top. When the last corner is done, the bottom fixes itself.'},
   {m:"U'",d:'Turn the top to line everything up.'},
-  {done:1,t:'You solved the cube!',d:'Next time it will be faster. When you can solve it without looking here, F2L is the next step to get really fast.'}]}];
-BEG.forEach((b,i)=>{if(b.steps)b.steps.beg=i});
+  {done:1,t:'You solved the cube!',d:'If you turned the whole cube by accident and it went wrong, go back to the white cross. It is faster the second time. When you can solve it without looking here, F2L is the next step to get really fast.'}]}];
+BEG.forEach((b,i)=>{if(b.steps){b.steps.beg=i;b.steps.show=b.show}});
 function tuInv(seq){return seq.split(' ').reverse().map(m=>m.includes('2')?m:m.includes("'")?m[0]:m+"'")}
 function begOpen(i){const b=BEG[i];if(b.moves){TUT=TUT_MOVES;tuGo(0);return}TUT=b.steps;tuGo(0)}
 const BEGART='<svg viewBox="0 0 26 26"><rect x="4.0" y="4.0" width="5" height="5" rx="1" fill="#e23b2e"/><rect x="10.5" y="4.0" width="5" height="5" rx="1" fill="#ffd21f"/><rect x="17.0" y="4.0" width="5" height="5" rx="1" fill="#2f6fd6"/><rect x="4.0" y="10.5" width="5" height="5" rx="1" fill="#2f9e5b"/><rect x="10.5" y="10.5" width="5" height="5" rx="1" fill="#f4f4f0"/><rect x="17.0" y="10.5" width="5" height="5" rx="1" fill="#f08a24"/><rect x="4.0" y="17.0" width="5" height="5" rx="1" fill="#ffd21f"/><rect x="10.5" y="17.0" width="5" height="5" rx="1" fill="#2f6fd6"/><rect x="17.0" y="17.0" width="5" height="5" rx="1" fill="#e23b2e"/></svg>';
@@ -907,7 +923,7 @@ const begDone=()=>BEG.filter((b,i)=>S.beg&&S.beg[i]).length;
 function begView(){const n=begDone(),nextI=BEG.findIndex((b,i)=>!(S.beg&&S.beg[i]));
  return `<div class="sect beg"><div class="shead"><div class="hart sm">${BEGART}</div><div><h1>Beginner method</h1><p>Solve the cube for the first time, one small step at a time.</p></div></div>
  <div class="hbar"><i style="width:${n/BEG.length*100}%"></i></div><div class="hpr">${n} of ${BEG.length} lessons done</div>
- <div class="blist">${BEG.map((b,i)=>{const d=S.beg&&S.beg[i];return `<button class="bstage${d?' done':''}${i===nextI?' next':''}" data-bi="${i}"><span class="bn">${d?'✓':i===0?'?':i}</span><span class="bt"><b>${b.t}</b><small>${b.s}</small></span>${i===nextI?'<em class="btn">Start</em>':'<span class="ba">›</span>'}</button>`}).join('')}</div>
+ <div class="blist">${BEG.map((b,i)=>{const d=S.beg&&S.beg[i];return `<button class="bstage${d?' bdone':''}${i===nextI?' next':''}" data-bi="${i}"><span class="bn">${d?'✓':i===0?'?':i}</span><span class="bt"><b>${b.t}</b><small>${b.s}</small></span>${i===nextI?'<em class="btn">Start</em>':'<span class="ba">›</span>'}</button>`}).join('')}</div>
  <button class="tease bnext" data-go="f2l"><span>Can solve it already?</span> <b>Get faster with F2L</b> <i>Next step →</i></button>
  </div>${footer()}`}
 function begBind(){document.querySelectorAll('[data-bi]').forEach(b=>b.onclick=()=>begOpen(+b.dataset.bi))}
