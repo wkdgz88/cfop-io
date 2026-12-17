@@ -3,6 +3,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>cfop.io · Free F2L, OLL and PLL trainer</title>
 <meta name="description" content="Learn and drill F2L, OLL and PLL for the CFOP method on the 3x3 cube. Spaced-repetition Learn mode, endless scrambles, a timer and a full case library. Free, no account.">
+<link rel="canonical" href="https://cfop.io/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="cfop.io"><meta property="og:url" content="https://cfop.io/">
+<meta property="og:title" content="cfop.io · Free F2L, OLL and PLL trainer"><meta property="og:description" content="Learn and drill F2L, OLL and PLL for the CFOP method. Spaced repetition, endless scrambles and a timer. Free, no account.">
+<meta property="og:image" content="https://cfop.io/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"cfop.io","url":"https://cfop.io/"},{"@type":"WebApplication","name":"cfop.io","url":"https://cfop.io/","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","description":"Free trainer for the CFOP method on the 3x3 Rubik's Cube: learn and drill F2L, OLL and PLL with spaced repetition, endless scrambles and a timer.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"image":"https://cfop.io/og.png"}]}</script>
 <meta name="claude:search" content="A CFOP practice hub for the 3x3 Rubik's cube with F2L, OLL and PLL sections. F2L and PLL have endless scramble drills and case libraries. Learn mode is a spaced-repetition flashcard deck of top-face sticker patterns; Time mode gives scrambles from solved with a timer and shows the solution; Library lists every case by stage with algorithms.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -697,7 +704,7 @@ function todayLine(){const q={};['f2l','oll','pll'].forEach(k=>q[k]=dueOf(k));
  const rev=['f2l','oll','pll'].filter(k=>q[k].due.length),has=k=>q[k].due.length||q[k].fresh.length;
  const k=rev.includes(S.last)?S.last:rev[0]||(S.last&&has(S.last)?S.last:['f2l','oll','pll'].find(has));
  return `<div class="today"><div><b>Today</b><span>${parts.join(' · ')}</span></div><button class="btn" data-go="${LEARNM[k]}">Learn ${SECT[k].t}</button></div>`}
-function footer(){return `<footer class="foot"><span>© ${new Date().getFullYear()} cfop.io</span><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="https://github.com/wkdgz88/cfop-io/issues" rel="noopener">Feedback</a></footer>`}
+function footer(){return `<footer class="foot"><span>© ${new Date().getFullYear()} cfop.io</span><a href="guides/">Guides</a><a href="faq/">FAQ</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="https://github.com/wkdgz88/cfop-io/issues" rel="noopener">Feedback</a></footer>`}
 const QUOTES=["Slow is smooth, and smooth is fast.","Look ahead, not down.","Every sub-10 solver once looked up what R U R' meant.","Learn it slowly once, and it stays fast forever.","Three cases a day is a full OLL in under three weeks.","Turn less, look more.","The pause between steps is where the seconds hide.","Today's hard case is tomorrow's easy one.","Drill the case you avoid.","Good fingertricks beat fast fingers.","One clean solve teaches more than ten rushed ones.","Recognition first, speed second.","You don't rise to the timer. You fall to your practice.","Consistency beats your best single.","Every algorithm was new to someone once.","Lookahead is a habit, not a talent.","Small sessions, every day.","Your PB is just a checkpoint."];
 const QUOTE=QUOTES[Math.floor(Math.random()*QUOTES.length)];
 function markDay(){const t=today(),d=S.days||(S.days=[]);if(!(d[d.length-1]>=t)){d.push(t);if(d.length>400)d.splice(0,d.length-400);save()}}
@@ -784,6 +791,8 @@ document.addEventListener('keydown',e=>{const tg=document.activeElement.tagName;
  else if(mode==='time'||mode==='f2l-time'||mode==='pll-time'){if(e.key===' '){e.preventDefault();if(!e.repeat)press()}else if(T.st==='run'){stopT()}else if((e.key==='s'||e.key==='S')&&!T.peek){T.peek=true;render()}}});
 document.addEventListener('keyup',e=>{if((mode==='time'||mode==='f2l-time'||mode==='pll-time')&&e.key===' '){e.preventDefault();release()}});
 if(S.f2lslot)G.f2l.slot=S.f2lslot;
+/* Links from the guides: ?set=ess#unl (or #f2l-unl, #pll-unl, #f2l-time, #pll-time) opens that mode on the essential cases */
+try{const q=new URLSearchParams(location.search);if(q.get('set')==='ess'){const h=location.hash.slice(1),k=h.split('-')[0];if(h==='unl')S.useEss=true;else if(/^(f2l|pll)-unl$/.test(h))S['ess_'+k]=true;else if(/^(f2l|pll)-time$/.test(h))TS[k].pool='ess';try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}history.replaceState(null,'',location.pathname+location.hash)}}catch(e){}
 build();prog();go(location.hash.slice(1)||'home','init');
 (async()=>{try{if(!window.claude)return;const db=await claude.use('db');const user=await claude.use('user');if(!db||!user)return;const id=await user.id();if(!id)return;
  docRef=db.collection('data/users/'+id).doc('progress');const snap=await docRef.get();
