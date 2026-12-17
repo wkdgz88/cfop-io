@@ -8,13 +8,13 @@
 
 ## What it does
 
-- **Learn.** Spaced repetition for algorithms. Set up the case, practise it as many times as you like, then test yourself against the clock. Cases you miss go back to practice. Cases you know come back on a schedule.
+- **Learn.** Spaced repetition for algorithms. Set up the case, practice it as many times as you like, then test yourself against the clock. Cases you miss go back to practice. Cases you know come back on a schedule.
 - **Unlimited.** Endless scrambles for the cases you pick, or just the essentials (2-look OLL, 2-look PLL, basic F2L inserts).
 - **Time.** A csTimer-style spacebar timer. You solve from a scramble, then the site shows the case and its algorithm.
 - **Library.** Every case grouped by type, with algorithms and alternatives.
-- **Streaks.** A daily streak on the homepage, counted only on days you actually practise.
+- **Streaks.** A daily streak on the homepage, counted only on days you actually practice.
 
-No account, no sign-up. Progress is saved in your browser (localStorage), so it stays on the device you practise on.
+No account, no sign-up. Progress is saved in your browser (localStorage), so it stays on the device you practice on.
 
 ![The OLL page](docs/oll.png)
 

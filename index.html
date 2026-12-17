@@ -705,9 +705,9 @@ function lxChunks(alg){const raw=alg.trim();if(/[()]/.test(raw)){return raw.spli
 function lxAlg(k,alg,mi){let idx=0;const ch=/[()]/.test(alg)?lxChunks(alg):lxChunks(alg).reduce((o,c)=>{const l=o[o.length-1];if(!c.n&&l&&!l.n)l.m=l.m.concat(c.m);else o.push({m:c.m.slice(),n:c.n});return o},[]);return `<div class="chips">${ch.map(c=>`<span class="chip${c.n?'':' plain'}"><span class="mv">${c.m.map(m=>`<b class="${idx++===mi?'on':''}">${m}</b>`).join('')}</span>${c.n?`<small>${c.n}</small>`:''}</span>`).join('')}</div>`}
 function lxMoves(alg){return lxChunks(alg).reduce((a,c)=>a+c.m.length,0)}
 function lxRail(k){const L=LX[k],it=L.cur,done=L.total-L.session.length-1;
- return `<div class="lxtop"><div class="lxbar"><i style="width:${Math.round(done/Math.max(1,L.total)*100)}%"></i></div><div class="lxmeta"><span>Case ${done+1} of ${L.total}</span><span>${L.retry?'Practising':it.isNew&&!lxStore(k)[it.n]?'New case':'Review'}</span></div></div>`}
+ return `<div class="lxtop"><div class="lxbar"><i style="width:${Math.round(done/Math.max(1,L.total)*100)}%"></i></div><div class="lxmeta"><span>Case ${done+1} of ${L.total}</span><span>${L.retry?'Practicing':it.isNew&&!lxStore(k)[it.n]?'New case':'Review'}</span></div></div>`}
 const lxTitle=it=>`<div class="lxname"><b>${it.label}</b>${it.name!==it.label?`<span>${it.name}</span>`:''}</div>`;
-function lxIv(k,r){const c=lxStore(k)[LX[k].cur.n]||{b:0};if(r==='again')return 'practise again';if(r==='hard')return 'later today';const b=Math.min(7,c.b+(r==='easy'?2:1)),d=IV[b];return d===1?'tomorrow':'in '+d+' days'}
+function lxIv(k,r){const c=lxStore(k)[LX[k].cur.n]||{b:0};if(r==='again')return 'practice again';if(r==='hard')return 'later today';const b=Math.min(7,c.b+(r==='easy'?2:1)),d=IV[b];return d===1?'tomorrow':'in '+d+' days'}
 function lxView(k){const L=LX[k];if(!L.built)lxBuild(k);
  if(L.step==='done'){const l=lxLearned(k),tot=lxTotal(k),n=L.log?new Set(L.log.map(x=>x.n)).size:0;
   return `<div class="lx"><div class="lxdone pop"><h2>${l===tot?'All '+tot+' learned':n?'Done for today':'Nothing due right now'}</h2><p>${n?`You went through ${n} case${n>1?'s':''}. `:''}${l<tot?`${l?l+' of '+tot+' learned. ':''}Each case comes back for review just before you would forget it.`:'Keep them sharp in Time mode.'}</p>
@@ -722,16 +722,16 @@ function lxView(k){const L=LX[k];if(!L.built)lxBuild(k);
   <div class="lxact"><button class="btn" id="lxgo">Looks right<kbd>Space</kbd></button></div>`;
  else if(L.step==='study'){const again=L.reps>0||L.retry;body=`<div class="study"><div class="seed big2">${it.draw(true)}</div><div class="sinfo">${lxTitle(it)}<div class="fam2">${it.fam} · ${lxMoves(it.alg)} moves</div>
   ${lxAlg(k,it.alg,L.mi)}${it.tip?`<p class="tip2">${it.tip}</p>`:''}${it.alt?`<p class="sub2">${it.alt}</p>`:''}</div></div>
-  <div class="lxpract"><p>${L.retry&&!L.reps?'Let’s practise it a bit more. ':''}${again?`Set it up again with <b class="mono">${L.scr}</b>, then do the moves.`:`Do the moves on your cube. ${LXGOAL[k]}`}</p>
+  <div class="lxpract"><p>${L.retry&&!L.reps?'Let’s practice it a bit more. ':''}${again?`Set it up again with <b class="mono">${L.scr}</b>, then do the moves.`:`Do the moves on your cube. ${LXGOAL[k]}`}</p>
   <div class="sub2 lxreps"><span class="rdots">${[0,1,2].map(i=>`<i class="${i<L.reps?'on':''}${i===L.reps-1?' new':''}"></i>`).join('')}</span>${L.reps>=3?'Feels automatic? Test yourself.':TOUCH?(L.reps?'Again. Tap Done after each one.':'Do it 3 times. Tap Done after each one. Tap a move to step through.'):(L.reps?'Again. Press Space after each one.':'Do it 3 times. Press Space after each one. Use ← → to step through.')}</div></div>
-  <div class="lxact">${L.reps>=3?`<button class="btn" id="lxtest">Test me<kbd>Space</kbd></button><button class="btn2" id="lxrep">Practise more<kbd>P</kbd></button>`:`<button class="btn" id="lxrep">Done<kbd>Space</kbd></button><button class="btn2" id="lxtest">I know it, test me<kbd>T</kbd></button>`}</div>`}
+  <div class="lxact">${L.reps>=3?`<button class="btn" id="lxtest">Test me<kbd>Space</kbd></button><button class="btn2" id="lxrep">Practice more<kbd>P</kbd></button>`:`<button class="btn" id="lxrep">Done<kbd>Space</kbd></button><button class="btn2" id="lxtest">I know it, test me<kbd>T</kbd></button>`}</div>`}
  else if(L.step==='ready')body=`<p class="lxlead">From solved (${LXFROM[k]}), scramble with:</p>
   <div class="lxscr">${L.scr}</div><p class="sub2 c">Then start the clock and solve it without looking.</p><div class="lxact"><button class="btn" id="lxgo">Start the clock<kbd>Space</kbd></button></div>`;
  else if(L.step==='run')body=`<div class="clock lxclock" id="lxclk">0.00</div>
   <div class="lxact"><button class="btn" id="lxgo">Solved<kbd>Space</kbd></button><button class="btn2" id="lxstuck">Show me<kbd>H</kbd></button></div>`;
  else if(L.step==='reveal'){const sg=lxSuggest(k);body=`<div class="study pop"><div class="seed big2">${it.draw(true)}</div><div class="sinfo">${lxTitle(it)}<div class="fam2">${L.stuck?'You asked for help':`Solved in <b class="tm">${fmtT(L.ms)}</b>`}</div>
   ${lxAlg(k,it.alg,L.mi)}</div></div>
-  <p class="sub2 c">${L.stuck?'No problem. Practise it a little more and try again.':'How did that feel?'}</p>
+  <p class="sub2 c">${L.stuck?'No problem. Practice it a little more and try again.':'How did that feel?'}</p>
   <div class="lxrate2">${RATES.map((r,i)=>`<button class="${i===sg?'sug':''}" data-r="${r[0]}"><b>${r[1]}</b><small>${lxIv(k,r[0])}</small><kbd>${i+1}</kbd></button>`).join('')}</div>`}
  const ent=L.shown!==L.step+'|'+(L.cur&&L.cur.n)+'|'+L.reps;L.shown=L.step+'|'+(L.cur&&L.cur.n)+'|'+L.reps;return `<div class="lx" id="lx">${lxRail(k)}<div class="lxs ${L.step}${ent?' enter':''}">${body}</div></div>`}
 function lxBind(k){const L=LX[k],g=$('lxgo');if(g)g.onclick=()=>lxAdvance(k);const s=$('lxstuck');if(s)s.onclick=()=>lxReveal(k,true);
@@ -787,7 +787,7 @@ let JOKE=Math.floor(Math.random()*JOKES.length);
 function markDay(){const t=today(),d=S.days||(S.days=[]);if(!(d[d.length-1]>=t)){d.push(t);if(d.length>400)d.splice(0,d.length-400);save()}}
 function streak(){const d=(S.days||[]).filter(x=>x<=today()),t=today();let i=d.length-1;if(i<0||d[i]<t-1)return 0;let n=1;while(i>0&&d[i-1]===d[i]-1){n++;i--}return n}
 function streakLine(){const n=streak(),done=(S.days||[]).slice(-1)[0]===today();
- return `<div class="streak${done?' on':''}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2c1 3.5 5 6 5 11a5 5 0 0 1-10 0c0-2.2 1-3.8 2.3-5 .2 1.6 1 2.8 2.2 3.3C11 8.5 11.3 5 12 2z" fill="currentColor"/></svg>${n?`<b>${n}</b><span>day streak${done?' · practised today':' · practise today to keep it'}</span>`:`<span>Practise today to start a streak</span>`}</div>`}
+ return `<div class="streak${done?' on':''}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2c1 3.5 5 6 5 11a5 5 0 0 1-10 0c0-2.2 1-3.8 2.3-5 .2 1.6 1 2.8 2.2 3.3C11 8.5 11.3 5 12 2z" fill="currentColor"/></svg>${n?`<b>${n}</b><span>day streak${done?' · practiced today':' · practice today to keep it'}</span>`:`<span>Practice today to start a streak</span>`}</div>`}
 const BEGCARD=f=>`<button class="hbeg${f?' hfirst':''}" data-go="beginner"><span class="hart">${BEGART}</span><span class="hbt"><b>New to the cube?</b><span>Solve it for real with your own cube, one step at a time.</span></span><em>${S.gs&&S.gs.at?'Keep going':'Start here'} →</em></button>`;
 function homeView(){
  return `<div class="home2"><div class="hhead"><div>${S.days&&S.days.length?`<h1>Welcome back.</h1><p class="lead">Pick up where you left off, or try something new.</p>`:`<h1>Learn to solve the cube. Then get fast.</h1><p class="lead">cfop.io teaches CFOP, the method most speedcubers use. New to the cube? Start with the beginner method. Already solving? Learn F2L, OLL and PLL a few cases a day. Free, no account needed.</p>`}<button class="hjoke" id="hjoke" title="Another one">“${JOKES[JOKE]}”</button><small class="hjh">Tap the joke for another</small></div>${streakLine()}</div>
@@ -802,7 +802,7 @@ function homeBind(){const j=$('hjoke');if(j)j.onclick=()=>{JOKE=(JOKE+1)%JOKES.l
 function collView(){return `<div class="sect soon"><h1>COLL is coming</h1>
  <p class="lead2">COLL solves the last-layer corners in one alg when your top edges are already oriented. That leaves only a quick edge PLL (Ua, Ub, H or Z), so it's a natural next step once F2L, OLL and PLL feel solid.</p>
  <p class="lead2">It's about 40 cases, and it will work just like the rest of the site: Learn a few a day, drill them, time them.</p>
- <div class="row" style="justify-content:flex-start"><button class="btn" data-go="${S.last==='f2l'?'f2l':S.last==='pll'?'pll':'oll'}">Keep practising the basics</button></div></div>${footer()}`}
+ <div class="row" style="justify-content:flex-start"><button class="btn" data-go="${S.last==='f2l'?'f2l':S.last==='pll'?'pll':'oll'}">Keep practicing the basics</button></div></div>${footer()}`}
 function gLearnSub(k){const q=gqueue(k),due=q.due.length+q.fresh.length;return due?`${q.fresh.length?q.fresh.length+' new':''}${q.fresh.length&&q.due.length?' and ':''}${q.due.length?q.due.length+' to review':''} today`:'All done for today'}
 const SHORT2={unl:'Endless scrambles',time:'Timed solves',scan:'Point your camera at the top',library:'All 57 cases','f2l-unl':'Endless scrambles','f2l-time':'Timed solves','f2l-lib':'All 41 cases','pll-unl':'Endless scrambles','pll-time':'Timed solves','pll-lib':'All 21 cases'};
 function sectView(k){const s=SECT[k],l=nlearned(k),t=TOTAL[k];
@@ -994,7 +994,7 @@ function begPart([t,id,su,st,v],i){TUT=GS;TUT.show=GSH[st]||null;const s=GS[gsIx
  const cases=s.ask?s.ask.filter(o=>o[2]!==nx&&o[2]!=='win').map(([l,cs,to])=>{const c=begCase(gsIx(to));return {l,pic:s.flat?`<span class="c3w mini gflat">${ypic(s.flat[s.ask.findIndex(o=>o[2]===to)],54)}</span>`:tuMini(cs,'',16),...c}}):[{l:s.t,pic:tuMini(s.setup,'',16),...begCase(gsIx(id))}];
  return `<section class="gpart"><header><span class="gpic">${tuMini(su,v,15)}</span><div><small>Part ${i+1} of ${NST}</small><h3>${t}</h3><p>${BINTRO[i]}</p></div></header>
  <div class="gcases">${cases.map(c=>`<div class="gcase">${c.pic}<div><b>${c.l}</b>${c.mv.length?`<div class="gmvs">${c.mv.map(m=>`<code>${m}</code>`).join('<i>then</i>')}</div>`:''}<p>${c.d}${c.rep?` <em>${c.rep}</em>`:''}</p></div></div>`).join('')}</div>
- <button class="glink gpr" data-gs="${id}">Practise this part with your cube →</button></section>`}
+ <button class="glink gpr" data-gs="${id}">Practice this part with your cube →</button></section>`}
 function begLayers(){const L=[[h=>h[1]===1,'Bottom layer'],[h=>h[1]>=0,'Middle layer'],[null,'Top layer']],sv=TUT,sh=GS.show;TUT=GS;const r=L.map(([f,t],i)=>{GS.show=f;return `<span class="bly">${tuMini('','',15)}<small>${i+1}. ${t}</small></span>`}).join('<i class="blyar">→</i>');GS.show=sh;TUT=sv;return r}
 function begView(){const g=S.gs||{},at=g.at&&gsIx(g.at)>0?GS[gsIx(g.at)]:null,n=g.n||0;
  const first=!at&&!n;
@@ -1007,7 +1007,7 @@ function begView(){const g=S.gs||{},at=g.at&&gsIx(g.at)>0?GS[gsIx(g.at)]:null,n=
  ${at?'<button class="glink" id="gsnew">Start a new solve from the beginning</button>':''}
  <button class="glink" id="gsmoves">New to R, U and the little ' mark? Learn to read moves first</button>
  <button class="bscroll" id="bscroll">Read the guide<span>↓</span></button></div>
- <div id="bparts" class="bparts"><h2 class="bh">The beginner method, step by step</h2><p class="bsub">Hold your cube with <b>yellow on top</b> and <b>white on the bottom</b> the whole time. Each part has a picture of what you might see and the moves that fix it. Stuck on one? Tap “Practise this part”.</p>
+ <div id="bparts" class="bparts"><h2 class="bh">The beginner method, step by step</h2><p class="bsub">Hold your cube with <b>yellow on top</b> and <b>white on the bottom</b> the whole time. Each part has a picture of what you might see and the moves that fix it. Stuck on one? Tap “Practice this part”.</p>
  ${STAGES.map((st,i)=>begPart(st,i)).join('')}</div>
  <button class="tease bnext" data-go="f2l"><span>Can solve it already?</span> <b>Get faster with F2L</b> <i>Next step →</i></button>
  </div>${footer()}`}
