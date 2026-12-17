@@ -581,11 +581,11 @@ body.running .bar{visibility:hidden}
 .sect .mi .tile,.sect .mi.big .tile{order:-1;width:64px;height:64px;padding:6px}.sect .mi.big{background:var(--card);color:var(--ink);border:1px solid transparent;box-shadow:0 1px 2px rgb(0 0 0/.05),0 6px 20px -6px rgb(0 0 0/.12)}.sect .mi.big span{color:var(--mute)}.sect .mi.big .tile{background:var(--pl)}
 .sect .mi.big .lxk2{opacity:1}
 @media(max-width:640px){.sect .menu{gap:10px}.sect .mi,.sect .mi.big{padding:14px}.sect .mi .tile,.sect .mi.big .tile{width:52px;height:52px;padding:5px}.sect .mi b{font-size:18px}.sect .mi span{font-size:14px}}
-/* home: the cube buddy says the joke (one bubble above the drill card, tail pointing down at the cube) */
-.home2 .hjoke{position:relative;display:block;width:fit-content;min-width:180px;max-width:min(480px,100%);margin:0 0 16px;background:var(--card);border-radius:16px;padding:10px 18px;font-style:normal;font-size:15px;font-weight:500;color:var(--ink);line-height:1.45;box-shadow:0 1px 2px rgb(0 0 0/.06),0 8px 22px -8px rgb(0 0 0/.18);text-align:center}
-.home2 .hjoke::after{content:"";position:absolute;left:83px;bottom:-6px;width:14px;height:14px;background:var(--card);border-radius:0 0 3px 0;transform:rotate(45deg)}
-.home2 .hjoke:hover{color:var(--ink)}
-@media(max-width:760px){.home2 .hjoke{font-size:14px;min-width:130px}.home2 .hjoke::after{left:58px}}
+/* home: the cube buddy says the joke, inside the drill card, tail pointing left at the cube */
+.home2 .hjoke{position:relative;display:block;width:fit-content;max-width:100%;margin:0 0 14px;background:#f0efe9;color:#16171b;border-radius:14px;padding:8px 14px;font-style:normal;font-size:14px;font-weight:500;line-height:1.4;text-align:left}
+.home2 .hjoke::before{content:"";position:absolute;left:-5px;top:50%;width:12px;height:12px;margin-top:-6px;background:inherit;border-radius:0 0 0 3px;transform:rotate(45deg)}
+.home2 .hjoke:hover{color:#16171b}
+@media(max-width:760px){.home2 .hjoke{font-size:13px;padding:7px 12px;margin-bottom:10px}}
 .home2 .hsay{display:none}
 /* home hero: centered */
 .home2 .hhead{justify-content:center;text-align:center}.home2 .hhead>div:first-child{flex:0 1 980px}.home2 .hhead h1{text-wrap:balance;margin-left:auto;margin-right:auto}.home2 .hhead .lead{max-width:none;margin-left:auto;margin-right:auto}
@@ -1142,8 +1142,7 @@ function ddBind(){if(DD.st==='done'&&!DD.last)DD.st='ready';const c=$('ddclk');i
 function ddKey(e){if(DD.st==='run'){e.preventDefault();ddStop();return}if(e.key===' '||e.key==='Enter'){e.preventDefault();if(e.repeat)return;if(DD.st==='done')ddNext();else if(!ddDone())ddStart()}else if((e.key==='s'||e.key==='S')&&DD.st==='ready'&&!ddDone())ddRecord({t:0,h:1})}
 function homeView(){
  return `<div class="home2"><div class="hhead"><div>${S.days&&S.days.length?`<h1>Welcome back.</h1><p class="lead">Pick up where you left off, or try something new.</p>`:`<h1>Learn to solve the cube. Then get fast.</h1><p class="lead">cfop.io teaches CFOP, the method most speedcubers use. New to the cube? Start with the beginner method. Already solving? Learn F2L, OLL and PLL a few cases a day. Free, no account needed.</p>`}</div></div>
- <button class="hjoke" id="hjoke" title="Tap for another one">${JOKES[JOKE]}</button>
- ${ddCard()}
+ ${ddCard().replace('<div class="ddtx">',`<div class="ddtx"><button class="hjoke" id="hjoke" title="Tap for another one">${JOKES[JOKE]}</button>`)}
  <div class="hsteps">${['f2l','oll','pll'].map(k=>{const s=SECT[k],l=nlearned(k),t=TOTAL[k];
   return `<button class="hstep" data-go="${k}"><span class="hband" style="background:${s.c}"><span class="hart">${s.art()}</span></span><div class="hbody"><h2>${s.t}</h2><p>${STEPT[k]}</p>
   </div></button>`}).join('')}</div>
