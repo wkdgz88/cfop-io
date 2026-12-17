@@ -193,7 +193,7 @@ def render(pg, body, nxt=''):
             for i, (n, p) in enumerate(items + [(pg.h1, pg.path)])]})
     ldjson = json.dumps({'@context': 'https://schema.org', '@graph': ld}, ensure_ascii=False, separators=(',', ':')) if ld else ''
     nav = ''.join(f'<a href="{h}"{" aria-current=\"page\"" if pg.nav == k else ""}>{n}</a>' for k, n, h in [
-        ('f2l', 'F2L', pg.app('f2l')), ('oll', 'OLL', pg.app('oll')), ('pll', 'PLL', pg.app('pll')),
+        ('beginner', 'Beginner', pg.app('beginner')), ('f2l', 'F2L', pg.app('f2l')), ('oll', 'OLL', pg.app('oll')), ('pll', 'PLL', pg.app('pll')),
         ('guides', 'Guides', pg.link('guides/')), ('faq', 'FAQ', pg.link('faq/'))])
     og = SITE + '/og.png'
     return f'''<!DOCTYPE html>
@@ -248,7 +248,7 @@ def guide(path, title, desc, h1, blurb):
 def g_what(pg):
     return f'''
 <p class="lede">CFOP is the most popular way to solve a Rubik's Cube fast. It solves the cube in four steps, and the name is just the first letter of each one.</p>
-<p>Most of the fastest cubers in the world use it. It is also a great next step once you can solve the cube with a beginner method.</p>
+<p>Most of the fastest cubers in the world use it. It is also a great next step once you can solve the cube with a beginner method. Can't solve it yet? Start with the <a href="{pg.app('beginner')}">beginner lessons</a>, which walk you through your first solve on your own cube.</p>
 
 <h2>The four steps</h2>
 <ol>
@@ -486,6 +486,16 @@ def faq_items(pg):
          '<p>No, but it helps a lot. A cheap magnetic speedcube turns much more smoothly than an old store-bought cube, so algs are easier to do.</p>'),
         ('What do R, U and R\' mean?',
          f'<p>They are moves. R turns the right side, U turns the top. A \' (prime) means turn it the other way, and a 2 means turn it twice. <a href="{L("guides/cube-notation/")}">Full notation guide</a>.</p>'),
+        ('How do I solve a Rubik\'s Cube for the first time?',
+         f'<p>Use a beginner method: solve it one layer at a time, starting with a white cross. The <a href="{pg.app("beginner")}">beginner lessons on cfop.io</a> walk you through it step by step on your own cube, with a 3D cube showing each move.</p>'),
+        ('What is F2L?',
+         f'<p>F2L means First Two Layers. It is the second step of CFOP. You pair up a corner and an edge on top, then put the pair into its slot, four times. <a href="{L("guides/how-to-learn-f2l/")}">How to learn F2L</a>.</p>'),
+        ('What is a PLL "perm"?',
+         '<p>"Perm" is short for permutation, which means moving pieces to new places. Each PLL case has a name and an alg, like the T perm or the Ua perm. They are named after letters that look a bit like how the pieces move.</p>'),
+        ('What is the best order to learn CFOP?',
+         '<p>Beginner method, then cross on the bottom, then F2L by pairing pieces, then 2-look OLL and 2-look PLL, then full PLL, then full OLL. After that, work on look-ahead and fingertricks.</p>'),
+        ('What comes after CFOP?',
+         '<p>Many fast solvers add COLL or ZBLL, which solve more of the last layer at once. They are big sets, so learn them only once full OLL and PLL are solid.</p>'),
         ('Is cfop.io free? Do I need an account?',
          '<p>Yes, it is free, and there is no account or sign-up. Your progress is saved in your browser on the device you use.</p>'),
         ('How does cfop.io help me learn?',
@@ -548,6 +558,14 @@ def build():
     open(os.path.join(R, 'robots.txt'), 'w').write(
         '# Everyone, including search engines and AI assistants, may read the whole site.\n'
         'User-agent: *\nAllow: /\n\nSitemap: ' + SITE + '/sitemap.xml\n')
+    llms = ('# cfop.io\n\n> Free, no-account trainer for the CFOP method on the 3x3 Rubik\'s Cube. '
+            'Beginner lessons, then F2L (41 cases), OLL (57) and PLL (21) with spaced-repetition Learn mode, '
+            'endless scrambles (Unlimited), a timer (Time) and a full case library. Every alg and scramble is checked with a cube simulator.\n\n'
+            '## Guides\n\n' + ''.join(f'- [{g[3]}]({SITE}/{g[0]}): {g[4]}\n' for g in GUIDES) +
+            f'- [FAQ]({SITE}/faq/): quick answers about CFOP and the site\n\n'
+            '## Trainer\n\n'
+            f'- [Beginner lessons]({SITE}/#beginner)\n- [F2L]({SITE}/#f2l)\n- [OLL]({SITE}/#oll)\n- [PLL]({SITE}/#pll)\n')
+    open(os.path.join(R, 'llms.txt'), 'w').write(llms)
     print('sitemap.xml', len(urls), 'urls')
 
 
