@@ -115,7 +115,7 @@ a{color:inherit}:focus-visible{outline:3px solid #e23b2e;outline-offset:2px}
 nav{display:flex;gap:2px;flex-wrap:wrap}nav a{color:var(--mute);text-decoration:none;padding:6px 10px;border-radius:8px;font-size:15px}nav a:hover,nav a[aria-current]{color:var(--ink)}nav a[aria-current]{background:var(--soft)}
 main{max-width:1080px;margin:0 auto;padding:clamp(20px,4vw,48px) max(3vw,16px) 40px}
 article{max-width:680px}article.wide{max-width:none}.wide>p,.wide>ul,.wide>ol,.wide>.note,.wide>.go,.wide>h2{max-width:680px}
-.case[id]{scroll-margin-top:16px}.case small{color:var(--mute);font-size:13px;line-height:1.4}.case .alt{font-size:13px;color:var(--mute);margin:0}
+.case[id]{scroll-margin-top:16px}.cases.one{grid-template-columns:minmax(150px,200px)}.case small{color:var(--mute);font-size:13px;line-height:1.4}.case .alt{font-size:13px;color:var(--mute);margin:0}
 .crumbs{font-size:14px;color:var(--mute);margin:0 0 14px}.crumbs a{text-decoration:none}.crumbs a:hover{color:var(--ink)}
 h1{font-size:clamp(30px,4.4vw,42px);line-height:1.12;margin:0 0 14px;letter-spacing:-.015em}
 .lede{font-size:clamp(18px,2vw,20px);color:var(--body);margin:0 0 8px}
@@ -309,50 +309,84 @@ def g_beginner(pg):
     return o
 
 
-@guide('guides/what-is-cfop/', 'What is CFOP? The Rubik\'s Cube speed method, explained · cfop.io',
-       'CFOP is the most popular way to solve a Rubik\'s Cube fast. Learn the four steps (Cross, F2L, OLL, PLL), how many algorithms you need, and where to start.',
-       'What is CFOP?', 'The four steps, how many algorithms you really need, and where to start.')
+@guide('guides/what-is-cfop/', 'What is CFOP? The Rubik\'s Cube speed method, explained step by step · cfop.io',
+       'CFOP is the most popular way to solve a Rubik\'s Cube fast. Learn the four steps (Cross, F2L, OLL, PLL) in plain words, how many algorithms you need, what to learn first, and practise each step free.',
+       'What is CFOP?', 'The four steps in plain words, how many algorithms you really need, and where to start.')
 def g_what(pg):
-    return f'''
-<p class="lede">CFOP is the most popular way to solve a Rubik's Cube fast. It solves the cube in four steps, and the name is just the first letter of each one.</p>
-<p>Most of the fastest cubers in the world use it. It is also a great next step once you can solve the cube with a beginner method. Can't solve it yet? Read <a href="{pg.link('guides/how-to-solve-a-rubiks-cube/')}">how to solve a Rubik's Cube</a>, or do a <a href="{pg.app('beginner')}">guided solve</a> on your own cube.</p>
+    sune, tperm = OLL[27], PLLC['T']
+    return f"""
+<p class="lede">CFOP is the most popular way to solve a Rubik's Cube fast. It solves the cube in four steps: <b>Cross, F2L, OLL and PLL</b>. The name is just the first letter of each step.</p>
+<p>Most of the fastest cubers in the world use it. It is the natural next step once you can solve the cube with a beginner method. Can't solve it yet? Start with <a href="{pg.link('guides/how-to-solve-a-rubiks-cube/')}">how to solve a Rubik's Cube</a>, or do a <a href="{pg.app('beginner')}">guided solve</a> on your own cube.</p>
 
-<h2>The four steps</h2>
+<h2>The four steps at a glance</h2>
 <ol>
-<li><b>Cross.</b> Make a white plus sign on the bottom, with each edge matching the centre next to it. You work this out yourself, no algorithm needed.</li>
-<li><b>F2L (First Two Layers).</b> Pair up a corner and an edge on the top, then put the pair into its slot. Do this four times and the bottom two layers are done.</li>
-<li><b>OLL (Orient the Last Layer).</b> Make the whole top yellow. The colours on the sides can still be mixed up.</li>
-<li><b>PLL (Permute the Last Layer).</b> Move the top pieces to their right places. The cube is solved.</li>
+<li><b>Cross.</b> Make a white plus sign on the bottom, with each edge matching the centre next to it. No algorithms, you work it out.</li>
+<li><b>F2L (First Two Layers).</b> Pair a corner with its edge on top, then drop the pair into its slot. Four pairs and the bottom two layers are done.</li>
+<li><b>OLL (Orient the Last Layer).</b> Make the whole top yellow. The sides can still be mixed up.</li>
+<li><b>PLL (Permute the Last Layer).</b> Move the top pieces to their right places. Solved.</li>
 </ol>
 <div class="note"><p>Cubers hold the cube with the white cross on the <b>bottom</b> and yellow on <b>top</b>. Every guide on this site uses that hold.</p></div>
 
-<h2>How many algorithms do you need?</h2>
-<p>An algorithm (or "alg") is a short list of moves, like {a("R U R' U'")}, that does one job. The full method has 57 OLL cases and 21 PLL cases. That sounds like a lot, but you don't need them all to start.</p>
-<p>Most people start with <b>4-look last layer</b>: OLL in two steps and PLL in two steps. That is only 10 OLL algs and 6 PLL algs, and several of them are short.</p>
+<h2>Step 1: Cross</h2>
+<p><b>Goal:</b> the four white edges on the bottom, each one matching the centre beside it.</p>
+<p><b>Why straight on the bottom?</b> In the beginner method you make a daisy on top first, then turn each petal down. In CFOP you skip the daisy and build the cross right on the bottom. It saves moves, and the top stays in view while you look for your F2L pieces.</p>
+<p><b>How to get better at it:</b></p>
 <ul>
-<li><a href="{pg.link('guides/2-look-oll/')}">2-look OLL</a>: 3 algs for the yellow cross, 7 to finish the yellow top.</li>
-<li><a href="{pg.link('guides/2-look-pll/')}">2-look PLL</a>: 2 algs for the corners, 4 for the edges.</li>
+<li>Find all four white edges before you turn anything. In competitions you get 15 seconds to look first.</li>
+<li>Solve two edges at a time when they are already next to each other.</li>
+<li>A good cross takes 8 moves or fewer. If yours takes 15, slow down and plan.</li>
+<li>It feels strange at first because you can't see the bottom. That passes after a few days.</li>
 </ul>
-<p>F2L has 41 cases, but you can solve most of them by understanding how the pieces move. See <a href="{pg.link('guides/how-to-learn-f2l/')}">how to learn F2L</a>.</p>
 
-<h2>Where should I start?</h2>
-<p>If you can already solve the cube, learn things in this order:</p>
+<h2>Step 2: F2L (First Two Layers)</h2>
+<div class="cases one">{case_card(f2l_svg(F2L[1]['d'], 'F2L basic insert'), 'A ready pair', 'Corner and edge joined on top. Drop it in:', F2L[1]['alg'], iso=True)}</div>
+<p><b>Goal:</b> solve the bottom two layers together, one corner and one edge at a time.</p>
+<p><b>Why it's faster:</b> the beginner method puts in four corners, then four edges: eight separate jobs. F2L joins each corner to its edge first, so it's four jobs instead, with far fewer moves.</p>
+<p><b>How to learn it:</b> start with the 4 basic inserts, then learn to pair pieces by understanding them, not by memorising. Most cubers solve F2L this way, called intuitive F2L. <a href="{pg.link('guides/how-to-learn-f2l/')}">How to learn F2L</a> walks you through it, and <a href="{pg.link('f2l-algorithms/')}">all 41 F2L cases</a> are there when you want them.</p>
+<p><b>Try it now:</b> <a href="{pg.app('f2l-unl', ess=True)}">drill the 4 basic inserts</a> with endless scrambles.</p>
+
+<h2>Step 3: OLL (Orient the Last Layer)</h2>
+<div class="cases one">{case_card(oll_svg(sune['p'], 'OLL 27 Sune'), 'Sune (OLL 27)', 'The first OLL most people learn:', sune['alg'])}</div>
+<p><b>Goal:</b> make the whole top yellow in one go.</p>
+<p><b>How to learn it:</b> there are 57 OLL cases, but you start with <a href="{pg.link('guides/2-look-oll/')}">2-look OLL</a>: 3 algs for a yellow cross, then 7 to finish the top. That's 10 algs and it handles every case. Later, swap it for <a href="{pg.link('oll-algorithms/')}">full OLL</a> a few cases at a time.</p>
+<p><b>Try it now:</b> <a href="{pg.app('unl', ess=True)}">drill the 7 corner cases</a>, or let <a href="{pg.app('learn')}">Learn mode</a> teach you a few a day.</p>
+
+<h2>Step 4: PLL (Permute the Last Layer)</h2>
+<div class="cases one">{case_card(pll_svg(tperm['p'], 'T perm'), 'T perm', 'The best-known PLL:', tperm['alg'])}</div>
+<p><b>Goal:</b> move the yellow pieces to their right places so every side matches.</p>
+<p><b>How to learn it:</b> start with <a href="{pg.link('guides/2-look-pll/')}">2-look PLL</a>: 2 algs for the corners and 4 for the edges. Then learn <a href="{pg.link('pll-algorithms/')}">all 21 PLLs</a>. Most people learn full PLL before full OLL, because there are fewer cases and you use one in almost every solve.</p>
+<p><b>Try it now:</b> <a href="{pg.app('pll-unl', ess=True)}">drill the 6 essential PLLs</a>.</p>
+
+{go_box(pg, 'Practise every step', 'cfop.io teaches a few cases a day and brings them back just before you forget. Free, no account.', [('Practise F2L', pg.app('f2l')), ('OLL', pg.app('oll')), ('PLL', pg.app('pll'))])}
+
+<h2>How many algorithms do you need?</h2>
+<p>An algorithm (or "alg") is a short list of moves, like {a("R U R' U'")}, that does one job. Full CFOP has 57 OLL and 21 PLL algs. You don't need them all to start.</p>
+<ul>
+<li><b>To start:</b> 2-look OLL (10) and 2-look PLL (6). That's 16 algs, and some are very short.</li>
+<li><b>Next:</b> full PLL, 21 algs.</li>
+<li><b>Then:</b> full OLL, 57 algs.</li>
+<li><b>F2L:</b> 41 cases, but you can solve most of them by understanding instead of memorising.</li>
+</ul>
+
+<h2>Your path, with rough times</h2>
+<p>Everyone moves at their own pace. These are typical times people reach at each stage with regular practice.</p>
 <ol>
-<li>Learn to <a href="{pg.link('guides/cube-notation/')}">read cube moves</a> if you haven't yet.</li>
-<li>Solve the cross on the bottom instead of the top.</li>
-<li>Learn the four basic F2L inserts, then pair pieces up yourself.</li>
-<li>Learn 2-look OLL and 2-look PLL.</li>
-<li>Later, swap them for full PLL (21 algs), then full OLL (57 algs).</li>
+<li><b>Beginner method:</b> your first solves take a few minutes. With practice, 1 to 2 minutes.</li>
+<li><b>Cross on the bottom, intuitive F2L, 2-look OLL and PLL:</b> under a minute, then down towards 30 seconds.</li>
+<li><b>Full PLL and better F2L:</b> often 20 to 30 seconds.</li>
+<li><b>Full OLL and good look-ahead:</b> under 20 seconds, and faster with time.</li>
 </ol>
-{go_box(pg, 'Start practising', 'cfop.io teaches a few cases a day and brings them back just before you forget. Free, no account.', [('Practise F2L', pg.app('f2l')), ('OLL', pg.app('oll')), ('PLL', pg.app('pll'))])}
-
-<h2>How fast is CFOP?</h2>
-<p>With 4-look last layer and good F2L, many people get under 30 seconds, and some reach under 20. With full OLL, full PLL and lots of practice, it can go much faster. The best solvers in the world average around 4 to 5 seconds.</p>
-<p>Speed mostly comes from F2L. Looking ahead to the next pair while you solve the current one saves more time than learning new algs.</p>
+<p>Speed mostly comes from F2L. Looking for your next pair while you solve the current one (look-ahead) saves more time than learning new algs. The best solvers in the world average around 4 to 5 seconds.</p>
 
 <h2>Who made CFOP?</h2>
 <p>CFOP is often called the <b>Fridrich method</b>, after Jessica Fridrich. She published her version online in 1997 and helped make it popular. Many cubers came up with the ideas behind its steps.</p>
-'''
+
+<h2>Common questions</h2>
+<h3>Is CFOP the fastest method?</h3><p>It's the most popular method among the fastest cubers, and many world records were set with it. Other methods like Roux and ZZ are also very fast. For most people, CFOP has the most help available, so it's the easiest to learn.</p>
+<h3>Is CFOP hard to learn?</h3><p>No harder than the beginner method, just longer. Start with 16 algs and intuitive F2L. You can learn the rest a few cases a day.</p>
+<h3>Can kids learn CFOP?</h3><p>Yes. Many of the fastest cubers started as kids. If you can solve the cube with the beginner method, you're ready.</p>
+<h3>What should I learn after CFOP?</h3><p>Many fast solvers add COLL or ZBLL, which solve more of the last layer at once. They are big sets, so learn them only once full OLL and PLL are solid.</p>
+"""
 
 
 @guide('guides/cube-notation/', 'How to read Rubik\'s Cube notation (R, U, F, R\' and more) · cfop.io',

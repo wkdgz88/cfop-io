@@ -5,7 +5,7 @@
 ## Guides
 
 - [How to solve a Rubik's Cube](https://cfop.io/guides/how-to-solve-a-rubiks-cube/): The beginner method in 8 steps with pictures. Start here if you have never solved it.
-- [What is CFOP?](https://cfop.io/guides/what-is-cfop/): The four steps, how many algorithms you really need, and where to start.
+- [What is CFOP?](https://cfop.io/guides/what-is-cfop/): The four steps in plain words, how many algorithms you really need, and where to start.
 - [How to read cube moves](https://cfop.io/guides/cube-notation/): What R, U, F and R' mean, plus wide moves and rotations.
 - [2-look OLL](https://cfop.io/guides/2-look-oll/): Make the top yellow with 10 algs. Start here before full OLL.
 - [2-look PLL](https://cfop.io/guides/2-look-pll/): Finish the cube with 6 algs: 2 for corners, 4 for edges.
