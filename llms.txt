@@ -11,6 +11,12 @@
 - [How to learn F2L](https://cfop.io/guides/how-to-learn-f2l/): The 4 basic inserts, how pairing works, and how to practise.
 - [FAQ](https://cfop.io/faq/): quick answers about CFOP and the site
 
+## Algorithms
+
+- [OLL algorithms](https://cfop.io/oll-algorithms/): All 57 cases with pictures, grouped by shape.
+- [PLL algorithms](https://cfop.io/pll-algorithms/): All 21 cases with pictures, grouped by how they look.
+- [F2L algorithms](https://cfop.io/f2l-algorithms/): All 41 cases with pictures, grouped by where the pieces are.
+
 ## Trainer
 
 - [Beginner lessons](https://cfop.io/#beginner)

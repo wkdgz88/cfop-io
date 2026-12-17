@@ -114,7 +114,8 @@ a{color:inherit}:focus-visible{outline:3px solid #e23b2e;outline-offset:2px}
 .logo{display:flex;align-items:center;gap:8px;font-weight:700;text-decoration:none}.logo svg{width:22px;height:22px}
 nav{display:flex;gap:2px;flex-wrap:wrap}nav a{color:var(--mute);text-decoration:none;padding:6px 10px;border-radius:8px;font-size:15px}nav a:hover,nav a[aria-current]{color:var(--ink)}nav a[aria-current]{background:var(--soft)}
 main{max-width:1080px;margin:0 auto;padding:clamp(20px,4vw,48px) max(3vw,16px) 40px}
-article{max-width:680px}
+article{max-width:680px}article.wide{max-width:none}.wide>p,.wide>ul,.wide>ol,.wide>.note,.wide>.go,.wide>h2{max-width:680px}
+.case[id]{scroll-margin-top:16px}.case small{color:var(--mute);font-size:13px;line-height:1.4}.case .alt{font-size:13px;color:var(--mute);margin:0}
 .crumbs{font-size:14px;color:var(--mute);margin:0 0 14px}.crumbs a{text-decoration:none}.crumbs a:hover{color:var(--ink)}
 h1{font-size:clamp(30px,4.4vw,42px);line-height:1.12;margin:0 0 14px;letter-spacing:-.015em}
 .lede{font-size:clamp(18px,2vw,20px);color:var(--body);margin:0 0 8px}
@@ -148,8 +149,8 @@ def esc(s):
 
 
 class Page:
-    def __init__(self, path, title, desc, h1, crumb=None, ld=None, nav=None):
-        self.path, self.title, self.desc, self.h1, self.crumb, self.ld, self.nav = path, title, desc, h1, crumb, ld or [], nav
+    def __init__(self, path, title, desc, h1, crumb=None, ld=None, nav=None, wide=False):
+        self.path, self.title, self.desc, self.h1, self.crumb, self.ld, self.nav, self.wide = path, title, desc, h1, crumb, ld or [], nav, wide
         depth = path.count('/')
         self.root = '../' * depth
 
@@ -171,10 +172,12 @@ def go_box(pg, title, text, buttons):
     return f'<aside class="go"><div><strong>{esc(title)}</strong><p>{esc(text)}</p></div><div class="btns">{b}</div></aside>'
 
 
-def case_card(pic, name, text, alg, iso=False):
+def case_card(pic, name, text, alg, iso=False, id=None, alt=None):
     a = f'<span class="alg">{esc(alg)}</span>' if alg else ''
     t = f'<p>{text}</p>' if text else ''
-    return f'<div class="case"><div class="pic{" iso" if iso else ""}">{pic}</div><b>{esc(name)}</b>{t}{a}</div>'
+    o = f'<p class="alt">Or: {esc(alt)}</p>' if alt else ''
+    i = f' id="{id}"' if id else ''
+    return f'<div class="case"{i}><div class="pic{" iso" if iso else ""}">{pic}</div><b>{esc(name)}</b>{t}{a}{o}</div>'
 
 
 def a(s):
@@ -212,12 +215,12 @@ def render(pg, body, nxt=''):
 {f'<script type="application/ld+json">{ldjson}</script>' if ldjson else ''}
 </head><body>
 <header class="bar"><div><a class="logo" href="{pg.link('')}" aria-label="cfop.io home">{LOGO}<span>cfop.io</span></a><nav aria-label="Site">{nav}</nav></div></header>
-<main><article>
+<main><article{' class="wide"' if pg.wide else ''}>
 {crumbs}<h1>{esc(pg.h1)}</h1>
 {body}
 {nxt}
 </article>
-<footer class="foot"><span>© 2026 cfop.io</span><a href="{pg.link('guides/')}">Guides</a><a href="{pg.link('faq/')}">FAQ</a><a href="{pg.link('about.html')}">About</a><a href="{pg.link('privacy.html')}">Privacy</a><a href="https://github.com/wkdgz88/cfop-io/issues" rel="noopener">Feedback</a></footer>
+<footer class="foot"><span>© 2026 cfop.io</span><a href="{pg.link('guides/')}">Guides</a><a href="{pg.link('faq/')}">FAQ</a><a href="{pg.link('oll-algorithms/')}">OLL algs</a><a href="{pg.link('pll-algorithms/')}">PLL algs</a><a href="{pg.link('f2l-algorithms/')}">F2L algs</a><a href="{pg.link('about.html')}">About</a><a href="{pg.link('privacy.html')}">Privacy</a><a href="https://github.com/wkdgz88/cfop-io/issues" rel="noopener">Feedback</a></footer>
 </main></body></html>
 '''
 
@@ -461,6 +464,107 @@ def g_f2l(pg):
 '''
 
 
+# ---------- algorithm sheets (all cases, from the trainer's own data) ----------
+ALGPAGES = []
+
+
+def algpage(path, title, desc, h1, blurb):
+    def deco(fn):
+        ALGPAGES.append((path, title, desc, h1, blurb, fn))
+        return fn
+    return deco
+
+
+def groups(cases, key, order, names=None):
+    out = []
+    for g in order:
+        cs = sorted((c for c in cases if c[key] == g), key=lambda c: c['_o'])
+        if cs:
+            out.append(((names or {}).get(g, g), cs))
+    assert sum(len(c) for _, c in out) == len(cases), 'a case has no group'
+    return out
+
+
+@algpage('oll-algorithms/', 'OLL algorithms: all 57 cases with pictures · cfop.io',
+         'All 57 OLL algorithms for the Rubik\'s Cube, with a picture of each case, grouped by shape. Every alg is checked with a cube simulator. Free trainer included.',
+         'OLL algorithms', 'All 57 cases with pictures, grouped by shape.')
+def p_oll(pg):
+    cs = [dict(c, _o=c['n']) for c in OLL.values()]
+    order = ['Cross (OCLL)', 'Corners done', 'T', 'P', 'C', 'W', 'Square', 'Lightning', 'Fish', 'Knight move', 'Awkward', 'L', 'I', 'Dot']
+    names = {'Cross (OCLL)': 'Yellow cross already made (OCLL)', 'Corners done': 'All corners already face up',
+             'T': 'T shapes', 'P': 'P shapes', 'C': 'C shapes', 'W': 'W shapes', 'Square': 'Squares', 'Lightning': 'Lightning bolts',
+             'Fish': 'Fish', 'Knight move': 'Knight moves', 'Awkward': 'Awkward shapes', 'L': 'L shapes', 'I': 'I shapes (lines)', 'Dot': 'Dot cases (no yellow edges)'}
+    notes = {'Cross (OCLL)': 'These are the 7 cases from step 2 of <a href="{0}">2-look OLL</a>. Learn them first.',
+             'Corners done': 'Only the edges are left to flip.',
+             'Dot': 'No top edge is yellow yet. These are usually the longest algs, so most people learn them last.'}
+    body = f'''
+<p class="lede">OLL (Orient the Last Layer) is the third step of CFOP. It makes the whole top of the cube yellow in one algorithm. There are 57 OLL cases, and this page shows one algorithm for each.</p>
+<p>New to OLL? Don't start here. Learn <a href="{pg.link('guides/2-look-oll/')}">2-look OLL</a> first. It needs only 10 algs and solves every case in two steps.</p>
+<div class="note"><p><b>How to read the pictures.</b> You are looking down at the top, with yellow on top. Yellow squares are yellow stickers. The strips around the edge are yellow stickers on the sides of the top layer. Turn the top until your cube matches the picture, then do the alg. Not sure what the letters mean? See <a href="{pg.link('guides/cube-notation/')}">how to read cube moves</a>.</p></div>
+<p>The groups are named after the shape the yellow stickers make on top. Jump to: ''' + ', '.join(f'<a href="#{n.split()[0].lower()}">{esc(names[n])}</a>' for n in order) + '.</p>'
+    for g, cases in groups(cs, 'fam', order):
+        body += f'<h2 id="{g.split()[0].lower()}">{esc(names[g])}</h2>'
+        if g in notes:
+            body += '<p>' + notes[g].format(pg.link('guides/2-look-oll/')) + '</p>'
+        body += '<div class="cases">' + ''.join(case_card(oll_svg(c['p'], f'OLL {c["n"]} {c["name"]}'), f'OLL {c["n"]} · {c["name"]}', '', c['alg'], id=f'oll-{c["n"]}') for c in cases) + '</div>'
+        if g == 'Cross (OCLL)':
+            body += go_box(pg, 'Drill OLL, not just read it', 'Learn mode teaches a few cases a day and brings them back before you forget. Unlimited gives endless scrambles for the cases you pick.', [('Start learning OLL', pg.app('learn')), ('Endless scrambles', pg.app('unl'))])
+    body += go_box(pg, 'Practise all 57', 'Pick any cases from the library and drill them with real scrambles. Free, no account.', [('Open the OLL trainer', pg.app('oll')), ('Library', pg.app('library'))])
+    return body
+
+
+@algpage('pll-algorithms/', 'PLL algorithms: all 21 cases with pictures · cfop.io',
+         'All 21 PLL algorithms for the Rubik\'s Cube, from the A perm to the Z perm, with pictures and simple ways to recognise each one. Checked with a cube simulator.',
+         'PLL algorithms', 'All 21 cases with pictures, grouped by how they look.')
+def p_pll(pg):
+    cs = [dict(c, _o=i) for i, c in enumerate(PLLC.values())]
+    order = ['Edges only', 'Corners only', 'Adjacent swap', 'Diagonal swap', 'G perms']
+    names = {'Edges only': 'Edges only', 'Corners only': 'Corners only', 'Adjacent swap': 'Two corners next to each other swap',
+             'Diagonal swap': 'Two corners across from each other swap', 'G perms': 'G perms'}
+    notes = {'Edges only': 'The corners are already in place: you can see headlights (two matching corner stickers) on every side. Only edges move.',
+             'Corners only': 'The edges are already in place. Only corners move.',
+             'Adjacent swap': 'Headlights on exactly one side. Two corners swap, plus some edges.',
+             'Diagonal swap': 'No headlights anywhere. Two opposite corners swap, plus some edges.',
+             'G perms': 'Corners and edges both cycle around. These are the hardest to tell apart, so most people learn them last.'}
+    body = f'''
+<p class="lede">PLL (Permute the Last Layer) is the last step of CFOP. The top is already yellow, and PLL moves the top pieces into their right places to solve the cube. There are 21 PLL cases, each named after a letter, like the T perm or the Ua perm.</p>
+<p>New to PLL? Start with <a href="{pg.link('guides/2-look-pll/')}">2-look PLL</a>. It solves every case with just 6 algs. Most cubers learn full PLL before full OLL, because there are fewer cases and they come up in every solve.</p>
+<div class="note"><p><b>How to read the pictures.</b> You are looking down at the top. The coloured strips around the edge are the side stickers of the top layer. Turn the top until your cube matches, then do the alg. At the end, you may need one more turn of the top.</p></div>'''
+    for g, cases in groups(cs, 'fam', order):
+        body += f'<h2>{esc(names[g])}</h2><p>{notes[g]}</p>'
+        body += '<div class="cases">' + ''.join(case_card(pll_svg(c['p'], c['name']), c['name'], '', c['alg'], id=c['n'].lower() + '-perm') for c in cases) + '</div>'
+        if g == 'Edges only':
+            body += go_box(pg, 'Drill PLL, not just read it', 'Learn mode teaches a few PLLs a day. Unlimited gives endless scrambles for the ones you pick.', [('Start learning PLL', pg.app('pll-learn')), ('Endless scrambles', pg.app('pll-unl'))])
+    body += go_box(pg, 'Practise all 21', 'Drill any PLLs with real scrambles, or time your solves. Free, no account.', [('Open the PLL trainer', pg.app('pll')), ('Library', pg.app('pll-lib'))])
+    return body
+
+
+@algpage('f2l-algorithms/', 'F2L algorithms: all 41 cases with pictures · cfop.io',
+         'All 41 F2L algorithms for the Rubik\'s Cube, with a 3D picture of each case and alternatives without cube rotations. Plus how to learn F2L by understanding it.',
+         'F2L algorithms', 'All 41 cases with pictures, grouped by where the pieces are.')
+def p_f2l(pg):
+    cs = [dict(c, _o=c['n']) for c in F2L.values()]
+    order = ['Basic inserts', 'Both on top, white to the side', 'Both on top, white facing up', 'Corner in place, edge in U face',
+             'Edge in place, corner in U face', 'Edge and corner in place']
+    names = {'Basic inserts': 'Basic inserts', 'Both on top, white to the side': 'Both pieces on top, white sticker to the side',
+             'Both on top, white facing up': 'Both pieces on top, white sticker facing up', 'Corner in place, edge in U face': 'Corner in the slot, edge on top',
+             'Edge in place, corner in U face': 'Edge in the slot, corner on top', 'Edge and corner in place': 'Both pieces in the slot'}
+    notes = {'Basic inserts': 'The pair is ready, or nearly. Almost every other case ends with one of these, so learn them first.',
+             'Edge and corner in place': 'Both pieces are stuck in the slot, the wrong way round. These are the ones most worth memorising.'}
+    body = f'''
+<p class="lede">F2L (First Two Layers) is the second step of CFOP, right after the cross. You pair a corner with its edge and put the pair into its slot, four times. There are 41 F2L cases, and this page shows an algorithm for each one.</p>
+<p>You don't need to memorise all 41. Most cubers solve F2L by understanding how the pieces move, then look up only the cases that feel slow. <a href="{pg.link('guides/how-to-learn-f2l/')}">How to learn F2L</a> explains how.</p>
+<div class="note"><p><b>How to read the pictures.</b> Every case is shown in the front-right slot, with the cross on the bottom. Look at the top and the front-right corner of your cube. If an alg starts with {a("y")} or {a("y'")}, turn the whole cube first. The "Or" line is another way to do it, often without turning the cube.</p></div>'''
+    for g, cases in groups(cs, 'g', order):
+        body += f'<h2>{esc(names[g])}</h2>' + (f'<p>{notes[g]}</p>' if g in notes else '')
+        body += '<div class="cases">' + ''.join(case_card(f2l_svg(c['d'], c['name']), c['name'], esc(c['desc']), c['alg'], iso=True, id=f'f2l-{c["n"]}',
+                                                          alt=(c['fo'] if c['fo'] != c['alg'] else (c['alts'][0] if c['alts'] else None))) for c in cases) + '</div>'
+        if g == 'Basic inserts':
+            body += go_box(pg, 'Drill F2L, not just read it', 'cfop.io shows you a case in any slot and you solve it. Endless scrambles, a few new cases a day.', [('Start learning F2L', pg.app('f2l-learn')), ('Endless scrambles', pg.app('f2l-unl'))])
+    body += go_box(pg, 'Practise all 41', 'Every case works in all four slots. Free, no account.', [('Open the F2L trainer', pg.app('f2l')), ('Library', pg.app('f2l-lib'))])
+    return body
+
+
 # ---------- FAQ ----------
 def faq_items(pg):
     L = pg.link
@@ -471,6 +575,8 @@ def faq_items(pg):
          f'<p>Yes, once you can solve the cube with a beginner method. Start with the cross on the bottom, the 4 basic F2L inserts, then <a href="{L("guides/2-look-oll/")}">2-look OLL</a> and <a href="{L("guides/2-look-pll/")}">2-look PLL</a>. That is only 16 algs to start.</p>'),
         ('How many algorithms are in CFOP?',
          '<p>Full CFOP has 57 OLL cases and 21 PLL cases, so 78 last-layer algs. F2L has 41 cases, but most people solve them by understanding instead of memorising. The short version, 2-look OLL plus 2-look PLL, needs 16 algs.</p>'),
+        ('Where can I find all the OLL, PLL and F2L algorithms?',
+         f'<p>Every case is on its own page with a picture: <a href="{L("oll-algorithms/")}">all 57 OLL algorithms</a>, <a href="{L("pll-algorithms/")}">all 21 PLL algorithms</a> and <a href="{L("f2l-algorithms/")}">all 41 F2L algorithms</a>. Each alg is checked with a cube simulator.</p>'),
         ('What is 2-look OLL?',
          f'<p>A way to do OLL in two steps instead of one: first make a yellow cross (3 algs), then make the corners yellow (7 algs). <a href="{L("guides/2-look-oll/")}">See all 10 with pictures</a>.</p>'),
         ('What is 2-look PLL?',
@@ -524,6 +630,12 @@ def build():
         i = order.index(path)
         n = GUIDES[(i + 1) % len(GUIDES)]
         out[path] = render(pg, fn(pg), nxt(pg, n[0], n[3]))
+    # algorithm sheets
+    for i, (path, title, desc, h1, blurb, fn) in enumerate(ALGPAGES):
+        pg = Page(path, title, desc, h1, crumb=[('Guides', 'guides/')], wide=True)
+        pg.ld = [article_ld(pg)]
+        n = ALGPAGES[(i + 1) % len(ALGPAGES)]
+        out[path] = render(pg, fn(pg), nxt(pg, n[0], n[3]))
     # guides index
     pg = Page('guides/', 'CFOP guides: notation, F2L, 2-look OLL and PLL · cfop.io',
               'Short, simple guides to the CFOP method for the Rubik\'s Cube: what CFOP is, how to read moves, F2L, 2-look OLL and 2-look PLL.',
@@ -531,7 +643,10 @@ def build():
     items = ''.join(f'<li><a href="{pg.link(p)}"><b>{esc(h)}</b><span>{esc(b)}</span></a></li>' for p, t, d, h, b, f in GUIDES)
     pg.ld = [{'@type': 'CollectionPage', 'name': 'cfop.io guides', 'url': pg.url(), 'description': pg.desc,
               'hasPart': [{'@type': 'Article', 'headline': h, 'url': SITE + '/' + p} for p, t, d, h, b, f in GUIDES]}]
+    algs = ''.join(f'<li><a href="{pg.link(p)}"><b>{esc(h)}</b><span>{esc(b)}</span></a></li>' for p, t, d, h, b, f in ALGPAGES)
+    pg.ld[0]['hasPart'] += [{'@type': 'Article', 'headline': h, 'url': SITE + '/' + p} for p, t, d, h, b, f in ALGPAGES]
     out['guides/'] = render(pg, f'<p class="lede">Short guides to the CFOP method, written so anyone can follow them. Each one ends with a button that takes you straight to practice.</p><ul class="list">{items}</ul>'
+                            f'<h2>Every algorithm</h2><p>All the cases for each step, with pictures. Every alg is checked with a cube simulator.</p><ul class="list">{algs}</ul>'
                             f'<p>Have a quick question? Try the <a href="{pg.link("faq/")}">FAQ</a>.</p>')
     # FAQ
     pg = Page('faq/', 'CFOP FAQ: algorithms, 2-look OLL and PLL, times and more · cfop.io',
@@ -551,7 +666,7 @@ def build():
         open(os.path.join(d, 'index.html'), 'w').write(doc)
         print(path + 'index.html', len(doc))
 
-    urls = ['', 'guides/'] + [g[0] for g in GUIDES] + ['faq/', 'about.html', 'privacy.html']
+    urls = ['', 'guides/'] + [g[0] for g in GUIDES] + [g[0] for g in ALGPAGES] + ['faq/', 'about.html', 'privacy.html']
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += ''.join(f'  <url><loc>{SITE}/{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls)
     sm += '</urlset>\n'
@@ -564,6 +679,7 @@ def build():
             'endless scrambles (Unlimited), a timer (Time) and a full case library. Every alg and scramble is checked with a cube simulator.\n\n'
             '## Guides\n\n' + ''.join(f'- [{g[3]}]({SITE}/{g[0]}): {g[4]}\n' for g in GUIDES) +
             f'- [FAQ]({SITE}/faq/): quick answers about CFOP and the site\n\n'
+            '## Algorithms\n\n' + ''.join(f'- [{g[3]}]({SITE}/{g[0]}): {g[4]}\n' for g in ALGPAGES) + '\n'
             '## Trainer\n\n'
             f'- [Beginner lessons]({SITE}/#beginner)\n- [F2L]({SITE}/#f2l)\n- [OLL]({SITE}/#oll)\n- [PLL]({SITE}/#pll)\n')
     open(os.path.join(R, 'llms.txt'), 'w').write(llms)
