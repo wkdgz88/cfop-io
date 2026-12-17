@@ -324,7 +324,7 @@ body.running .bar{visibility:hidden}
 .sect{max-width:760px;margin:0}
 .shead{align-items:flex-start;gap:20px;margin:clamp(0px,2vw,16px) 0 18px}
 .shead h1{font-size:clamp(32px,4.4vw,44px);font-weight:700;margin:2px 0 4px}.shead p{font-size:16px;margin:0}
-.sect .hpr{margin:6px 0 22px}
+.sect .hpr{margin:6px 0 18px}
 .srow{display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:18px 4px;border-radius:0;border-top:1px solid var(--line);min-height:0}
 .srow:last-child{border-bottom:1px solid var(--line)}.srow>div{flex:1}.srow b{display:block;font-size:18px;font-weight:600}.srow span{display:block;color:var(--mute);font-size:15px;margin-top:2px}
 .srow svg{color:var(--mute);flex:none}.srow:hover svg{color:var(--ink)}.srow:hover b{text-decoration:underline;text-underline-offset:4px}
@@ -453,6 +453,128 @@ body.running .bar{visibility:hidden}
 @media(max-width:640px){.lxmeet{gap:10px}.lxmeet>span{width:92px}.lxmeet .seed{width:76px}.lxsm b{min-width:40px;padding:6px}.lxcol .seed.big2{width:120px;padding:10px}}
 @media(prefers-reduced-motion:reduce){.lxmeet>span{animation:none}}
 .lxnext{display:grid;justify-items:center;gap:6px;margin-top:14px;padding-top:18px;border-top:1px solid var(--line);width:100%}.lxnext p{margin:0;color:var(--mute);font-size:14px;text-wrap:balance}.lxnext .lxmeet{margin-top:8px}
+/* ---------- Daily drill card (home) + drill page ---------- */
+@property --ry{syntax:'<angle>';inherits:true;initial-value:-38deg}
+.ddc{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:8px 28px;align-items:center;background:var(--pl);color:#f0efe9;border-radius:24px;padding:clamp(22px,3.4vw,36px);margin:16px 0 0;box-shadow:var(--sh2);isolation:isolate}
+.ddbg{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.ddbg i{position:absolute;left:var(--x);bottom:-24px;width:14px;height:14px;border-radius:4px;background:var(--c);opacity:0;animation:ddrift var(--d) linear infinite;animation-delay:var(--o)}
+@keyframes ddrift{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:.09}85%{opacity:.09}100%{transform:translateY(-420px) rotate(160deg);opacity:0}}
+.ddeb{display:flex;gap:10px;align-items:baseline;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#ffd21f}.ddeb span{color:#8d909a;font-weight:500;letter-spacing:.02em;text-transform:none}
+.ddc h2{font-size:clamp(26px,3.4vw,34px);line-height:1.12;letter-spacing:-.015em;margin:10px 0 8px;font-weight:700;color:#fff}
+.ddc p{margin:0 0 20px;color:#a9abb3;font-size:16px;line-height:1.5;max-width:480px}.ddc p b{color:#f0efe9;font-weight:600}
+.ddsq{display:flex;gap:8px;margin:0 0 22px}
+.ddsq span{position:relative;display:grid;place-items:center;align-content:center;gap:1px;width:58px;height:58px;border-radius:13px;background:var(--soft);border:1px solid var(--line);color:var(--mute);transition:background .3s,border-color .3s,transform .3s}
+.ddc .ddsq span{background:#ffffff0d;border-color:#ffffff17;color:#8d909a}
+.ddsq b{font-size:12px;font-weight:600;letter-spacing:.04em}.ddsq em{font-style:normal;font-size:12px;font-variant-numeric:tabular-nums;opacity:.9}
+.ddsq span.g,.ddc .ddsq span.g{background:#2f9e5b;border-color:#2f9e5b;color:#fff}
+.ddsq span.y,.ddc .ddsq span.y{background:#e6b412;border-color:#e6b412;color:#16171b}
+.ddsq span.k,.ddc .ddsq span.k{background:#5d6069;border-color:#5d6069;color:#fff}
+.ddsq span.cur{border-color:#ffd21f}.ddsq span.cur::after{content:"";position:absolute;inset:-5px;border-radius:16px;border:2px solid #ffd21f;opacity:.0;animation:ddbreath 3.2s ease-in-out infinite}
+@keyframes ddbreath{0%,100%{opacity:0;transform:scale(.97)}50%{opacity:.45;transform:scale(1)}}
+.ddsq.big{justify-content:center}.ddsq.big span{width:70px;height:70px;border-radius:16px}.ddsq.big b{font-size:13px}
+.ddact{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}.ddact.c{justify-content:center}
+.ddgo{display:inline-flex;align-items:center;gap:8px;background:#ffd21f;color:#16171b;font-weight:600;font-size:16px;border-radius:12px;min-height:50px;padding:0 22px;box-shadow:0 1px 0 #ffffff55 inset,0 6px 18px -8px #ffd21f99;transition:transform .2s ease,box-shadow .2s ease}
+.ddgo:hover{transform:translateY(-1px);box-shadow:0 1px 0 #ffffff55 inset,0 10px 24px -8px #ffd21faa}.ddgo:active{transform:translateY(0)}
+.ddgo svg{transition:transform .2s ease}.ddgo:hover svg{transform:translateX(2px)}.ddgo kbd{background:#16171b1a;border-color:#16171b26;color:#16171b}
+.ddsec{min-height:46px;padding:0 16px;border-radius:12px;font-size:15px;color:var(--mute);border:1px solid var(--line)}.ddsec:hover{color:var(--ink);border-color:var(--ink)}
+.ddc .ddsec{color:#c9cad0;border-color:#ffffff24}.ddc .ddsec:hover{color:#fff;border-color:#ffffff66}
+.ddmeta{font-size:14px;color:#8d909a}.ddmeta b{color:#c9cad0;font-weight:500;font-variant-numeric:tabular-nums}
+.ddwk{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:24px;padding-top:18px;border-top:1px solid #ffffff12}
+.ddweek{display:flex;gap:12px}.ddweek span{display:grid;justify-items:center;gap:5px;font-size:11px;color:#6f727c}
+.ddweek i{width:10px;height:10px;border-radius:50%;background:#ffffff1a}.ddweek span.on i{background:#f08a24}.ddweek span.now{color:#c9cad0}.ddweek span.now i{box-shadow:0 0 0 2px var(--pl),0 0 0 3.5px #ffffff40}
+.ddst{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#8d909a}.ddst svg{color:#ffffff30}.ddst.on svg{color:#f08a24}.ddst b{color:#fff;font-size:15px}
+/* hero cube */
+.ddcube{display:grid;justify-items:center;gap:6px;align-self:center}
+.hcw{position:relative;display:grid;place-items:center;width:280px;height:270px;padding:0;border-radius:24px;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hcw:focus-visible{outline:2px solid #ffffff40}
+.hsway,.hfloat,.hpop{transform-style:preserve-3d;display:grid;place-items:center}
+.hsway{animation:hsway 14s ease-in-out infinite alternate}
+@keyframes hsway{from{--ry:-34deg}to{--ry:-14deg}}
+.hcw .c3w.huge{width:240px;height:240px;transform-style:preserve-3d;transition:opacity .4s ease}.hcw .c3w.huge.out{opacity:0}
+.hcw .c3{transform:rotateX(-30deg) rotateY(var(--ry))}
+.hcw .c3 i b::after{filter:none}
+.hfloat{animation:hfloat 5s ease-in-out infinite}
+@keyframes hfloat{0%,100%{transform:translateY(-4px)}50%{transform:translateY(5px)}}
+.hshadow{position:absolute;left:50%;bottom:8px;width:150px;height:18px;margin-left:-75px;border-radius:50%;background:radial-gradient(closest-side,#0000008a,#0000);animation:hshadow 5s ease-in-out infinite;pointer-events:none}
+@keyframes hshadow{0%,100%{transform:scale(.9);opacity:.75}50%{transform:scale(1);opacity:1}}
+.hcw.hop .hpop{animation:hhop .7s cubic-bezier(.3,.7,.4,1)}
+@keyframes hhop{0%{transform:none}35%{transform:translateY(-16px)}70%{transform:translateY(2px)}100%{transform:none}}
+.hcw.poke .hpop{animation:hpoke .55s cubic-bezier(.3,.7,.4,1)}
+@keyframes hpoke{0%{transform:none}25%{transform:scale(.94) rotate(-3deg)}60%{transform:scale(1.04) rotate(2deg)}100%{transform:none}}
+.hsay{position:absolute;top:2px;left:50%;transform:translate(-50%,6px);white-space:nowrap;background:#f0efe9;color:#16171b;font-size:13px;font-weight:600;border-radius:99px;padding:6px 12px;opacity:0;pointer-events:none}
+.hsay.on{animation:hsay 2.2s ease forwards}
+@keyframes hsay{0%{opacity:0;transform:translate(-50%,6px)}12%,78%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-4px)}}
+/* small gentle motion on the step cards */
+.hstep{transition:border-color .15s,transform .35s cubic-bezier(.3,.7,.4,1),box-shadow .35s ease}.hstep .hband .hart{transition:transform .5s cubic-bezier(.3,.7,.4,1)}
+@media(hover:hover){.hstep:hover{transform:translateY(-3px);box-shadow:var(--sh2)}.hstep:hover .hband .hart{transform:rotate(-4deg) scale(1.05)}}
+@media(max-width:760px){.ddc{grid-template-columns:1fr;text-align:left}.ddcube{order:-1;margin:-8px 0 4px}.hcw{width:180px;height:170px}.hcw .c3w.huge{width:150px;height:150px}.hshadow{width:100px;margin-left:-50px;bottom:4px}.ddcube{margin:-14px 0 0}.ddsq{gap:6px}.ddsq span{width:auto;flex:1;max-width:62px;height:54px}}
+@media(prefers-reduced-motion:reduce){.ddbg,.hshadow{animation:none}.ddbg i{display:none}.hsway,.hfloat,.ddsq span.cur::after{animation:none}.hcw.hop .hpop,.hcw.poke .hpop{animation:none}}
+/* hero cube character */
+@property --ox{syntax:'<angle>';inherits:true;initial-value:0deg}
+@property --oy{syntax:'<angle>';inherits:true;initial-value:0deg}
+.hcw{touch-action:none;user-select:none;-webkit-user-select:none}.hcw.ret{transition:--ox .9s cubic-bezier(.3,.7,.3,1),--oy .9s cubic-bezier(.3,.7,.3,1)}
+.hcw .c3{transform:rotateX(calc(-30deg + var(--ox))) rotateY(calc(var(--ry) + var(--oy)))}
+.hcw .c3 i b{cursor:pointer}.hcw .c3 i b::after{background:linear-gradient(150deg,#ffffff26,#fff0 45%),var(--c,#16171b)}
+.hface{position:absolute;pointer-events:auto;cursor:pointer}.hface svg{display:block;width:100%;height:100%;overflow:visible}
+.hface path,.hface ellipse,.hface circle{fill:none;stroke:#16171b;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.hface .en ellipse,.hface .f{fill:#16171b;stroke:none}.hface .hgl{fill:#fff;stroke:none}
+.hcheek ellipse{fill:#ff7a8a;stroke:none;opacity:0;transition:opacity .4s}
+.hlook{transform:translate(var(--lx,0),var(--ly,0));transition:transform .25s ease-out}
+.he,.hm{display:none}:is(.hcw,.bud):not([data-m]) .en,:is(.hcw,.bud)[data-m=""] .en,:is(.hcw,.bud):not([data-m]) .mn,:is(.hcw,.bud)[data-m=""] .mn{display:inline}
+:is(.hcw,.bud)[data-m=h] .eh,:is(.hcw,.bud)[data-m=h] .mh,:is(.hcw,.bud)[data-m=p] .ep,:is(.hcw,.bud)[data-m=p] .mp,:is(.hcw,.bud)[data-m=s] .es,:is(.hcw,.bud)[data-m=s] .ms,:is(.hcw,.bud)[data-m=d] .ed,:is(.hcw,.bud)[data-m=d] .md{display:inline}
+:is(.hcw,.bud)[data-m=h] .hcheek ellipse,:is(.hcw,.bud)[data-m=p] .hcheek ellipse{opacity:.55}
+.hbl{transform-box:fill-box;transform-origin:center;transition:transform .08s}.hcw.blink .hbl{transform:scaleY(.12)}
+.hsp{animation:hspin 3s linear infinite}@keyframes hspin{to{transform:rotate(360deg)}}
+.hcw[data-m=s] .hfloat{animation-duration:8s}.hcw[data-m=s] .hlook{transform:none}
+.hcw[data-m=s]::after{content:"z";position:absolute;right:46px;top:34px;font:700 18px/1 Rubik,sans-serif;color:#8d909a;animation:hz 3.2s ease-in-out infinite}
+@keyframes hz{0%{opacity:0;transform:translate(0,6px) scale(.8)}30%,70%{opacity:1}100%{opacity:0;transform:translate(10px,-14px) scale(1.1)}}
+.hcap{min-height:30px;display:flex;align-items:center;gap:10px;font-size:13px;color:#8d909a}
+.hcap button{min-height:28px;padding:0 10px;border-radius:8px;border:1px solid #ffffff26;color:#c9cad0;font-size:13px}.hcap button:hover{color:#fff;border-color:#ffffff66}
+@media(prefers-reduced-motion:reduce){.hsp,.hcw[data-m=s]::after{animation:none}.hlook{transition:none}}
+/* compact strip (Wesley: smaller) */
+.ddc{grid-template-columns:160px minmax(0,1fr) auto;gap:4px 22px;padding:12px 26px 12px 10px;margin:0 0 20px;border-radius:20px;box-shadow:var(--sh)}
+.ddc h2{font-size:clamp(19px,2vw,22px);margin:4px 0 10px}
+.ddeb{font-size:12px;flex-wrap:wrap}.ddeb .ddst{font-size:12px;letter-spacing:0;text-transform:none;color:#c9cad0;font-weight:500;gap:4px;margin-left:4px}.ddeb .ddst b{font-size:12px}
+.ddc .ddsq{gap:6px;margin:0}.ddc .ddsq span{width:46px;height:40px;border-radius:10px}.ddc .ddsq b{font-size:11px}.ddc .ddsq em{font-size:10px}.ddc .ddsq span.cur::after{inset:-4px;border-radius:13px}
+.ddside{display:grid;justify-items:end;gap:8px}.ddside .ddgo{min-height:46px}.ddside .ddmeta{font-size:13px;text-align:right}
+.ddcube{align-self:stretch;margin:0}.hcw{width:160px;height:162px;border-radius:16px}.hcw .c3w.huge{width:150px;height:150px}
+.hshadow{width:84px;height:12px;margin-left:-42px;bottom:22px}
+.hsay{top:-4px;font-size:12px;padding:4px 10px;z-index:2}
+.hcap{position:absolute;left:0;right:0;bottom:-2px;justify-content:center;min-height:0}.hcap button{min-height:24px;font-size:12px;padding:0 8px;background:var(--pl)}
+.hcw[data-m=s]::after{right:24px;top:18px;font-size:14px}
+@media(max-width:760px){.ddc{grid-template-columns:118px minmax(0,1fr);padding:12px 16px 16px 6px;gap:4px 12px}.ddcube{order:0;margin:0}.hcw{width:118px;height:124px}.hcw .c3w.huge{width:104px;height:104px}.hshadow{width:64px;margin-left:-32px;bottom:18px}.hsay{left:calc(50% + 34px)}
+ .ddside{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding-left:10px}.ddside .ddmeta{order:2}.ddc .ddsq span{width:auto;flex:1;max-width:46px;height:38px}.ddc h2{margin:2px 0 8px}}
+/* cube buddy, small and flat, used around the site */
+.bud{display:inline-grid;place-items:center;flex:none;width:68px;height:68px;border-radius:16px;background:var(--pl);overflow:hidden;box-shadow:var(--sh);vertical-align:middle}.bud .hface{cursor:default}.bud .hface svg{transform:scale(1.4);transform-origin:50% 52%}
+.bud .hsway{transform-style:preserve-3d;animation:hsway 14s ease-in-out infinite alternate}.bud .c3w.huge{width:68px;height:68px;transform-style:preserve-3d;animation:bbob 4.5s ease-in-out infinite!important}.bud .c3{transform:rotateX(-28deg) rotateY(var(--ry))}.bud .c3 i b::after{filter:none;border-radius:3px;inset:1px;background:linear-gradient(150deg,#ffffff26,#fff0 45%),var(--c)}
+.bud .hbl{animation:bblink 5.5s infinite}.bud .hlook{transform:translate(1.5px,1px)}.bud .hface path,.bud .hface ellipse,.bud .hface circle{stroke-width:6}
+@keyframes bbob{0%,100%{transform:translateY(1px)}50%{transform:translateY(-1.5px)}}@keyframes bblink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
+.bline{display:flex;align-items:center;gap:12px;margin:0 0 18px}.bline.c{justify-content:center}
+.bsay{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 14px;font-size:15px;font-weight:500;color:var(--ink);box-shadow:var(--sh)}
+.bsay::before{content:"";position:absolute;left:-6px;top:50%;width:10px;height:10px;margin-top:-5px;background:inherit;border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+.bud.big{width:116px;height:116px;border-radius:26px;margin:0 0 12px}.bud.big .c3w.huge{width:116px;height:116px}
+@media(prefers-reduced-motion:reduce){.bud .hsway,.bud .c3w.huge,.bud .hbl{animation:none!important}}
+.hhint{font-size:11.5px;color:#8d909a;white-space:nowrap;pointer-events:none}.hcw .c3w.huge{margin-top:-14px}
+@media(max-width:760px){.hhint{font-size:10.5px}}
+.ddlink{display:block;margin:18px auto 0;min-height:36px;padding:0 10px;font-size:14px;color:var(--mute);border-radius:8px}.ddlink:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.dd .ddscr{margin:8px 0 28px}.ddrun{padding-top:clamp(20px,8vh,80px)}.ddrun .ddclk{font-size:clamp(80px,16vw,160px)}
+/* drill page */
+.dd{max-width:720px;margin:clamp(4px,2vw,20px) auto 0;text-align:center}
+.dd>.ddsq{justify-content:center;margin-bottom:22px}
+.ddk{font-size:14px;color:var(--mute);margin:0 0 10px}
+.ddscr{transition:opacity .3s;font-size:clamp(28px,5vw,48px);font-weight:700;word-spacing:.14em;line-height:1.35;text-wrap:balance}.ddscr.dim{opacity:.25}
+.ddfrom{color:var(--mute);font-size:14px;margin:8px 0 0}
+.ddclk{width:100%;color:var(--ink)}.ddclk.run{color:var(--ink)}
+.ddhint{color:var(--mute);font-size:14px;margin:6px 0 18px}
+.ddres{display:flex;gap:24px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin:0 0 22px;box-shadow:var(--sh)}
+.ddpic{width:120px;height:120px;flex:none;background:var(--pl);border-radius:18px;padding:12px}.ddpic svg{width:100%;height:100%;display:block}
+.ddv{font-size:36px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}.ddv small{display:block;font-size:14px;font-weight:500;color:var(--mute);margin:4px 0 12px}
+.ddv.g{color:#2f9e5b}.ddv.y{color:#c99a00}.ddv.k{color:var(--ink);font-size:26px}
+.ddn{display:block;font-size:15px}.dda{font-size:18px;font-weight:700;word-spacing:.12em;margin-top:4px}
+.ddfin{padding:clamp(8px,3vw,30px) 0}.ddfin .ddeb{justify-content:center}.ddfin h1{font-size:clamp(56px,10vw,96px);margin:6px 0 18px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.ddkey{display:flex;justify-content:center;align-items:center;gap:6px 8px;color:var(--mute);font-size:13px;margin:-6px 0 26px;flex-wrap:wrap}.ddkey span{width:12px;height:12px;border-radius:4px;margin-left:8px}.ddkey .g{background:#2f9e5b}.ddkey .y{background:#e6b412}.ddkey .k{background:#5d6069}
+.ddnext{color:var(--mute);font-size:14px;margin-top:20px}.ddnext b{color:var(--ink);font-weight:600}
+@media(max-width:640px){.ddres{flex-direction:column;text-align:center}.ddres .ddpic{width:110px;height:110px}}
 </style></head><body>
 <header class="bar"><div>
  <a class="logo" href="#home" data-go="home" aria-label="cfop.io home"><svg viewBox="0 0 26 26"><rect width="26" height="26" rx="6" fill="#1c1e24"/><g fill="#ffd21f"><rect x="4" y="4" width="5" height="5" rx="1"/><rect x="10.5" y="4" width="5" height="5" rx="1" fill="#464953"/><rect x="17" y="4" width="5" height="5" rx="1"/><rect x="4" y="10.5" width="5" height="5" rx="1" fill="#464953"/><rect x="10.5" y="10.5" width="5" height="5" rx="1"/><rect x="17" y="10.5" width="5" height="5" rx="1" fill="#464953"/><rect x="4" y="17" width="5" height="5" rx="1"/><rect x="10.5" y="17" width="5" height="5" rx="1" fill="#464953"/><rect x="17" y="17" width="5" height="5" rx="1"/></g></svg><span>cfop.io</span></a>
@@ -871,7 +993,7 @@ const LEARNM={f2l:'f2l-learn',oll:'learn',pll:'pll-learn'},TOTAL={f2l:41,oll:57,
 const dueOf=k=>k==='oll'?queue():gqueue(k),nlearned=k=>k==='oll'?learned():glearned(k);
 function todayLine(){const q={};['f2l','oll','pll'].forEach(k=>q[k]=dueOf(k));
  const parts=['f2l','oll','pll'].filter(k=>q[k].due.length||q[k].fresh.length).map(k=>{const a=q[k];return `${SECT[k].t} ${[a.due.length?a.due.length+' to review':'',a.fresh.length?a.fresh.length+' new':''].filter(Boolean).join(', ')}`});
- if(!parts.length)return `<div class="today"><div><b>Today</b><span>You're done with Learn for today. Keep it sharp with a drill.</span></div><button class="btn" data-go="${S.last==='f2l'?'f2l-unl':S.last==='pll'?'pll-unl':'unl'}">Drill ${SECT[S.last||'oll'].t}</button></div>`;
+ if(!parts.length)return `<div class="today">${buddy('s')}<div><b>Today</b><span>You're done with Learn for today. Keep it sharp with a drill.</span></div><button class="btn" data-go="${S.last==='f2l'?'f2l-unl':S.last==='pll'?'pll-unl':'unl'}">Drill ${SECT[S.last||'oll'].t}</button></div>`;
  const rev=['f2l','oll','pll'].filter(k=>q[k].due.length),has=k=>q[k].due.length||q[k].fresh.length;
  const k=rev.includes(S.last)?S.last:rev[0]||(S.last&&has(S.last)?S.last:['f2l','oll','pll'].find(has));
  return `<div class="today"><div><b>Today</b><span>${parts.join(' · ')}</span></div><button class="btn" data-go="${LEARNM[k]}">Learn ${SECT[k].t}</button></div>`}
@@ -882,8 +1004,127 @@ function markDay(){const t=today(),d=S.days||(S.days=[]);if(!(d[d.length-1]>=t))
 function streak(){const d=(S.days||[]).filter(x=>x<=today()),t=today();let i=d.length-1;if(i<0||d[i]<t-1)return 0;let n=1;while(i>0&&d[i-1]===d[i]-1){n++;i--}return n}
 function streakLine(){const n=streak(),done=(S.days||[]).slice(-1)[0]===today();
  return `<div class="streak${done?' on':''}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2c1 3.5 5 6 5 11a5 5 0 0 1-10 0c0-2.2 1-3.8 2.3-5 .2 1.6 1 2.8 2.2 3.3C11 8.5 11.3 5 12 2z" fill="currentColor"/></svg>${n?`<b>${n}</b><span>day streak${done?' · practised today':' · practise today to keep it'}</span>`:`<span>Practise today to start a streak</span>`}</div>`}
+/* ---------- Daily drill: five cases a day, same for everyone (seeded by date). Home hero cube solves today's PLL. ---------- */
+const DD0=Date.UTC(2026,11,17)/864e5;
+const ddNo=()=>today()-DD0+1;
+function ddRand(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const DDK=['f2l','f2l','oll','oll','pll'],DDT=5000;
+let DDC=null;
+function ddSet(){const n=ddNo();if(DDC&&DDC.n===n)return DDC;const o=Math.random;Math.random=ddRand(n*7919+17);const set=[];try{
+ const pick=(ids,k)=>{const a=ids.slice(),r=[];while(r.length<k){r.push(a.splice(Math.floor(Math.random()*a.length),1)[0])}return r};
+ pick(F2L.map(c=>c.n),2).forEach(id=>set.push({k:'f2l',id,scr:SETS.f2l.scr(gcase('f2l',id),'FR')}));
+ pick(Object.keys(C).map(Number),2).forEach(id=>set.push({k:'oll',id,scr:scramble(id)}));
+ pick(PLLC.map(c=>c.n),1).forEach(id=>set.push({k:'pll',id,scr:SETS.pll.scr(gcase('pll',id))}));
+ }finally{Math.random=o}return DDC={n,set}}
+const ddRec=()=>{const n=ddNo();if(!S.dd||S.dd.n!==n)S.dd={n,r:[]};return S.dd};
+const ddTile=r=>!r?'':r.h?'k':r.t<=DDT?'g':'y';
+const ddDone=()=>ddRec().r.length>=DDK.length;
+const ddTotal=()=>ddRec().r.reduce((s,r)=>s+(r.h?0:r.t),0);
+const ddEmoji=()=>ddRec().r.map(r=>({g:'🟩',y:'🟨',k:'⬜'})[ddTile(r)]).join('');
+function ddCaseInfo(x){if(x.k==='oll'){const c=C[x.id];return {name:`${c.name} · OLL ${c.n}`,alg:c.alg,pic:svg(c.p,true)}}const c=gcase(x.k,x.id);return {name:c.name,alg:SETS[x.k].sol(c,'FR').main,pic:SETS[x.k].draw(c,true)}}
+const DDGOAL={f2l:'Put the pair in the front-right slot',oll:'Make the whole top yellow',pll:'Finish the cube'};
+const DDFROM={f2l:'White bottom, green front',oll:'Yellow top, green front',pll:'Yellow top, green front'};
+function ddLeft(){const d=new Date(),m=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)-d,h=Math.floor(m/36e5),mm=Math.floor(m%36e5/6e4);return h?`${h}h ${mm}m`:`${mm}m`}
+function ddWeek(){const t=today(),days=new Set(S.days||[]),L=['S','M','T','W','T','F','S'];let o='';for(let i=6;i>=0;i--){const d=t-i,dt=new Date((d)*864e5),wd=dt.getUTCDay();o+=`<span class="${days.has(d)?'on':''}${i===0?' now':''}"><i></i>${L[wd]}</span>`}return o}
+function ddSquares(cls){const r=ddRec().r,set=ddSet().set;return `<div class="ddsq ${cls||''}">${set.map((x,i)=>{const t=ddTile(r[i]);return `<span class="${t}${i===r.length&&!ddDone()?' cur':''}"><b>${SECT[x.k].t}</b>${r[i]?`<em>${r[i].h?'learned':fmtT(r[i].t)}</em>`:''}</span>`}).join('')}</div>`}
+function ddCard(){const n=ddNo(),done=ddDone(),st=streak(),r=ddRec().r,started=r.length&&!done;
+ return `<section class="ddc${done?' fin':''}" aria-label="Daily drill"><div class="ddbg" aria-hidden="true">${Array.from({length:7},(_,i)=>`<i style="--x:${(i*37)%100}%;--d:${16+(i*7)%12}s;--o:${-(i*5)%20}s;--c:${['#ffd21f','#2f9e5b','#2f6fd6','#e23b2e','#f08a24','#f4f4f0'][i%6]}"></i>`).join('')}</div>
+ <div class="ddcube"><div class="hcw" id="hcw" tabindex="0" role="button" aria-label="Cube buddy: tap a side to turn it, drag to spin"><div class="hsway"><div class="hfloat"><div class="hpop"><div class="c3w huge" id="hcube"></div></div></div></div><span class="hshadow"></span><span class="hsay" id="hsay"></span><div class="hcap" id="hcap"></div></div></div>
+ <div class="ddtx"><div class="ddeb">Daily drill #${n}<span>${new Date().toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})}</span>${st?`<span class="ddst on"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 2c1 3.5 5 6 5 11a5 5 0 0 1-10 0c0-2.2 1-3.8 2.3-5 .2 1.6 1 2.8 2.2 3.3C11 8.5 11.3 5 12 2z" fill="currentColor"/></svg><b>${st}</b> day streak</span>`:''}</div>
+ <h2>${done?`Done in ${fmtT(ddTotal())}s`:started?`${r.length} of 5 done`:'Five cases. Same for everyone.'}</h2>
+ ${ddSquares()}</div>
+ <div class="ddside">${done?`<button class="ddgo" id="ddshare">Share result</button>`:`<button class="ddgo" data-go="daily">${started?'Continue':'Start'}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>`}<span class="ddmeta">${done?'New one in':'About 2 min · next in'} <b id="ddleft">${ddLeft()}</b></span></div></section>`}
+/* hero cube: a little character. Its own state, drawn with the beginner guide's 3D cubies.
+   Tap a side to turn it (front = poke), drag to spin. Eyes follow the pointer, blink, and the face
+   changes with what happens: dizzy when scrambled, happy when fixed, sleepy when left alone. */
+const HC={st:null,tok:0,q:[],busy:0,hist:[],mood:'',mt:0,bt:0,it:0,drag:null,ev:0};
+const HMOVE=['','B','R','L','U','D'];
+const HFACE=`<svg viewBox="0 0 120 120" aria-hidden="true">
+<g class="hcheek"><ellipse cx="24" cy="72" rx="10" ry="6"/><ellipse cx="96" cy="72" rx="10" ry="6"/></g>
+<g class="hlook">
+ <g class="he en"><g class="hbl"><ellipse cx="40" cy="50" rx="9" ry="13"/><ellipse cx="80" cy="50" rx="9" ry="13"/><circle class="hgl" cx="43.5" cy="44.5" r="3.4"/><circle class="hgl" cx="83.5" cy="44.5" r="3.4"/></g></g>
+ <g class="he eh"><path d="M30 55q10-15 20 0M70 55q10-15 20 0"/></g>
+ <g class="he ep"><path d="M31 41l17 9-17 9M89 41l-17 9 17 9"/></g>
+ <g class="he es"><path d="M30 52q10 6 20 0M70 52q10 6 20 0"/></g>
+ <g class="he ed"><g class="hsp" style="transform-origin:40px 50px"><path d="M40 50m-3 0a3 3 0 1 1 6 0a6.5 6.5 0 1 1-13 0a10 10 0 1 1 20 0"/></g><g class="hsp" style="transform-origin:80px 50px"><path d="M80 50m-3 0a3 3 0 1 1 6 0a6.5 6.5 0 1 1-13 0a10 10 0 1 1 20 0"/></g></g>
+</g>
+<g class="hm mn"><path d="M50 76q10 9 20 0"/></g>
+<g class="hm mh"><path class="f" d="M46 72q14 18 28 0z"/></g>
+<g class="hm mp"><ellipse class="f" cx="60" cy="79" rx="6" ry="7.5"/></g>
+<g class="hm md"><path d="M44 79q4-5 8 0t8 0t8 0t8 0"/></g>
+<g class="hm ms"><circle class="f" cx="60" cy="79" r="3.4"/></g>
+</svg>`;
+const BUD3={};function bud3(Sz){if(BUD3[Sz])return BUD3[Sz];const st=tuSolved();let o='';for(let x=-1;x<2;x++)for(let y=-1;y<2;y++)for(let z=-1;z<2;z++){const p=[x,y,z];o+=`<i style="transform:translate3d(${x*Sz}px,${y*Sz}px,${z*Sz}px)">${TN.map(([n,t])=>{const k=st.find(q=>eq3(q.p,p)&&eq3(q.n,n));return k?`<b style="transform:${t.replace('H',Sz/2+'px')};--c:${k.c}"></b>`:''}).join('')}</i>`}
+ return BUD3[Sz]=`<div class="c3" style="--s:${Sz}px;--h:${Sz/2}px">${o}<div class="hface" style="left:${-1.5*Sz}px;top:${-1.5*Sz}px;width:${3*Sz}px;height:${3*Sz}px;transform:translateZ(${1.5*Sz+.5}px)">${HFACE}</div></div>`}
+const buddy=(m,c)=>`<span class="bud ${c||''}" data-m="${m||''}" aria-hidden="true"><span class="hsway"><span class="c3w huge">${bud3(c==="big"?24:14)}</span></span></span>`;
+const bline=(m,t,c)=>`<div class="bline ${c||''}">${buddy(m)}<span class="bsay">${t}</span></div>`;
+const pickL=a=>a[Math.floor(Math.random()*a.length)];
+function hcCub(p,Sz){return `<i style="transform:translate3d(${p[0]*Sz}px,${p[1]*Sz}px,${p[2]*Sz}px)">${TN.map(([n,t],ix)=>{const k=HC.st.find(q=>eq3(q.p,p)&&eq3(q.n,n));return `<b data-n="${ix}" style="transform:${t.replace('H',Sz/2+'px')};${k?'--c:'+k.c:''}"></b>`}).join('')}</i>`}
+const hcSz=()=>innerWidth<=760?21:28;
+function hcDraw(inL){const el=$('hcube');if(!el)return;const Sz=hcSz();let a='',m='';for(let x=-1;x<2;x++)for(let y=-1;y<2;y++)for(let z=-1;z<2;z++){const p=[x,y,z];if(inL&&inL(p))m+=hcCub(p,Sz);else a+=hcCub(p,Sz)}
+ el.innerHTML=`<div class="c3" style="--s:${Sz}px;--h:${Sz/2}px">${a}${inL?`<div class="tl" id="hlay">${m}</div>`:''}<div class="hface" style="left:${-1.5*Sz}px;top:${-1.5*Sz}px;width:${3*Sz}px;height:${3*Sz}px;transform:translateZ(${1.5*Sz+1}px)">${HFACE}</div></div>`}
+function hcApply(m){const {ax,ang,inL}=tuMv(m);HC.st.forEach(q=>{if(inL(q.p)){q.p=tuRot(q.p,ax,ang);q.n=tuRot(q.n,ax,ang)}})}
+function hcTurn(m,dur,t){return new Promise(res=>{if(t!==HC.tok){res();return}const {ax,ang,inL}=tuMv(m);hcDraw(inL);const g=$('hlay');if(!g||TSLOW){hcApply(m);hcDraw();res();return}
+ g.style.transition=`transform ${dur}ms cubic-bezier(.45,0,.25,1)`;void g.offsetWidth;g.style.transform=`rotate${ax.toUpperCase()}(${ang}deg)`;setTimeout(()=>{if(t===HC.tok){hcApply(m);hcDraw()}res()},dur+20)})}
+const hcSolved=()=>HC.st.every(q=>eq3(q.p,q.h)&&eq3(q.n,q.hn));
+function hcReset(){HC.tok++;HC.q=[];HC.busy=0;HC.st=tuSolved().map(q=>({...q,hn:q.n.slice()}));HC.hist=[];hcDraw();hcCap()}
+function hcCap(){const el=$('hcap');if(!el)return;const n=HC.hist.length;el.innerHTML=n&&!hcSolved()?`<button id="hfix">Reset</button>`:'<span class="hhint">Tap to turn · Drag to spin</span>';if($('hfix'))$('hfix').onclick=e=>{e.stopPropagation();hcReset();hcHop();hcMood('h',1600);hcSay('Ahh, much better.')}}
+function hcMood(m,ms){const w=$('hcw');if(!w)return;clearTimeout(HC.mt);HC.mood=m;w.dataset.m=m;if(ms)HC.mt=setTimeout(()=>{hcMood(hcBase())},ms)}
+const hcBase=()=>HC.hist.length>=3&&!hcSolved()?'d':'';
+function hcSay(t){const s=$('hsay');if(!s)return;s.textContent=t;s.classList.remove('on');void s.offsetWidth;s.classList.add('on')}
+function hcHop(c){const w=$('hcw');if(!w)return;c=c||'hop';w.classList.remove('hop','poke');void w.offsetWidth;w.classList.add(c)}
+async function hcRun(){if(HC.busy)return;HC.busy=1;const t=HC.tok;while(HC.q.length&&t===HC.tok){const m=HC.q.shift();await hcTurn(m,300,t);if(t!==HC.tok)break;HC.hist.push(m);hcCap();
+  if(hcSolved()){hcMood('h',2600);hcHop();hcSay(['You fixed me!','Solved! Nice hands.','Good as new.'][HC.hist.length%3]);HC.hist=[];hcCap()}else if(HC.hist.length===3){hcMood('d');hcSay("Whoa, I'm all mixed up.")}else if(!HC.mood||HC.mood==='s')hcMood(hcBase())}
+ if(t===HC.tok)HC.busy=0}
+const POKES=['Hehe.','That tickles!','Boop.','Hey!','Again?','I see you.'];
+function hcTap(x,y){const el=document.elementFromPoint(x,y);if(!el||!$('hcw').contains(el))return;hcWake();
+ if(el.closest('.hface')||!el.closest('b')){hcMood('p',900);hcHop('poke');hcSay(POKES[HC.ev++%POKES.length]);return}
+ const n=+el.closest('b').dataset.n,m=n?HMOVE[n]:'F';if(!n){hcMood('p',900);hcHop('poke');hcSay(POKES[HC.ev++%POKES.length]);return}HC.q.push(m);hcRun()}
+function hcBlink(){clearTimeout(HC.bt);HC.bt=setTimeout(()=>{const w=$('hcw');if(!w)return;if(!HC.mood){w.classList.add('blink');setTimeout(()=>w.classList.remove('blink'),150)}hcBlink()},2400+Math.random()*3800)}
+function hcWake(){clearTimeout(HC.it);if(HC.mood==='s'){hcMood('h',900)}HC.it=setTimeout(()=>{if($('hcw')&&!HC.drag){hcMood('s')}},25000)}
+function hcLook(e){const w=$('hcw');if(!w)return;const r=w.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,k=Math.min(1,d/260);w.style.setProperty('--lx',(dx/d*6*k).toFixed(2)+'px');w.style.setProperty('--ly',(dy/d*5*k).toFixed(2)+'px');if(HC.mood==='s'&&e.type==='pointermove')hcWake()}
+let HCL=0;
+function hcBind(){const w=$('hcw');if(!w)return;HC.tok++;HC.q=[];HC.busy=0;if(!HC.st){HC.st=tuSolved().map(q=>({...q,hn:q.n.slice()}))}hcDraw();hcCap();hcMood(hcBase());hcBlink();hcWake();
+ if(!HCL){HCL=1;document.addEventListener('pointermove',e=>{if(mode==='home')hcLook(e)},{passive:true})}
+ w.onpointerdown=e=>{if(e.target.closest('#hfix'))return;HC.drag={x:e.clientX,y:e.clientY,ox:0,oy:0,moved:0};w.classList.remove('ret');try{w.setPointerCapture(e.pointerId)}catch(_){}};
+ w.onpointermove=e=>{const d=HC.drag;if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(!d.moved&&Math.hypot(dx,dy)>6)d.moved=1;if(d.moved){d.oy=Math.max(-160,Math.min(160,dx*.6));d.ox=Math.max(-35,Math.min(35,-dy*.4));w.style.setProperty('--oy',d.oy+'deg');w.style.setProperty('--ox',d.ox+'deg')}};
+ w.onpointerup=e=>{const d=HC.drag;HC.drag=null;if(!d)return;if(d.moved){w.classList.add('ret');w.style.setProperty('--oy','0deg');w.style.setProperty('--ox','0deg');if(Math.abs(d.oy)>110){hcSay('Wheee!');hcMood('h',1200)}hcWake()}else hcTap(e.clientX,e.clientY)};
+ w.onpointercancel=()=>{HC.drag=null;w.classList.add('ret');w.style.setProperty('--oy','0deg');w.style.setProperty('--ox','0deg')};
+ w.onpointerenter=()=>{if(!HC.hint&&!HC.ev){HC.hint=1;hcSay('Tap my sides!')}};w.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();hcMood('p',900);hcHop('poke');hcSay(POKES[HC.ev++%POKES.length])}};
+ const r=ddRec(),st=streak(),done=ddDone();setTimeout(()=>{if(!$('hcw')||HC.ev)return;hcMood('h',1500);hcSay(done?(st>1?`Day ${st}! See you tomorrow.`:'Nice work today!'):r.r.length?'Almost there!':st>1?`Day ${st+1}? Let's go!`:"Today's drill is ready!")},1400)}
+let DDI=0;
+function ddHomeBind(){hcBind();if($('ddshare'))$('ddshare').onclick=ddShare;clearInterval(DDI);DDI=setInterval(()=>{const e=$('ddleft');if(!e){clearInterval(DDI);return}if(ddRec().n!==ddNo()&&mode==='home'){render();return}e.textContent=ddLeft()},20000)}
+function ddShare(){const txt=`cfop.io daily #${ddNo()}\n${ddEmoji()} ${fmtT(ddTotal())}s\nhttps://cfop.io`,b=$('ddshare');
+ const ok=()=>{if(b){b.textContent='Copied';setTimeout(()=>{if(b.isConnected)b.textContent='Share result'},1800)}};
+ const copy=()=>{try{navigator.clipboard.writeText(txt).then(ok,ok)}catch(e){ok()}};
+ if(navigator.share&&matchMedia('(hover:none)').matches){navigator.share({text:txt}).catch(e=>{if(!e||e.name!=='AbortError')copy()});return}
+ copy()}
+/* the drill itself (mode "daily") */
+const DD={st:'ready',t0:0,raf:0,last:null};
+function ddView(){const rec=ddRec(),set=ddSet().set,i=rec.r.length;
+ const last=DD.last;
+ if(DD.st==='done'&&last){const r=rec.r[i-1],px=set[i-1],pi=ddCaseInfo(px),tl=ddTile(r);
+  const bl=r.h?bline('h',pickL(['New one learned!','Now you know it. Nice.','Every pro learned this once too.'])):tl==='g'?bline('h',pickL(['Speedy! That one is green.','So fast!','Green! Your hands know this one.'])):bline('',pickL(['Got it! Under 5s turns it green.','Solved! Faster next time.','Nice. Keep drilling this one.']));
+  return `<div class="dd">${ddSquares()}${bl.replace('class="bline ','class="bline c ')}<div class="ddres pop"><div class="ddpic">${pi.pic}</div><div><div class="ddv ${tl}">${r.h?'Learned':fmtT(r.t)+'s'}<small>${r.h?'Try it on your cube, then go on.':'Your time'}</small></div><b class="ddn">${pi.name}</b><div class="dda">${pi.alg}</div></div></div>
+  <div class="ddact c"><button class="ddgo" id="ddnext">${i>=set.length?'See your result':'Next case'}<kbd>Space</kbd></button></div></div>`}
+ if(i>=set.length)return `<div class="dd"><div class="ddfin">${buddy('h','big')}<div class="ddeb">Daily drill #${ddNo()}</div><h1>${fmtT(ddTotal())}s</h1>${ddSquares('big')}<p class="ddkey"><span class="g"></span>under 5s <span class="y"></span>solved <span class="k"></span>learned it</p>
+ <div class="ddact"><button class="ddgo" id="ddshare">Share result</button><button class="ddsec" data-go="home">Back home</button></div><p class="ddnext">See you tomorrow! Next drill in <b id="ddleft">${ddLeft()}</b>.</p></div></div>`;
+ const x=set[i],touch=matchMedia('(hover:none)').matches;
+ if(DD.st==='run')return `<div class="dd ddrun"><div class="ddk">${DDGOAL[x.k]}</div><button class="clock ddclk run" id="ddclk">${fmtT(performance.now()-DD.t0)}</button><p class="ddhint">${touch?'Tap':'Tap or press any key'} to stop</p></div>`;
+ return `<div class="dd">${ddSquares()}<div class="ddk">${i+1} of 5 · ${SECT[x.k].t} · ${DDFROM[x.k]}</div>
+ <div class="big ddscr">${x.scr}</div>
+ <div class="ddact c"><button class="ddgo" id="ddclk">Scrambled? Start the clock${touch?'':'<kbd>Space</kbd>'}</button></div>
+ <button class="ddlink" id="ddhelp">Don't know this one? Show me</button></div>`}
+function ddTick(){const e=$('ddclk');if(e&&DD.st==='run'){e.textContent=fmtT(performance.now()-DD.t0);DD.raf=requestAnimationFrame(ddTick)}}
+function ddStart(){if(DD.st!=='ready')return;DD.st='run';DD.t0=performance.now();document.body.classList.add('running');render();ddTick()}
+function ddRecord(r){const rec=ddRec();rec.r.push(r);DD.last=r;DD.st='done';if(rec.r.length>=DDK.length){S.ddh=S.ddh||{};S.ddh[rec.n]=ddEmoji()+' '+fmtT(ddTotal());const ks=Object.keys(S.ddh);if(ks.length>90)delete S.ddh[ks[0]]}markDay();save();render()}
+function ddStop(){if(DD.st!=='run')return;cancelAnimationFrame(DD.raf);document.body.classList.remove('running');ddRecord({t:Math.round(performance.now()-DD.t0)})}
+function ddNext(){DD.st='ready';DD.last=null;render()}
+function ddBind(){if(DD.st==='done'&&!DD.last)DD.st='ready';const c=$('ddclk');if(c)c.onclick=()=>DD.st==='run'?ddStop():ddStart();if($('ddhelp'))$('ddhelp').onclick=()=>ddRecord({t:0,h:1});if($('ddnext'))$('ddnext').onclick=ddNext;if($('ddshare'))$('ddshare').onclick=ddShare}
+function ddKey(e){if(DD.st==='run'){e.preventDefault();ddStop();return}if(e.key===' '||e.key==='Enter'){e.preventDefault();if(e.repeat)return;if(DD.st==='done')ddNext();else if(!ddDone())ddStart()}else if((e.key==='s'||e.key==='S')&&DD.st==='ready'&&!ddDone())ddRecord({t:0,h:1})}
 function homeView(){
- return `<div class="home2"><div class="hhead"><div>${S.days&&S.days.length?`<h1>Welcome back.</h1><p class="lead">Pick up where you left off, or try something new.</p>`:`<h1>Learn to solve the cube. Then get fast.</h1><p class="lead">cfop.io teaches CFOP, the method most speedcubers use. New to the cube? Start with the beginner method. Already solving? Learn F2L, OLL and PLL a few cases a day. Free, no account needed.</p>`}<button class="hjoke" id="hjoke" title="Another one">“${JOKES[JOKE]}”</button></div>${streakLine()}</div>
+ return `<div class="home2"><div class="hhead"><div>${S.days&&S.days.length?`<h1>Welcome back.</h1><p class="lead">Pick up where you left off, or try something new.</p>`:`<h1>Learn to solve the cube. Then get fast.</h1><p class="lead">cfop.io teaches CFOP, the method most speedcubers use. New to the cube? Start with the beginner method. Already solving? Learn F2L, OLL and PLL a few cases a day. Free, no account needed.</p>`}<button class="hjoke" id="hjoke" title="Another one">“${JOKES[JOKE]}”</button></div></div>
+ ${ddCard()}
  <div class="hsteps">${['f2l','oll','pll'].map(k=>{const s=SECT[k],l=nlearned(k),t=TOTAL[k];
   return `<button class="hstep" data-go="${k}"><span class="hband" style="background:${s.c}"><span class="hart">${s.art()}</span></span><div class="hbody"><h2>${s.t}</h2><p>${STEPT[k]}</p>
   </div></button>`}).join('')}</div>
@@ -891,8 +1132,8 @@ function homeView(){
  ${todayLine()}
  <button class="tease" data-go="coll"><span>Done the basics?</span> <b>Looking for COLL?</b> <i>See what’s next →</i></button>
  <p class="hnote">Free, no account, and your progress is saved in this browser. CFOP is cross, F2L, OLL, PLL. You solve the cross on your own; this site trains the three steps after it. Each step has a Learn mode that teaches a few cases a day and brings them back before you forget.</p></div>${footer()}`}
-function homeBind(){const j=$('hjoke');if(j)j.onclick=()=>{JOKE=(JOKE+1)%JOKES.length;j.classList.remove('jin');void j.offsetWidth;j.textContent='“'+JOKES[JOKE]+'”';j.classList.add('jin')}}
-function collView(){return `<div class="sect soon"><h1>COLL is coming</h1>
+function homeBind(){ddHomeBind();const j=$('hjoke');if(j)j.onclick=()=>{JOKE=(JOKE+1)%JOKES.length;j.classList.remove('jin');void j.offsetWidth;j.textContent='“'+JOKES[JOKE]+'”';j.classList.add('jin')}}
+function collView(){return `<div class="sect soon">${bline('s','Still building this one. Shh.')}<h1>COLL is coming</h1>
  <p class="lead2">COLL solves the last-layer corners in one alg when your top edges are already oriented. That leaves only a quick edge PLL (Ua, Ub, H or Z), so it's a natural next step once F2L, OLL and PLL feel solid.</p>
  <p class="lead2">It's about 40 cases, and it will work just like the rest of the site: Learn a few a day, drill them, time them.</p>
  <div class="row" style="justify-content:flex-start"><button class="btn" data-go="${S.last==='f2l'?'f2l':S.last==='pll'?'pll':'oll'}">Keep practising the basics</button></div></div>${footer()}`}
@@ -902,11 +1143,12 @@ function sectView(k){const s=SECT[k],l=nlearned(k),t=TOTAL[k];
  const learnSub=()=>{const q=dueOf(k),due=q.due.length+q.fresh.length;return due?`${q.fresh.length?q.fresh.length+' new':''}${q.fresh.length&&q.due.length?' and ':''}${q.due.length?q.due.length+' to review':''} today`:'All done for today'};
  return `<div class="sect"><div class="shead"><div class="hart sm">${s.art()}</div><div><h1>${s.t}</h1><p>${STEPT[k]}</p></div></div>
  <div class="hbar"><i style="width:${l/t*100}%"></i></div><div class="hpr">${l} of ${t} learned</div>
+ ${(()=>{const q=dueOf(k),due=q.due.length+q.fresh.length;return l>=t&&!due?bline('h','You learned them all. Legend.'):!due?bline('s','All done today. Come back tomorrow!'):!l?bline('',`Ready for your first ${s.t} case?`):bline('h',`${due} waiting for you today. Let's go!`)})()}
  <div class="menu">${s.modes.map(([m,t,dsc,art],i)=>{const big=i===0,d=big?lxNextLine(k):SHORT2[m]||dsc;
   return `<button class="mi${big?' big':''}" data-go="${m}"><div><b>${t}</b><span>${d}</span>${big?`<em class="btn">Start</em>`:''}</div><div class="tile">${art()}</div></button>`}).join('')}</div>
  </div>${footer()}`}
-const PARENT={beginner:'home',coll:'home',oll:'home',f2l:'home',pll:'home',learn:'oll',unl:'oll',time:'oll',library:'oll','f2l-unl':'f2l','f2l-lib':'f2l','pll-unl':'pll','pll-lib':'pll','f2l-learn':'f2l','pll-learn':'pll','f2l-time':'f2l','pll-time':'pll'};
-const MODES={home:[homeView,homeBind],beginner:[()=>begView(),()=>begBind()],coll:[collView,()=>{}],oll:[()=>sectView('oll'),()=>{}],f2l:[()=>sectView('f2l'),()=>{}],pll:[()=>sectView('pll'),()=>{}],
+const PARENT={daily:'home',beginner:'home',coll:'home',oll:'home',f2l:'home',pll:'home',learn:'oll',unl:'oll',time:'oll',library:'oll','f2l-unl':'f2l','f2l-lib':'f2l','pll-unl':'pll','pll-lib':'pll','f2l-learn':'f2l','pll-learn':'pll','f2l-time':'f2l','pll-time':'pll'};
+const MODES={home:[homeView,homeBind],daily:[ddView,ddBind],beginner:[()=>begView(),()=>begBind()],coll:[collView,()=>{}],oll:[()=>sectView('oll'),()=>{}],f2l:[()=>sectView('f2l'),()=>{}],pll:[()=>sectView('pll'),()=>{}],
  unl:[unlView,unlBind],learn:[()=>lxView('oll'),()=>lxBind('oll')],time:[timeView,timeBind],library:[libView,libBind],
  'f2l-learn':[()=>lxView('f2l'),()=>lxBind('f2l')],'pll-learn':[()=>lxView('pll'),()=>lxBind('pll')],'f2l-time':[timeView,timeBind],'pll-time':[timeView,timeBind],'f2l-unl':[()=>gUnlView('f2l'),()=>gUnlBind('f2l')],'pll-unl':[()=>gUnlView('pll'),()=>gUnlBind('pll')],'f2l-lib':[()=>gLibView('f2l'),()=>gLibBind('f2l')],'pll-lib':[()=>gLibView('pll'),()=>gLibBind('pll')]};
 /* ---------- quick library overlay (inside Unlimited) ---------- */
@@ -939,7 +1181,7 @@ function qlDrill(id){const k=QL.k;closeSheet();
  render()}
 
 let mode='home',NAVDIR='';
-const SOLVE=new Set(['learn','f2l-learn','pll-learn','unl','f2l-unl','pll-unl','time','f2l-time','pll-time','library','f2l-lib','pll-lib']);
+const SOLVE=new Set(['daily','learn','f2l-learn','pll-learn','unl','f2l-unl','pll-unl','time','f2l-time','pll-time','library','f2l-lib','pll-lib']);
 const NOTA=[['R','Turn the right side up, away from you.','R'],["R'",'Turn the right side down, toward you.',"R'"],['R2','Turn the right side two times.','R2'],['L','Turn the left side down, toward you.','L'],["L'",'Turn the left side up, away from you.',"L'"],['U','Turn the top to the left.','U'],["U'",'Turn the top to the right.',"U'"],['U2','Turn the top two times.','U2'],['D','Turn the bottom to the right.','D'],['F','Turn the front like a clock.','F'],["F'",'Turn the front the other way, like a clock going backwards.',"F'"],['B','Turn the back. Shown here from behind the cube, it turns like a clock.','B'],['r','Small letter: turn two layers together, the right side and the middle.','r'],['M','Turn the middle layer (between left and right) down, like L.','M'],['x','Roll the whole cube up, like R. The stickers don\'t change, the cube just faces a new way.','x'],['y','Spin the whole cube to the left, like U.','y']];
 /* tiny 3D cube: 27 cubies; the turning layer is bright and animates, the rest is dimmed; a white arrow shows the direction. Yellow top, green front, orange right. */
 const N3={R:['x',1,c=>c[0]===1,'f','u',2],L:['x',-1,c=>c[0]===-1,'f','d',0],U:['y',-1,c=>c[1]===-1,'f','l',0],D:['y',1,c=>c[1]===1,'f','r',2],F:['z',1,c=>c[2]===1,'f','cw'],B:['z',-1,c=>c[2]===-1,'k','cw',0,1],r:['x',1,c=>c[0]>=0,'f','u',1.5],M:['x',-1,c=>c[0]===0,'f','d',1],x:['x',1,()=>1,'f','u',1],y:['y',-1,()=>1,'f','l',1]};
@@ -1105,10 +1347,10 @@ function begView(){const g=S.gs||{},at=g.at&&gsIx(g.at)>0?GS[gsIx(g.at)]:null,n=
  </div>${footer()}`}
 function begBind(){const sc=$('bscroll');if(sc)sc.onclick=()=>$('bparts').scrollIntoView({behavior:'smooth',block:'start'});$('gsgo').onclick=()=>gsOpen((S.gs&&S.gs.at)||null);if($('gsnew'))$('gsnew').onclick=()=>gsOpen(null);$('gsmoves').onclick=()=>{TUT=TUT_MOVES;TU.hist=[];tuGo(0)};document.querySelectorAll('[data-gs]').forEach(b=>b.onclick=()=>gsOpen(b.dataset.gs))}
 
-const PNAME={home:'Home',oll:'OLL',f2l:'F2L',pll:'PLL'};const MNAME={coll:'COLL',beginner:'Beginner method'};Object.values(SECT).forEach(x=>x.modes.forEach(([m,t])=>MNAME[m]=t));
+const PNAME={home:'Home',oll:'OLL',f2l:'F2L',pll:'PLL'};const MNAME={daily:'Daily drill',coll:'COLL',beginner:'Beginner method'};Object.values(SECT).forEach(x=>x.modes.forEach(([m,t])=>MNAME[m]=t));
 function render(){const [v,b]=MODES[mode];const sec=mode==='beginner'?'beginner':SECT[mode]?mode:SECT[PARENT[mode]]?PARENT[mode]:'';document.querySelectorAll('.nav button').forEach(x=>x.dataset.go===sec?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));$('helpb').classList.toggle('on',mode==='home');const par=PARENT[mode]||'home';
  $('main').innerHTML=(mode==='home'?'':`<div class="top"><button class="back" data-go="${par}" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>${PNAME[par]}<kbd>Esc</kbd></button>${SECT[mode]?'':`<span class="crumb">${MNAME[mode]||''}</span>`}<div class="grow"></div><span class="ctr" id="ctr"></span>${SOLVE.has(mode)?`<button class="nota" id="nota" aria-label="Notation guide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.4"/><circle cx="12" cy="16.9" r=".6" fill="currentColor"/></svg><span class="nl">How to read moves</span><span class="ns">Moves</span><kbd>X</kbd></button>`:''}</div>`)+v();b();if($('nota'))$('nota').onclick=openNota;{const mn=$('main');mn.classList.remove('nav-fwd','nav-back');if(NAVDIR){void mn.offsetWidth;mn.classList.add('nav-'+NAVDIR);NAVDIR=''}}document.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>x.classList.contains('back')?back():go(x.dataset.go));}
-function go(m,how){if(!MODES[m])m='home';['oll','f2l','pll'].forEach(x=>{if(LX[x].raf)lxStop(x);if(LX[x].step==='run')LX[x].step='ready'});if(T.st!=='idle'){cancelAnimationFrame(T.raf);clearTimeout(T.hto);T.st='idle';document.body.classList.remove('running')}if(mode==='scan'&&m!=='scan')stopLive();if(m==='time')useT('oll');else if(m==='f2l-time')useT('f2l');else if(m==='pll-time')useT('pll');const prevMode=mode;NAVDIR=m===prevMode?'':(how==='pop'||how==='replace'||PARENT[prevMode]===m||m==='home')?'back':'fwd';mode=m;{const sk=SECT[m]?m:PARENT[m]&&SECT[PARENT[m]]?PARENT[m]:'';if(sk&&S.last!==sk){S.last=sk;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}}try{if(how==='pop'){}else if(how==='init'||!history.state)history.replaceState({m,d:0},'','#'+m);else if(m!==prevMode)history.pushState({m,d:(history.state.d||0)+1},'','#'+m)}catch(e){}render();window.scrollTo(0,0)}
+function go(m,how){if(!MODES[m])m='home';if(DD.st==='run'){cancelAnimationFrame(DD.raf);DD.st='ready';document.body.classList.remove('running')}if(m!=='home'){HC.tok++;HC.busy=0;HC.q=[]}['oll','f2l','pll'].forEach(x=>{if(LX[x].raf)lxStop(x);if(LX[x].step==='run')LX[x].step='ready'});if(T.st!=='idle'){cancelAnimationFrame(T.raf);clearTimeout(T.hto);T.st='idle';document.body.classList.remove('running')}if(mode==='scan'&&m!=='scan')stopLive();if(m==='time')useT('oll');else if(m==='f2l-time')useT('f2l');else if(m==='pll-time')useT('pll');const prevMode=mode;NAVDIR=m===prevMode?'':(how==='pop'||how==='replace'||PARENT[prevMode]===m||m==='home')?'back':'fwd';mode=m;{const sk=SECT[m]?m:PARENT[m]&&SECT[PARENT[m]]?PARENT[m]:'';if(sk&&S.last!==sk){S.last=sk;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}}try{if(how==='pop'){}else if(how==='init'||!history.state)history.replaceState({m,d:0},'','#'+m);else if(m!==prevMode)history.pushState({m,d:(history.state.d||0)+1},'','#'+m)}catch(e){}render();window.scrollTo(0,0)}
 function back(){if($('sheet').classList.contains('on')){closeSheet();return}const par=PARENT[mode]||'home';if(mode==='home')return;
  try{if(history.state&&history.state.d>0&&history.state.prevOk!==false){const want=par;const onpop=()=>{window.removeEventListener('popstate',onpop);clearTimeout(fb);if(mode!==want)go(want,'replace')};const fb=setTimeout(()=>{window.removeEventListener('popstate',onpop);if(mode!==want)go(want,'replace')},250);window.addEventListener('popstate',onpop);history.back();return}}catch(e){}
  go(par,'replace')}
@@ -1125,8 +1367,9 @@ document.addEventListener('keydown',e=>{const tg=document.activeElement.tagName;
  if(UK&&!$('sheet').classList.contains('on')&&tg!=='INPUT'&&(e.key==='l'||e.key==='L')&&!e.metaKey&&!e.ctrlKey&&!e.altKey){openQL(UK);return}
  if(TU.on&&$('sheet').classList.contains('on')&&!e.metaKey&&!e.ctrlKey&&!e.altKey){if(e.key===' '||e.key==='ArrowRight'){e.preventDefault();tuNext()}else if(e.key==='ArrowLeft')tuBack();else if(e.key==='s'||e.key==='S')tuShow();else if(/^[1-5]$/.test(e.key)){const b=document.querySelectorAll('.tut [data-to]')[+e.key-1];if(b)b.click()}return}
  if($('sheet').classList.contains('on')||tg==='INPUT'||e.metaKey||e.ctrlKey||e.altKey)return;
- if((e.key==='?'||e.key==='x'||e.key==='X')&&SOLVE.has(mode)&&T.st!=='run'){openNota();return}
+ if((e.key==='?'||e.key==='x'||e.key==='X')&&SOLVE.has(mode)&&T.st!=='run'&&DD.st!=='run'){openNota();return}
  if((e.key==='h'||e.key==='H')&&mode==='home'){openHow();return}
+ if(mode==='daily'){ddKey(e);return}
  if(LXK(mode)){lxKey(LXK(mode),e)}
  else if(mode==='unl'){if(e.key===' '||e.key==='Enter'){e.preventDefault();unext();render()}else if(e.key==='s'||e.key==='S'){U.show=!U.show;render()}else if(e.key==='c'||e.key==='C')openPicker();else if(e.key==='e'||e.key==='E')setEss(!S.useEss)}
  else if(mode==='f2l-unl'||mode==='pll-unl'){const k=mode.slice(0,3);if(e.key===' '||e.key==='Enter'){e.preventDefault();gnext(k);render()}else if(e.key==='s'||e.key==='S'){G[k].show=!G[k].show;render()}else if(e.key==='c'||e.key==='C')gPicker(k);else if(e.key==='e'||e.key==='E')gEss(k,!S['ess_'+k])}
