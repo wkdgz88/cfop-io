@@ -362,7 +362,7 @@ body.running .bar{visibility:hidden}
 .sinfo .lxname{justify-content:flex-start}
 .lxscr{font-size:clamp(30px,5vw,56px);font-weight:600;word-spacing:.22em;line-height:1.25;max-width:900px;text-wrap:balance}
 .lxsee{display:flex;align-items:center;gap:16px;max-width:460px;text-align:left}.lxsee .seed{width:84px;padding:8px;border-radius:12px}.lxsee p{margin:0;color:var(--mute);font-size:14px}
-.lxact{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:4px}.lxact .btn,.lxact .btn2{min-height:48px;padding:0 22px}
+.lxact{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:4px}.lxact .btn,.lxact .btn2{min-height:48px;padding:0 22px;justify-content:center}
 .lxpract{max-width:620px;text-align:center}.lxpract p{margin:0}.lxpract p+p{margin-top:6px}
 .mono{font-weight:600;word-spacing:.15em;white-space:normal}
 .chip{background:transparent;border-color:var(--line);border-radius:8px}
@@ -436,6 +436,23 @@ body.running .bar{visibility:hidden}
 @media(max-width:480px){.bar>div{gap:6px}.nav{gap:0}.bar .nav button,.bar .nav .nfaq{padding:0 5px;font-size:14px}.gear{width:34px}.hchips span{font-size:15px;padding:3px 8px}.how h2{padding-right:96px}}
 .sheet.howon .x:focus-visible{outline:2px solid var(--line);outline-offset:1px}
 @media(prefers-reduced-motion:no-preference){.pop{animation:pop .22s ease-out}@keyframes pop{from{transform:scale(.96);opacity:.5}}}
+
+/* learn polish: one calm column, nothing to decode */
+.lx .lxs.intro,.lx .lxs.setup,.lx .lxs.study{justify-content:flex-start;padding-top:clamp(8px,4vh,44px)}
+.lxin{max-width:560px;display:grid;justify-items:center;gap:10px}.lxin h2{margin:0;font-size:clamp(28px,3.6vw,38px);font-weight:700;letter-spacing:-.01em}.lxin>p{margin:0;color:var(--mute);font-size:16px;line-height:1.5;text-wrap:balance}
+.lxkick{font-size:13px;color:var(--mute);letter-spacing:.02em}
+.lxmeet{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin:18px 0 4px}.lxmeet>span{display:grid;justify-items:center;gap:8px;width:104px}.lxmeet .seed{width:88px;padding:9px;border-radius:14px}.lxmeet b{font-size:14px;font-weight:500;line-height:1.25}
+.lxmeet>span{animation:stepin .4s cubic-bezier(.2,.8,.2,1) both}.lxmeet>span:nth-child(2){animation-delay:.06s}.lxmeet>span:nth-child(3){animation-delay:.12s}.lxmeet>span:nth-child(4){animation-delay:.18s}
+.lxcol{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:640px;width:100%}.lxcol .seed.big2{width:clamp(140px,18vw,180px);padding:14px}
+.lxfront{font-size:11px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase;margin-top:-6px}
+.lxsay{margin:4px 0 0;font-size:16px;color:var(--ink);text-wrap:balance}
+.lxsm{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.lxsm b{font-size:clamp(20px,2.4vw,26px);font-weight:600;min-width:46px;padding:8px 8px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.lxcol .chips{justify-content:center;margin-top:2px}.lxcol .tip2{margin:0;color:var(--mute)}.lxcol .lxreps{margin-top:4px}
+.lxq{background:none;border:0;color:var(--mute);font-size:15px;min-height:48px;padding:0 14px;border-radius:8px}.lxq:hover{color:var(--ink);background:var(--soft)}
+.mi .lxk2{display:block;font-style:normal;font-size:13px;opacity:.75;margin-bottom:4px}
+@media(max-width:640px){.lxmeet{gap:10px}.lxmeet>span{width:92px}.lxmeet .seed{width:76px}.lxsm b{min-width:40px;padding:6px}.lxcol .seed.big2{width:120px;padding:10px}}
+@media(prefers-reduced-motion:reduce){.lxmeet>span{animation:none}}
+.lxnext{display:grid;justify-items:center;gap:6px;margin-top:14px;padding-top:18px;border-top:1px solid var(--line);width:100%}.lxnext p{margin:0;color:var(--mute);font-size:14px;text-wrap:balance}.lxnext .lxmeet{margin-top:8px}
 </style></head><body>
 <header class="bar"><div>
  <a class="logo" href="#home" data-go="home" aria-label="cfop.io home"><svg viewBox="0 0 26 26"><rect width="26" height="26" rx="6" fill="#1c1e24"/><g fill="#ffd21f"><rect x="4" y="4" width="5" height="5" rx="1"/><rect x="10.5" y="4" width="5" height="5" rx="1" fill="#464953"/><rect x="17" y="4" width="5" height="5" rx="1"/><rect x="4" y="10.5" width="5" height="5" rx="1" fill="#464953"/><rect x="10.5" y="10.5" width="5" height="5" rx="1"/><rect x="17" y="10.5" width="5" height="5" rx="1" fill="#464953"/><rect x="4" y="17" width="5" height="5" rx="1"/><rect x="10.5" y="17" width="5" height="5" rx="1" fill="#464953"/><rect x="17" y="17" width="5" height="5" rx="1"/></g></svg><span>cfop.io</span></a>
@@ -725,6 +742,7 @@ const LXFROM={oll:'yellow on top',f2l:'white on the bottom, green in front',pll:
 const LXTHR={oll:[3000,7000],f2l:[2500,6000],pll:[4000,9000]};
 const LXHOLD={oll:'Start with a solved cube, yellow on top.',f2l:'Start with a solved cube, white on the bottom, green in front.',pll:'Start with a solved cube, yellow on top, green in front.'};
 const LXSEE={oll:'Front is the bottom edge of the picture.',f2l:'Ready for the front-right slot.',pll:'Turn the top to match if needed.'};
+const LXSET={oll:'Hold it with yellow on top, then do these moves:',f2l:'Hold it with white on the bottom and green in front, then do these moves:',pll:'Hold it with yellow on top and green in front, then do these moves:'};
 const LXGOAL={oll:'The whole top turns yellow.',f2l:'The pair drops into the front-right slot.',pll:'The cube is solved, maybe after one last U turn.'};
 let LX={oll:{},f2l:{},pll:{}};
 const LXK=m=>({learn:'oll','f2l-learn':'f2l','pll-learn':'pll'})[m];
@@ -732,11 +750,38 @@ const lxStore=k=>k==='oll'?S.cards:gcards(k);
 const lxTotal=k=>k==='oll'?57:SETS[k].cases.length;
 const lxOrder=k=>k==='oll'?order:GORDER[k]();
 const lxLearned=k=>k==='oll'?learned():glearned(k);
+/* stages: why each group comes when it does */
+const OLLWHY=['Your top already has a yellow cross. These seven turn the corners yellow. They are half of 2-look OLL.',
+ 'Short algs made from moves you already know. T and P are also the edge algs in 2-look OLL.',
+ 'Little squares and zig-zag bolts of yellow. They come in mirror pairs, so you learn two at once.',
+ 'Fish and knight-move shapes. Mirror pairs again, so the second one comes easy.',
+ 'Lines and L shapes on top. The biggest group, but mirror pairs make it lighter than it looks.',
+ 'Two cases where only the edges flip, and a few odd ones out.',
+ 'No yellow edges on top at all. These have the longest algs, so they come last.'];
+const F2LWHY={'Basic inserts':'The pair is ready or one move away. Most other cases end with one of these.',
+ 'Both on top, white to the side':'Corner and edge are both on top. Join them into a pair, then drop it in.',
+ 'Both on top, white facing up':'White points at the ceiling, so you turn it to the side first. A little trickier.',
+ 'Corner in place, edge in U face':'The corner is already in its slot. Lift it out, pair it with the edge, put it back.',
+ 'Edge in place, corner in U face':'The edge is already in its slot. Same idea: lift it out, pair, put it back.',
+ 'Edge and corner in place':'Both pieces are in the slot, but stuck the wrong way. Rare, so they come last.'};
+const PLLSTG=[{t:'Edges only',ids:['Ua','Ub','H','Z'],why:'The corners are already right. Only the edges move, so these are the easiest to see.'},
+ {t:'Your 2-look set',ids:['T','Y','Aa','Ab'],why:'T swaps two side corners and Y swaps two across. With the edge cases you can finish any cube in two looks.'},
+ {t:'More side swaps',ids:['Jb','Ja','F','Ra','Rb'],why:'Like T, each swaps two neighbouring corners and two edges.'},
+ {t:'Diagonal swaps',ids:['V','Na','Nb','E'],why:'Corners swap across the top. Save these for when the others feel easy.'},
+ {t:'G perms',ids:['Ga','Gb','Gc','Gd'],why:'Three corners and three edges all move. The trickiest to spot, so they come last.'}];
+function lxStages(k){if(k==='oll')return D.stages.map((s,i)=>({t:s.t.replace(/\s*\(.*\)/,'').replace(/:.*/,''),ids:s.ids,why:OLLWHY[i]||''}));
+ if(k==='pll')return PLLSTG;const fs=[...new Set(F2L.map(c=>c.fam))];return fs.map(f=>({t:f,ids:F2L.filter(c=>c.fam===f).map(c=>c.n),why:F2LWHY[f]||''}))}
+function lxStageOf(k,n){const st=lxStages(k),i=st.findIndex(s=>s.ids.includes(n));return {i,n:st.length,s:st[i]||st[0]}}
+const lxShort=(k,n)=>k==='oll'?C[n].name:k==='pll'?gcase(k,n).name:'F2L '+n;
+const lxList=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+function lxNextLine(k){const q=k==='oll'?queue():gqueue(k);if(!q.fresh.length&&!q.due.length)return 'All done for today';
+ if(!q.fresh.length)return q.due.length+' to review today';const g=lxStageOf(k,q.fresh[0]);
+ return `<i class="lxk2">Stage ${g.i+1} of ${g.n} · ${g.s.t}</i>Next: ${lxList(q.fresh.map(n=>lxShort(k,n)))}${q.due.length?` · ${q.due.length} to review`:''}`}
 function lxItem(k,n){if(k==='oll'){const c=C[n];return {n,label:'OLL '+n,name:c.name,fam:c.fam,draw:b=>svg(c.p,b),alg:c.alg,alt:'',tip:c.tip,scr:()=>scramble(n)}}
  const set=SETS[k],c=gcase(k,n),so=set.sol(c,'FR');return {n,label:set.label(c),name:k==='pll'?set.label(c):set.label(c),fam:c.fam,draw:b=>set.draw(c,b),alg:so.main,alt:so.alt||(c.alts&&c.alts.length?'Alternatives: '+c.alts.join(' · '):''),tip:c.desc||'',scr:()=>k==='pll'?c.scr:set.scr(c,'FR')}}
-function lxBuild(k){const L=LX[k],q=k==='oll'?queue():gqueue(k);L.session=[...q.fresh.map(n=>({n,isNew:true})),...q.due.map(n=>({n,isNew:false}))];L.total=L.session.length;L.idx=0;L.log=[];L.built=true;lxStart(k,L.session.shift()||null)}
+function lxBuild(k){const L=LX[k],q=k==='oll'?queue():gqueue(k);L.session=[...q.fresh.map(n=>({n,isNew:true})),...q.due.map(n=>({n,isNew:false}))];L.total=L.session.length;L.idx=0;L.log=[];L.built=true;L.intro=q.fresh.length>0;lxStart(k,L.session.shift()||null)}
 function lxStart(k,item){const L=LX[k];lxStop(k);L.cur=item;L.reps=0;L.retry=false;L.mi=-1;L.ms=0;L.stuck=false;if(!item){L.step='done';return}L.step=item.isNew?'setup':'ready';L.scr=lxItem(k,item.n).scr()}
-function lxFocus(k,n){const L=LX[k];if(!L.built)lxBuild(k);if(L.cur)L.session.unshift(L.cur);L.total=(L.total||0)+1;lxStart(k,{n,isNew:!lxStore(k)[n]});go(k==='oll'?'learn':k+'-learn')}
+function lxFocus(k,n){const L=LX[k];if(!L.built)lxBuild(k);L.intro=false;if(L.cur)L.session.unshift(L.cur);L.total=(L.total||0)+1;lxStart(k,{n,isNew:!lxStore(k)[n]});go(k==='oll'?'learn':k+'-learn')}
 function lxStop(k){const L=LX[k];if(L.raf)cancelAnimationFrame(L.raf);L.raf=0;document.body.classList.remove('running')}
 function lxTick(k){const L=LX[k],e=$('lxclk');if(e&&L.step==='run')e.textContent=fmtT(performance.now()-L.t0);if(L.step==='run')L.raf=requestAnimationFrame(()=>lxTick(k))}
 function lxSuggest(k){const L=LX[k],t=LXTHR[k];const s=L.stuck?0:L.ms<=t[0]?3:L.ms<=t[1]?2:1;return L.cur&&L.cur.isNew&&!lxStore(k)[L.cur.n]?Math.min(s,2):s}
@@ -750,25 +795,29 @@ function lxAlg(k,alg,mi){let idx=0;const ch=/[()]/.test(alg)?lxChunks(alg):lxChu
 function lxMoves(alg){return lxChunks(alg).reduce((a,c)=>a+c.m.length,0)}
 function lxRail(k){const L=LX[k],it=L.cur,done=L.total-L.session.length-1;
  return `<div class="lxtop"><div class="lxbar"><i style="width:${Math.round(done/Math.max(1,L.total)*100)}%"></i></div><div class="lxmeta"><span>Case ${done+1} of ${L.total}</span><span>${L.retry?'Practising':it.isNew&&!lxStore(k)[it.n]?'New case':'Review'}</span></div></div>`}
-const lxTitle=it=>`<div class="lxname"><b>${it.label}</b>${it.name!==it.label?`<span>${it.name}</span>`:''}</div>`;
+const lxTitle=it=>it.name!==it.label&&String(it.label).startsWith('OLL')?`<div class="lxname"><b>${it.name}</b><span>${it.label}</span></div>`:`<div class="lxname"><b>${it.label}</b>${it.name!==it.label?`<span>${it.name}</span>`:''}</div>`;
 function lxIv(k,r){const c=lxStore(k)[LX[k].cur.n]||{b:0};if(r==='again')return 'practise again';if(r==='hard')return 'later today';const b=Math.min(7,c.b+(r==='easy'?2:1)),d=IV[b];return d===1?'tomorrow':'in '+d+' days'}
 function lxView(k){const L=LX[k];if(!L.built)lxBuild(k);
  if(L.step==='done'){const l=lxLearned(k),tot=lxTotal(k),n=L.log?new Set(L.log.map(x=>x.n)).size:0;
   return `<div class="lx"><div class="lxdone pop"><h2>${l===tot?'All '+tot+' learned':n?'Done for today':'Nothing due right now'}</h2><p>${n?`You went through ${n} case${n>1?'s':''}. `:''}${l<tot?`${l?l+' of '+tot+' learned. ':''}Each case comes back for review just before you would forget it.`:'Keep them sharp in Time mode.'}</p>
   ${n?`<div class="lxlog">${L.log.map(x=>{const it=lxItem(k,x.n);return `<span class="lg r${x.r+1}">${it.draw()}<b>${it.label}</b><i>${x.stuck?'needed help':fmtT(x.ms)}</i></span>`}).join('')}</div>`:''}
   <div class="row">${l<tot?`<button class="btn" id="more">Learn ${S.perDay} more<kbd>N</kbd></button>`:''}${Object.keys(lxStore(k)).length?`<button class="btn2" id="rnd">Review some at random<kbd>R</kbd></button>`:''}</div></div></div>`}
+ if(L.intro){const ses=[L.cur,...L.session],all=ses.filter(x=>x.isNew&&!lxStore(k)[x.n]),rv=ses.length-all.length,grp=[];
+  all.forEach(x=>{const g=lxStageOf(k,x.n),l=grp[grp.length-1];if(l&&l.g.i===g.i)l.ids.push(x.n);else grp.push({g,ids:[x.n]})});
+  const gl=grp[grp.length-1].g,kick=grp.length>1?`Finishing stage ${grp[0].g.i+1}, starting stage ${gl.i+1} of ${gl.n}`:`Stage ${gl.i+1} of ${gl.n}`;
+  return `<div class="lx" id="lx"><div class="lxs intro enter"><div class="lxin"><div class="lxkick">${SECT[k].t} · ${kick}</div><h2>${gl.s.t}</h2><p>${gl.s.why}</p>
+  <div class="lxmeet">${all.map(x=>{const t=lxItem(k,x.n);return `<span><span class="seed">${t.draw(true)}</span><b>${k==='f2l'?t.label:t.name}</b></span>`}).join('')}</div>
+  ${rv?`<div class="sub2">Then ${rv} to review.</div>`:''}</div>
+  <div class="lxact"><button class="btn" id="lxgo">Start<kbd>Space</kbd></button></div></div></div>`}
  const it=lxItem(k,L.cur.n);let body='';
- if(L.step==='setup')body=`${lxTitle(it)}
-  <div class="lxsu"><div class="lxst"><span class="lxn">1</span>${LXHOLD[k]} Do these moves:</div>
-  <div class="lxscr">${L.scr}</div>
-  <div class="lxst"><span class="lxn">2</span>It should look like this</div>
-  <div class="seed lxpic">${it.draw(true)}</div><small class="lxcap">${LXSEE[k]}</small></div>
-  <div class="lxact"><button class="btn" id="lxgo">Looks right<kbd>Space</kbd></button></div>`;
- else if(L.step==='study'){const again=L.reps>0||L.retry;body=`<div class="study"><div class="seed big2">${it.draw(true)}</div><div class="sinfo">${lxTitle(it)}<div class="fam2">${it.fam} · ${lxMoves(it.alg)} moves</div>
-  ${lxAlg(k,it.alg,L.mi)}${it.tip?`<p class="tip2">${it.tip}</p>`:''}${it.alt?`<p class="sub2">${it.alt}</p>`:''}</div></div>
-  <div class="lxpract"><p>${L.retry&&!L.reps?'Let’s practise it a bit more. ':''}${again?`Set it up again with <b class="mono">${L.scr}</b>, then do the moves.`:`Do the moves on your cube. ${LXGOAL[k]}`}</p>
-  <div class="sub2 lxreps"><span class="rdots">${[0,1,2].map(i=>`<i class="${i<L.reps?'on':''}${i===L.reps-1?' new':''}"></i>`).join('')}</span>${L.reps>=3?'Feels automatic? Test yourself.':L.reps?'Again. Press Space after each one.':'Do it 3 times. Press Space after each one. Use ← → to step through.'}</div></div>
-  <div class="lxact">${L.reps>=3?`<button class="btn" id="lxtest">Test me<kbd>Space</kbd></button><button class="btn2" id="lxrep">Practise more<kbd>P</kbd></button>`:`<button class="btn" id="lxrep">Done<kbd>Space</kbd></button><button class="btn2" id="lxtest">I know it, test me<kbd>T</kbd></button>`}</div>`}
+ if(L.step==='setup')body=`<div class="lxcol"><div class="seed big2">${it.draw(true)}</div>${k==='oll'?'<div class="lxfront">front</div>':''}${lxTitle(it)}
+  <p class="lxsay">${LXSET[k]}</p><div class="lxsm">${L.scr.split(/\s+/).map(m=>`<b>${m}</b>`).join('')}</div></div>
+  <div class="lxact"><button class="btn" id="lxgo">It looks like the picture<kbd>Space</kbd></button></div>`;
+ else if(L.step==='study'){const again=L.reps>0||L.retry;body=`<div class="lxcol"><div class="seed big2">${it.draw(true)}</div>${lxTitle(it)}
+  <p class="lxsay">${L.retry&&!L.reps?'Let’s practice it a bit more. ':''}${again?`Set it up again with <b class="mono">${L.scr}</b>, then solve it.`:`Now solve it. ${LXGOAL[k]}`}</p>
+  ${lxAlg(k,it.alg,L.mi)}${it.tip?`<p class="tip2">${it.tip}</p>`:''}
+  <div class="sub2 lxreps"><span class="rdots">${[0,1,2].map(i=>`<i class="${i<L.reps?'on':''}${i===L.reps-1?' new':''}"></i>`).join('')}</span>${L.reps>=3?'Feels automatic? Test yourself.':L.reps?'Nice. Again, then press Space.':'Do it 3 times. Press Space after each one.'}</div></div>
+  <div class="lxact">${L.reps>=3?`<button class="btn" id="lxtest">Test me<kbd>Space</kbd></button><button class="lxq" id="lxrep">Practice more<kbd>P</kbd></button>`:`<button class="btn" id="lxrep">Done<kbd>Space</kbd></button><button class="lxq" id="lxtest">I already know it<kbd>T</kbd></button>`}</div>`}
  else if(L.step==='ready')body=`<p class="lxlead">From solved (${LXFROM[k]}), scramble with:</p>
   <div class="lxscr">${L.scr}</div><p class="sub2 c">Then start the clock and solve it without looking.</p><div class="lxact"><button class="btn" id="lxgo">Start the clock<kbd>Space</kbd></button></div>`;
  else if(L.step==='run')body=`<div class="clock lxclock" id="lxclk">0.00</div>
@@ -788,6 +837,7 @@ function lxBind(k){const L=LX[k],g=$('lxgo');if(g)g.onclick=()=>lxAdvance(k);con
 function lxRep(k){const L=LX[k],now=performance.now();if(now-(L.rt||0)<2000){const b=$('lxrep');if(b){b.classList.remove('nudge');void b.offsetWidth;b.classList.add('nudge')}return}L.reps++;L.rt=now;L.mi=-1;L.scr=lxItem(k,L.cur.n).scr();render()}
 function lxTest(k){const L=LX[k];if(L.step!=='study')return;L.step='ready';L.mi=-1;L.scr=lxItem(k,L.cur.n).scr();render()}
 function lxAdvance(k){const L=LX[k];if(!L.cur)return;
+ if(L.intro){L.intro=false;render();window.scrollTo(0,0);return}
  if(L.step==='setup'){L.step='study';L.rt=performance.now()}
  else if(L.step==='study'){if(L.reps>=3)lxTest(k);else lxRep(k);return}
  else if(L.step==='ready'){L.step='run';L.t0=performance.now()}
@@ -801,7 +851,7 @@ function lxRate(k,r){const L=LX[k],t=today(),cs=lxStore(k),n=L.cur.n;let c=Objec
  else if(r==='hard'){c.b=Math.max(1,c.b);c.due=t+1;L.session.splice(Math.min(3,L.session.length),0,{n,isNew:false});L.total++}else{c.b=Math.min(7,c.b+(r==='easy'?2:1));c.due=t+IV[c.b]}
  cs[n]=c;if(!L.stuck&&L.ms){const tk=k==='oll'?'times':'times_'+k;S[tk]=S[tk]||{};const a=(S[tk][n]=S[tk][n]||[]);a.unshift(Math.round(L.ms));a.length=Math.min(a.length,5)}
  L.log.push({n,r:RATES.findIndex(x=>x[0]===r),ms:L.ms,stuck:L.stuck});markDay();save();if(k==='oll')prog();if(r==='again'){L.step='study';L.rt=performance.now();L.reps=0;L.retry=true;L.mi=-1;L.ms=0;L.stuck=false;L.scr=lxItem(k,n).scr()}else lxStart(k,L.session.shift()||null);render();window.scrollTo(0,0)}
-function lxMore(k){const L=LX[k],f=lxOrder(k).filter(n=>!lxStore(k)[n]).slice(0,S.perDay);L.session=f.map(n=>({n,isNew:true}));L.total=L.session.length;L.log=[];lxStart(k,L.session.shift()||null);render()}
+function lxMore(k){const L=LX[k],f=lxOrder(k).filter(n=>!lxStore(k)[n]).slice(0,S.perDay);L.session=f.map(n=>({n,isNew:true}));L.total=L.session.length;L.log=[];L.intro=f.length>0;lxStart(k,L.session.shift()||null);render()}
 function lxRnd(k){const L=LX[k],ids=Object.keys(lxStore(k)).map(x=>isNaN(+x)?x:+x).sort(()=>Math.random()-.5).slice(0,15);if(!ids.length)return lxMore(k);L.session=ids.map(n=>({n,isNew:false}));L.total=L.session.length;L.log=[];lxStart(k,L.session.shift()||null);render()}
 function lxKey(k,e){const L=LX[k];
  if(L.step==='done'){if(e.key==='n'||e.key==='N'){if(lxLearned(k)<lxTotal(k))lxMore(k)}else if(e.key==='r'||e.key==='R')lxRnd(k);return}
@@ -813,9 +863,9 @@ function lxKey(k,e){const L=LX[k];
  if((L.step==='study'||L.step==='reveal')&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();const n=lxMoves(lxItem(k,L.cur.n).alg);L.mi=e.key==='ArrowRight'?Math.min(n-1,L.mi+1):Math.max(-1,L.mi-1);render()}}
 /* ---------- hub ---------- */
 const SECT={
- f2l:{t:'F2L',c:'#2f9e5b',tag:'Pair and insert. 41 cases in every slot.',art:()=>f2lSvg(F2L[0].d,true),modes:[['f2l-learn','Learn','',()=>f2lSvg(F2L[0].d,true)],['f2l-unl','Unlimited','Endless scrambles. Essentials (basic inserts) or your picks, any slot',()=>f2lSvg(F2L[12].d)],['f2l-time','Time','Timed solves, with the solution shown after each one',()=>f2lSvg(F2L[5].d)],['f2l-lib','Library','All 41 cases with their algorithms',()=>f2lSvg(F2L[30].d)]]},
- oll:{t:'OLL',c:'#ffd21f',tag:'Make the top yellow. 57 cases.',art:()=>svg(C[27].p,true),modes:[['learn','Learn','',()=>svg(C[LX.oll.cur?LX.oll.cur.n:27].p,true)],['unl','Unlimited','Endless scrambles. Essential 7 (2-look OLL) or your own picks',()=>svg(C[57].p)],['time','Time','Timed solves, with the solution shown after each one',()=>svg(C[45].p)],['library','Library','All 57 cases by stage, with algs and tips',()=>svg(C[21].p)]]},
- pll:{t:'PLL',c:'#2f6fd6',tag:'Finish the cube. 21 cases.',art:()=>pllSvg(PLLC.find(c=>c.n==='T').p,true),modes:[['pll-learn','Learn','',()=>pllSvg(PLLC.find(c=>c.n==='T').p,true)],['pll-unl','Unlimited','Endless scrambles. Essentials (2-look PLL) or your picks',()=>pllSvg(PLLC.find(c=>c.n==='Ua').p)],['pll-time','Time','Timed solves, with the solution shown after each one',()=>pllSvg(PLLC.find(c=>c.n==='Y').p)],['pll-lib','Library','All 21 cases by type',()=>pllSvg(PLLC.find(c=>c.n==='Jb').p)]]}};
+ f2l:{t:'F2L',c:'#2f9e5b',tag:'Pair and insert. 41 cases in every slot.',art:()=>f2lSvg(F2L[0].d,true),modes:[['f2l-learn','Learn','',()=>f2lSvg(gcase('f2l',gqueue('f2l').fresh[0]||1).d,true)],['f2l-unl','Unlimited','Endless scrambles. Essentials (basic inserts) or your picks, any slot',()=>f2lSvg(F2L[12].d)],['f2l-time','Time','Timed solves, with the solution shown after each one',()=>f2lSvg(F2L[5].d)],['f2l-lib','Library','All 41 cases with their algorithms',()=>f2lSvg(F2L[30].d)]]},
+ oll:{t:'OLL',c:'#ffd21f',tag:'Make the top yellow. 57 cases.',art:()=>svg(C[27].p,true),modes:[['learn','Learn','',()=>svg(C[queue().fresh[0]||27].p,true)],['unl','Unlimited','Endless scrambles. Essential 7 (2-look OLL) or your own picks',()=>svg(C[57].p)],['time','Time','Timed solves, with the solution shown after each one',()=>svg(C[45].p)],['library','Library','All 57 cases by stage, with algs and tips',()=>svg(C[21].p)]]},
+ pll:{t:'PLL',c:'#2f6fd6',tag:'Finish the cube. 21 cases.',art:()=>pllSvg(PLLC.find(c=>c.n==='T').p,true),modes:[['pll-learn','Learn','',()=>pllSvg(PLLC.find(c=>c.n===(gqueue('pll').fresh[0]||'T')).p,true)],['pll-unl','Unlimited','Endless scrambles. Essentials (2-look PLL) or your picks',()=>pllSvg(PLLC.find(c=>c.n==='Ua').p)],['pll-time','Time','Timed solves, with the solution shown after each one',()=>pllSvg(PLLC.find(c=>c.n==='Y').p)],['pll-lib','Library','All 21 cases by type',()=>pllSvg(PLLC.find(c=>c.n==='Jb').p)]]}};
 const STEPN={f2l:2,oll:3,pll:4},STEPT={f2l:'Pair a corner with its edge and insert them into a slot.',oll:'Orient the last layer so the whole top is yellow.',pll:'Permute the last layer to finish the cube.'};
 const LEARNM={f2l:'f2l-learn',oll:'learn',pll:'pll-learn'},TOTAL={f2l:41,oll:57,pll:21};
 const dueOf=k=>k==='oll'?queue():gqueue(k),nlearned=k=>k==='oll'?learned():glearned(k);
@@ -852,7 +902,7 @@ function sectView(k){const s=SECT[k],l=nlearned(k),t=TOTAL[k];
  const learnSub=()=>{const q=dueOf(k),due=q.due.length+q.fresh.length;return due?`${q.fresh.length?q.fresh.length+' new':''}${q.fresh.length&&q.due.length?' and ':''}${q.due.length?q.due.length+' to review':''} today`:'All done for today'};
  return `<div class="sect"><div class="shead"><div class="hart sm">${s.art()}</div><div><h1>${s.t}</h1><p>${STEPT[k]}</p></div></div>
  <div class="hbar"><i style="width:${l/t*100}%"></i></div><div class="hpr">${l} of ${t} learned</div>
- <div class="menu">${s.modes.map(([m,t,dsc,art],i)=>{const big=i===0,d=big?learnSub():SHORT2[m]||dsc;
+ <div class="menu">${s.modes.map(([m,t,dsc,art],i)=>{const big=i===0,d=big?lxNextLine(k):SHORT2[m]||dsc;
   return `<button class="mi${big?' big':''}" data-go="${m}"><div><b>${t}</b><span>${d}</span>${big?`<em class="btn">Start</em>`:''}</div><div class="tile">${art()}</div></button>`}).join('')}</div>
  </div>${footer()}`}
 const PARENT={beginner:'home',coll:'home',oll:'home',f2l:'home',pll:'home',learn:'oll',unl:'oll',time:'oll',library:'oll','f2l-unl':'f2l','f2l-lib':'f2l','pll-unl':'pll','pll-lib':'pll','f2l-learn':'f2l','pll-learn':'pll','f2l-time':'f2l','pll-time':'pll'};
