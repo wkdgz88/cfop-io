@@ -205,7 +205,7 @@ def render(pg, body, nxt=''):
 <meta property="og:title" content="{esc(pg.title)}"><meta property="og:description" content="{esc(pg.desc)}">
 <meta property="og:image" content="{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{pg.link('favicon.svg')}" type="image/svg+xml">
+<link rel="icon" href="{pg.link('favicon.svg')}" type="image/svg+xml"><link rel="icon" href="{pg.link('favicon-32.png')}" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="{pg.link('apple-touch-icon.png')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>{CSS.strip()}</style>
 {f'<script type="application/ld+json">{ldjson}</script>' if ldjson else ''}
@@ -242,7 +242,7 @@ def guide(path, title, desc, h1, blurb):
     return deco
 
 
-@guide('guides/what-is-cfop/', 'What is CFOP? The Rubik\'s Cube speed method, explained | cfop.io',
+@guide('guides/what-is-cfop/', 'What is CFOP? The Rubik\'s Cube speed method, explained · cfop.io',
        'CFOP is the most popular way to solve a Rubik\'s Cube fast. Learn the four steps (Cross, F2L, OLL, PLL), how many algorithms you need, and where to start.',
        'What is CFOP?', 'The four steps, how many algorithms you really need, and where to start.')
 def g_what(pg):
@@ -288,7 +288,7 @@ def g_what(pg):
 '''
 
 
-@guide('guides/cube-notation/', 'How to read Rubik\'s Cube notation (R, U, F, R\' and more) | cfop.io',
+@guide('guides/cube-notation/', 'How to read Rubik\'s Cube notation (R, U, F, R\' and more) · cfop.io',
        'A simple guide to cube notation: what R, U, F, L, D, B mean, what the \' and 2 mean, plus wide moves, M slices and x, y, z rotations.',
        'How to read cube moves', 'What R, U, F and R\' mean, plus wide moves and rotations.')
 def g_notation(pg):
@@ -341,7 +341,7 @@ def g_notation(pg):
 '''
 
 
-@guide('guides/2-look-oll/', '2-look OLL: all 10 algorithms with pictures | cfop.io',
+@guide('guides/2-look-oll/', '2-look OLL: all 10 algorithms with pictures · cfop.io',
        'Learn 2-look OLL: 3 algorithms to make the yellow cross, then 7 to finish the yellow top. Pictures, easy explanations and a free trainer.',
        '2-look OLL', 'Make the top yellow with 10 algs. Start here before full OLL.')
 def g_oll(pg):
@@ -381,7 +381,7 @@ def g_oll(pg):
 '''
 
 
-@guide('guides/2-look-pll/', '2-look PLL: the 6 algorithms you need, with pictures | cfop.io',
+@guide('guides/2-look-pll/', '2-look PLL: the 6 algorithms you need, with pictures · cfop.io',
        'Learn 2-look PLL: swap the corners with T perm or Y perm, then fix the edges with Ua, Ub, H or Z perm. Pictures, simple steps and a free trainer.',
        '2-look PLL', 'Finish the cube with 6 algs: 2 for corners, 4 for edges.')
 def g_pll(pg):
@@ -424,7 +424,7 @@ def g_pll(pg):
 '''
 
 
-@guide('guides/how-to-learn-f2l/', 'How to learn F2L: the 4 basic inserts and how to pair pieces | cfop.io',
+@guide('guides/how-to-learn-f2l/', 'How to learn F2L: the 4 basic inserts and how to pair pieces · cfop.io',
        'A simple F2L guide for beginners: what F2L is, the 4 basic inserts, how to pair a corner and edge, and how to practise all 41 cases.',
        'How to learn F2L', 'The 4 basic inserts, how pairing works, and how to practise.')
 def g_f2l(pg):
@@ -514,7 +514,7 @@ def build():
         n = GUIDES[(i + 1) % len(GUIDES)]
         out[path] = render(pg, fn(pg), nxt(pg, n[0], n[3]))
     # guides index
-    pg = Page('guides/', 'CFOP guides: notation, F2L, 2-look OLL and PLL | cfop.io',
+    pg = Page('guides/', 'CFOP guides: notation, F2L, 2-look OLL and PLL · cfop.io',
               'Short, simple guides to the CFOP method for the Rubik\'s Cube: what CFOP is, how to read moves, F2L, 2-look OLL and 2-look PLL.',
               'Guides', crumb=[], nav='guides')
     items = ''.join(f'<li><a href="{pg.link(p)}"><b>{esc(h)}</b><span>{esc(b)}</span></a></li>' for p, t, d, h, b, f in GUIDES)
@@ -523,7 +523,7 @@ def build():
     out['guides/'] = render(pg, f'<p class="lede">Short guides to the CFOP method, written so anyone can follow them. Each one ends with a button that takes you straight to practice.</p><ul class="list">{items}</ul>'
                             f'<p>Have a quick question? Try the <a href="{pg.link("faq/")}">FAQ</a>.</p>')
     # FAQ
-    pg = Page('faq/', 'CFOP FAQ: algorithms, 2-look OLL and PLL, times and more | cfop.io',
+    pg = Page('faq/', 'CFOP FAQ: algorithms, 2-look OLL and PLL, times and more · cfop.io',
               'Quick answers about the CFOP method: what it stands for, how many algorithms it has, 2-look OLL and PLL, what to learn first, and how cfop.io works.',
               'Frequently asked questions', crumb=[], nav='faq')
     qa = faq_items(pg)
