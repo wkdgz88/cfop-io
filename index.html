@@ -188,6 +188,23 @@ details.help div{padding:0 16px 14px;display:grid;gap:8px;font-size:15px}
 .glink{display:block;margin:12px 0 0;padding:6px 0;color:var(--mute);font-size:14px;text-decoration:underline;text-underline-offset:3px;background:none}.glink:hover{color:var(--ink)}.bh{font-size:17px;margin:30px 0 12px}
 .bjump{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}.bj{display:flex;flex-direction:column;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 8px 12px}.bj:hover{border-color:var(--ink)}.bj .c3w.mini{background:#1c1e24;border-radius:12px;width:84px;height:84px}.bj b{font-size:14px;font-weight:600;text-align:center}
 @media(max-width:640px){.gstart{flex-wrap:wrap;padding:16px}.gstart .btn{width:100%;text-align:center}.gsc{width:64px;height:64px}.topts{grid-template-columns:1fr 1fr}.tut .topt{font-size:14px;padding:12px 6px 10px}.bjump{grid-template-columns:repeat(2,1fr)}}
+.lx .lxtop{max-width:none}.lx .lxs.setup,.lx .lxs.study{justify-content:flex-start;padding-top:clamp(12px,5vh,56px)}.lxsu{display:flex;flex-direction:column;align-items:center;gap:14px}.lxst{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--mute)}.lxn{width:24px;height:24px;border-radius:50%;background:var(--soft);color:var(--ink);font-size:13px;font-weight:700;display:grid;place-items:center}.lxsu .lxscr{margin:0 0 18px}.lxpic{width:128px;padding:12px;border-radius:16px}.lxcap{color:var(--mute);font-size:13px;margin-top:-4px}
+main .sect{max-width:none}
+.nrow{position:relative;cursor:pointer;transition:background .2s}.nrow:hover{background:#ffffff12}.nrow:focus-visible{outline:2px solid #ffd21f80;outline-offset:2px}
+.nrow:not(.play) .c3l,.nrow:not(.play) .c3w{animation:none!important}
+@media(prefers-reduced-motion:no-preference){.nrow.play .c3l{animation:n3turn 2.6s cubic-bezier(.45,0,.25,1) 2!important}.nrow.play .c3w{animation:n3fade 2.6s linear 2!important}}
+.nplay{position:absolute;top:10px;right:10px;width:26px;height:26px;opacity:.45;transition:opacity .2s,transform .2s}.nrow:hover .nplay,.nrow:focus-visible .nplay{opacity:.9}.nrow.play .nplay{opacity:1}
+.nplay svg{width:100%;height:100%;display:block;transform:rotate(-90deg)}.nplay path{fill:#f0efe9;transform:rotate(90deg);transform-origin:14px 14px;transition:fill .2s}.nr0{fill:none;stroke:#ffffff26;stroke-width:1.5}.nr1{fill:none;stroke:#ffd21f;stroke-width:1.5;stroke-dasharray:78.6;stroke-dashoffset:78.6}
+.nrow.play .nr1{animation:nring 5.2s linear forwards}.nrow.play .nplay path{fill:#ffd21f}@keyframes nring{to{stroke-dashoffset:0}}
+.lxreps{display:flex;align-items:center;justify-content:center;gap:10px}.rdots{display:inline-flex;gap:5px}.rdots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .25s,transform .25s}.rdots i.on{background:var(--ink);transform:scale(1.1)}
+.rdots i.new{animation:dpop .4s cubic-bezier(.3,1.6,.5,1)}@keyframes dpop{0%{transform:scale(.3)}100%{transform:scale(1.1)}}
+.nudge{animation:nudge .32s ease}@keyframes nudge{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.bhero{max-width:640px;margin:clamp(8px,3vw,28px) auto 0;text-align:center;display:flex;flex-direction:column;align-items:center}.bhero h1{font-size:clamp(32px,5vw,48px);line-height:1.1;margin:0 0 14px;letter-spacing:-.02em;text-wrap:balance}.blead{color:var(--mute);font-size:clamp(16px,1.8vw,18px);line-height:1.55;margin:0;text-wrap:pretty}
+.blys{display:flex;align-items:center;gap:clamp(6px,2vw,18px);margin:28px 0 8px}.bly{display:flex;flex-direction:column;align-items:center;gap:8px}.bly .c3w.mini{width:86px;height:86px;background:#1c1e24;border-radius:16px}.bly small{font-size:13px;color:var(--mute)}.blyar{font-style:normal;color:var(--mute);margin-bottom:24px}
+.bfacts{list-style:none;padding:0;margin:22px 0 4px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:left;width:100%}.bfacts li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}.bfacts b{font-size:15px}.bfacts span{font-size:13.5px;color:var(--mute);line-height:1.45}
+.bgo{margin-top:24px;min-height:56px;padding:0 28px;font-size:17px;border-radius:14px;box-shadow:var(--sh);display:inline-flex;align-items:center;gap:10px}.bgoa{transition:transform .2s}.bgo:hover .bgoa{transform:translateX(3px)}
+.bhero .glink{margin-top:10px}.beg .bh{margin-top:clamp(36px,6vw,56px)}.lx .study{margin-left:auto;margin-right:auto}
+@media(max-width:640px){.bfacts{grid-template-columns:1fr}.bly .c3w.mini{width:70px;height:70px}.bgo{width:100%;justify-content:center}}
 .blist{display:grid;gap:10px;margin-top:6px}.bstage{display:flex;align-items:center;gap:16px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-height:0}.bstage:hover{border-color:var(--ink)}.bn{width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--soft);color:var(--ink)}.bstage.bdone .bn{background:#2f9e5b;color:#fff}.bstage.next{border-color:var(--ink);box-shadow:var(--sh)}.bt{flex:1;display:flex;flex-direction:column;gap:2px}.bt b{font-size:17px}.bt small{color:var(--mute);font-size:14px}.ba{color:var(--mute);font-size:22px}.bstage .btn{font-style:normal;background:var(--y);color:#16171b;border-radius:8px;padding:8px 16px;font-weight:600;font-size:14px}.bnext{margin-top:24px}
 @media(max-width:640px){.hbeg{padding:12px;gap:12px}.hbeg em{display:none}.nav button{padding:0 6px}}
 .c3.under{transform:rotateX(38deg) rotateY(-38deg)}.ypics{display:flex;gap:14px;margin-top:12px}.ypics span{display:flex;flex-direction:column;align-items:center;gap:4px}.ypics small{font-size:12px;color:#a9abb3}
@@ -638,8 +655,8 @@ function glearned(k){return Object.values(gcards(k)).filter(c=>c.b>=3).length}
 const RATES=[['again','Again','soon'],['hard','Hard','tomorrow'],['good','Good','later'],['easy','Easy','much later']];
 const LXFROM={oll:'yellow on top',f2l:'white on the bottom, green in front',pll:'yellow on top, green in front'};
 const LXTHR={oll:[3000,7000],f2l:[2500,6000],pll:[4000,9000]};
-const LXHOLD={oll:'Hold a solved cube with yellow on top. Any side can face you.',f2l:'Hold a solved cube with white on the bottom and green facing you.',pll:'Hold a solved cube with yellow on top and green facing you.'};
-const LXSEE={oll:'The bottom of the picture is the side facing you. Turn the top (U) until it matches.',f2l:'The pair sits like this, ready for the front-right slot.',pll:'Turn the top (U) until it matches the picture.'};
+const LXHOLD={oll:'Start with a solved cube, yellow on top.',f2l:'Start with a solved cube, white on the bottom, green in front.',pll:'Start with a solved cube, yellow on top, green in front.'};
+const LXSEE={oll:'Front is the bottom edge of the picture.',f2l:'Ready for the front-right slot.',pll:'Turn the top to match if needed.'};
 const LXGOAL={oll:'The whole top turns yellow.',f2l:'The pair drops into the front-right slot.',pll:'The cube is solved, maybe after one last U turn.'};
 let LX={oll:{},f2l:{},pll:{}};
 const LXK=m=>({learn:'oll','f2l-learn':'f2l','pll-learn':'pll'})[m];
@@ -673,15 +690,17 @@ function lxView(k){const L=LX[k];if(!L.built)lxBuild(k);
   ${n?`<div class="lxlog">${L.log.map(x=>{const it=lxItem(k,x.n);return `<span class="lg r${x.r+1}">${it.draw()}<b>${it.label}</b><i>${x.stuck?'needed help':fmtT(x.ms)}</i></span>`}).join('')}</div>`:''}
   <div class="row">${l<tot?`<button class="btn" id="more">Learn ${S.perDay} more<kbd>N</kbd></button>`:''}${Object.keys(lxStore(k)).length?`<button class="btn2" id="rnd">Review some at random<kbd>R</kbd></button>`:''}</div></div></div>`}
  const it=lxItem(k,L.cur.n);let body='';
- if(L.step==='setup')body=`${lxTitle(it)}<p class="lxlead">${LXHOLD[k]} Then do these moves:</p>
+ if(L.step==='setup')body=`${lxTitle(it)}
+  <div class="lxsu"><div class="lxst"><span class="lxn">1</span>${LXHOLD[k]} Do these moves:</div>
   <div class="lxscr">${L.scr}</div>
-  <div class="lxsee"><div class="seed">${it.draw(true)}</div><p>It should look like this. ${LXSEE[k]}</p></div>
+  <div class="lxst"><span class="lxn">2</span>It should look like this</div>
+  <div class="seed lxpic">${it.draw(true)}</div><small class="lxcap">${LXSEE[k]}</small></div>
   <div class="lxact"><button class="btn" id="lxgo">Looks right<kbd>Space</kbd></button></div>`;
  else if(L.step==='study'){const again=L.reps>0||L.retry;body=`<div class="study"><div class="seed big2">${it.draw(true)}</div><div class="sinfo">${lxTitle(it)}<div class="fam2">${it.fam} · ${lxMoves(it.alg)} moves</div>
   ${lxAlg(k,it.alg,L.mi)}${it.tip?`<p class="tip2">${it.tip}</p>`:''}${it.alt?`<p class="sub2">${it.alt}</p>`:''}</div></div>
   <div class="lxpract"><p>${L.retry&&!L.reps?'Let’s practise it a bit more. ':''}${again?`Set it up again with <b class="mono">${L.scr}</b>, then do the moves.`:`Do the moves on your cube. ${LXGOAL[k]}`}</p>
-  <p class="sub2">${L.reps?`Practised ${L.reps} time${L.reps>1?'s':''}. ${L.reps>=3?'Test yourself whenever it feels automatic.':'Most people need 3 or more.'}`:'Step through it with ← → or tap a move.'}</p></div>
-  <div class="lxact"><button class="${L.reps>=3?'btn2':'btn'}" id="lxrep">${L.reps?'Practise again':'Done'}<kbd>Space</kbd></button><button class="${L.reps>=3?'btn':'btn2'}" id="lxtest">I know it, test me<kbd>T</kbd></button></div>`}
+  <div class="sub2 lxreps"><span class="rdots">${[0,1,2].map(i=>`<i class="${i<L.reps?'on':''}${i===L.reps-1?' new':''}"></i>`).join('')}</span>${L.reps>=3?'Feels automatic? Test yourself.':L.reps?'Again. Press Space after each one.':'Do it 3 times. Press Space after each one. Use ← → to step through.'}</div></div>
+  <div class="lxact">${L.reps>=3?`<button class="btn" id="lxtest">Test me<kbd>Space</kbd></button><button class="btn2" id="lxrep">Practise more<kbd>P</kbd></button>`:`<button class="btn" id="lxrep">Done<kbd>Space</kbd></button><button class="btn2" id="lxtest">I know it, test me<kbd>T</kbd></button>`}</div>`}
  else if(L.step==='ready')body=`<p class="lxlead">From solved (${LXFROM[k]}), scramble with:</p>
   <div class="lxscr">${L.scr}</div><p class="sub2 c">Then start the clock and solve it without looking.</p><div class="lxact"><button class="btn" id="lxgo">Start the clock<kbd>Space</kbd></button></div>`;
  else if(L.step==='run')body=`<div class="clock lxclock" id="lxclk">0.00</div>
@@ -692,16 +711,17 @@ function lxView(k){const L=LX[k];if(!L.built)lxBuild(k);
   <div class="lxrate2">${RATES.map((r,i)=>`<button class="${i===sg?'sug':''}" data-r="${r[0]}"><b>${r[1]}</b><small>${lxIv(k,r[0])}</small><kbd>${i+1}</kbd></button>`).join('')}</div>`}
  const ent=L.shown!==L.step+'|'+(L.cur&&L.cur.n)+'|'+L.reps;L.shown=L.step+'|'+(L.cur&&L.cur.n)+'|'+L.reps;return `<div class="lx" id="lx">${lxRail(k)}<div class="lxs ${L.step}${ent?' enter':''}">${body}</div></div>`}
 function lxBind(k){const L=LX[k],g=$('lxgo');if(g)g.onclick=()=>lxAdvance(k);const s=$('lxstuck');if(s)s.onclick=()=>lxReveal(k,true);
- const rp=$('lxrep');if(rp)rp.onclick=()=>lxAdvance(k);const ts=$('lxtest');if(ts)ts.onclick=()=>lxTest(k);
+ const rp=$('lxrep');if(rp)rp.onclick=()=>lxRep(k);const ts=$('lxtest');if(ts)ts.onclick=()=>lxTest(k);
  document.querySelectorAll('[data-r]').forEach(x=>x.onclick=()=>lxRate(k,x.dataset.r));
  document.querySelectorAll('.chips b').forEach((b,i)=>b.onclick=()=>{L.mi=L.mi===i?-1:i;render()});
  const m=$('more');if(m)m.onclick=()=>lxMore(k);const r=$('rnd');if(r)r.onclick=()=>lxRnd(k);
  const ck=$('lxclk');if(ck)ck.onclick=()=>lxAdvance(k);
  if(L.step==='run'){document.body.classList.add('running');lxTick(k)}}
+function lxRep(k){const L=LX[k],now=performance.now();if(now-(L.rt||0)<2000){const b=$('lxrep');if(b){b.classList.remove('nudge');void b.offsetWidth;b.classList.add('nudge')}return}L.reps++;L.rt=now;L.mi=-1;L.scr=lxItem(k,L.cur.n).scr();render()}
 function lxTest(k){const L=LX[k];if(L.step!=='study')return;L.step='ready';L.mi=-1;L.scr=lxItem(k,L.cur.n).scr();render()}
 function lxAdvance(k){const L=LX[k];if(!L.cur)return;
- if(L.step==='setup'){L.step='study'}
- else if(L.step==='study'){L.reps++;L.mi=-1;L.scr=lxItem(k,L.cur.n).scr()}
+ if(L.step==='setup'){L.step='study';L.rt=performance.now()}
+ else if(L.step==='study'){if(L.reps>=3)lxTest(k);else lxRep(k);return}
  else if(L.step==='ready'){L.step='run';L.t0=performance.now()}
  else if(L.step==='run'){lxReveal(k,false);return}
  else if(L.step==='reveal'){lxRate(k,RATES[lxSuggest(k)][0]);return}
@@ -712,7 +732,7 @@ function lxRate(k,r){const L=LX[k],t=today(),cs=lxStore(k),n=L.cur.n;let c=Objec
  if(r==='again'){c.b=0;c.due=t}
  else if(r==='hard'){c.b=Math.max(1,c.b);c.due=t+1;L.session.splice(Math.min(3,L.session.length),0,{n,isNew:false});L.total++}else{c.b=Math.min(7,c.b+(r==='easy'?2:1));c.due=t+IV[c.b]}
  cs[n]=c;if(!L.stuck&&L.ms){const tk=k==='oll'?'times':'times_'+k;S[tk]=S[tk]||{};const a=(S[tk][n]=S[tk][n]||[]);a.unshift(Math.round(L.ms));a.length=Math.min(a.length,5)}
- L.log.push({n,r:RATES.findIndex(x=>x[0]===r),ms:L.ms,stuck:L.stuck});markDay();save();if(k==='oll')prog();if(r==='again'){L.step='study';L.reps=0;L.retry=true;L.mi=-1;L.ms=0;L.stuck=false;L.scr=lxItem(k,n).scr()}else lxStart(k,L.session.shift()||null);render();window.scrollTo(0,0)}
+ L.log.push({n,r:RATES.findIndex(x=>x[0]===r),ms:L.ms,stuck:L.stuck});markDay();save();if(k==='oll')prog();if(r==='again'){L.step='study';L.rt=performance.now();L.reps=0;L.retry=true;L.mi=-1;L.ms=0;L.stuck=false;L.scr=lxItem(k,n).scr()}else lxStart(k,L.session.shift()||null);render();window.scrollTo(0,0)}
 function lxMore(k){const L=LX[k],f=lxOrder(k).filter(n=>!lxStore(k)[n]).slice(0,S.perDay);L.session=f.map(n=>({n,isNew:true}));L.total=L.session.length;L.log=[];lxStart(k,L.session.shift()||null);render()}
 function lxRnd(k){const L=LX[k],ids=Object.keys(lxStore(k)).map(x=>isNaN(+x)?x:+x).sort(()=>Math.random()-.5).slice(0,15);if(!ids.length)return lxMore(k);L.session=ids.map(n=>({n,isNew:false}));L.total=L.session.length;L.log=[];lxStart(k,L.session.shift()||null);render()}
 function lxKey(k,e){const L=LX[k];
@@ -720,6 +740,7 @@ function lxKey(k,e){const L=LX[k];
  if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)lxAdvance(k);return}
  if(L.step==='run'){if(e.key==='h'||e.key==='H')lxReveal(k,true);return}
  if(L.step==='study'&&(e.key==='t'||e.key==='T')){lxTest(k);return}
+ if(L.step==='study'&&(e.key==='p'||e.key==='P')){lxRep(k);return}
  if(L.step==='reveal'&&'1234'.includes(e.key)&&e.key.length===1){lxRate(k,RATES[+e.key-1][0]);return}
  if((L.step==='study'||L.step==='reveal')&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();const n=lxMoves(lxItem(k,L.cur.n).alg);L.mi=e.key==='ArrowRight'?Math.min(n-1,L.mi+1):Math.max(-1,L.mi-1);render()}}
 /* ---------- hub ---------- */
@@ -819,7 +840,7 @@ function openNota(){openSheet(`<div class="nguide"><h2>How to read the moves</h2
 <button class="tstart" id="tstart"><span class="tsi">▶</span><span>${TU.last?`<b>Pick up where you left off</b><small>Step ${TU.last} of ${TUT.length-1}</small>`:'<b>New to this? Try it with your cube</b><small>A 3 minute walk-through. Watch a move, then copy it.</small>'}</span><span class="tsa">→</span></button>
 <div class="nhold"><div class="nhc">${n3('R',1)}<div class="nlab"><span class="t">Top</span><span class="f">Front</span><span class="r">Right</span></div></div><p>Hold the cube with <b>yellow on top</b>. The side facing you is the <b>Front</b>. Each letter means one side: <b>R</b> right, <b>L</b> left, <b>U</b> top (up), <b>D</b> bottom (down), <b>F</b> front, <b>B</b> back. Do the moves in order, left to right.</p></div>
 <div class="nprime"><div class="npair"><span>R</span><i>→</i><span>R<em>'</em></span><i>→</i><span>R<em>2</em></span></div><p>A little mark <em>'</em> means <b>turn the other way</b>. A <em>2</em> means <b>turn it two times</b>. This works for every letter.</p></div>
-<div class="ngrid">${NOTA.map(([m,t,k])=>`<div class="nrow">${n3(k)}<div><b>${m}</b><span>${t}</span></div></div>`).join('')}</div><p class="nlead">The bright part of each cube is the part that turns. The arrow shows which way.</p><p class="nlead">Boxes with a name under them, like <b>insert</b> or <b>sledgehammer</b>, are little patterns that show up a lot. Learn one and you'll spot it everywhere.</p></div>`);TU.on=false;$('tstart').onclick=()=>{TUT=TUT_MOVES;tuGo(TU.last||0)}}
+<div class="ngrid">${NOTA.map(([m,t,k])=>`<div class="nrow" role="button" tabindex="0" aria-label="Play ${m}">${n3(k)}<div><b>${m}</b><span>${t}</span></div><span class="nplay" aria-hidden="true"><svg viewBox="0 0 28 28"><circle class="nr0" cx="14" cy="14" r="12.5"/><circle class="nr1" cx="14" cy="14" r="12.5"/><path d="M11.5 9.6v8.8l7-4.4z"/></svg></span></div>`).join('')}</div><p class="nlead">The bright part of each cube is the part that turns. The arrow shows which way.</p><p class="nlead">Boxes with a name under them, like <b>insert</b> or <b>sledgehammer</b>, are little patterns that show up a lot. Learn one and you'll spot it everywhere.</p></div>`);TU.on=false;document.querySelectorAll('.nrow').forEach(r=>{const go=()=>{document.querySelectorAll('.nrow.play').forEach(x=>{x.classList.remove('play')});void r.offsetWidth;r.classList.add('play');clearTimeout(r._t);r._t=setTimeout(()=>r.classList.remove('play'),5200)};r.onclick=go;r.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}}});$('tstart').onclick=()=>{TUT=TUT_MOVES;tuGo(TU.last||0)}}
 /* step-by-step tutorial inside the guide overlay: a 3D cube that keeps its state */
 const TUT_MOVES=[{t:'Hold your cube like this',d:'Yellow on top and green facing you. Any cube works, solved or mixed up.',hold:1},
  {m:'R',d:'Turn the right side up, away from you.'},{m:"R'",d:"The little mark means the other way. Turn the right side down. Your cube is back to how it started!"},
@@ -938,13 +959,19 @@ function tuMini(setup,view,Z=15){const sv=TU.st;TU.st=tuSolved();if(setup)tuInv(
 function gsOpen(id){TUT=GS;TU.hist=[];TU.on=false;tuGo(id?gsIx(id):0)}
 function tuInv(seq){return seq.split(' ').reverse().map(m=>m.includes('2')?m:m.includes("'")?m[0]:m+"'")}
 const BEGART='<svg viewBox="0 0 26 26"><rect x="4.0" y="4.0" width="5" height="5" rx="1" fill="#e23b2e"/><rect x="10.5" y="4.0" width="5" height="5" rx="1" fill="#ffd21f"/><rect x="17.0" y="4.0" width="5" height="5" rx="1" fill="#2f6fd6"/><rect x="4.0" y="10.5" width="5" height="5" rx="1" fill="#2f9e5b"/><rect x="10.5" y="10.5" width="5" height="5" rx="1" fill="#f4f4f0"/><rect x="17.0" y="10.5" width="5" height="5" rx="1" fill="#f08a24"/><rect x="4.0" y="17.0" width="5" height="5" rx="1" fill="#ffd21f"/><rect x="10.5" y="17.0" width="5" height="5" rx="1" fill="#2f6fd6"/><rect x="17.0" y="17.0" width="5" height="5" rx="1" fill="#e23b2e"/></svg>';
+function begLayers(){const L=[[h=>isC(h)||h[1]===1,'Bottom layer'],[h=>isC(h)||h[1]>=0,'Middle layer'],[null,'Top layer']],sv=TUT,sh=GS.show;TUT=GS;const r=L.map(([f,t],i)=>{GS.show=f;return `<span class="bly">${tuMini('','',15)}<small>${i+1}. ${t}</small></span>`}).join('<i class="blyar">→</i>');GS.show=sh;TUT=sv;return r}
 function begView(){const g=S.gs||{},at=g.at&&gsIx(g.at)>0?GS[gsIx(g.at)]:null,n=g.n||0;
- return `<div class="sect beg"><div class="shead"><div class="hart sm">${BEGART}</div><div><h1>Beginner method</h1><p>Solve the cube for real, with your own cube in your hands.</p></div></div>
- <button class="gstart" id="gsgo"><span class="gsc">${tuMini("R U F' L2 D B' R2 U' F",'')}</span><span class="gst"><b>${at?'Keep going':'Solve your cube with me'}</b><span>${at?`You were on <b>${STAGES[at.st-1][0]}</b>.`:'Grab your mixed-up cube. I ask what you see, you tap the picture that matches, and I show you just the moves you need.'}</span>${n?`<small>Solved ${n} time${n>1?'s':''} with help. ${n>=2?'Now the moves stay hidden until you ask.':'The help gets lighter each time.'}</small>`:''}</span><em class="btn">${at?'Continue':'Start'}</em></button>
+ const first=!at&&!n;
+ return `<div class="sect beg"><div class="bhero">
+ <h1>${first?'You can solve a Rubik’s cube.':n?`You’ve solved it ${n} time${n>1?'s':''}!`:'Welcome back.'}</h1>
+ <p class="blead">${first?'Really. Wanting to learn is the hardest part, and you’ve already done it. The beginner method builds the cube one layer at a time, like a house from the floor up. No long lists to memorise. Just a few short moves, and I help with every one.':n?'Each solve, the help gets a little lighter. Soon you won’t need it at all.':'Your cube is waiting where you left it.'}</p>
+ <div class="blys">${begLayers()}</div>
+ ${first?`<ul class="bfacts"><li><b>Your own cube</b><span>Any 3×3, mixed up. You solve it for real.</span></li><li><b>Pictures, not jargon</b><span>Tap what you see, and get just the moves you need.</span></li><li><b>About 30 minutes</b><span>Take breaks whenever you like. It saves your place.</span></li></ul>`:''}
+ <button class="btn bgo" id="gsgo">${at?`Keep going: ${STAGES[at.st-1][0]}`:first?'Do your first assisted solve':'Start another solve'}<span class="bgoa">→</span></button>
  ${at?'<button class="glink" id="gsnew">Start a new solve from the beginning</button>':''}
+ <button class="glink" id="gsmoves">New to R, U and the little ' mark? Learn to read moves first</button></div>
  <h2 class="bh">Stuck on one part? Jump in</h2>
  <div class="bjump">${STAGES.map(([t,id,su,st,v],i)=>{TUT=GS;TUT.show=GSH[st]||null;return `<button class="bj" data-gs="${id}">${tuMini(su,v,17)}<b>${i+1}. ${t}</b></button>`}).join('')}</div>
- <button class="glink" id="gsmoves">New to R, U and the little ' mark? Learn to read moves first</button>
  <button class="tease bnext" data-go="f2l"><span>Can solve it already?</span> <b>Get faster with F2L</b> <i>Next step →</i></button>
  </div>${footer()}`}
 function begBind(){$('gsgo').onclick=()=>gsOpen((S.gs&&S.gs.at)||null);if($('gsnew'))$('gsnew').onclick=()=>gsOpen(null);$('gsmoves').onclick=()=>{TUT=TUT_MOVES;TU.hist=[];tuGo(0)};document.querySelectorAll('[data-gs]').forEach(b=>b.onclick=()=>gsOpen(b.dataset.gs))}
