@@ -595,6 +595,10 @@ body.running .bar{visibility:hidden}
 .bline{gap:12px}
 .bline .bsay{border:0;border-radius:14px;padding:8px 14px;font-size:14px;box-shadow:0 1px 2px rgb(0 0 0/.06),0 6px 18px -8px rgb(0 0 0/.18)}
 .bline .bsay::before{border:0;left:-5px;width:12px;height:12px;margin-top:-6px;border-radius:0 0 0 3px}
+/* step pages: the cube sits in the header, on the right, talking toward the title */
+.shead .bline{margin:0 0 0 auto;flex-direction:row-reverse;align-self:center}
+.shead .bline .bsay::before{left:auto;right:-5px;border-radius:0 3px 0 0}
+@media(max-width:760px){.shead{flex-wrap:wrap}.shead>div:nth-child(2){flex:1 1 0;min-width:0}.shead .bline{margin:4px 0 0;flex-direction:row;flex-basis:100%}.shead .bline .bsay::before{right:auto;left:-5px;border-radius:0 0 0 3px}}
 </style></head><body>
 <header class="bar"><div>
  <a class="logo" href="#home" data-go="home" aria-label="cfop.io home"><svg viewBox="0 0 26 26"><rect width="26" height="26" rx="6" fill="#1c1e24"/><g fill="#ffd21f"><rect x="4" y="4" width="5" height="5" rx="1"/><rect x="10.5" y="4" width="5" height="5" rx="1" fill="#464953"/><rect x="17" y="4" width="5" height="5" rx="1"/><rect x="4" y="10.5" width="5" height="5" rx="1" fill="#464953"/><rect x="10.5" y="10.5" width="5" height="5" rx="1"/><rect x="17" y="10.5" width="5" height="5" rx="1" fill="#464953"/><rect x="4" y="17" width="5" height="5" rx="1"/><rect x="10.5" y="17" width="5" height="5" rx="1" fill="#464953"/><rect x="17" y="17" width="5" height="5" rx="1"/></g></svg><span>cfop.io</span></a>
@@ -1162,9 +1166,8 @@ function gLearnSub(k){const q=gqueue(k),due=q.due.length+q.fresh.length;return d
 const SHORT2={unl:'Endless scrambles',time:'Timed solves',scan:'Point your camera at the top',library:'All 57 cases','f2l-unl':'Endless scrambles','f2l-time':'Timed solves','f2l-lib':'All 41 cases','pll-unl':'Endless scrambles','pll-time':'Timed solves','pll-lib':'All 21 cases'};
 function sectView(k){const s=SECT[k],l=nlearned(k),t=TOTAL[k];
  const learnSub=()=>{const q=dueOf(k),due=q.due.length+q.fresh.length;return due?`${q.fresh.length?q.fresh.length+' new':''}${q.fresh.length&&q.due.length?' and ':''}${q.due.length?q.due.length+' to review':''} today`:'All done for today'};
- return `<div class="sect"><div class="shead"><div class="hart sm">${s.art()}</div><div><h1>${s.t}</h1><p>${STEPT[k]}</p></div></div>
+ return `<div class="sect"><div class="shead"><div class="hart sm">${s.art()}</div><div><h1>${s.t}</h1><p>${STEPT[k]}</p></div>${(()=>{const q=dueOf(k),due=q.due.length+q.fresh.length;return l>=t&&!due?bline('h','You learned them all. Legend.'):!due?bline('s','All done today. Come back tomorrow!'):!l?bline('',`Ready for your first ${s.t} case?`):bline('h',`${due} waiting for you today. Let's go!`)})()}</div>
  <div class="hbar"><i style="width:${l/t*100}%"></i></div><div class="hpr">${l} of ${t} learned</div>
- ${(()=>{const q=dueOf(k),due=q.due.length+q.fresh.length;return l>=t&&!due?bline('h','You learned them all. Legend.'):!due?bline('s','All done today. Come back tomorrow!'):!l?bline('',`Ready for your first ${s.t} case?`):bline('h',`${due} waiting for you today. Let's go!`)})()}
  <div class="menu">${s.modes.map(([m,t,dsc,art],i)=>{const big=i===0,d=big?lxNextLine(k):SHORT2[m]||dsc;
   return `<button class="mi${big?' big':''}" data-go="${m}"><div><b>${t}</b><span>${d}</span></div><div class="tile">${art()}</div></button>`}).join('')}</div>
  </div>${footer()}`}
