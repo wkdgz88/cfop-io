@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What is CFOP? The Rubik&#x27;s Cube speed method, explained · cfop.io</title>
+<meta name="description" content="CFOP is the most popular way to solve a Rubik&#x27;s Cube fast. Learn the four steps (Cross, F2L, OLL, PLL), how many algorithms you need, and where to start.">
+<link rel="canonical" href="https://cfop.io/guides/what-is-cfop/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="cfop.io"><meta property="og:url" content="https://cfop.io/guides/what-is-cfop/">
+<meta property="og:title" content="What is CFOP? The Rubik&#x27;s Cube speed method, explained · cfop.io"><meta property="og:description" content="CFOP is the most popular way to solve a Rubik&#x27;s Cube fast. Learn the four steps (Cross, F2L, OLL, PLL), how many algorithms you need, and where to start.">
+<meta property="og:image" content="https://cfop.io/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--bg:light-dark(#f3f1eb,#111216);--ink:light-dark(#16171b,#ecebe6);--mute:light-dark(#6a6c73,#9a9ca5);--line:light-dark(#e0ddd4,#272930);--card:light-dark(#fff,#1a1c21);--soft:light-dark(#ebe8e0,#22242b);--body:light-dark(#33353b,#c9cad0);--pl:#1c1e24;--y:#ffd21f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Rubik,system-ui,sans-serif}
+a{color:inherit}:focus-visible{outline:3px solid #e23b2e;outline-offset:2px}
+.bar{border-bottom:1px solid var(--line)}.bar>div{max-width:1080px;margin:0 auto;padding:12px max(3vw,16px);display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;text-decoration:none}.logo svg{width:22px;height:22px}
+nav{display:flex;gap:2px;flex-wrap:wrap}nav a{color:var(--mute);text-decoration:none;padding:6px 10px;border-radius:8px;font-size:15px}nav a:hover,nav a[aria-current]{color:var(--ink)}nav a[aria-current]{background:var(--soft)}
+main{max-width:1080px;margin:0 auto;padding:clamp(20px,4vw,48px) max(3vw,16px) 40px}
+article{max-width:680px}
+.crumbs{font-size:14px;color:var(--mute);margin:0 0 14px}.crumbs a{text-decoration:none}.crumbs a:hover{color:var(--ink)}
+h1{font-size:clamp(30px,4.4vw,42px);line-height:1.12;margin:0 0 14px;letter-spacing:-.015em}
+.lede{font-size:clamp(18px,2vw,20px);color:var(--body);margin:0 0 8px}
+h2{font-size:22px;line-height:1.25;margin:44px 0 8px;letter-spacing:-.005em}h3{font-size:18px;margin:26px 0 4px}
+p,li{color:var(--body)}li{margin:4px 0}
+.alg{font-weight:500;word-spacing:.2em;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:2px 8px;white-space:nowrap;font-size:.95em}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:18px 0 8px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 2px #0000000a,0 8px 24px -18px #0003}
+.case .pic{background:var(--pl);border-radius:12px;padding:14px;width:112px;align-self:center}.case .pic.iso{background:none;padding:0;width:120px}
+.case .pic svg{display:block;width:100%;height:auto}
+.case b{font-size:16px}.case p{margin:0;font-size:15px}.case .alg{white-space:normal;display:block;font-size:15px;padding:6px 10px}
+.go{margin:30px 0;background:var(--pl);color:#f0efe9;border-radius:20px;padding:22px 24px;display:flex;gap:16px 24px;align-items:center;flex-wrap:wrap;box-shadow:0 18px 40px -28px #000c}
+.go div{flex:1 1 260px}.go strong{display:block;font-size:19px;margin-bottom:2px}.go p{margin:0;color:#b9bbc3;font-size:15px}
+.go .btns{display:flex;gap:8px;flex-wrap:wrap;flex:0 1 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:12px;text-decoration:none;font-weight:700;background:var(--y);color:#16171b;white-space:nowrap}
+.btn:hover{filter:brightness(1.05)}.btn.alt{background:#2b2e36;color:#f0efe9;font-weight:500}.btn.alt:hover{background:#353944}
+.note{background:var(--soft);border-radius:14px;padding:14px 18px;margin:20px 0;font-size:16px}.note p{margin:0}
+.list{list-style:none;padding:0;display:grid;gap:12px;margin:24px 0}.list a{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;text-decoration:none;box-shadow:0 1px 2px #0000000a}
+.list a:hover{border-color:var(--mute)}.list b{display:block;font-size:18px}.list span{color:var(--mute);font-size:15px}
+details{border-bottom:1px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:500;font-size:18px;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--mute);font-weight:400}details[open] summary:after{content:"\2212"}
+details div{padding:0 0 12px}details div p{margin:0 0 10px}
+.next{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:16px}
+.foot{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--mute)}.foot a{text-decoration:none}.foot a:hover{color:var(--ink)}
+@media(max-width:560px){.go{padding:18px}.go .btns,.go .btn{width:100%}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"What is CFOP?","description":"CFOP is the most popular way to solve a Rubik's Cube fast. Learn the four steps (Cross, F2L, OLL, PLL), how many algorithms you need, and where to start.","url":"https://cfop.io/guides/what-is-cfop/","image":"https://cfop.io/og.png","inLanguage":"en","dateModified":"2026-12-17","author":{"@type":"Organization","name":"cfop.io","url":"https://cfop.io/"},"publisher":{"@type":"Organization","name":"cfop.io","url":"https://cfop.io/","logo":"https://cfop.io/favicon.svg"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cfop.io/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://cfop.io/guides/"},{"@type":"ListItem","position":3,"name":"What is CFOP?","item":"https://cfop.io/guides/what-is-cfop/"}]}]}</script>
+</head><body>
+<header class="bar"><div><a class="logo" href="../../" aria-label="cfop.io home"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#1c1e24"/><g fill="#ffd21f"><rect x="4" y="4" width="5" height="5" rx="1"/><rect x="10.5" y="4" width="5" height="5" rx="1" fill="#464953"/><rect x="17" y="4" width="5" height="5" rx="1"/><rect x="4" y="10.5" width="5" height="5" rx="1" fill="#464953"/><rect x="10.5" y="10.5" width="5" height="5" rx="1"/><rect x="17" y="10.5" width="5" height="5" rx="1" fill="#464953"/><rect x="4" y="17" width="5" height="5" rx="1"/><rect x="10.5" y="17" width="5" height="5" rx="1" fill="#464953"/><rect x="17" y="17" width="5" height="5" rx="1"/></g></svg><span>cfop.io</span></a><nav aria-label="Site"><a href="../../#beginner">Beginner</a><a href="../../#f2l">F2L</a><a href="../../#oll">OLL</a><a href="../../#pll">PLL</a><a href="../../guides/" aria-current="page">Guides</a><a href="../../faq/">FAQ</a></nav></div></header>
+<main><article>
+<p class="crumbs"><a href="../../">Home</a> › <a href="../../guides/">Guides</a></p><h1>What is CFOP?</h1>
+
+<p class="lede">CFOP is the most popular way to solve a Rubik's Cube fast. It solves the cube in four steps, and the name is just the first letter of each one.</p>
+<p>Most of the fastest cubers in the world use it. It is also a great next step once you can solve the cube with a beginner method. Can't solve it yet? Start with the <a href="../../#beginner">beginner lessons</a>, which walk you through your first solve on your own cube.</p>
+
+<h2>The four steps</h2>
+<ol>
+<li><b>Cross.</b> Make a white plus sign on the bottom, with each edge matching the centre next to it. You work this out yourself, no algorithm needed.</li>
+<li><b>F2L (First Two Layers).</b> Pair up a corner and an edge on the top, then put the pair into its slot. Do this four times and the bottom two layers are done.</li>
+<li><b>OLL (Orient the Last Layer).</b> Make the whole top yellow. The colours on the sides can still be mixed up.</li>
+<li><b>PLL (Permute the Last Layer).</b> Move the top pieces to their right places. The cube is solved.</li>
+</ol>
+<div class="note"><p>Cubers hold the cube with the white cross on the <b>bottom</b> and yellow on <b>top</b>. Every guide on this site uses that hold.</p></div>
+
+<h2>How many algorithms do you need?</h2>
+<p>An algorithm (or "alg") is a short list of moves, like <span class="alg">R U R&#x27; U&#x27;</span>, that does one job. The full method has 57 OLL cases and 21 PLL cases. That sounds like a lot, but you don't need them all to start.</p>
+<p>Most people start with <b>4-look last layer</b>: OLL in two steps and PLL in two steps. That is only 10 OLL algs and 6 PLL algs, and several of them are short.</p>
+<ul>
+<li><a href="../../guides/2-look-oll/">2-look OLL</a>: 3 algs for the yellow cross, 7 to finish the yellow top.</li>
+<li><a href="../../guides/2-look-pll/">2-look PLL</a>: 2 algs for the corners, 4 for the edges.</li>
+</ul>
+<p>F2L has 41 cases, but you can solve most of them by understanding how the pieces move. See <a href="../../guides/how-to-learn-f2l/">how to learn F2L</a>.</p>
+
+<h2>Where should I start?</h2>
+<p>If you can already solve the cube, learn things in this order:</p>
+<ol>
+<li>Learn to <a href="../../guides/cube-notation/">read cube moves</a> if you haven't yet.</li>
+<li>Solve the cross on the bottom instead of the top.</li>
+<li>Learn the four basic F2L inserts, then pair pieces up yourself.</li>
+<li>Learn 2-look OLL and 2-look PLL.</li>
+<li>Later, swap them for full PLL (21 algs), then full OLL (57 algs).</li>
+</ol>
+<aside class="go"><div><strong>Start practising</strong><p>cfop.io teaches a few cases a day and brings them back just before you forget. Free, no account.</p></div><div class="btns"><a class="btn" href="../../#f2l">Practise F2L</a><a class="btn alt" href="../../#oll">OLL</a><a class="btn alt" href="../../#pll">PLL</a></div></aside>
+
+<h2>How fast is CFOP?</h2>
+<p>With 4-look last layer and good F2L, many people get under 30 seconds, and some reach under 20. With full OLL, full PLL and lots of practice, it can go much faster. The best solvers in the world average around 4 to 5 seconds.</p>
+<p>Speed mostly comes from F2L. Looking ahead to the next pair while you solve the current one saves more time than learning new algs.</p>
+
+<h2>Who made CFOP?</h2>
+<p>CFOP is often called the <b>Fridrich method</b>, after Jessica Fridrich. She published her version online in 1997 and helped make it popular. Many cubers came up with the ideas behind its steps.</p>
+
+<p class="next">Next: <a href="../../guides/cube-notation/">How to read cube moves</a></p>
+</article>
+<footer class="foot"><span>© 2026 cfop.io</span><a href="../../guides/">Guides</a><a href="../../faq/">FAQ</a><a href="../../about.html">About</a><a href="../../privacy.html">Privacy</a><a href="https://github.com/wkdgz88/cfop-io/issues" rel="noopener">Feedback</a></footer>
+</main></body></html>

@@ -1,0 +1,19 @@
+# cfop.io
+
+> Free, no-account trainer for the CFOP method on the 3x3 Rubik's Cube. Beginner lessons, then F2L (41 cases), OLL (57) and PLL (21) with spaced-repetition Learn mode, endless scrambles (Unlimited), a timer (Time) and a full case library. Every alg and scramble is checked with a cube simulator.
+
+## Guides
+
+- [What is CFOP?](https://cfop.io/guides/what-is-cfop/): The four steps, how many algorithms you really need, and where to start.
+- [How to read cube moves](https://cfop.io/guides/cube-notation/): What R, U, F and R' mean, plus wide moves and rotations.
+- [2-look OLL](https://cfop.io/guides/2-look-oll/): Make the top yellow with 10 algs. Start here before full OLL.
+- [2-look PLL](https://cfop.io/guides/2-look-pll/): Finish the cube with 6 algs: 2 for corners, 4 for edges.
+- [How to learn F2L](https://cfop.io/guides/how-to-learn-f2l/): The 4 basic inserts, how pairing works, and how to practise.
+- [FAQ](https://cfop.io/faq/): quick answers about CFOP and the site
+
+## Trainer
+
+- [Beginner lessons](https://cfop.io/#beginner)
+- [F2L](https://cfop.io/#f2l)
+- [OLL](https://cfop.io/#oll)
+- [PLL](https://cfop.io/#pll)
