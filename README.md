@@ -46,6 +46,10 @@ python3 src/build.py
 
 Then open `index.html` in a browser. There are no dependencies.
 
+## Hosting
+
+cfop.io is served by Cloudflare Workers static assets (`wrangler.jsonc`). Every push to `main` deploys; `.assetsignore` keeps `src/`, `docs/` and `versions/` off the live site.
+
 ## Roadmap
 
 - COLL, then ZBLL
