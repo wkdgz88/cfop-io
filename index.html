@@ -581,12 +581,11 @@ body.running .bar{visibility:hidden}
 .sect .mi .tile,.sect .mi.big .tile{order:-1;width:64px;height:64px;padding:6px}.sect .mi.big{background:var(--card);color:var(--ink);border:1px solid transparent;box-shadow:0 1px 2px rgb(0 0 0/.05),0 6px 20px -6px rgb(0 0 0/.12)}.sect .mi.big span{color:var(--mute)}.sect .mi.big .tile{background:var(--pl)}
 .sect .mi.big .lxk2{opacity:1}
 @media(max-width:640px){.sect .menu{gap:10px}.sect .mi,.sect .mi.big{padding:14px}.sect .mi .tile,.sect .mi.big .tile{width:52px;height:52px;padding:5px}.sect .mi b{font-size:18px}.sect .mi span{font-size:14px}}
-/* home: the cube buddy says the joke (speech bubble above the drill card, tail pointing at the cube) */
-.home2 .hjoke{position:relative;display:inline-block;margin:0 0 14px 34px;min-width:108px;max-width:min(560px,calc(100% - 34px));background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 16px;font-style:normal;font-size:15px;font-weight:500;color:var(--ink);line-height:1.45;box-shadow:var(--sh);text-align:left}
-.home2 .hjoke::after{content:"";position:absolute;left:44px;bottom:-7px;width:12px;height:12px;background:var(--card);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
-.home2 .hjoke:hover{color:var(--ink);box-shadow:var(--sh2)}
+/* home: the cube buddy says the joke (one bubble above the drill card; its sharp corner points down at the cube) */
+.home2 .hjoke{position:relative;display:inline-block;margin:0 0 12px 96px;max-width:min(560px,calc(100% - 96px));background:var(--card);border-radius:18px 18px 18px 4px;padding:10px 16px;font-style:normal;font-size:15px;font-weight:500;color:var(--ink);line-height:1.45;box-shadow:0 1px 2px rgb(0 0 0/.06),0 8px 22px -8px rgb(0 0 0/.18);text-align:left}
+.home2 .hjoke:hover{color:var(--ink)}
 .home2 .hhead+.hjoke{margin-top:6px}
-@media(max-width:760px){.home2 .hjoke{margin-left:12px;font-size:14px}.home2 .hjoke::after{left:44px}}
+@media(max-width:760px){.home2 .hjoke{margin-left:70px;max-width:calc(100% - 70px);font-size:14px}}
 .home2 .hsay{display:none}
 </style></head><body>
 <header class="bar"><div>
