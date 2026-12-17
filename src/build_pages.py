@@ -125,7 +125,7 @@ p,li{color:var(--body)}li{margin:4px 0}
 .cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:18px 0 8px}
 .case{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 2px #0000000a,0 8px 24px -18px #0003}
 .case .pic{background:var(--pl);border-radius:12px;padding:14px;width:112px;align-self:center}.case .pic.iso{background:none;padding:0;width:120px}
-.case .pic svg{display:block;width:100%;height:auto}
+.case .pic svg,.case .pic img{display:block;width:100%;height:auto}
 .case b{font-size:16px}.case p{margin:0;font-size:15px}.case .alg{white-space:normal;display:block;font-size:15px;padding:6px 10px}
 .go{margin:30px 0;background:var(--pl);color:#f0efe9;border-radius:20px;padding:22px 24px;display:flex;gap:16px 24px;align-items:center;flex-wrap:wrap;box-shadow:0 18px 40px -28px #000c}
 .go div{flex:1 1 260px}.go strong{display:block;font-size:19px;margin-bottom:2px}.go p{margin:0;color:#b9bbc3;font-size:15px}
@@ -246,13 +246,76 @@ def guide(path, title, desc, h1, blurb):
     return deco
 
 
+# ---------- beginner guide (text mirrors the app's #beginner written guide; pictures captured from it) ----------
+BEG_PARTS = [
+    ('The daisy', 'Hold the cube with yellow on top. Bring the four white edges up around the yellow centre, white facing up. It looks like a flower.', [
+        ('In the middle layer', 'F', 'Turn the side that lifts it straight up to the top, with white facing up. If a petal is already in that spot, turn the top first to make room.'),
+        ('On the bottom, white facing down', 'F2', 'Turn the top so the spot above it is empty. Then turn that side twice.'),
+        ('On the bottom, white facing out', "F L' F'", 'Turn that side once to bring it into the middle layer. Lift it up like a middle edge. Then turn the first side back.'),
+        ('On top, white facing out', "F U' R", 'Turn that side once to push it into the middle layer. Turn the top to make room, then lift it up.')]),
+    ('White cross', 'Turn each white petal down to the bottom, one at a time, to make a white cross.', [
+        ('Each petal', 'U F2', 'Pick a petal. Turn the top until its other colour matches the centre below it. Then turn that side twice, and the petal drops to the bottom. Do this for all four petals.')]),
+    ('White corners', "Fill in the four white corners. One short pattern, R U R' U', does almost all the work. You just repeat it.", [
+        ('Corner on the top layer', "R U R' U'", 'Its other two colours tell you where it goes: between the two centres with those colours. Turn the top until the corner sits right above that spot. Then turn the whole cube so that spot is at the front right. Repeat until it drops in: 1, 3 or 5 times.'),
+        ('In its spot, but twisted', "R U R' U'", 'Hold it at the front right and repeat the same 4 moves until white is on the bottom. It takes 2 or 4 times.'),
+        ('On the bottom, in the wrong spot', "R U R' U'", 'Hold that corner at the front right and do the 4 moves once. It pops up to the top. Now it is a top corner.')]),
+    ('Middle layer', 'Put in the four edges of the middle layer. Find an edge on top with no yellow, line it up, and send it left or right.', [
+        ('It goes to the right', "U R U' R' U' F' U F", 'Its top colour matches the right side. Do these 8 moves.'),
+        ('It goes to the left', "U' L' U L U F U' F'", 'Its top colour matches the left side. These 8 moves are the mirror of the right ones.'),
+        ('Every top edge has yellow', "U R U' R' U' F' U F", 'A middle edge is stuck in the wrong spot, or flipped. Hold it at the front right and do the "goes right" moves. It pops up to the top. Then look again.')]),
+    ('Yellow cross', 'Now the top. Ignore the corners and look at the yellow edges. They make a dot, an L, a line or a cross.', [
+        ('Dot', "F R U R' U' F'", 'Hold the cube any way and do these 6 moves once. Then look again.'),
+        ('L shape', "F R U R' U' F'", 'Turn the top so the L points to the back and to the left, like the picture. Then do these 6 moves.'),
+        ('Line', "F R U R' U' F'", 'Turn the top so the line goes from left to right, like the picture. Then do these 6 moves.')]),
+    ('Yellow face', 'Make the whole top yellow. One 7-move pattern does it. Where you hold the cube depends on how many corners already show yellow on top.', [
+        ('No corners yellow on top', "R U R' U R U2 R'", 'Turn the top until the front-left corner has yellow on its left side, like the picture. Then do these 7 moves and look again.'),
+        ('One corner yellow on top', "R U R' U R U2 R'", 'Turn the top until the yellow-up corner is at the front left, like the picture. Then do these 7 moves. You may need to do them twice.'),
+        ('Two corners yellow on top', "R U R' U R U2 R'", 'Turn the top until the front-left corner has yellow facing you, like the picture. Then do these 7 moves and look again.')]),
+    ('Yellow corners', 'Move the top corners to their spots. Look for two corners on one side that match.', [
+        ('One side has a matching pair', "R' F R' B2 R F' R' B2 R2", 'Turn the whole cube so the matching pair is at the back. Do these 9 moves. Then turn the top until the corners match their sides.'),
+        ('No matching pair', "R' F R' B2 R F' R' B2 R2", 'Do these 9 moves once from anywhere. Then you will find a matching pair.')]),
+    ('Yellow edges', 'Last part! Swap the top edges around until every side is done.', [
+        ('One side is finished', "F2 U L R' F2 L' R U F2", 'Turn the whole cube so the finished side is at the back. Do these 9 moves. If it is not solved yet, do them once more.'),
+        ('No side is finished', "F2 U L R' F2 L' R U F2", 'Do these 9 moves once from anywhere. Then one side will be done.')]),
+]
+
+
+def img(pg, src, alt, w=120):
+    return f'<img src="{pg.link(src)}" alt="{esc(alt)}" width="{w}" height="{w}" loading="lazy" decoding="async">'
+
+
+@guide('guides/how-to-solve-a-rubiks-cube/', 'How to solve a Rubik\'s Cube: easy beginner method in 8 steps · cfop.io',
+       'Solve a Rubik\'s Cube with the beginner method: 8 simple steps with pictures, from the daisy to the last yellow edges. No long lists to memorise. Written so kids can follow it.',
+       'How to solve a Rubik\'s Cube', 'The beginner method in 8 steps with pictures. Start here if you have never solved it.')
+def g_beginner(pg):
+    o = f'''
+<p class="lede">The easiest way to solve a Rubik's Cube is the beginner method. You build the cube one layer at a time, like a house from the floor up: first a white cross, then the white corners, then the middle layer, then the yellow top. It takes 8 steps and only a few short sets of moves.</p>
+<p>Most people solve it for the first time in under an hour. Hold the cube with <b>yellow on top</b> and <b>white on the bottom</b> the whole time. New to letters like {a("R")} and {a("U'")}? Read <a href="{pg.link('guides/cube-notation/')}">how to read cube moves</a> first. It takes two minutes.</p>
+{go_box(pg, 'Want help with your own cube?', 'The guided solve on cfop.io asks what you see, shows a 3D picture, and gives you just the moves you need. It saves your place.', [('Do a guided solve', pg.app('beginner'))])}
+<h2>The 8 steps</h2>
+<ol>''' + ''.join(f'<li><a href="#step-{i+1}">{esc(t)}</a></li>' for i, (t, _, _) in enumerate(BEG_PARTS)) + '</ol>'
+    for i, (t, intro, cases) in enumerate(BEG_PARTS):
+        o += f'<h2 id="step-{i+1}">Step {i+1}: {esc(t)}</h2><p>{esc(intro)}</p><div class="cases">'
+        for j, (l, mv, d) in enumerate(cases):
+            o += case_card(img(pg, f'img/beginner/p{i+1}-{j+1}.webp', f'{t}: {l}'), l, esc(d), mv, iso=True)
+        o += '</div>'
+    o += f'''
+<div class="note"><p><b>Solved it?</b> Well done. Now you're ready to get faster. The method most fast cubers use is called CFOP. Read <a href="{pg.link('guides/what-is-cfop/')}">what CFOP is</a> to see where to go next.</p></div>
+<h2>Common questions</h2>
+<h3>How long does it take to learn?</h3><p>Most people finish their first solve in 30 to 60 minutes with a guide. After a week of practice, many can do it from memory in 2 to 3 minutes.</p>
+<h3>Do I need to memorise lots of moves?</h3><p>No. The beginner method uses about 6 short patterns, and you learn them by doing them. The rest is turning the right side to the front.</p>
+<h3>What if I mess up in the middle?</h3><p>Go back to the first step that isn't finished and carry on from there. Nothing you did before is lost for good.</p>
+'''
+    return o
+
+
 @guide('guides/what-is-cfop/', 'What is CFOP? The Rubik\'s Cube speed method, explained · cfop.io',
        'CFOP is the most popular way to solve a Rubik\'s Cube fast. Learn the four steps (Cross, F2L, OLL, PLL), how many algorithms you need, and where to start.',
        'What is CFOP?', 'The four steps, how many algorithms you really need, and where to start.')
 def g_what(pg):
     return f'''
 <p class="lede">CFOP is the most popular way to solve a Rubik's Cube fast. It solves the cube in four steps, and the name is just the first letter of each one.</p>
-<p>Most of the fastest cubers in the world use it. It is also a great next step once you can solve the cube with a beginner method. Can't solve it yet? Start with the <a href="{pg.app('beginner')}">beginner lessons</a>, which walk you through your first solve on your own cube.</p>
+<p>Most of the fastest cubers in the world use it. It is also a great next step once you can solve the cube with a beginner method. Can't solve it yet? Read <a href="{pg.link('guides/how-to-solve-a-rubiks-cube/')}">how to solve a Rubik's Cube</a>, or do a <a href="{pg.app('beginner')}">guided solve</a> on your own cube.</p>
 
 <h2>The four steps</h2>
 <ol>
@@ -380,7 +443,7 @@ def g_oll(pg):
 <div class="note"><p><b>Stuck?</b> If you only learn one alg, learn Sune. You can solve any of these 7 cases by doing Sune, looking again, and repeating. It just takes longer.</p></div>
 
 <h2>What next?</h2>
-<p>Once 2-look OLL feels easy, learn <a href="{pg.link('guides/2-look-pll/')}">2-look PLL</a>. After that, most people learn full PLL before full OLL, because there are fewer cases and it saves more time per alg.</p>
+<p>Once 2-look OLL feels easy, learn <a href="{pg.link('guides/2-look-pll/')}">2-look PLL</a>. After that, most people learn <a href="{pg.link('pll-algorithms/')}">full PLL</a> before <a href="{pg.link('oll-algorithms/')}">full OLL</a>, because there are fewer cases and it saves more time per alg.</p>
 {go_box(pg, 'Practise 2-look OLL now', 'Learn mode starts with these exact 7 cases, a few a day, and brings them back before you forget.', [('Start learning', pg.app('learn')), ('See all 57 OLLs', pg.app('library'))])}
 '''
 
@@ -423,7 +486,7 @@ def g_pll(pg):
 {go_box(pg, 'Practise 2-look PLL', 'Drill just these 6 cases with endless scrambles, or learn them a few at a time.', [('Drill the 6 essentials', pg.app('pll-unl', ess=True)), ('Learn them one by one', pg.app('pll-learn'))])}
 
 <h2>What next?</h2>
-<p>Learn the rest of PLL a few at a time. Good next ones are Aa, Ab, Jb and Ja, because they are short and show up often. The trainer's Learn mode goes in that kind of order.</p>
+<p>Learn the rest of <a href="{pg.link('pll-algorithms/')}">PLL</a> a few at a time. Good next ones are Aa, Ab, Jb and Ja, because they are short and show up often. The trainer's Learn mode goes in that kind of order.</p>
 {go_box(pg, 'All 21 PLLs', 'See every case with its algorithm, then pick the ones you want to drill.', [('Open the PLL library', pg.app('pll-lib'))])}
 '''
 
@@ -459,7 +522,7 @@ def g_f2l(pg):
 </ul>
 
 <h2>When to learn F2L algorithms</h2>
-<p>There are 41 F2L cases. You don't need to memorise them all. Once you can pair pieces on your own, look up the cases that feel slow or awkward, like when both pieces are already in a slot. The cfop.io library has all 41, each in every slot.</p>
+<p>There are 41 F2L cases. You don't need to memorise them all. Once you can pair pieces on your own, look up the cases that feel slow or awkward, like when both pieces are already in a slot. See <a href="{pg.link('f2l-algorithms/')}">all 41 F2L algorithms</a> with pictures.</p>
 {go_box(pg, 'See all 41 cases', 'Each one has an alg, a picture, and works in any of the four slots.', [('Open the F2L library', pg.app('f2l-lib')), ('Learn F2L', pg.app('f2l-learn'))])}
 '''
 
@@ -509,6 +572,11 @@ def p_oll(pg):
         body += '<div class="cases">' + ''.join(case_card(oll_svg(c['p'], f'OLL {c["n"]} {c["name"]}'), f'OLL {c["n"]} · {c["name"]}', '', c['alg'], id=f'oll-{c["n"]}') for c in cases) + '</div>'
         if g == 'Cross (OCLL)':
             body += go_box(pg, 'Drill OLL, not just read it', 'Learn mode teaches a few cases a day and brings them back before you forget. Unlimited gives endless scrambles for the cases you pick.', [('Start learning OLL', pg.app('learn')), ('Endless scrambles', pg.app('unl'))])
+    body += '''<h2>Common questions</h2>
+<h3>How many OLL algorithms are there?</h3><p>There are 57 OLL cases, so 57 algorithms. One more situation, where the top is already all yellow, is called an OLL skip and needs no alg.</p>
+<h3>Do I need to learn all 57?</h3><p>No. 2-look OLL solves every case with just 10 algs, in two steps. Many people stay with 2-look OLL until they are under about 20 seconds, then learn full OLL a few cases at a time.</p>
+<h3>Which OLL should I learn first?</h3><p>Start with the 7 cases where the yellow cross is already made, because you also use them in 2-look OLL. Then learn short ones like OLL 45 (T) and OLL 44 (P), which are only 6 moves.</p>
+'''
     body += go_box(pg, 'Practise all 57', 'Pick any cases from the library and drill them with real scrambles. Free, no account.', [('Open the OLL trainer', pg.app('oll')), ('Library', pg.app('library'))])
     return body
 
@@ -535,6 +603,11 @@ def p_pll(pg):
         body += '<div class="cases">' + ''.join(case_card(pll_svg(c['p'], c['name']), c['name'], '', c['alg'], id=c['n'].lower() + '-perm') for c in cases) + '</div>'
         if g == 'Edges only':
             body += go_box(pg, 'Drill PLL, not just read it', 'Learn mode teaches a few PLLs a day. Unlimited gives endless scrambles for the ones you pick.', [('Start learning PLL', pg.app('pll-learn')), ('Endless scrambles', pg.app('pll-unl'))])
+    body += '''<h2>Common questions</h2>
+<h3>How many PLL algorithms are there?</h3><p>There are 21 PLL cases, each with its own alg. Sometimes the cube is already solved after OLL, apart from turning the top. That is called a PLL skip.</p>
+<h3>Which PLL should I learn first?</h3><p>Learn the 6 from 2-look PLL first: T, Y, Ua, Ub, H and Z. Then add short, common ones like Aa, Ab, Ja and Jb. Leave the G perms for last.</p>
+<h3>How long does it take to learn full PLL?</h3><p>Learning 2 or 3 new cases a day and reviewing the old ones, most people know all 21 in a few weeks.</p>
+'''
     body += go_box(pg, 'Practise all 21', 'Drill any PLLs with real scrambles, or time your solves. Free, no account.', [('Open the PLL trainer', pg.app('pll')), ('Library', pg.app('pll-lib'))])
     return body
 
@@ -561,8 +634,53 @@ def p_f2l(pg):
                                                           alt=(c['fo'] if c['fo'] != c['alg'] else (c['alts'][0] if c['alts'] else None))) for c in cases) + '</div>'
         if g == 'Basic inserts':
             body += go_box(pg, 'Drill F2L, not just read it', 'cfop.io shows you a case in any slot and you solve it. Endless scrambles, a few new cases a day.', [('Start learning F2L', pg.app('f2l-learn')), ('Endless scrambles', pg.app('f2l-unl'))])
+    body += '''<h2>Common questions</h2>
+<h3>How many F2L cases are there?</h3><p>There are 41 F2L cases for one slot. The same cases come up in all four slots, just from a different side.</p>
+<h3>Should I memorise F2L algorithms?</h3><p>Not at first. Most cubers learn F2L by understanding how to pair a corner and edge, which is called intuitive F2L. Learn algs only for cases that feel slow, like when both pieces are stuck in the slot.</p>
+<h3>Why are my F2L times slow?</h3><p>Usually it's the pauses, not the turning. Practise turning slower and looking for your next pair while you solve the current one. This is called look-ahead.</p>
+'''
     body += go_box(pg, 'Practise all 41', 'Every case works in all four slots. Free, no account.', [('Open the F2L trainer', pg.app('f2l')), ('Library', pg.app('f2l-lib'))])
     return body
+
+
+# ---------- resources (linked only from the FAQ, at Wesley's ask) ----------
+RES = [
+    ('Timers', 'A timer is how you see yourself getting faster. These are all free.', [
+        ('csTimer', 'https://cstimer.net/', 'The timer most cubers use on a computer. Press Space to start and stop. It gives you official-style scrambles, keeps every time, and shows your averages (ao5, ao12).'),
+        ('CubeDesk', 'https://cubedesk.io/', 'A modern web timer with stats, sessions and the option to race friends online.'),
+        ('Twisty Timer', 'https://play.google.com/store/apps/details?id=com.aricneto.twistytimer', 'A simple, clean timer app for Android phones.'),
+    ]),
+    ('Where to buy a speedcube', 'A cheap magnetic speedcube turns far better than an old store cube, and it makes algs much easier. You don\'t need an expensive one to start. These shops sell only cubes and know them well.', [
+        ('TheCubicle', 'https://www.thecubicle.com/', 'A big US cube shop with a huge range, from budget cubes to flagships, plus timers and mats.'),
+        ('SpeedCubeShop', 'https://speedcubeshop.com/', 'Another big US cube shop with a wide range and lots of helpful guides on choosing a cube.'),
+        ('Cubelelo', 'https://www.cubelelo.com/', 'A cube shop based in India.'),
+        ('Kewbz', 'https://kewbz.co.uk/', 'A cube shop based in the UK.'),
+    ]),
+    ('Learn more', 'Great places to keep learning once you know the basics.', [
+        ('J Perm', 'https://www.youtube.com/@JPerm', 'Friendly, clear YouTube tutorials on everything from the beginner method to full CFOP and beyond.'),
+        ('CubeSkills', 'https://www.cubeskills.com/', 'Lessons and algorithm sheets from world-record holder Feliks Zemdegs.'),
+        ('SpeedCubeDB', 'https://speedcubedb.com/', 'A big database of algorithms for every case and set, with many alternatives to choose from.'),
+        ('Speedsolving wiki', 'https://www.speedsolving.com/wiki/', 'An encyclopedia of methods, alg sets and cubing words.'),
+    ]),
+    ('Competitions', 'Cubing competitions are friendly, and anyone can enter, kids included.', [
+        ('World Cube Association', 'https://www.worldcubeassociation.org/', 'The official body for cubing competitions. Find a competition near you, and look up records and results.'),
+    ]),
+]
+
+
+def p_resources(pg):
+    o = f'<p class="lede">The best free timers, trusted cube shops and places to learn more, picked by cfop.io. We don\'t get paid for any of these links.</p>'
+    o += '<p>Jump to: ' + ', '.join(f'<a href="#{t.split()[0].lower()}">{esc(t)}</a>' for t, _, _ in RES) + '.</p>'
+    for t, intro, items in RES:
+        o += f'<h2 id="{t.split()[0].lower()}">{esc(t)}</h2><p>{esc(intro)}</p><ul class="list">'
+        o += ''.join(f'<li><a href="{esc(u)}" rel="noopener"><b>{esc(n)}</b><span>{esc(d)}</span></a></li>' for n, u, d in items)
+        o += '</ul>'
+    o += f'''<h2>Common questions</h2>
+<h3>What is the best timer for speedcubing?</h3><p>On a computer, csTimer is the most popular. It's free, runs in your browser and works offline. For competitions, cubers use a stackmat timer with touch pads.</p>
+<h3>What speedcube should a beginner buy?</h3><p>Any budget magnetic 3x3 from a cube shop. They usually cost about the same as a toy-store cube but turn much more smoothly. Save expensive flagship cubes for later.</p>
+<h3>Where can I practise algorithms?</h3><p>Right here. cfop.io drills <a href="{pg.link('oll-algorithms/')}">OLL</a>, <a href="{pg.link('pll-algorithms/')}">PLL</a> and <a href="{pg.link('f2l-algorithms/')}">F2L</a> with spaced repetition and endless scrambles, for free.</p>
+'''
+    return o
 
 
 # ---------- FAQ ----------
@@ -590,7 +708,9 @@ def faq_items(pg):
         ('What is a good time with CFOP?',
          '<p>Getting under a minute is a great first goal. With 4-look last layer and smooth F2L, many people reach under 30 seconds. The best solvers in the world average around 4 to 5 seconds.</p>'),
         ('Do I need a speedcube?',
-         '<p>No, but it helps a lot. A cheap magnetic speedcube turns much more smoothly than an old store-bought cube, so algs are easier to do.</p>'),
+         f'<p>No, but it helps a lot. A cheap magnetic speedcube turns much more smoothly than an old store-bought cube, so algs are easier to do. See <a href="{L("resources/")}">where to buy one</a>.</p>'),
+        ('What timer should I use?',
+         f'<p>csTimer is the free timer most cubers use on a computer. cfop.io has a timer built into each step too. More timers and other good sites are on our <a href="{L("resources/")}">resources page</a>.</p>'),
         ('What do R, U and R\' mean?',
          f'<p>They are moves. R turns the right side, U turns the top. A \' (prime) means turn it the other way, and a 2 means turn it twice. <a href="{L("guides/cube-notation/")}">Full notation guide</a>.</p>'),
         ('How do I solve a Rubik\'s Cube for the first time?',
@@ -619,6 +739,17 @@ def strip_tags(s):
     return html.unescape(re.sub(r'<[^>]+>', '', s))
 
 
+def faq_ld(pg, body):
+    """FAQPage data for a page's visible "Common questions" section (h3 question + p answer)."""
+    import re
+    i = body.find('<h2>Common questions</h2>')
+    if i < 0:
+        return []
+    qa = re.findall(r'<h3>(.*?)</h3>\s*<p>(.*?)</p>', body[i:], re.S)
+    return [{'@type': 'FAQPage', 'url': pg.url(), 'mainEntity': [
+        {'@type': 'Question', 'name': strip_tags(q), 'acceptedAnswer': {'@type': 'Answer', 'text': strip_tags(a_).strip()}} for q, a_ in qa]}]
+
+
 def build():
     check_pages()
     out = {}
@@ -629,13 +760,31 @@ def build():
         order = [g[0] for g in GUIDES]
         i = order.index(path)
         n = GUIDES[(i + 1) % len(GUIDES)]
-        out[path] = render(pg, fn(pg), nxt(pg, n[0], n[3]))
+        body = fn(pg)
+        pg.ld += faq_ld(pg, body)
+        if fn is g_beginner:
+            pg.ld.append({'@type': 'HowTo', 'name': 'How to solve a Rubik\'s Cube with the beginner method', 'url': pg.url(), 'totalTime': 'PT45M',
+                          'supply': [{'@type': 'HowToSupply', 'name': '3x3 Rubik\'s Cube'}],
+                          'step': [{'@type': 'HowToStep', 'position': i + 1, 'name': t, 'url': pg.url() + f'#step-{i+1}',
+                                    'text': intro + ' ' + ' '.join(f'{l}: {mv}. {d}' for l, mv, d in cs),
+                                    'image': SITE + f'/img/beginner/p{i+1}-1.webp'} for i, (t, intro, cs) in enumerate(BEG_PARTS)]})
+        out[path] = render(pg, body, nxt(pg, n[0], n[3]))
     # algorithm sheets
     for i, (path, title, desc, h1, blurb, fn) in enumerate(ALGPAGES):
         pg = Page(path, title, desc, h1, crumb=[('Guides', 'guides/')], wide=True)
         pg.ld = [article_ld(pg)]
         n = ALGPAGES[(i + 1) % len(ALGPAGES)]
-        out[path] = render(pg, fn(pg), nxt(pg, n[0], n[3]))
+        body = fn(pg)
+        pg.ld += faq_ld(pg, body)
+        out[path] = render(pg, body, nxt(pg, n[0], n[3]))
+    # resources (only linked from the FAQ)
+    pg = Page('resources/', 'Best cube timers, speedcube shops and cubing resources · cfop.io',
+              'The best free cube timers (csTimer and more), trusted speedcube shops like TheCubicle and SpeedCubeShop, and the best places to learn CFOP.',
+              'Cubing resources', crumb=[('FAQ', 'faq/')])
+    pg.ld = [article_ld(pg)]
+    body = p_resources(pg)
+    pg.ld += faq_ld(pg, body)
+    out['resources/'] = render(pg, body)
     # guides index
     pg = Page('guides/', 'CFOP guides: notation, F2L, 2-look OLL and PLL · cfop.io',
               'Short, simple guides to the CFOP method for the Rubik\'s Cube: what CFOP is, how to read moves, F2L, 2-look OLL and 2-look PLL.',
@@ -666,7 +815,7 @@ def build():
         open(os.path.join(d, 'index.html'), 'w').write(doc)
         print(path + 'index.html', len(doc))
 
-    urls = ['', 'guides/'] + [g[0] for g in GUIDES] + [g[0] for g in ALGPAGES] + ['faq/', 'about.html', 'privacy.html']
+    urls = ['', 'guides/'] + [g[0] for g in GUIDES] + [g[0] for g in ALGPAGES] + ['faq/', 'resources/', 'about.html', 'privacy.html']
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += ''.join(f'  <url><loc>{SITE}/{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls)
     sm += '</urlset>\n'
@@ -678,7 +827,8 @@ def build():
             'Beginner lessons, then F2L (41 cases), OLL (57) and PLL (21) with spaced-repetition Learn mode, '
             'endless scrambles (Unlimited), a timer (Time) and a full case library. Every alg and scramble is checked with a cube simulator.\n\n'
             '## Guides\n\n' + ''.join(f'- [{g[3]}]({SITE}/{g[0]}): {g[4]}\n' for g in GUIDES) +
-            f'- [FAQ]({SITE}/faq/): quick answers about CFOP and the site\n\n'
+            f'- [FAQ]({SITE}/faq/): quick answers about CFOP and the site\n'
+            f'- [Resources]({SITE}/resources/): the best free cube timers, speedcube shops and places to learn\n\n'
             '## Algorithms\n\n' + ''.join(f'- [{g[3]}]({SITE}/{g[0]}): {g[4]}\n' for g in ALGPAGES) + '\n'
             '## Trainer\n\n'
             f'- [Beginner lessons]({SITE}/#beginner)\n- [F2L]({SITE}/#f2l)\n- [OLL]({SITE}/#oll)\n- [PLL]({SITE}/#pll)\n')
