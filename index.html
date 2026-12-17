@@ -402,12 +402,45 @@ body.running .bar{visibility:hidden}
  .sheet.on{animation:fadein .2s ease-out}@keyframes fadein{from{opacity:0}}
  .lxs.enter>*{animation:stepin .26s cubic-bezier(.2,.8,.2,1) both}@keyframes stepin{from{opacity:0;transform:translateY(3px)}}
 }
+/* ---- How it works overlay (first visit, ? button, H) ---- */
+.sheet.howon{background:rgb(22 23 27/.36)}
+.sheet.howon>div{max-width:960px;background:var(--card);color:var(--ink);border-radius:26px;padding:clamp(22px,3.4vw,38px)}
+.sheet.howon .x{background:var(--soft);color:var(--ink);top:16px;right:16px}.sheet.howon .x:focus-visible{outline:2px solid var(--ink)}
+.how h2{margin:0;font-size:clamp(26px,3.4vw,34px);line-height:1.05;font-weight:800;padding-right:110px}
+.how>p{margin:8px 0 0;color:var(--mute);font-size:17px}
+.howg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;margin-top:24px}
+.hows{display:flex;flex-direction:column;gap:6px}
+.hows button{display:flex;gap:14px;align-items:flex-start;text-align:left;border-radius:16px;padding:14px 16px;color:var(--ink)}
+.hows button:hover{background:var(--soft)}.hows button[aria-pressed=true]{background:var(--soft)}
+.hows i{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font:700 14px Rubik,sans-serif;background:var(--line)}
+.hows button[aria-pressed=true] i{background:var(--y);color:#16171b}
+.hows b{display:block;font-size:18px;font-weight:700}.hows span{display:block;color:var(--mute);font-size:15px;line-height:1.45;margin-top:2px}
+.howp{background:var(--soft);border-radius:20px;min-height:380px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;text-align:center}
+.howp .sm{font-size:14px;color:var(--mute)}.howp .tx{font-size:15px;max-width:360px;color:var(--ink);opacity:.85}
+.howp .cube svg{width:140px;height:auto}
+.hchips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.hchips span{font-weight:500;font-size:17px;background:var(--card);border-radius:9px;padding:4px 10px}.hchips .on{background:var(--ink);color:var(--bg)}.hchips .dn{color:var(--mute)}
+.hreps{display:flex;gap:12px}.hreps div{width:80px;height:80px;border-radius:14px;background:var(--card);display:grid;place-items:center}.hreps svg{width:56px;height:auto}
+.hpill{background:var(--ink);color:var(--bg);border-radius:99px;padding:4px 13px;font-size:14px;font-weight:500}
+.hclock{font-size:clamp(64px,9vw,96px);font-weight:700;letter-spacing:-3px;line-height:1;font-variant-numeric:tabular-nums}
+.hkey{background:var(--card);border-radius:7px;padding:2px 26px;box-shadow:0 2px 0 var(--line);color:var(--ink)}
+.hbars{display:flex;align-items:flex-end;gap:8px;height:80px}.hbars i{width:20px;border-radius:6px 6px 3px 3px;background:var(--line)}.hbars i:last-child{background:var(--ok)}
+.hweek{display:flex;gap:10px}.hweek div{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--mute)}.hweek i{width:30px;height:30px;border-radius:9px;background:var(--line)}.hweek .y{background:var(--y)}.hweek .k{background:var(--ink)}
+.htoday{background:var(--card);border-radius:14px;padding:10px 16px;font-size:15px}
+.hfoot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:22px;color:var(--mute);font-size:14px}
+.hfoot kbd{opacity:1;color:var(--ink);margin:0 2px}
+.hfoot .go{background:var(--ink);color:var(--bg);border-radius:12px;min-height:44px;padding:0 20px;font-weight:500;font-size:15px}
+.howp>*{animation:none}@media(prefers-reduced-motion:no-preference){.howp.pop>*{animation:hfade .4s cubic-bezier(.2,.8,.2,1) both}@keyframes hfade{from{opacity:0;transform:translateY(4px)}}}
+@media(max-width:700px){.howg{grid-template-columns:1fr}.howp{min-height:300px}.hows span{display:none}.hows button[aria-pressed=true] span{display:block}.hreps div{width:64px;height:64px}.hreps svg{width:44px}}
+.helpb{display:none}.helpb.on{display:grid}
+@media(max-width:480px){.bar>div{gap:6px}.nav{gap:0}.bar .nav button,.bar .nav .nfaq{padding:0 5px;font-size:14px}.gear{width:34px}.hchips span{font-size:15px;padding:3px 8px}.how h2{padding-right:96px}}
+.sheet.howon .x:focus-visible{outline:2px solid var(--line);outline-offset:1px}
 @media(prefers-reduced-motion:no-preference){.pop{animation:pop .22s ease-out}@keyframes pop{from{transform:scale(.96);opacity:.5}}}
 </style></head><body>
 <header class="bar"><div>
  <a class="logo" href="#home" data-go="home" aria-label="cfop.io home"><svg viewBox="0 0 26 26"><rect width="26" height="26" rx="6" fill="#1c1e24"/><g fill="#ffd21f"><rect x="4" y="4" width="5" height="5" rx="1"/><rect x="10.5" y="4" width="5" height="5" rx="1" fill="#464953"/><rect x="17" y="4" width="5" height="5" rx="1"/><rect x="4" y="10.5" width="5" height="5" rx="1" fill="#464953"/><rect x="10.5" y="10.5" width="5" height="5" rx="1"/><rect x="17" y="10.5" width="5" height="5" rx="1" fill="#464953"/><rect x="4" y="17" width="5" height="5" rx="1"/><rect x="10.5" y="17" width="5" height="5" rx="1" fill="#464953"/><rect x="17" y="17" width="5" height="5" rx="1"/></g></svg><span>cfop.io</span></a>
  <nav class="nav" aria-label="Steps"><button data-go="beginner">Beginner</button><button data-go="f2l">F2L</button><button data-go="oll">OLL</button><button data-go="pll">PLL</button><a class="nfaq" href="faq/">FAQ</a></nav>
  <div style="flex:1"></div>
+ <button class="gear helpb" id="helpb" aria-label="How cfop.io works" title="How cfop.io works (H)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.2-2.5 3.8"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg></button>
  <button class="gear" id="gear" aria-label="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </div></header>
 <main id="main"></main>
@@ -583,7 +616,7 @@ function libBind(){const q=$('q');q.oninput=e=>{L.q=e.target.value;const pos=q.s
 
 /* ---------- sheets ---------- */
 function openSheet(html){$('sb').innerHTML=`<button class="x" id="cl">Close<kbd>Esc</kbd></button>`+html;$('sheet').classList.add('on');$('cl').onclick=closeSheet;$('cl').focus()}
-function closeSheet(){const s=$('sheet');if(!s.classList.contains('on'))return;TU.on=false;TU.tok++;s.classList.remove('on','qlon');try{if(history.state&&history.state.ov)history.back()}catch(e){}}
+function closeSheet(){const s=$('sheet');if(!s.classList.contains('on'))return;TU.on=false;TU.tok++;s.classList.remove('on','qlon','howon');try{if(history.state&&history.state.ov)history.back()}catch(e){}}
 function openCase(n){const c=C[n],t=(S.times||{})[n]||[];openSheet(`<div class="learn" style="grid-template-columns:minmax(0,2fr) minmax(0,3fr)"><div><div class="cube">${svg(c.p,true)}</div><div class="front">front of the cube</div></div><div>
  <div class="meta"><span class="tag">${['Not started','Learning','Learned'][status(n)]}</span><span>OLL ${c.n} · ${c.fam}</span></div><h2 style="margin-top:8px">${c.name}</h2>
  <div class="alg" style="margin-top:16px">${c.alg}</div>${c.tip?`<p class="tip">${c.tip}</p>`:''}<p class="sub">Set it up from solved: ${c.setup}</p>${t.length?`<p class="sub">Recent times: ${t.map(fmtT).join(' · ')}</p>`:''}
@@ -599,6 +632,21 @@ function openSettings(){const draw=()=>{openSheet(`<div class="set"><h2>Settings
  $('dm').onclick=()=>set(S.perDay-1);$('dp').onclick=()=>set(S.perDay+1);
  $('k2').onchange=e=>{S.knows2look=e.target.checked;const t=today();if(S.knows2look)[21,22,23,24,25,26,27,44,45].forEach(n=>{if(!card(n))S.cards[n]={b:2,due:t,seen:0}});save();build();prog();render()};
  let armed=false;$('reset').onclick=e=>{if(!armed){armed=true;e.target.textContent='Tap again to erase everything';return}S.cards={};S.times={};S.newCount=0;['f2l','pll'].forEach(k=>{S['cards_'+k]={};S['new_'+k]={day:-1,count:0};S['times_'+k]={};LX[k].built=false});S.knows2look=false;save();build();prog();closeSheet();render()}};draw()}
+/* ---------- How it works overlay: opens by itself once (first visit), then from ? or H on home ---------- */
+const HOWP='0100000101011100110000010';
+const HOWS=[['Learn it','See a new pattern and learn its moves, one turn at a time.'],['Do reps','Repeat it on fresh scrambles until your hands just know.'],['Beat the clock','Solve it from memory with a timer. Watch your times drop.'],['Come back','Each pattern returns right before you would forget it.']];
+function howPane(i){const mv=['R','U',"R'",'U','R','U2',"R'"];
+ if(i===0)return `<span class="sm">OLL 27 · Sune</span><div class="cube">${svg(HOWP,true)}</div><div class="hchips">${mv.map((m,j)=>`<span class="${j===2?'on':j<2?'dn':''}">${m}</span>`).join('')}</div><span class="sm">Learn mode shows one turn at a time, on a real cube picture.</span>`;
+ if(i===1)return `<div class="hreps">${[0,90,180,270].map((d,j)=>`<div style="opacity:${j===3?1:.4+j*.15}"><span style="display:grid;transform:rotate(${d}deg)">${svg(HOWP,true)}</span></div>`).join('')}</div><span class="tx">A new scramble every time, so you learn the pattern, not the scramble.</span><span class="hpill">Unlimited · as many reps as you like</span>`;
+ if(i===2)return `<div class="hclock">2.84</div><span class="sm"><span class="hkey">Space</span>&nbsp; starts and stops</span><div class="hbars">${[78,70,74,60,62,52,48,42].map(h=>`<i style="height:${h}px"></i>`).join('')}</div><span class="sm">Your last tries. Shorter is faster.</span>`;
+ return `<div class="hweek">${['M','T','W','T','F','S','S'].map((l,j)=>`<div>${l}<i class="${j<2?'y':j===2||j===6?'k':''}"></i></div>`).join('')}</div><span class="tx">Easy ones come back in a week. Tricky ones come back tomorrow. You just open Today on the home page.</span>`}
+function openHow(){if(!S.how){S.how=1;save()}let at=0;
+ openSheet(`<div class="how"><h2>How cfop.io works</h2><p>It's a gym for your cube. Four moves, on repeat.</p><div class="howg"><div class="hows">${HOWS.map(([t,d],i)=>`<button data-h="${i}" aria-pressed="${i===0}"><i>${i+1}</i><div><b>${t}</b><span>${d}</span></div></button>`).join('')}</div><div class="howp" id="howp" aria-live="polite">${howPane(0)}</div></div><div class="hfoot"><span>Press <kbd>H</kbd> or tap ? at the top to see this again.</span><button class="go" id="howgo">Got it, let's train</button></div></div>`);
+ $('sheet').classList.add('howon');
+ const pick=i=>{at=i;document.querySelectorAll('.hows button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.h===i));const p=$('howp');p.classList.remove('pop');p.innerHTML=howPane(i);void p.offsetWidth;p.classList.add('pop')};
+ document.querySelectorAll('.hows button').forEach(b=>b.onclick=()=>pick(+b.dataset.h));
+ $('howgo').onclick=closeSheet}
+$('helpb').onclick=openHow;
 $('gear').onclick=openSettings;$('sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};
 
 /* ---------- shell ---------- */
@@ -1007,7 +1055,7 @@ function begView(){const g=S.gs||{},at=g.at&&gsIx(g.at)>0?GS[gsIx(g.at)]:null,n=
 function begBind(){const sc=$('bscroll');if(sc)sc.onclick=()=>$('bparts').scrollIntoView({behavior:'smooth',block:'start'});$('gsgo').onclick=()=>gsOpen((S.gs&&S.gs.at)||null);if($('gsnew'))$('gsnew').onclick=()=>gsOpen(null);$('gsmoves').onclick=()=>{TUT=TUT_MOVES;TU.hist=[];tuGo(0)};document.querySelectorAll('[data-gs]').forEach(b=>b.onclick=()=>gsOpen(b.dataset.gs))}
 
 const PNAME={home:'Home',oll:'OLL',f2l:'F2L',pll:'PLL'};const MNAME={coll:'COLL',beginner:'Beginner method'};Object.values(SECT).forEach(x=>x.modes.forEach(([m,t])=>MNAME[m]=t));
-function render(){const [v,b]=MODES[mode];const sec=mode==='beginner'?'beginner':SECT[mode]?mode:SECT[PARENT[mode]]?PARENT[mode]:'';document.querySelectorAll('.nav button').forEach(x=>x.dataset.go===sec?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));const par=PARENT[mode]||'home';
+function render(){const [v,b]=MODES[mode];const sec=mode==='beginner'?'beginner':SECT[mode]?mode:SECT[PARENT[mode]]?PARENT[mode]:'';document.querySelectorAll('.nav button').forEach(x=>x.dataset.go===sec?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));$('helpb').classList.toggle('on',mode==='home');const par=PARENT[mode]||'home';
  $('main').innerHTML=(mode==='home'?'':`<div class="top"><button class="back" data-go="${par}" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>${PNAME[par]}<kbd>Esc</kbd></button>${SECT[mode]?'':`<span class="crumb">${MNAME[mode]||''}</span>`}<div class="grow"></div><span class="ctr" id="ctr"></span>${SOLVE.has(mode)?`<button class="nota" id="nota" aria-label="Notation guide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.4"/><circle cx="12" cy="16.9" r=".6" fill="currentColor"/></svg><span class="nl">How to read moves</span><span class="ns">Moves</span><kbd>X</kbd></button>`:''}</div>`)+v();b();if($('nota'))$('nota').onclick=openNota;{const mn=$('main');mn.classList.remove('nav-fwd','nav-back');if(NAVDIR){void mn.offsetWidth;mn.classList.add('nav-'+NAVDIR);NAVDIR=''}}document.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>x.classList.contains('back')?back():go(x.dataset.go));}
 function go(m,how){if(!MODES[m])m='home';['oll','f2l','pll'].forEach(x=>{if(LX[x].raf)lxStop(x);if(LX[x].step==='run')LX[x].step='ready'});if(T.st!=='idle'){cancelAnimationFrame(T.raf);clearTimeout(T.hto);T.st='idle';document.body.classList.remove('running')}if(mode==='scan'&&m!=='scan')stopLive();if(m==='time')useT('oll');else if(m==='f2l-time')useT('f2l');else if(m==='pll-time')useT('pll');const prevMode=mode;NAVDIR=m===prevMode?'':(how==='pop'||how==='replace'||PARENT[prevMode]===m||m==='home')?'back':'fwd';mode=m;{const sk=SECT[m]?m:PARENT[m]&&SECT[PARENT[m]]?PARENT[m]:'';if(sk&&S.last!==sk){S.last=sk;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}}try{if(how==='pop'){}else if(how==='init'||!history.state)history.replaceState({m,d:0},'','#'+m);else if(m!==prevMode)history.pushState({m,d:(history.state.d||0)+1},'','#'+m)}catch(e){}render();window.scrollTo(0,0)}
 function back(){if($('sheet').classList.contains('on')){closeSheet();return}const par=PARENT[mode]||'home';if(mode==='home')return;
@@ -1026,6 +1074,7 @@ document.addEventListener('keydown',e=>{const tg=document.activeElement.tagName;
  if(TU.on&&$('sheet').classList.contains('on')&&!e.metaKey&&!e.ctrlKey&&!e.altKey){if(e.key===' '||e.key==='ArrowRight'){e.preventDefault();tuNext()}else if(e.key==='ArrowLeft')tuBack();else if(e.key==='s'||e.key==='S')tuShow();else if(/^[1-5]$/.test(e.key)){const b=document.querySelectorAll('.tut [data-to]')[+e.key-1];if(b)b.click()}return}
  if($('sheet').classList.contains('on')||tg==='INPUT'||e.metaKey||e.ctrlKey||e.altKey)return;
  if((e.key==='?'||e.key==='x'||e.key==='X')&&SOLVE.has(mode)&&T.st!=='run'){openNota();return}
+ if((e.key==='h'||e.key==='H')&&mode==='home'){openHow();return}
  if(LXK(mode)){lxKey(LXK(mode),e)}
  else if(mode==='unl'){if(e.key===' '||e.key==='Enter'){e.preventDefault();unext();render()}else if(e.key==='s'||e.key==='S'){U.show=!U.show;render()}else if(e.key==='c'||e.key==='C')openPicker();else if(e.key==='e'||e.key==='E')setEss(!S.useEss)}
  else if(mode==='f2l-unl'||mode==='pll-unl'){const k=mode.slice(0,3);if(e.key===' '||e.key==='Enter'){e.preventDefault();gnext(k);render()}else if(e.key==='s'||e.key==='S'){G[k].show=!G[k].show;render()}else if(e.key==='c'||e.key==='C')gPicker(k);else if(e.key==='e'||e.key==='E')gEss(k,!S['ess_'+k])}
@@ -1035,6 +1084,7 @@ if(S.f2lslot)G.f2l.slot=S.f2lslot;
 /* Links from the guides: ?set=ess#unl (or #f2l-unl, #pll-unl, #f2l-time, #pll-time) opens that mode on the essential cases */
 try{const q=new URLSearchParams(location.search);if(q.get('set')==='ess'){const h=location.hash.slice(1),k=h.split('-')[0];if(h==='unl')S.useEss=true;else if(/^(f2l|pll)-unl$/.test(h))S['ess_'+k]=true;else if(/^(f2l|pll)-time$/.test(h))TS[k].pool='ess';try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}history.replaceState(null,'',location.pathname+location.hash)}}catch(e){}
 build();prog();go(location.hash.slice(1)||'home','init');
+if(mode==='home'&&!S.how&&!(S.days&&S.days.length)&&!Object.keys(S.cards).length)setTimeout(()=>{if(mode==='home'&&!$('sheet').classList.contains('on'))openHow()},600);
 (async()=>{try{if(!window.claude)return;const db=await claude.use('db');const user=await claude.use('user');if(!db||!user)return;const id=await user.id();if(!id)return;
  docRef=db.collection('data/users/'+id).doc('progress');const snap=await docRef.get();
  if(snap.exists){const r=snap.data();if(r&&r.cards&&(r.u||0)>(S.u||0)){S=Object.assign({},S,JSON.parse(JSON.stringify(r)));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}build();prog();if(mode!=='scan')render()}else if(snap.metadata&&snap.metadata.fromCache===false&&Object.keys(S.cards).length)push()}
