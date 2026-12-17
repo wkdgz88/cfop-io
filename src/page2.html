@@ -591,6 +591,14 @@ body.running .bar{visibility:hidden}
 .home2 .hhead{justify-content:center;text-align:center}.home2 .hhead>div:first-child{flex:0 1 980px}.home2 .hhead h1{text-wrap:balance;margin-left:auto;margin-right:auto}.home2 .hhead .lead{max-width:none;margin-left:auto;margin-right:auto}
 .hstep .hbody{text-align:center}.hstep .hbody p{text-wrap:balance}
 @media(max-width:640px){.hstep .hbody{text-align:left}}
+/* buddy line on step pages: lighter, matches the home bubble */
+.bline{gap:12px}
+.bline .bsay{border:0;border-radius:14px;padding:8px 14px;font-size:14px;box-shadow:0 1px 2px rgb(0 0 0/.06),0 6px 18px -8px rgb(0 0 0/.18)}
+.bline .bsay::before{border:0;left:-5px;width:12px;height:12px;margin-top:-6px;border-radius:0 0 0 3px}
+/* step pages: the cube sits in the header, on the right, talking toward the title */
+.shead .bline{margin:0 0 0 auto;flex-direction:row-reverse;align-self:center}
+.shead .bline .bsay::before{left:auto;right:-5px;border-radius:0 3px 0 0}
+@media(max-width:760px){.shead{flex-wrap:wrap}.shead>div:nth-child(2){flex:1 1 0;min-width:0}.shead .bline{margin:4px 0 0;flex-direction:row;flex-basis:100%}.shead .bline .bsay::before{right:auto;left:-5px;border-radius:0 0 0 3px}}
 </style></head><body>
 <header class="bar"><div>
  <a class="logo" href="#home" data-go="home" aria-label="cfop.io home"><svg viewBox="0 0 26 26"><rect width="26" height="26" rx="6" fill="#1c1e24"/><g fill="#ffd21f"><rect x="4" y="4" width="5" height="5" rx="1"/><rect x="10.5" y="4" width="5" height="5" rx="1" fill="#464953"/><rect x="17" y="4" width="5" height="5" rx="1"/><rect x="4" y="10.5" width="5" height="5" rx="1" fill="#464953"/><rect x="10.5" y="10.5" width="5" height="5" rx="1"/><rect x="17" y="10.5" width="5" height="5" rx="1" fill="#464953"/><rect x="4" y="17" width="5" height="5" rx="1"/><rect x="10.5" y="17" width="5" height="5" rx="1" fill="#464953"/><rect x="17" y="17" width="5" height="5" rx="1"/></g></svg><span>cfop.io</span></a>
@@ -1012,7 +1020,7 @@ function todayLine(){const q={};['f2l','oll','pll'].forEach(k=>q[k]=dueOf(k));
  if(!parts.length)return `<div class="today">${buddy('s')}<div><b>Today</b><span>You're done with Learn for today. Keep it sharp with a drill.</span></div><button class="btn" data-go="${S.last==='f2l'?'f2l-unl':S.last==='pll'?'pll-unl':'unl'}">Drill ${SECT[S.last||'oll'].t}</button></div>`;
  const rev=['f2l','oll','pll'].filter(k=>q[k].due.length),has=k=>q[k].due.length||q[k].fresh.length;
  const k=rev.includes(S.last)?S.last:rev[0]||(S.last&&has(S.last)?S.last:['f2l','oll','pll'].find(has));
- return `<div class="today"><div><b>Today</b><span>${parts.join(' · ')}</span></div><button class="btn" data-go="${LEARNM[k]}">Learn ${SECT[k].t}</button></div>`}
+ return `<div class="today"><div><b>Today</b><span>${parts.join(' · ')}</span></div></div>`}
 function footer(){return `<footer class="foot"><span>© ${new Date().getFullYear()} cfop.io</span><a href="guides/">Guides</a><a href="faq/">FAQ</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="https://github.com/wkdgz88/cfop-io/issues" rel="noopener">Feedback</a></footer>`}
 const JOKES=["I asked my cube how it was doing. It said it was a bit mixed up.", "Inspection time: fifteen seconds of pretending I have a plan.", "R U R' U'. R U R' U'. Sorry, my hands do this on their own now.", "Why did the cube go to school? To work on its algorithms.", "Cubers never argue. They just agree to rotate.", "PLL skip? Never heard of her.", "My cube has 43 quintillion ways to be wrong and only one way to be right. Relatable.", "Some people count sheep. I count OLL cases. There are 57, by the way.", "Sune walked so Antisune could walk backwards.", "I’m not slow. I’m doing a very long AUF.", "What’s a cuber’s favourite workout? Finger tricks.", "My cross is on the bottom. My hopes are on top.", "The T-perm is the only alg I can do in my sleep. I have checked.", "Why was the cube so calm? It had already been through every twist.", "Lost my cube for an hour. Turns out it was just going through a phase. Four phases, actually."];
 let JOKE=Math.floor(Math.random()*JOKES.length);
@@ -1147,7 +1155,6 @@ function homeView(){
   return `<button class="hstep" data-go="${k}"><span class="hband" style="background:${s.c}"><span class="hart">${s.art()}</span></span><div class="hbody"><h2>${s.t}</h2><p>${STEPT[k]}</p>
   </div></button>`}).join('')}</div>
  <button class="hbeg" data-go="beginner"><span class="hart">${BEGART}</span><span class="hbt"><b>New to the cube?</b><span>Solve it for real with your own cube, one step at a time.</span></span><em>${S.gs&&S.gs.at?'Keep going':'Start here'} →</em></button>
- ${todayLine()}
  <button class="tease" data-go="coll"><span>Done the basics?</span> <b>Looking for COLL?</b> <i>See what’s next →</i></button>
  <p class="hnote">Free, no account, and your progress is saved in this browser. CFOP is cross, F2L, OLL, PLL. You solve the cross on your own; this site trains the three steps after it. Each step has a Learn mode that teaches a few cases a day and brings them back before you forget.</p></div>${footer()}`}
 function homeBind(){ddHomeBind();const j=$('hjoke');if(j)j.onclick=()=>{JOKE=(JOKE+1)%JOKES.length;j.classList.remove('jin');void j.offsetWidth;j.textContent=JOKES[JOKE];j.classList.add('jin')}}
@@ -1159,9 +1166,8 @@ function gLearnSub(k){const q=gqueue(k),due=q.due.length+q.fresh.length;return d
 const SHORT2={unl:'Endless scrambles',time:'Timed solves',scan:'Point your camera at the top',library:'All 57 cases','f2l-unl':'Endless scrambles','f2l-time':'Timed solves','f2l-lib':'All 41 cases','pll-unl':'Endless scrambles','pll-time':'Timed solves','pll-lib':'All 21 cases'};
 function sectView(k){const s=SECT[k],l=nlearned(k),t=TOTAL[k];
  const learnSub=()=>{const q=dueOf(k),due=q.due.length+q.fresh.length;return due?`${q.fresh.length?q.fresh.length+' new':''}${q.fresh.length&&q.due.length?' and ':''}${q.due.length?q.due.length+' to review':''} today`:'All done for today'};
- return `<div class="sect"><div class="shead"><div class="hart sm">${s.art()}</div><div><h1>${s.t}</h1><p>${STEPT[k]}</p></div></div>
+ return `<div class="sect"><div class="shead"><div class="hart sm">${s.art()}</div><div><h1>${s.t}</h1><p>${STEPT[k]}</p></div>${(()=>{const q=dueOf(k),due=q.due.length+q.fresh.length;return l>=t&&!due?bline('h','You learned them all. Legend.'):!due?bline('s','All done today. Come back tomorrow!'):!l?bline('',`Ready for your first ${s.t} case?`):bline('h',`${due} waiting for you today. Let's go!`)})()}</div>
  <div class="hbar"><i style="width:${l/t*100}%"></i></div><div class="hpr">${l} of ${t} learned</div>
- ${(()=>{const q=dueOf(k),due=q.due.length+q.fresh.length;return l>=t&&!due?bline('h','You learned them all. Legend.'):!due?bline('s','All done today. Come back tomorrow!'):!l?bline('',`Ready for your first ${s.t} case?`):bline('h',`${due} waiting for you today. Let's go!`)})()}
  <div class="menu">${s.modes.map(([m,t,dsc,art],i)=>{const big=i===0,d=big?lxNextLine(k):SHORT2[m]||dsc;
   return `<button class="mi${big?' big':''}" data-go="${m}"><div><b>${t}</b><span>${d}</span></div><div class="tile">${art()}</div></button>`}).join('')}</div>
  </div>${footer()}`}
