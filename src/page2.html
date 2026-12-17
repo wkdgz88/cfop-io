@@ -581,6 +581,16 @@ body.running .bar{visibility:hidden}
 .sect .mi .tile,.sect .mi.big .tile{order:-1;width:64px;height:64px;padding:6px}.sect .mi.big{background:var(--card);color:var(--ink);border:1px solid transparent;box-shadow:0 1px 2px rgb(0 0 0/.05),0 6px 20px -6px rgb(0 0 0/.12)}.sect .mi.big span{color:var(--mute)}.sect .mi.big .tile{background:var(--pl)}
 .sect .mi.big .lxk2{opacity:1}
 @media(max-width:640px){.sect .menu{gap:10px}.sect .mi,.sect .mi.big{padding:14px}.sect .mi .tile,.sect .mi.big .tile{width:52px;height:52px;padding:5px}.sect .mi b{font-size:18px}.sect .mi span{font-size:14px}}
+/* home: the cube buddy says the joke, inside the drill card, tail pointing left at the cube */
+.home2 .hjoke{position:relative;display:block;width:fit-content;max-width:100%;margin:0 0 14px;background:#f0efe9;color:#16171b;border-radius:14px;padding:8px 14px;font-style:normal;font-size:14px;font-weight:500;line-height:1.4;text-align:left}
+.home2 .hjoke::before{content:"";position:absolute;left:-5px;top:50%;width:12px;height:12px;margin-top:-6px;background:inherit;border-radius:0 0 0 3px;transform:rotate(45deg)}
+.home2 .hjoke:hover{color:#16171b}
+@media(max-width:760px){.home2 .hjoke{font-size:13px;padding:7px 12px;margin-bottom:10px}}
+.home2 .hsay{display:none}
+/* home hero: centered */
+.home2 .hhead{justify-content:center;text-align:center}.home2 .hhead>div:first-child{flex:0 1 980px}.home2 .hhead h1{text-wrap:balance;margin-left:auto;margin-right:auto}.home2 .hhead .lead{max-width:none;margin-left:auto;margin-right:auto}
+.hstep .hbody{text-align:center}.hstep .hbody p{text-wrap:balance}
+@media(max-width:640px){.hstep .hbody{text-align:left}}
 </style></head><body>
 <header class="bar"><div>
  <a class="logo" href="#home" data-go="home" aria-label="cfop.io home"><svg viewBox="0 0 26 26"><rect width="26" height="26" rx="6" fill="#1c1e24"/><g fill="#ffd21f"><rect x="4" y="4" width="5" height="5" rx="1"/><rect x="10.5" y="4" width="5" height="5" rx="1" fill="#464953"/><rect x="17" y="4" width="5" height="5" rx="1"/><rect x="4" y="10.5" width="5" height="5" rx="1" fill="#464953"/><rect x="10.5" y="10.5" width="5" height="5" rx="1"/><rect x="17" y="10.5" width="5" height="5" rx="1" fill="#464953"/><rect x="4" y="17" width="5" height="5" rx="1"/><rect x="10.5" y="17" width="5" height="5" rx="1" fill="#464953"/><rect x="17" y="17" width="5" height="5" rx="1"/></g></svg><span>cfop.io</span></a>
@@ -1077,11 +1087,13 @@ function hcReset(){HC.tok++;HC.q=[];HC.busy=0;HC.st=tuSolved().map(q=>({...q,hn:
 function hcCap(){const el=$('hcap');if(!el)return;const n=HC.hist.length;el.innerHTML=n&&!hcSolved()?`<button id="hfix">Reset</button>`:'<span class="hhint">Tap to turn · Drag to spin</span>';if($('hfix'))$('hfix').onclick=e=>{e.stopPropagation();hcReset();hcHop();hcMood('h',1600);hcSay('Ahh, much better.')}}
 function hcMood(m,ms){const w=$('hcw');if(!w)return;clearTimeout(HC.mt);HC.mood=m;w.dataset.m=m;if(ms)HC.mt=setTimeout(()=>{hcMood(hcBase())},ms)}
 const hcBase=()=>HC.hist.length>=3&&!hcSolved()?'d':'';
-function hcSay(t){const s=$('hsay');if(!s)return;s.textContent=t;s.classList.remove('on');void s.offsetWidth;s.classList.add('on')}
+let HJT=0;function hjSet(j,t){j.textContent=t;j.classList.remove('jin');void j.offsetWidth;j.classList.add('jin')}
+function hcSay(t){const j=$('hjoke');if(j){hjSet(j,t);clearTimeout(HJT);HJT=setTimeout(()=>{const k=$('hjoke');if(k){JOKE=(JOKE+1)%JOKES.length;hjSet(k,JOKES[JOKE])}},2600);return}const s=$('hsay');if(!s)return;s.textContent=t;s.classList.remove('on');void s.offsetWidth;s.classList.add('on')}
 function hcHop(c){const w=$('hcw');if(!w)return;c=c||'hop';w.classList.remove('hop','poke');void w.offsetWidth;w.classList.add(c)}
 async function hcRun(){if(HC.busy)return;HC.busy=1;const t=HC.tok;while(HC.q.length&&t===HC.tok){const m=HC.q.shift();await hcTurn(m,300,t);if(t!==HC.tok)break;HC.hist.push(m);hcCap();
-  if(hcSolved()){hcMood('h',2600);hcHop();hcSay(['You fixed me!','Solved! Nice hands.','Good as new.'][HC.hist.length%3]);HC.hist=[];hcCap()}else if(HC.hist.length===3){hcMood('d');hcSay("Whoa, I'm all mixed up.")}else if(!HC.mood||HC.mood==='s')hcMood(hcBase())}
+  if(hcSolved()){hcMood('h',2600);hcHop();hcSay(['You fixed me!','Solved! Nice hands.','Good as new.'][HC.hist.length%3]);HC.hist=[];hcCap()}else if(HC.hist.length===3){hcMood('d');hcSay("Whoa, I'm all mixed up.")}else{hcSay(WEES[HC.hist.length%WEES.length]);if(!HC.mood||HC.mood==='s')hcMood(hcBase())}}
  if(t===HC.tok)HC.busy=0}
+const WEES=['Weee!','Wheee!','Round I go!','Wooo!','Spinny!'];
 const POKES=['Hehe.','That tickles!','Boop.','Hey!','Again?','I see you.'];
 function hcTap(x,y){const el=document.elementFromPoint(x,y);if(!el||!$('hcw').contains(el))return;hcWake();
  if(el.closest('.hface')||!el.closest('b')){hcMood('p',900);hcHop('poke');hcSay(POKES[HC.ev++%POKES.length]);return}
@@ -1094,10 +1106,10 @@ function hcBind(){const w=$('hcw');if(!w)return;HC.tok++;HC.q=[];HC.busy=0;if(!H
  if(!HCL){HCL=1;document.addEventListener('pointermove',e=>{if(mode==='home')hcLook(e)},{passive:true})}
  w.onpointerdown=e=>{if(e.target.closest('#hfix'))return;HC.drag={x:e.clientX,y:e.clientY,ox:0,oy:0,moved:0};w.classList.remove('ret');try{w.setPointerCapture(e.pointerId)}catch(_){}};
  w.onpointermove=e=>{const d=HC.drag;if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(!d.moved&&Math.hypot(dx,dy)>6)d.moved=1;if(d.moved){d.oy=Math.max(-160,Math.min(160,dx*.6));d.ox=Math.max(-35,Math.min(35,-dy*.4));w.style.setProperty('--oy',d.oy+'deg');w.style.setProperty('--ox',d.ox+'deg')}};
- w.onpointerup=e=>{const d=HC.drag;HC.drag=null;if(!d)return;if(d.moved){w.classList.add('ret');w.style.setProperty('--oy','0deg');w.style.setProperty('--ox','0deg');if(Math.abs(d.oy)>110){hcSay('Wheee!');hcMood('h',1200)}hcWake()}else hcTap(e.clientX,e.clientY)};
+ w.onpointerup=e=>{const d=HC.drag;HC.drag=null;if(!d)return;if(d.moved){w.classList.add('ret');w.style.setProperty('--oy','0deg');w.style.setProperty('--ox','0deg');if(Math.abs(d.oy)>30||Math.abs(d.ox)>15){hcSay(Math.abs(d.oy)>110?'Wheeeee!':'Weee!');hcMood('h',1200)}hcWake()}else hcTap(e.clientX,e.clientY)};
  w.onpointercancel=()=>{HC.drag=null;w.classList.add('ret');w.style.setProperty('--oy','0deg');w.style.setProperty('--ox','0deg')};
- w.onpointerenter=()=>{if(!HC.hint&&!HC.ev){HC.hint=1;hcSay('Tap my sides!')}};w.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();hcMood('p',900);hcHop('poke');hcSay(POKES[HC.ev++%POKES.length])}};
- const r=ddRec(),st=streak(),done=ddDone();setTimeout(()=>{if(!$('hcw')||HC.ev)return;hcMood('h',1500);hcSay(done?(st>1?`Day ${st}! See you tomorrow.`:'Nice work today!'):r.r.length?'Almost there!':st>1?`Day ${st+1}? Let's go!`:"Today's drill is ready!")},1400)}
+ w.onpointerenter=()=>{if(!HC.hint&&!HC.ev&&!$('hjoke')){HC.hint=1;hcSay('Tap my sides!')}};w.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();hcMood('p',900);hcHop('poke');hcSay(POKES[HC.ev++%POKES.length])}};
+ const r=ddRec(),st=streak(),done=ddDone();setTimeout(()=>{if(!$('hcw')||HC.ev||$('hjoke'))return;hcMood('h',1500);hcSay(done?(st>1?`Day ${st}! See you tomorrow.`:'Nice work today!'):r.r.length?'Almost there!':st>1?`Day ${st+1}? Let's go!`:"Today's drill is ready!")},1400)}
 let DDI=0;
 function ddHomeBind(){hcBind();if($('ddshare'))$('ddshare').onclick=ddShare;clearInterval(DDI);DDI=setInterval(()=>{const e=$('ddleft');if(!e){clearInterval(DDI);return}if(ddRec().n!==ddNo()&&mode==='home'){render();return}e.textContent=ddLeft()},20000)}
 function ddShare(){const txt=`cfop.io daily #${ddNo()}\n${ddEmoji()} ${fmtT(ddTotal())}s\nhttps://cfop.io`,b=$('ddshare');
@@ -1129,8 +1141,8 @@ function ddNext(){DD.st='ready';DD.last=null;render()}
 function ddBind(){if(DD.st==='done'&&!DD.last)DD.st='ready';const c=$('ddclk');if(c)c.onclick=()=>DD.st==='run'?ddStop():ddStart();if($('ddhelp'))$('ddhelp').onclick=()=>ddRecord({t:0,h:1});if($('ddnext'))$('ddnext').onclick=ddNext;if($('ddshare'))$('ddshare').onclick=ddShare}
 function ddKey(e){if(DD.st==='run'){e.preventDefault();ddStop();return}if(e.key===' '||e.key==='Enter'){e.preventDefault();if(e.repeat)return;if(DD.st==='done')ddNext();else if(!ddDone())ddStart()}else if((e.key==='s'||e.key==='S')&&DD.st==='ready'&&!ddDone())ddRecord({t:0,h:1})}
 function homeView(){
- return `<div class="home2"><div class="hhead"><div>${S.days&&S.days.length?`<h1>Welcome back.</h1><p class="lead">Pick up where you left off, or try something new.</p>`:`<h1>Learn to solve the cube. Then get fast.</h1><p class="lead">cfop.io teaches CFOP, the method most speedcubers use. New to the cube? Start with the beginner method. Already solving? Learn F2L, OLL and PLL a few cases a day. Free, no account needed.</p>`}<button class="hjoke" id="hjoke" title="Another one">“${JOKES[JOKE]}”</button></div></div>
- ${ddCard()}
+ return `<div class="home2"><div class="hhead"><div>${S.days&&S.days.length?`<h1>Welcome back.</h1><p class="lead">Pick up where you left off, or try something new.</p>`:`<h1>Learn to solve the cube. Then get fast.</h1><p class="lead">cfop.io teaches CFOP, the method most speedcubers use. New to the cube? Start with the beginner method. Already solving? Learn F2L, OLL and PLL a few cases a day. Free, no account needed.</p>`}</div></div>
+ ${ddCard().replace('<div class="ddtx">',`<div class="ddtx"><button class="hjoke" id="hjoke" title="Tap for another one">${JOKES[JOKE]}</button>`)}
  <div class="hsteps">${['f2l','oll','pll'].map(k=>{const s=SECT[k],l=nlearned(k),t=TOTAL[k];
   return `<button class="hstep" data-go="${k}"><span class="hband" style="background:${s.c}"><span class="hart">${s.art()}</span></span><div class="hbody"><h2>${s.t}</h2><p>${STEPT[k]}</p>
   </div></button>`}).join('')}</div>
@@ -1138,7 +1150,7 @@ function homeView(){
  ${todayLine()}
  <button class="tease" data-go="coll"><span>Done the basics?</span> <b>Looking for COLL?</b> <i>See what’s next →</i></button>
  <p class="hnote">Free, no account, and your progress is saved in this browser. CFOP is cross, F2L, OLL, PLL. You solve the cross on your own; this site trains the three steps after it. Each step has a Learn mode that teaches a few cases a day and brings them back before you forget.</p></div>${footer()}`}
-function homeBind(){ddHomeBind();const j=$('hjoke');if(j)j.onclick=()=>{JOKE=(JOKE+1)%JOKES.length;j.classList.remove('jin');void j.offsetWidth;j.textContent='“'+JOKES[JOKE]+'”';j.classList.add('jin')}}
+function homeBind(){ddHomeBind();const j=$('hjoke');if(j)j.onclick=()=>{JOKE=(JOKE+1)%JOKES.length;j.classList.remove('jin');void j.offsetWidth;j.textContent=JOKES[JOKE];j.classList.add('jin')}}
 function collView(){return `<div class="sect soon">${bline('s','Still building this one. Shh.')}<h1>COLL is coming</h1>
  <p class="lead2">COLL solves the last-layer corners in one alg when your top edges are already oriented. That leaves only a quick edge PLL (Ua, Ub, H or Z), so it's a natural next step once F2L, OLL and PLL feel solid.</p>
  <p class="lead2">It's about 40 cases, and it will work just like the rest of the site: Learn a few a day, drill them, time them.</p>
