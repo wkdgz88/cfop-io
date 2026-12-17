@@ -201,6 +201,7 @@ def render(pg, body, nxt=''):
 <title>{esc(pg.title)}</title>
 <meta name="description" content="{esc(pg.desc)}">
 <link rel="canonical" href="{pg.url()}">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3593326267271250" crossorigin="anonymous"></script>
 <meta property="og:type" content="article"><meta property="og:site_name" content="cfop.io"><meta property="og:url" content="{pg.url()}">
 <meta property="og:title" content="{esc(pg.title)}"><meta property="og:description" content="{esc(pg.desc)}">
 <meta property="og:image" content="{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
