@@ -548,7 +548,7 @@ def groups(cases, key, order, names=None):
     return out
 
 
-@algpage('oll-algorithms/', 'OLL algorithms: all 57 cases with pictures · cfop.io',
+@algpage('oll-algorithms/', 'OLL algorithms: all 57 with pictures + free OLL trainer · cfop.io',
          'All 57 OLL algorithms for the Rubik\'s Cube, with a picture of each case, grouped by shape. Every alg is checked with a cube simulator. Free trainer included.',
          'OLL algorithms', 'All 57 cases with pictures, grouped by shape.')
 def p_oll(pg):
@@ -581,7 +581,7 @@ def p_oll(pg):
     return body
 
 
-@algpage('pll-algorithms/', 'PLL algorithms: all 21 cases with pictures · cfop.io',
+@algpage('pll-algorithms/', 'PLL algorithms: all 21 with pictures + free PLL trainer · cfop.io',
          'All 21 PLL algorithms for the Rubik\'s Cube, from the A perm to the Z perm, with pictures and simple ways to recognise each one. Checked with a cube simulator.',
          'PLL algorithms', 'All 21 cases with pictures, grouped by how they look.')
 def p_pll(pg):
@@ -612,7 +612,7 @@ def p_pll(pg):
     return body
 
 
-@algpage('f2l-algorithms/', 'F2L algorithms: all 41 cases with pictures · cfop.io',
+@algpage('f2l-algorithms/', 'F2L algorithms: all 41 with pictures + free F2L trainer · cfop.io',
          'All 41 F2L algorithms for the Rubik\'s Cube, with a 3D picture of each case and alternatives without cube rotations. Plus how to learn F2L by understanding it.',
          'F2L algorithms', 'All 41 cases with pictures, grouped by where the pieces are.')
 def p_f2l(pg):
