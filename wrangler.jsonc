@@ -1,0 +1,8 @@
+// Cloudflare Workers config: serves this repo as a static site (no build step).
+{
+  "name": "cfop-io",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "."
+  }
+}

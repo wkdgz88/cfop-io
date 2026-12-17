@@ -1,0 +1,12 @@
+# Files in the repo that should not be served on cfop.io
+.git
+.github
+.wrangler
+.nojekyll
+.assetsignore
+wrangler.jsonc
+README.md
+src
+docs
+versions
+node_modules
