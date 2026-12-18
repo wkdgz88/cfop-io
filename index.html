@@ -602,6 +602,8 @@ body.running .bar{visibility:hidden}
 /* buddy tile: more breathing room around the cube */
 .bud:not(.big){width:84px;height:84px;border-radius:20px}
 @media(max-width:640px){.bud:not(.big){width:76px;height:76px;border-radius:18px}}
+.lxlab{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:8px 0 -4px}
+.lxsm.sm b{font-size:clamp(16px,1.8vw,19px);min-width:36px;padding:5px 7px;border-radius:8px}
 </style></head><body>
 <header class="bar"><div>
  <a class="logo" href="#home" data-go="home" aria-label="cfop.io home"><svg viewBox="0 0 26 26"><rect width="26" height="26" rx="6" fill="#1c1e24"/><g fill="#ffd21f"><rect x="4" y="4" width="5" height="5" rx="1"/><rect x="10.5" y="4" width="5" height="5" rx="1" fill="#464953"/><rect x="17" y="4" width="5" height="5" rx="1"/><rect x="4" y="10.5" width="5" height="5" rx="1" fill="#464953"/><rect x="10.5" y="10.5" width="5" height="5" rx="1"/><rect x="17" y="10.5" width="5" height="5" rx="1" fill="#464953"/><rect x="4" y="17" width="5" height="5" rx="1"/><rect x="10.5" y="17" width="5" height="5" rx="1" fill="#464953"/><rect x="17" y="17" width="5" height="5" rx="1"/></g></svg><span>cfop.io</span></a>
@@ -963,7 +965,7 @@ function lxView(k){const L=LX[k];if(!L.built)lxBuild(k);
   <p class="lxsay">${LXSET[k]}</p><div class="lxsm">${L.scr.split(/\s+/).map(m=>`<b>${m}</b>`).join('')}</div></div>
   <div class="lxact"><button class="btn" id="lxgo">It looks like the picture<kbd>Space</kbd></button></div>`;
  else if(L.step==='study'){const again=L.reps>0||L.retry;body=`<div class="lxcol"><div class="seed big2">${it.draw(true)}</div>${lxTitle(it)}
-  <p class="lxsay">${L.retry&&!L.reps?'Let’s practice it a bit more. ':''}${again?`Set it up again with <b class="mono">${L.scr}</b>, then solve it.`:`Now solve it. ${LXGOAL[k]}`}</p>
+  ${again?`<div class="lxlab">Set up</div><div class="lxsm sm">${L.scr.split(/\s+/).map(m=>`<b>${m}</b>`).join('')}</div><div class="lxlab">Solve</div>`:`<div class="lxlab">Solve</div>`}
   ${lxAlg(k,it.alg,L.mi)}${it.tip?`<p class="tip2">${it.tip}</p>`:''}
   <div class="sub2 lxreps"><span class="rdots">${[0,1,2].map(i=>`<i class="${i<L.reps?'on':''}${i===L.reps-1?' new':''}"></i>`).join('')}</span>${L.reps>=3?'Feels automatic? Test yourself.':L.reps?'Nice. Again, then press Space.':'Do it 3 times. Press Space after each one.'}</div></div>
   <div class="lxact">${L.reps>=3?`<button class="btn" id="lxtest">Test me<kbd>Space</kbd></button><button class="lxq" id="lxrep">Practice more<kbd>P</kbd></button>`:`<button class="btn" id="lxrep">Done<kbd>Space</kbd></button><button class="lxq" id="lxtest">I already know it<kbd>T</kbd></button>`}</div>`}
@@ -1004,7 +1006,7 @@ function lxMore(k){const L=LX[k],f=lxOrder(k).filter(n=>!lxStore(k)[n]).slice(0,
 function lxRnd(k){const L=LX[k],ids=Object.keys(lxStore(k)).map(x=>isNaN(+x)?x:+x).sort(()=>Math.random()-.5).slice(0,15);if(!ids.length)return lxMore(k);L.session=ids.map(n=>({n,isNew:false}));L.total=L.session.length;L.log=[];lxStart(k,L.session.shift()||null);render()}
 function lxKey(k,e){const L=LX[k];
  if(L.step==='done'){if(e.key==='n'||e.key==='N'){if(lxLearned(k)<lxTotal(k))lxMore(k)}else if(e.key==='r'||e.key==='R')lxRnd(k);return}
- if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)lxAdvance(k);return}
+ if(e.key===' '||e.key==='Enter'){e.preventDefault();const now=performance.now();if(!e.repeat&&now-(L.kt||0)>450){L.kt=now;lxAdvance(k)}return}
  if(L.step==='run'){if(e.key==='h'||e.key==='H')lxReveal(k,true);return}
  if(L.step==='study'&&(e.key==='t'||e.key==='T')){lxTest(k);return}
  if(L.step==='study'&&(e.key==='p'||e.key==='P')){lxRep(k);return}
