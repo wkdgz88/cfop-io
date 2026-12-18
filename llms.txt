@@ -29,9 +29,13 @@
 ## En español
 
 - [cfop.io en español](https://cfop.io/es/): el mismo entrenador, en español
-- [¿Qué es CFOP?](https://cfop.io/es/guias/que-es-cfop/): Los cuatro pasos, cuántos algoritmos necesitas de verdad y por dónde empezar.
+- [Cómo resolver el cubo de Rubik](https://cfop.io/es/guias/como-resolver-el-cubo-de-rubik/): El método para principiantes en 8 pasos con imágenes. Empieza aquí si nunca lo has resuelto.
+- [¿Qué es CFOP?](https://cfop.io/es/guias/que-es-cfop/): Los cuatro pasos explicados fácil, cuántos algoritmos necesitas de verdad y por dónde empezar.
 - [Cómo leer los movimientos del cubo](https://cfop.io/es/guias/notacion-del-cubo/): Qué significan R, U, F y R', más los movimientos dobles y las rotaciones.
 - [OLL en 2 pasos](https://cfop.io/es/guias/oll-2-look/): Pon la cara de arriba amarilla con 10 algs. Empieza por aquí antes de la OLL completa.
 - [PLL en 2 pasos](https://cfop.io/es/guias/pll-2-look/): Termina el cubo con 6 algs: 2 para las esquinas y 4 para las aristas.
 - [Cómo aprender F2L](https://cfop.io/es/guias/como-aprender-f2l/): Las 4 inserciones básicas, cómo se forman las parejas y cómo practicar.
+- [Algoritmos OLL](https://cfop.io/es/algoritmos-oll/): Los 57 casos con imágenes, agrupados por forma.
+- [Algoritmos PLL](https://cfop.io/es/algoritmos-pll/): Los 21 casos con imágenes, agrupados por cómo se ven.
+- [Algoritmos F2L](https://cfop.io/es/algoritmos-f2l/): Los 41 casos con imágenes, agrupados por dónde están las piezas.
 - [Preguntas frecuentes](https://cfop.io/es/preguntas-frecuentes/)

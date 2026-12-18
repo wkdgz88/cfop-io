@@ -203,10 +203,10 @@ def go_box(pg, title, text, buttons):
     return f'<aside class="go"><div><strong>{esc(title)}</strong><p>{esc(text)}</p></div><div class="btns">{b}</div></aside>'
 
 
-def case_card(pic, name, text, alg, iso=False, id=None, alt=None):
+def case_card(pic, name, text, alg, iso=False, id=None, alt=None, or_='Or'):
     a = f'<span class="alg">{esc(alg)}</span>' if alg else ''
     t = f'<p>{text}</p>' if text else ''
-    o = f'<p class="alt">Or: {esc(alt)}</p>' if alt else ''
+    o = f'<p class="alt">{or_}: {esc(alt)}</p>' if alt else ''
     i = f' id="{id}"' if id else ''
     return f'<div class="case"{i}><div class="pic{" iso" if iso else ""}">{pic}</div><b>{esc(name)}</b>{t}{a}{o}</div>'
 
@@ -236,7 +236,8 @@ def render(pg, body, nxt=''):
     # every language is listed; a language without this page links to its home
     menu = ''.join(f'<a href="{pg.link(pg.alts.get(l, UI[l]["home_path"]))}" hreflang="{l}" lang="{l}">{n}</a>' for l, n in LANG_NAMES.items())
     menu = f'<details class="lang"><summary aria-label="{u["Language"]}" title="{u["Language"]}">{GLOBE}<span class="lcode">{pg.lang.upper()}</span><svg class="lchev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="lmenu">{menu}</div></details>'
-    algfoot = ''.join(f'<a href="{pg.link(p)}">{n}</a>' for n, p in [('OLL algs', 'oll-algorithms/'), ('PLL algs', 'pll-algorithms/'), ('F2L algs', 'f2l-algorithms/')]) if pg.lang == 'en' else ''
+    algfoot = ''.join(f'<a href="{pg.link(p)}">{n}</a>' for n, p in ({'en': [('OLL algs', 'oll-algorithms/'), ('PLL algs', 'pll-algorithms/'), ('F2L algs', 'f2l-algorithms/')],
+                                                                     'es': [('Algs OLL', 'es/algoritmos-oll/'), ('Algs PLL', 'es/algoritmos-pll/'), ('Algs F2L', 'es/algoritmos-f2l/')]}.get(pg.lang, [])))
     og = SITE + '/og.png'
     return f'''<!DOCTYPE html>
 <html lang="{pg.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -346,6 +347,9 @@ def g_beginner(pg):
 <h3>What if I mess up in the middle?</h3><p>Go back to the first step that isn't finished and carry on from there. Nothing you did before is lost for good.</p>
 '''
     return o
+
+
+g_beginner.howto = ('How to solve a Rubik\'s Cube with the beginner method', '3x3 Rubik\'s Cube', 'step', lambda: BEG_PARTS)
 
 
 @guide('guides/what-is-cfop/', 'What is CFOP? The Rubik\'s Cube speed method, explained step by step · cfop.io',
@@ -815,12 +819,24 @@ def strip_tags(s):
 def faq_ld(pg, body):
     """FAQPage data for a page's visible "Common questions" section (h3 question + p answer)."""
     import re
-    i = body.find('<h2>Common questions</h2>')
+    i = max(body.find('<h2>Common questions</h2>'), body.find('<h2>Preguntas comunes</h2>'))
     if i < 0:
         return []
     qa = re.findall(r'<h3>(.*?)</h3>\s*<p>(.*?)</p>', body[i:], re.S)
     return [{'@type': 'FAQPage', 'url': pg.url(), 'mainEntity': [
         {'@type': 'Question', 'name': strip_tags(q), 'acceptedAnswer': {'@type': 'Answer', 'text': strip_tags(a_).strip()}} for q, a_ in qa]}]
+
+
+def howto_ld(pg, fn):
+    """HowTo data for a guide function marked with .howto = (name, supply, anchor word, steps())."""
+    if not hasattr(fn, 'howto'):
+        return []
+    name, supply, anchor, steps = fn.howto
+    return [{'@type': 'HowTo', 'name': name, 'url': pg.url(), 'inLanguage': pg.lang, 'totalTime': 'PT45M',
+             'supply': [{'@type': 'HowToSupply', 'name': supply}],
+             'step': [{'@type': 'HowToStep', 'position': i + 1, 'name': t, 'url': pg.url() + f'#{anchor}-{i+1}',
+                       'text': intro + ' ' + ' '.join(f'{l}: {mv}. {d}' for l, mv, d in cs),
+                       'image': SITE + f'/img/beginner/p{i+1}-1.webp'} for i, (t, intro, cs) in enumerate(steps())]}]
 
 
 def build():
@@ -840,16 +856,11 @@ def build():
         n = GUIDES[(i + 1) % len(GUIDES)]
         body = fn(pg)
         pg.ld += faq_ld(pg, body)
-        if fn is g_beginner:
-            pg.ld.append({'@type': 'HowTo', 'name': 'How to solve a Rubik\'s Cube with the beginner method', 'url': pg.url(), 'totalTime': 'PT45M',
-                          'supply': [{'@type': 'HowToSupply', 'name': '3x3 Rubik\'s Cube'}],
-                          'step': [{'@type': 'HowToStep', 'position': i + 1, 'name': t, 'url': pg.url() + f'#step-{i+1}',
-                                    'text': intro + ' ' + ' '.join(f'{l}: {mv}. {d}' for l, mv, d in cs),
-                                    'image': SITE + f'/img/beginner/p{i+1}-1.webp'} for i, (t, intro, cs) in enumerate(BEG_PARTS)]})
+        pg.ld += howto_ld(pg, fn)
         out[path] = render(pg, body, nxt(pg, n[0], n[3]))
     # algorithm sheets
     for i, (path, title, desc, h1, blurb, fn) in enumerate(ALGPAGES):
-        pg = Page(path, title, desc, h1, crumb=[('Guides', 'guides/')], wide=True)
+        pg = Page(path, title, desc, h1, crumb=[('Guides', 'guides/')], wide=True, alts=ALTS.get(path))
         pg.ld = [article_ld(pg)]
         n = ALGPAGES[(i + 1) % len(ALGPAGES)]
         body = fn(pg)
@@ -889,11 +900,13 @@ def build():
 
     # ---- Spanish (src/pages_es.py) ----
     for en, path, title, desc, h1, blurb, fn in ES.GUIDES:
-        pg = Page(path, title, desc, h1, crumb=[('Guías', ES.INDEX[0])], nav='guides', lang='es', alts=ALTS[en])
+        pg = Page(path, title, desc, h1, crumb=[('Guías', ES.INDEX[0])], nav=None if getattr(fn, 'wide', False) else 'guides', lang='es', alts=ALTS[en], wide=getattr(fn, 'wide', False))
         pg.ld = [article_ld(pg)]
         i = [g[1] for g in ES.GUIDES].index(path)
         n = ES.GUIDES[(i + 1) % len(ES.GUIDES)]
-        out[path] = render(pg, fn(pg), nxt(pg, n[1], n[4]))
+        body = fn(pg)
+        pg.ld += faq_ld(pg, body) + howto_ld(pg, fn)
+        out[path] = render(pg, body, nxt(pg, n[1], n[4]))
     ipath, ititle, idesc, ih1, ilede, imore = ES.INDEX
     pg = Page(ipath, ititle, idesc, ih1, crumb=[], nav='guides', lang='es', alts=ALTS['guides/'])
     items = ''.join(f'<li><a href="{pg.link(p)}"><b>{esc(h)}</b><span>{esc(b)}</span></a></li>' for e, p, t, d, h, b, f in ES.GUIDES)
