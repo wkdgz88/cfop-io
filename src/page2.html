@@ -1159,7 +1159,7 @@ function homeView(){
   </div></button>`}).join('')}</div>
  <button class="hbeg" data-go="beginner"><span class="hart">${BEGART}</span><span class="hbt"><b>New to the cube?</b><span>Solve it for real with your own cube, one step at a time.</span></span><em>${S.gs&&S.gs.at?'Keep going':'Start here'} →</em></button>
  <button class="tease" data-go="coll"><span>Done the basics?</span> <b>Looking for COLL?</b> <i>See what’s next →</i></button>
- <p class="hnote">Free, no account, and your progress is saved in this browser. CFOP is cross, F2L, OLL, PLL. You solve the cross on your own; this site trains the three steps after it. Each step has a Learn mode that teaches a few cases a day and brings them back before you forget.</p></div>${footer()}`}
+</div>${footer()}`}
 function homeBind(){ddHomeBind();const j=$('hjoke');if(j)j.onclick=()=>{JOKE=(JOKE+1)%JOKES.length;j.classList.remove('jin');void j.offsetWidth;j.textContent=JOKES[JOKE];j.classList.add('jin')}}
 function collView(){return `<div class="sect soon">${bline('s','Still building this one. Shh.')}<h1>COLL is coming</h1>
  <p class="lead2">COLL solves the last-layer corners in one alg when your top edges are already oriented. That leaves only a quick edge PLL (Ua, Ub, H or Z), so it's a natural next step once F2L, OLL and PLL feel solid.</p>

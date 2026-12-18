@@ -500,7 +500,7 @@ def faq_items(pg):
         ('Is cfop.io free? Do I need an account?',
          '<p>Yes, it is free, and there is no account or sign-up. Your progress is saved in your browser on the device you use.</p>'),
         ('How does cfop.io help me learn?',
-         f'<p><b>Learn</b> mode teaches a few new cases a day and brings old ones back just before you would forget them (this is called spaced repetition). <b>Unlimited</b> gives endless scrambles for the cases you pick. <b>Time</b> is a timer that shows the solution after each solve. <a href="{pg.app("oll")}">Try it</a>.</p>'),
+         f'<p>You solve the cross on your own. cfop.io trains the three steps after it: F2L, OLL and PLL. <b>Learn</b> mode teaches a few new cases a day and brings old ones back just before you would forget them (this is called spaced repetition). <b>Unlimited</b> gives endless scrambles for the cases you pick. <b>Time</b> is a timer that shows the solution after each solve. <a href="{pg.app("oll")}">Try it</a>.</p>'),
         ('Can I use cfop.io on a phone or tablet?',
          '<p>Yes. Tap instead of using the keyboard. On a computer, Space does the main action and Esc goes back.</p>'),
         ('Where does my progress go?',
