@@ -931,7 +931,7 @@ function lxNextLine(k){const q=k==='oll'?queue():gqueue(k);if(!q.fresh.length&&!
 function lxItem(k,n){if(k==='oll'){const c=C[n];return {n,label:'OLL '+n,name:c.name,fam:c.fam,draw:b=>svg(c.p,b),alg:c.alg,alt:'',tip:c.tip,scr:()=>scramble(n)}}
  const set=SETS[k],c=gcase(k,n),so=set.sol(c,'FR');return {n,label:set.label(c),name:k==='pll'?set.label(c):set.label(c),fam:c.fam,draw:b=>set.draw(c,b),alg:so.main,alt:so.alt||(c.alts&&c.alts.length?'Alternatives: '+c.alts.join(' · '):''),tip:c.desc||'',scr:()=>k==='pll'?c.scr:set.scr(c,'FR')}}
 function lxBuild(k){const L=LX[k],q=k==='oll'?queue():gqueue(k);L.session=[...q.fresh.map(n=>({n,isNew:true})),...q.due.map(n=>({n,isNew:false}))];L.total=L.session.length;L.idx=0;L.log=[];L.built=true;L.intro=q.fresh.length>0;lxStart(k,L.session.shift()||null)}
-function lxStart(k,item){const L=LX[k];lxStop(k);L.cur=item;L.reps=0;L.retry=false;L.mi=-1;L.ms=0;L.stuck=false;if(!item){L.step='done';return}L.step=item.isNew?'setup':'ready';L.scr=lxItem(k,item.n).scr()}
+function lxStart(k,item){const L=LX[k];lxStop(k);L.cur=item;L.reps=0;L.sub=false;L.retry=false;L.mi=-1;L.ms=0;L.stuck=false;if(!item){L.step='done';return}L.step=item.isNew?'setup':'ready';L.scr=lxItem(k,item.n).scr()}
 function lxFocus(k,n){const L=LX[k];if(!L.built)lxBuild(k);L.intro=false;if(L.cur)L.session.unshift(L.cur);L.total=(L.total||0)+1;lxStart(k,{n,isNew:!lxStore(k)[n]});go(k==='oll'?'learn':k+'-learn')}
 function lxStop(k){const L=LX[k];if(L.raf)cancelAnimationFrame(L.raf);L.raf=0;document.body.classList.remove('running')}
 function lxTick(k){const L=LX[k],e=$('lxclk');if(e&&L.step==='run')e.textContent=fmtT(performance.now()-L.t0);if(L.step==='run')L.raf=requestAnimationFrame(()=>lxTick(k))}
@@ -965,10 +965,10 @@ function lxView(k){const L=LX[k];if(!L.built)lxBuild(k);
   <p class="lxsay">${LXSET[k]}</p><div class="lxsm">${L.scr.split(/\s+/).map(m=>`<b>${m}</b>`).join('')}</div></div>
   <div class="lxact"><button class="btn" id="lxgo">It looks like the picture<kbd>Space</kbd></button></div>`;
  else if(L.step==='study'){const again=L.reps>0||L.retry;body=`<div class="lxcol"><div class="seed big2">${it.draw(true)}</div>${lxTitle(it)}
-  ${again?`<div class="lxlab">Set up</div><div class="lxsm sm">${L.scr.split(/\s+/).map(m=>`<b>${m}</b>`).join('')}</div><div class="lxlab">Solve</div>`:`<div class="lxlab">Solve</div>`}
-  ${lxAlg(k,it.alg,L.mi)}${it.tip?`<p class="tip2">${it.tip}</p>`:''}
+  ${L.sub?`<div class="lxlab">Set up</div><div class="lxsm">${L.scr.split(/\s+/).map(m=>`<b>${m}</b>`).join('')}</div>`:`<div class="lxlab">Solve</div>
+  ${lxAlg(k,it.alg,L.mi)}`}${it.tip&&!L.sub?`<p class="tip2">${it.tip}</p>`:''}
   <div class="sub2 lxreps"><span class="rdots">${[0,1,2].map(i=>`<i class="${i<L.reps?'on':''}${i===L.reps-1?' new':''}"></i>`).join('')}</span>${L.reps>=3?'Feels automatic? Test yourself.':`Round ${L.reps+1} of 3`}</div></div>
-  <div class="lxact">${L.reps>=3?`<button class="btn" id="lxtest">Test me<kbd>Space</kbd></button><button class="lxq" id="lxrep">Practice more<kbd>P</kbd></button>`:`<button class="btn" id="lxrep">Done<kbd>Space</kbd></button><button class="lxq" id="lxtest">I already know it<kbd>T</kbd></button>`}</div>`}
+  <div class="lxact">${L.sub?`<button class="btn" id="lxgo">Ready<kbd>Space</kbd></button>`:L.reps>=3?`<button class="btn" id="lxtest">Test me<kbd>Space</kbd></button><button class="lxq" id="lxrep">Practice more<kbd>P</kbd></button>`:`<button class="btn" id="lxrep">Done<kbd>Space</kbd></button><button class="lxq" id="lxtest">I already know it<kbd>T</kbd></button>`}</div>`}
  else if(L.step==='ready')body=`<p class="lxlead">From solved (${LXFROM[k]}), scramble with:</p>
   <div class="lxscr">${L.scr}</div><p class="sub2 c">Then start the clock and solve it without looking.</p><div class="lxact"><button class="btn" id="lxgo">Start the clock<kbd>Space</kbd></button></div>`;
  else if(L.step==='run')body=`<div class="clock lxclock" id="lxclk">0.00</div>
@@ -985,12 +985,12 @@ function lxBind(k){const L=LX[k],g=$('lxgo');if(g)g.onclick=()=>lxAdvance(k);con
  const m=$('more');if(m)m.onclick=()=>lxMore(k);const r=$('rnd');if(r)r.onclick=()=>lxRnd(k);
  const ck=$('lxclk');if(ck)ck.onclick=()=>lxAdvance(k);
  if(L.step==='run'){document.body.classList.add('running');lxTick(k)}}
-function lxRep(k){const L=LX[k],now=performance.now();if(L.rt&&now-L.rt<600){const b=$('lxrep');if(b){b.classList.remove('nudge');void b.offsetWidth;b.classList.add('nudge')}return}L.reps++;L.rt=now;L.mi=-1;L.scr=lxItem(k,L.cur.n).scr();render()}
-function lxTest(k){const L=LX[k];if(L.step!=='study')return;L.step='ready';L.mi=-1;L.scr=lxItem(k,L.cur.n).scr();render()}
+function lxRep(k){const L=LX[k],now=performance.now();if(L.rt&&now-L.rt<600){const b=$('lxrep');if(b){b.classList.remove('nudge');void b.offsetWidth;b.classList.add('nudge')}return}L.reps++;L.rt=now;L.mi=-1;L.scr=lxItem(k,L.cur.n).scr();L.sub=L.reps<3||L.reps>3;render()}
+function lxTest(k){const L=LX[k];if(L.step!=='study')return;L.sub=false;L.step='ready';L.mi=-1;L.scr=lxItem(k,L.cur.n).scr();render()}
 function lxAdvance(k){const L=LX[k];if(!L.cur)return;
  if(L.intro){L.intro=false;render();window.scrollTo(0,0);return}
  if(L.step==='setup'){L.step='study';L.rt=performance.now()}
- else if(L.step==='study'){if(L.reps>=3)lxTest(k);else lxRep(k);return}
+ else if(L.step==='study'){if(L.sub){L.sub=false;L.rt=performance.now();render();return}if(L.reps>=3)lxTest(k);else lxRep(k);return}
  else if(L.step==='ready'){L.step='run';L.t0=performance.now()}
  else if(L.step==='run'){lxReveal(k,false);return}
  else if(L.step==='reveal'){lxRate(k,RATES[lxSuggest(k)][0]);return}
@@ -1001,7 +1001,7 @@ function lxRate(k,r){const L=LX[k],t=today(),cs=lxStore(k),n=L.cur.n;let c=Objec
  if(r==='again'){c.b=0;c.due=t}
  else if(r==='hard'){c.b=Math.max(1,c.b);c.due=t+1;L.session.splice(Math.min(3,L.session.length),0,{n,isNew:false});L.total++}else{c.b=Math.min(7,c.b+(r==='easy'?2:1));c.due=t+IV[c.b]}
  cs[n]=c;if(!L.stuck&&L.ms){const tk=k==='oll'?'times':'times_'+k;S[tk]=S[tk]||{};const a=(S[tk][n]=S[tk][n]||[]);a.unshift(Math.round(L.ms));a.length=Math.min(a.length,5)}
- L.log.push({n,r:RATES.findIndex(x=>x[0]===r),ms:L.ms,stuck:L.stuck});markDay();save();if(k==='oll')prog();if(r==='again'){L.step='study';L.rt=performance.now();L.reps=0;L.retry=true;L.mi=-1;L.ms=0;L.stuck=false;L.scr=lxItem(k,n).scr()}else lxStart(k,L.session.shift()||null);render();window.scrollTo(0,0)}
+ L.log.push({n,r:RATES.findIndex(x=>x[0]===r),ms:L.ms,stuck:L.stuck});markDay();save();if(k==='oll')prog();if(r==='again'){L.step='study';L.rt=performance.now();L.reps=0;L.retry=true;L.sub=true;L.mi=-1;L.ms=0;L.stuck=false;L.scr=lxItem(k,n).scr()}else lxStart(k,L.session.shift()||null);render();window.scrollTo(0,0)}
 function lxMore(k){const L=LX[k],f=lxOrder(k).filter(n=>!lxStore(k)[n]).slice(0,S.perDay);L.session=f.map(n=>({n,isNew:true}));L.total=L.session.length;L.log=[];L.intro=f.length>0;lxStart(k,L.session.shift()||null);render()}
 function lxRnd(k){const L=LX[k],ids=Object.keys(lxStore(k)).map(x=>isNaN(+x)?x:+x).sort(()=>Math.random()-.5).slice(0,15);if(!ids.length)return lxMore(k);L.session=ids.map(n=>({n,isNew:false}));L.total=L.session.length;L.log=[];lxStart(k,L.session.shift()||null);render()}
 function lxKey(k,e){const L=LX[k];
