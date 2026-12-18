@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rubik&#x27;s Cube timer: free, with scrambles, ao5 and ao12 · cfop.io</title>
+<meta name="description" content="A free, simple Rubik&#x27;s Cube timer. Hold space (or the timer on your phone), let go to start, and get a new scramble every solve. Tracks your best, ao5 and ao12.">
+<link rel="canonical" href="https://cfop.io/timer/"><link rel="alternate" hreflang="en" href="https://cfop.io/timer/"><link rel="alternate" hreflang="es" href="https://cfop.io/es/cronometro/"><link rel="alternate" hreflang="x-default" href="https://cfop.io/timer/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3593326267271250" crossorigin="anonymous"></script>
+<meta property="og:type" content="article"><meta property="og:site_name" content="cfop.io"><meta property="og:url" content="https://cfop.io/timer/"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="Rubik&#x27;s Cube timer: free, with scrambles, ao5 and ao12 · cfop.io"><meta property="og:description" content="A free, simple Rubik&#x27;s Cube timer. Hold space (or the timer on your phone), let go to start, and get a new scramble every solve. Tracks your best, ao5 and ao12.">
+<meta property="og:image" content="https://cfop.io/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon-192.png" sizes="192x192" type="image/png"><link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--bg:light-dark(#f3f1eb,#111216);--ink:light-dark(#16171b,#ecebe6);--mute:light-dark(#6a6c73,#9a9ca5);--line:light-dark(#e0ddd4,#272930);--card:light-dark(#fff,#1a1c21);--soft:light-dark(#ebe8e0,#22242b);--body:light-dark(#33353b,#c9cad0);--pl:#1c1e24;--y:#ffd21f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Rubik,system-ui,sans-serif}
+a{color:inherit}:focus-visible{outline:3px solid #e23b2e;outline-offset:2px}
+.bar{border-bottom:1px solid var(--line)}.bar>div{max-width:1080px;margin:0 auto;padding:12px max(3vw,16px);display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;text-decoration:none}.logo svg{width:22px;height:22px}
+nav{display:flex;gap:2px;flex-wrap:wrap}nav a{color:var(--mute);text-decoration:none;padding:6px 10px;border-radius:8px;font-size:15px}nav a:hover,nav a[aria-current]{color:var(--ink)}nav a[aria-current]{background:var(--soft)}
+main{max-width:1080px;margin:0 auto;padding:clamp(20px,4vw,48px) max(3vw,16px) 40px}
+article{max-width:680px}article.wide{max-width:none}.wide>p,.wide>ul,.wide>ol,.wide>.note,.wide>.go,.wide>h2{max-width:680px}
+.case[id]{scroll-margin-top:16px}.cases.one{grid-template-columns:minmax(150px,200px)}.bigalg .alg{white-space:normal;font-size:20px;line-height:1.7;padding:4px 10px}.case small{color:var(--mute);font-size:13px;line-height:1.4}.case .alt{font-size:13px;color:var(--mute);margin:0}
+.crumbs{font-size:14px;color:var(--mute);margin:0 0 14px}.crumbs a{text-decoration:none}.crumbs a:hover{color:var(--ink)}
+h1{font-size:clamp(30px,4.4vw,42px);line-height:1.12;margin:0 0 14px;letter-spacing:-.015em}
+.lede{font-size:clamp(18px,2vw,20px);color:var(--body);margin:0 0 8px}
+h2{font-size:22px;line-height:1.25;margin:44px 0 8px;letter-spacing:-.005em}h3{font-size:18px;margin:26px 0 4px}
+p,li{color:var(--body)}li{margin:4px 0}
+.alg{font-weight:500;word-spacing:.2em;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:2px 8px;white-space:nowrap;font-size:.95em}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:18px 0 8px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 2px #0000000a,0 8px 24px -18px #0003}
+.case .pic{background:var(--pl);border-radius:12px;padding:14px;width:112px;align-self:center}.case .pic.iso{background:none;padding:0;width:120px}
+.case .pic svg,.case .pic img{display:block;width:100%;height:auto}
+.case b{font-size:16px}.case p{margin:0;font-size:15px}.case .alg{white-space:normal;display:block;font-size:15px;padding:6px 10px}
+.go{margin:30px 0;background:var(--pl);color:#f0efe9;border-radius:20px;padding:22px 24px;display:flex;gap:16px 24px;align-items:center;flex-wrap:wrap;box-shadow:0 18px 40px -28px #000c}
+.go div{flex:1 1 260px}.go strong{display:block;font-size:19px;margin-bottom:2px}.go p{margin:0;color:#b9bbc3;font-size:15px}
+.go .btns{display:flex;gap:8px;flex-wrap:wrap;flex:0 1 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:12px;text-decoration:none;font-weight:700;background:var(--y);color:#16171b;white-space:nowrap}
+.btn:hover{filter:brightness(1.05)}.btn.alt{background:#2b2e36;color:#f0efe9;font-weight:500}.btn.alt:hover{background:#353944}
+.note{background:var(--soft);border-radius:14px;padding:14px 18px;margin:20px 0;font-size:16px}.note p{margin:0}
+.list{list-style:none;padding:0;display:grid;gap:12px;margin:24px 0}.list a{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;text-decoration:none;box-shadow:0 1px 2px #0000000a}
+.list a:hover{border-color:var(--mute)}.list b{display:block;font-size:18px}.list span{color:var(--mute);font-size:15px}
+details{border-bottom:1px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:500;font-size:18px;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--mute);font-weight:400}details[open] summary:after{content:"\2212"}
+details div{padding:0 0 12px}details div p{margin:0 0 10px}
+.next{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:16px}
+.foot{margin-top:64px;padding:20px 0 8px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;font-size:13px;color:var(--mute)}.foot .fl{display:flex;flex-wrap:wrap;gap:6px 20px}.foot a{text-decoration:none}.foot a:hover{color:var(--ink)}
+.grow{flex:1}.lang{position:relative;margin-left:auto}.lang summary{list-style:none;cursor:pointer;width:38px;height:38px;display:grid;place-items:center;border-radius:10px;color:var(--mute)}.lang summary::-webkit-details-marker{display:none}
+.lang summary:hover,.lang[open] summary{color:var(--ink);background:var(--soft)}
+.lmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:20;min-width:150px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 1px 2px #0000000d,0 14px 34px -14px #0000004d;animation:lmin .16s ease-out}
+.lmenu a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 12px;border-radius:9px;text-decoration:none;font-size:15px}.lmenu a:hover{background:var(--soft)}
+.lmenu a[aria-current]::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--ink)}
+@keyframes lmin{from{opacity:0;transform:translateY(-4px)}}
+.lsug{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:4px;background:#1c1e24;color:#f0efe9;border-radius:999px;padding:5px 5px 5px 16px;box-shadow:0 14px 34px -12px #000a;font-size:15px;white-space:nowrap;animation:lsin .5s .6s both cubic-bezier(.2,.8,.2,1)}
+.lsug a{color:inherit;text-decoration:none;font-weight:500;padding:6px 4px}.lsug a:hover{text-decoration:underline}
+.lsug button{all:unset;cursor:pointer;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;color:#9a9ca5;font-size:18px}.lsug button:hover{background:#2b2e36;color:#fff}
+@keyframes lsin{from{opacity:0;transform:translate(-50%,10px)}}
+.lang summary{width:auto!important;height:auto;min-height:36px;padding:0 10px 0 9px;gap:6px;display:flex!important;align-items:center;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:500;letter-spacing:.02em;color:var(--ink)}.lang summary::after{content:none!important}.lang summary .lchev{opacity:.55;transition:transform .2s}.lang[open] summary .lchev{transform:rotate(180deg)}@media(max-width:480px){.lang summary{padding:0 7px;gap:4px}.lang summary .lchev{display:none}}
+.tbl{border-collapse:collapse;width:100%;margin:16px 0;font-size:15px}.tbl th,.tbl td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}.tbl th{font-size:13px;color:var(--mute);font-weight:500}.tbl td{color:var(--body)}
+@media(prefers-reduced-motion:reduce){.lmenu,.lsug{animation:none}}
+@media(max-width:560px){.go{padding:18px}.go .btns,.go .btn{width:100%}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Rubik's Cube timer","url":"https://cfop.io/timer/","description":"A free, simple Rubik's Cube timer. Hold space (or the timer on your phone), let go to start, and get a new scramble every solve. Tracks your best, ao5 and ao12.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cfop.io/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://cfop.io/guides/"},{"@type":"ListItem","position":3,"name":"Rubik's Cube timer","item":"https://cfop.io/timer/"}]}]}</script>
+</head><body>
+<header class="bar"><div><a class="logo" href="../" aria-label="cfop.io home"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#1c1e24"/><g fill="#ffd21f"><rect x="4" y="4" width="5" height="5" rx="1"/><rect x="10.5" y="4" width="5" height="5" rx="1" fill="#464953"/><rect x="17" y="4" width="5" height="5" rx="1"/><rect x="4" y="10.5" width="5" height="5" rx="1" fill="#464953"/><rect x="10.5" y="10.5" width="5" height="5" rx="1"/><rect x="17" y="10.5" width="5" height="5" rx="1" fill="#464953"/><rect x="4" y="17" width="5" height="5" rx="1"/><rect x="10.5" y="17" width="5" height="5" rx="1" fill="#464953"/><rect x="17" y="17" width="5" height="5" rx="1"/></g></svg><span>cfop.io</span></a><nav aria-label="Site"><a href="../#beginner">Beginner</a><a href="../#f2l">F2L</a><a href="../#oll">OLL</a><a href="../#pll">PLL</a><a href="../guides/">Guides</a><a href="../faq/">FAQ</a></nav><span class="grow"></span><details class="lang"><summary aria-label="Language" title="Language"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.3"/><path d="M2.9 12h18.2M12 2.7c2.5 2.6 3.7 5.7 3.7 9.3s-1.2 6.7-3.7 9.3c-2.5-2.6-3.7-5.7-3.7-9.3s1.2-6.7 3.7-9.3z"/></svg><span class="lcode">EN</span><svg class="lchev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="lmenu"><a href="../timer/" hreflang="en" lang="en">English</a><a href="../es/cronometro/" hreflang="es" lang="es">Español</a></div></details></div></header>
+<main><article>
+<p class="crumbs"><a href="../">Home</a> › <a href="../guides/">Guides</a></p><h1>Rubik&#x27;s Cube timer</h1>
+<style>
+#timer{margin:8px 0 28px}.tscr{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:500;word-spacing:.25em;font-size:clamp(16px,2.2vw,19px);line-height:1.5}
+.tscr button,.tlast button,.tfoot button{all:unset;cursor:pointer;color:var(--mute);font-size:14px;word-spacing:normal;padding:4px 8px;border-radius:8px;white-space:nowrap}.tscr button:hover,.tlast button:hover,.tfoot button:hover{color:var(--ink);background:var(--soft)}
+.tpad{margin:12px 0 0;background:var(--pl);color:#f0efe9;border-radius:22px;min-height:clamp(220px,38vh,340px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-touch-callout:none;box-shadow:0 18px 40px -28px #000c;transition:box-shadow .25s}
+.ttime{font-size:clamp(64px,14vw,120px);font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1;transition:color .15s}
+.thint{color:#9a9ca5;font-size:15px;transition:opacity .2s}.tpad[data-h=hold] .ttime{color:#e23b2e}.tpad[data-h=go] .ttime{color:#3ccf7a}.tpad[data-s=run] .thint{opacity:.5}
+.tpad[data-s=insp] .ttime{color:var(--y)}
+.tstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 0}.tstats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.tstats span{display:block;font-size:13px;color:var(--mute)}.tstats b{font-size:20px;font-weight:500;font-variant-numeric:tabular-nums}
+.tlast{display:flex;gap:4px;justify-content:center;margin:8px 0 0}.tlast button[aria-pressed=true]{color:var(--ink);background:var(--soft)}
+.tlist{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:6px}.tlist li{margin:0;font-size:14px;font-variant-numeric:tabular-nums;background:var(--soft);border-radius:8px;padding:3px 9px;color:var(--body)}
+.tfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-size:14px;color:var(--mute)}.tfoot label{display:flex;gap:6px;align-items:center;cursor:pointer}
+body .bar,body .foot,body .tx,body .crumbs,body h1,.tscr,.tstats,.tfoot,.tlist{transition:opacity .25s}
+body.timing .bar,body.timing .foot,body.timing .tx,body.timing .crumbs,body.timing h1,body.timing .tscr,body.timing .tstats,body.timing .tfoot,body.timing .tlist{opacity:.06;pointer-events:none}
+@media(max-width:560px){.tstats{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){.tpad,.ttime,.thint{transition:none}}
+</style>
+<section id="timer" aria-label="Rubik&#x27;s Cube timer">
+<div class="tscr"><span id="tscr" aria-label="Scramble" aria-live="polite"></span><button id="tnew" type="button">New scramble</button></div>
+<div class="tpad" id="tpad" data-s="idle" role="button" tabindex="-1"><div class="ttime" id="ttime" aria-live="off">0.00</div><div class="thint" id="thint"></div></div>
+<div class="tlast" id="tlast" hidden><button id="tp2" type="button" aria-pressed="false">+2</button><button id="tdnf" type="button" aria-pressed="false">DNF</button><button id="tdel" type="button">Delete</button></div>
+<div class="tstats"><div><span>Best</span><b id="tbest">–</b></div><div><span>ao5</span><b id="tao5">–</b></div><div><span>ao12</span><b id="tao12">–</b></div><div><span>Solves</span><b id="tn">0</b></div></div>
+<ul class="tlist" id="tlist"></ul>
+<div class="tfoot"><label><input type="checkbox" id="tinsp"> 15s inspection</label><span>Saved on this device only. <span id="tclearw" hidden><button id="tclear" type="button">Clear times</button></span></span></div>
+</section>
+<div class="tx"><h2>How to use the timer</h2>
+<ol><li>Scramble your cube with the moves at the top, white on top and green in front.</li>
+<li>Hold the space bar (on a phone, hold the timer). When the time turns green, you're ready.</li>
+<li>Let go to start. Solve. Press any key, or tap, to stop.</li></ol>
+<p>Your times stay on this device. Nothing is sent anywhere, and there's no account.</p>
+<h2>What do ao5 and ao12 mean?</h2>
+<p><b>ao5</b> is your average of 5: the last 5 solves, with the best and worst dropped, averaged. <b>ao12</b> is the same over 12 solves. Competitions use averages because one lucky solve doesn't count for much. See <a href="../guides/good-rubiks-cube-time/">what a good time is</a>.</p>
+<h2>What is inspection?</h2>
+<p>In competition you get 15 seconds to look at the cube before you start. Starting after 15 seconds adds 2 seconds (+2), and after 17 seconds the solve doesn't count (DNF). Turn on inspection above to practice like a competition, and use it to <a href="../guides/how-to-plan-the-cross/">plan your cross</a>.</p>
+<h2>About the scrambles</h2>
+<p>Each scramble is 20 random moves. Competitions use computer-made scrambles that pick a random position, but for practice, 20 random moves mix the cube just as well.</p>
+<aside class="go"><div><strong>Getting slower in one step?</strong><p>Time tells you how fast you are. Drills make you faster. Practice F2L, OLL and PLL with endless scrambles, free.</p></div><div class="btns"><a class="btn" href="../#f2l">Drill F2L</a><a class="btn alt" href="../guides/how-to-get-faster/">How to get faster</a></div></aside></div>
+<script>window.TIMER_TXT={"startHint": "Hold space, let go to start", "touchHint": "Hold the timer, let go to start", "stopHint": "Any key or tap stops", "inspHint": "Inspecting. Hold, then let go to start", "clear": "Clear times", "sure": "Tap again to clear"};(() => {
+  const J = window.TIMER_TXT, KEY = 'cfop-timer', $ = id => document.getElementById(id);
+  const pad = $('tpad'), out = $('ttime'), hint = $('thint'), scr = $('tscr');
+  const H = matchMedia('(pointer:coarse)').matches ? J.touchHint : J.startHint;
+  let solves = [], st = 'idle', t0 = 0, raf = 0, holdT = 0, insp = false, i0 = 0, ipen = 0, cur = '';
+  try { solves = JSON.parse(localStorage.getItem(KEY)) || []; insp = !!JSON.parse(localStorage.getItem(KEY + '-insp')); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(solves.slice(-1000))); } catch (e) {} };
+
+  // 20 random moves: never the same face twice in a row, never three on one axis (like R L R)
+  function scramble() {
+    const F = 'URFDLB', S = ['', "'", '2'], ax = f => 'URFDLB'.indexOf(f) % 3, m = [];
+    while (m.length < 20) {
+      const f = F[Math.random() * 6 | 0], a = m[m.length - 1], b = m[m.length - 2];
+      if (a && a[0] === f) continue;
+      if (a && b && ax(a[0]) === ax(f) && ax(b[0]) === ax(f)) continue;
+      m.push(f + S[Math.random() * 3 | 0]);
+    }
+    return m.join(' ');
+  }
+  const fmt = ms => {
+    if (ms === Infinity) return 'DNF';
+    const c = Math.floor(ms / 10), s = Math.floor(c / 100), m = Math.floor(s / 60);
+    const cs = String(c % 100).padStart(2, '0');
+    return m ? m + ':' + String(s % 60).padStart(2, '0') + '.' + cs : s + '.' + cs;
+  };
+  const val = x => x.p < 0 ? Infinity : x.t + x.p;
+  const show = x => x.p < 0 ? 'DNF' : fmt(x.t + x.p) + (x.p ? '+' : '');
+  function ao(n) {
+    if (solves.length < n) return '–';
+    const v = solves.slice(-n).map(val).sort((a, b) => a - b).slice(1, -1);
+    return v.some(x => x === Infinity) ? 'DNF' : fmt(v.reduce((a, b) => a + b, 0) / v.length);
+  }
+  function newScr() { cur = scramble(); scr.textContent = cur; }
+  function stats() {
+    const best = solves.length ? Math.min(...solves.map(val)) : null;
+    $('tbest').textContent = best === null ? '–' : fmt(best);
+    $('tao5').textContent = ao(5); $('tao12').textContent = ao(12); $('tn').textContent = solves.length;
+    const ul = $('tlist'); ul.textContent = '';
+    solves.slice(-50).reverse().forEach((x, i) => { const li = document.createElement('li'); li.textContent = show(x); li.title = x.s; ul.appendChild(li); });
+    $('tlast').hidden = !solves.length || st !== 'idle';
+    $('tclearw').hidden = !solves.length;
+    if (solves.length) { const l = solves[solves.length - 1]; $('tp2').setAttribute('aria-pressed', l.p === 2000); $('tdnf').setAttribute('aria-pressed', l.p < 0); }
+  }
+  function set(s) { st = s; pad.dataset.s = s; document.body.classList.toggle('timing', s === 'run' || s === 'insp' || s === 'ready'); $('tlast').hidden = s !== 'idle' || !solves.length; }
+  const tick = () => { out.textContent = fmt(performance.now() - t0); raf = requestAnimationFrame(tick); };
+  const itick = () => {
+    const e = (performance.now() - i0) / 1000, left = Math.ceil(15 - e);
+    ipen = e > 17 ? -1 : e > 15 ? 2000 : 0;
+    out.textContent = left > 0 ? left : ipen < 0 ? 'DNF' : '+2';
+    raf = requestAnimationFrame(itick);
+  };
+  function down() {
+    if (st === 'run') return stop();
+    if (st === 'stopped') set('idle');
+    if (st !== 'idle' && st !== 'insp') return;
+    pad.dataset.h = 'hold';
+    holdT = setTimeout(() => { pad.dataset.h = 'go'; }, 300);
+  }
+  function up() {
+    if (st === 'stopped') { set('idle'); stats(); return; }
+    const ready = pad.dataset.h === 'go';
+    clearTimeout(holdT); pad.dataset.h = '';
+    if (st === 'idle' && insp && ready) { set('insp'); i0 = performance.now(); ipen = 0; cancelAnimationFrame(raf); itick(); hint.textContent = J.inspHint; return; }
+    if (!ready) return;
+    cancelAnimationFrame(raf);
+    if (st === 'insp' && ipen < 0) { finish(0, -1); return; }
+    set('run'); t0 = performance.now(); hint.textContent = J.stopHint; tick();
+  }
+  function stop() { cancelAnimationFrame(raf); finish(performance.now() - t0, st === 'run' && insp ? ipen : 0); }
+  function finish(t, p) {
+    solves.push({ t: Math.round(t), p, s: cur, d: Date.now() }); save();
+    out.textContent = p < 0 ? 'DNF' : fmt(t + p) + (p ? '+' : '');
+    set('stopped'); hint.textContent = H; newScr(); stats();
+  }
+  const isKey = e => e.code === 'Space' && !/INPUT|BUTTON|A|SUMMARY|SELECT|TEXTAREA/.test(document.activeElement.tagName);
+  addEventListener('keydown', e => {
+    if (st === 'run') { e.preventDefault(); stop(); return; }
+    if (e.code === 'Escape' && st === 'insp') { cancelAnimationFrame(raf); set('idle'); out.textContent = '0.00'; hint.textContent = H; return; }
+    if (isKey(e)) { e.preventDefault(); if (!e.repeat) down(); }
+  });
+  addEventListener('keyup', e => { if (isKey(e) || (st === 'stopped' && e.code === 'Space')) { e.preventDefault(); up(); } else if (st === 'stopped') set('idle'); });
+  pad.addEventListener('pointerdown', e => { e.preventDefault(); down(); });
+  pad.addEventListener('pointerup', e => { e.preventDefault(); up(); });
+  pad.addEventListener('pointercancel', () => { clearTimeout(holdT); pad.dataset.h = ''; });
+  document.addEventListener('pointerdown', e => { if (st === 'run' && !pad.contains(e.target)) stop(); });
+  pad.addEventListener('contextmenu', e => e.preventDefault());
+  $('tnew').addEventListener('click', newScr);
+  const pen = p => { const l = solves[solves.length - 1]; if (!l) return; l.p = l.p === p ? 0 : p; save(); out.textContent = show(l); stats(); };
+  $('tp2').addEventListener('click', () => pen(2000));
+  $('tdnf').addEventListener('click', () => pen(-1));
+  $('tdel').addEventListener('click', () => { solves.pop(); save(); out.textContent = '0.00'; stats(); });
+  const cl = $('tclear');
+  cl.addEventListener('click', () => {
+    if (cl.dataset.sure) { solves = []; save(); out.textContent = '0.00'; delete cl.dataset.sure; cl.textContent = J.clear; stats(); return; }
+    cl.dataset.sure = 1; cl.textContent = J.sure; setTimeout(() => { delete cl.dataset.sure; cl.textContent = J.clear; }, 3000);
+  });
+  const ib = $('tinsp'); ib.checked = insp;
+  ib.addEventListener('change', () => { insp = ib.checked; ib.blur(); try { localStorage.setItem(KEY + '-insp', insp); } catch (e) {} });
+  hint.textContent = H;
+  document.addEventListener('click', e => { const b = e.target.closest('#timer button'); if (b) b.blur(); });
+  newScr(); set('idle'); stats();
+})();
+</script>
+
+</article>
+<footer class="foot"><span>© 2026 cfop.io</span><span class="fl"><a href="../guides/">Guides</a><a href="../faq/">FAQ</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a></span></footer>
+</main><script>(() => {
+  const L = (document.documentElement.lang || 'en').slice(0, 2);
+  const menu = document.querySelector('.lang');
+  if (!menu) return;
+  let pref = null;
+  try { pref = localStorage.getItem('cfop-lang'); } catch (e) {}
+  const remember = l => { try { localStorage.setItem('cfop-lang', l); } catch (e) {} };
+  menu.querySelectorAll('a[hreflang]').forEach(a => {
+    if (a.hreflang === L) a.setAttribute('aria-current', 'true');
+    // keep the same screen of the app (#oll, #pll-learn...) when switching
+    a.addEventListener('click', () => {
+      remember(a.hreflang);
+      if (a.dataset.app != null && location.hash) a.href = a.getAttribute('href').split('#')[0] + location.hash;
+    });
+  });
+  document.addEventListener('click', e => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { menu.open = false; e.stopImmediatePropagation(); } }, true);
+
+  // Spanish browser on an English page: offer the Spanish page once, quietly.
+  // Never redirect (search engines and people sharing links both need the URL to mean one language).
+  if (L !== 'en' || pref) return;
+  const want = (navigator.languages || [navigator.language || '']).find(x => /^es\b/i.test(x));
+  if (!want) return;
+  const es = menu.querySelector('a[hreflang="es"]');
+  const calm = () => !location.hash || /^#(home|oll|f2l|pll|beginner)?$/.test(location.hash);
+  if (!es || !calm()) return;
+  const bar = document.createElement('div');
+  bar.className = 'lsug';
+  bar.setAttribute('lang', 'es');
+  bar.setAttribute('data-noi18n', '');
+  bar.innerHTML = '<a>Ver cfop.io en español</a><button type="button" aria-label="Cerrar">×</button>';
+  const go = bar.querySelector('a');
+  go.href = es.getAttribute('href') + (es.dataset.app != null ? location.hash : '');
+  go.addEventListener('click', () => remember('es'));
+  const close = () => { bar.remove(); window.removeEventListener('hashchange', hc); };
+  const hc = () => { if (!calm()) close(); };
+  bar.querySelector('button').addEventListener('click', () => { remember('en'); close(); });
+  window.addEventListener('hashchange', hc);
+  document.body.appendChild(bar);
+})();
+</script></body></html>

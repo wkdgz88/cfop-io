@@ -151,6 +151,7 @@ details div{padding:0 0 12px}details div p{margin:0 0 10px}
 .lsug button{all:unset;cursor:pointer;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;color:#9a9ca5;font-size:18px}.lsug button:hover{background:#2b2e36;color:#fff}
 @keyframes lsin{from{opacity:0;transform:translate(-50%,10px)}}
 .lang summary{width:auto!important;height:auto;min-height:36px;padding:0 10px 0 9px;gap:6px;display:flex!important;align-items:center;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:500;letter-spacing:.02em;color:var(--ink)}.lang summary::after{content:none!important}.lang summary .lchev{opacity:.55;transition:transform .2s}.lang[open] summary .lchev{transform:rotate(180deg)}@media(max-width:480px){.lang summary{padding:0 7px;gap:4px}.lang summary .lchev{display:none}}
+.tbl{border-collapse:collapse;width:100%;margin:16px 0;font-size:15px}.tbl th,.tbl td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}.tbl th{font-size:13px;color:var(--mute);font-weight:500}.tbl td{color:var(--body)}
 @media(prefers-reduced-motion:reduce){.lmenu,.lsug{animation:none}}
 @media(max-width:560px){.go{padding:18px}.go .btns,.go .btn{width:100%}}
 """
@@ -602,6 +603,117 @@ def g_f2l(pg):
 '''
 
 
+# ---------- getting faster (answers to exact questions people search and ask AI) ----------
+@guide('guides/how-to-get-faster/', 'How to get faster at the Rubik\'s Cube: a simple plan for every level · cfop.io',
+       'How to get faster at the Rubik\'s Cube: cut pauses, plan the cross, learn 2-look then full CFOP, and drill algs until they\'re automatic. A clear plan for every time.',
+       'How to get faster at the Rubik\'s Cube', 'Where your time really goes, and what to learn next at every level.')
+def g_faster(pg):
+    return f'''
+<p class="lede">Most of your time is lost in <b>pauses</b>, not slow turning. To get faster, learn CFOP one step at a time, plan your cross before you start, look for the next piece while you turn, and drill your algorithms until you don't have to think about them.</p>
+
+<h2>Where your time goes</h2>
+<p>Film one of your solves and watch it back. You'll see moments where your hands stop while your eyes search for the next piece. Those stops add up to more time than the turning itself. So the fastest way to get faster is not to turn faster. It's to stop less.</p>
+
+<h2>What to learn next, by your time</h2>
+<h3>Over 1 minute</h3>
+<p>Get really smooth with the <a href="{pg.link('guides/how-to-solve-a-rubiks-cube/')}">beginner method</a>, then switch the last layer to <a href="{pg.link('guides/2-look-oll/')}">2-look OLL</a> and <a href="{pg.link('guides/2-look-pll/')}">2-look PLL</a>. That's 16 short algs, and it's the biggest single jump you'll make.</p>
+<h3>1 minute to 40 seconds</h3>
+<p>Replace the beginner first layers with <a href="{pg.link('guides/how-to-learn-f2l/')}">F2L</a>: pair a corner with its edge and insert them together. Start solving the cross on the bottom so you can see the pieces you need next.</p>
+<h3>40 to 25 seconds</h3>
+<p>Learn <a href="{pg.link('pll-algorithms/')}">full PLL</a> (21 algs). It comes up in every solve, so it pays off fast. Work on <a href="{pg.link('guides/how-to-plan-the-cross/')}">planning the whole cross</a> in inspection.</p>
+<h3>25 to 15 seconds</h3>
+<p>Learn <a href="{pg.link('oll-algorithms/')}">full OLL</a> a few cases at a time, and practice look-ahead in F2L: turn slowly enough that you never stop.</p>
+<h3>Under 15 seconds</h3>
+<p>Now small things matter: better F2L algs for awkward cases, fewer cube rotations, and solving with any colour on the bottom.</p>
+
+<h2>Five habits that make you faster at any level</h2>
+<ol>
+<li><b>Slow down to speed up.</b> Do a few solves at half speed with no pauses at all. It feels slow, but your times drop.</li>
+<li><b>Use inspection.</b> In competition you get 15 seconds to look before you start. Use it to plan the cross.</li>
+<li><b>Drill, don't just watch.</b> Watching an alg once teaches it. Recalling it again and again is what makes it stick. See <a href="{pg.link('learn-algorithms/')}">why videos aren't enough</a>.</li>
+<li><b>Practice the slow part.</b> Time each step. If F2L takes half your solve, drill F2L.</li>
+<li><b>Get a speedcube.</b> A magnetic speedcube turns smoothly and doesn't lock up. It won't make you fast on its own, but an old stiff cube holds you back.</li>
+</ol>
+{go_box(pg, 'Drill the step that slows you down', 'Learn mode teaches a few cases a day and brings them back before you forget. Free, no account.', [('Drill F2L', pg.app('f2l')), ('Drill OLL', pg.app('oll')), ('Drill PLL', pg.app('pll'))])}
+
+<h2>Common questions</h2>
+<h3>How long does it take to get sub-1 minute?</h3><p>With a few short practice sessions a week, most people go from their first solve to under a minute in a few weeks, once they learn 2-look OLL and PLL.</p>
+<h3>Do I need to learn all the algorithms to get fast?</h3><p>No. With 2-look OLL, full PLL and intuitive F2L, many people get under 20 seconds. Full OLL helps most after that.</p>
+<h3>Does a better cube make you faster?</h3><p>A bit. A magnetic speedcube is smoother and more stable than a store cube, which helps you turn without locking up. Practice still matters far more.</p>
+<p>Want to track your progress? Use the free <a href="{pg.link('timer/')}">cube timer</a>.</p>
+'''
+
+
+@guide('guides/how-to-plan-the-cross/', 'How to plan the cross on a Rubik\'s Cube (in 8 moves or less) · cfop.io',
+       'How to plan and solve the white cross faster: plan it in inspection, solve it on the bottom, and do it in 8 moves or less. Simple tips and drills for beginners.',
+       'How to plan the cross', 'Plan it before you start, solve it on the bottom, in 8 moves or less.')
+def g_cross(pg):
+    return f'''
+<p class="lede">The cross is the first step of CFOP: the four white edges around the white centre, each matching the centre on its side. Every cross can be solved in <b>8 moves or less</b>, and good cubers plan the whole thing before they start turning.</p>
+
+<h2>Solve it on the bottom</h2>
+<p>Beginners often make the cross on top so they can see it. In CFOP you build it on the <b>bottom</b>, because the next step, F2L, happens on top of it. If you always put white on the bottom, you never have to flip the cube over after the cross. It feels hard for a few days, then it feels normal.</p>
+
+<h2>How to plan it, step by step</h2>
+<ol>
+<li><b>Find the four white edges.</b> Before you turn anything, spot where each one is.</li>
+<li><b>Plan the first two.</b> Pick two edges that are easy to bring down, and work out the moves in your head.</li>
+<li><b>Track the others.</b> Notice where the last two edges end up after your first moves.</li>
+<li><b>Solve it without stopping.</b> Do the whole cross in one smooth go, with your eyes already looking for the first F2L pair.</li>
+</ol>
+<p>Don't worry about planning all four at first. Planning two is a great start. In competition you get 15 seconds to look at the cube before you start. That's called inspection, and it's when you plan the cross.</p>
+
+<h2>Tips for a shorter cross</h2>
+<ul>
+<li><b>Place edges relative to each other.</b> If two white edges are next to each other in the right order, you can put them in together.</li>
+<li><b>Fix the centres at the end.</b> You can build the cross with edges in the right order and turn the bottom layer once at the end to line them up.</li>
+<li><b>Count your moves.</b> If your cross often takes more than 8 moves, there was a shorter way. Try the same scramble again and look for it.</li>
+</ul>
+
+<h2>A simple drill</h2>
+<p>Scramble, look for 15 seconds, then close your eyes and try to solve the cross without looking. Open your eyes and check. You'll get it wrong a lot at first, and that's the point: it trains you to plan instead of react.</p>
+{go_box(pg, 'Next: the first two layers', 'After the cross comes F2L, where most of your solve time goes. Drill it with endless scrambles.', [('Learn F2L', pg.app('f2l-learn')), ('F2L guide', pg.link('guides/how-to-learn-f2l/'))])}
+
+<h2>Common questions</h2>
+<h3>How many moves should the cross take?</h3><p>Every cross can be solved in 8 moves or less, and the shortest white cross is about 6 moves on average. If yours often take 10 or more, practice planning it.</p>
+<h3>Should I solve the cross on the bottom?</h3><p>Yes, for CFOP. With the cross on the bottom you can see the pieces you need for F2L, and you don't need to flip the cube after the cross.</p>
+<h3>What colour should I start with?</h3><p>Most people start with white, which is fine. Some fast cubers can start with any colour, which gives them an easier cross more often. Learn that later.</p>
+'''
+
+
+@guide('guides/good-rubiks-cube-time/', 'What is a good Rubik\'s Cube time? Average solve times by level · cfop.io',
+       'What is a good Rubik\'s Cube solve time? Under 1 minute is good for a beginner, under 30 seconds is fast, under 20 is very good. See average times by level and how to get there.',
+       'What is a good Rubik\'s Cube time?', 'Average solve times by level, and what to learn to reach the next one.')
+def g_goodtime(pg):
+    rows = [('First solve ever', 'often 5 to 30 minutes', 'Completely normal. You\'re following steps for the first time.'),
+            ('Beginner method', '1 to 2 minutes', 'You can solve it without looking anything up.'),
+            ('2-look OLL and PLL', '40 seconds to 1 minute', 'You use the first CFOP steps.'),
+            ('Full PLL, some F2L', '25 to 40 seconds', 'Fast for most people you\'ll meet.'),
+            ('Full CFOP', 'under 20 seconds', 'Very good. Many hobby cubers aim for "sub-20".'),
+            ('Top competitors', 'under 7 seconds average', 'Years of daily practice.')]
+    tbl = ''.join(f'<tr><td>{esc(a_)}</td><td><b>{esc(b)}</b></td><td>{esc(c)}</td></tr>' for a_, b, c in rows)
+    return f'''
+<p class="lede">For a beginner, solving the cube in <b>under 1 minute</b> is a good time. Under 30 seconds is fast, and under 20 seconds is very good. The world's best can solve it in under 3 seconds, but that takes years.</p>
+
+<h2>Solve times by level</h2>
+<p>These are rough, typical times. Everyone learns at their own speed.</p>
+<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Level</th><th>Typical time</th><th>What it means</th></tr></thead><tbody>{tbl}</tbody></table></div>
+
+<h2>What "sub-20" and "ao5" mean</h2>
+<p><b>Sub-20</b> means "under 20 seconds". Cubers use it for goals: sub-1 (minute), sub-30, sub-20, sub-10.</p>
+<p><b>ao5</b> means "average of 5". You do 5 solves, drop the best and the worst, and average the middle 3. That's how competitions rank people, because one lucky solve doesn't count for much. <b>ao12</b> is the same with 12 solves.</p>
+
+<h2>How to get to the next level</h2>
+<p>The jump from beginner to fast is mostly about learning <a href="{pg.link('guides/what-is-cfop/')}">CFOP</a> step by step and practicing without pauses. See <a href="{pg.link('guides/how-to-get-faster/')}">how to get faster</a> for a plan for every level.</p>
+{go_box(pg, 'Find out your time', 'A free cube timer with scrambles, ao5 and ao12. Your times stay on your device.', [('Open the timer', pg.link('timer/')), ('Get faster', pg.link('guides/how-to-get-faster/'))])}
+
+<h2>Common questions</h2>
+<h3>What is a good Rubik's Cube time for a beginner?</h3><p>Under 1 minute is a good goal for a beginner. Under 2 minutes with the beginner method is already solid.</p>
+<h3>What is the average Rubik's Cube solve time?</h3><p>Most people who learn to solve the cube with the beginner method take 1 to 2 minutes. Cubers who learn CFOP usually get under 30 seconds.</p>
+<h3>Is 30 seconds good for a Rubik's Cube?</h3><p>Yes. Solving in 30 seconds is faster than almost everyone who can solve a cube. The next goal is sub-20.</p>
+'''
+
+
 # ---------- algorithm sheets (all cases, from the trainer's own data) ----------
 ALGPAGES = []
 
@@ -644,7 +756,7 @@ def p_oll(pg):
         body += f'<h2 id="{g.split()[0].lower()}">{esc(names[g])}</h2>'
         if g in notes:
             body += '<p>' + notes[g].format(pg.link('guides/2-look-oll/')) + '</p>'
-        body += '<div class="cases">' + ''.join(case_card(oll_svg(c['p'], f'OLL {c["n"]} {c["name"]}'), f'OLL {c["n"]} · {c["name"]}', '', c['alg'], id=f'oll-{c["n"]}') for c in cases) + '</div>'
+        body += '<div class="cases">' + ''.join(case_card(oll_svg(c['p'], f'OLL {c["n"]} {c["name"]}'), f'OLL {c["n"]} · {c["name"]}', f'<a href="{pg.link(oll_slug(c["n"]))}">How to recognise it →</a>', c['alg'], id=f'oll-{c["n"]}') for c in cases) + '</div>'
         if g == 'Cross (OCLL)':
             body += go_box(pg, 'Drill OLL, not just read it', 'Learn mode teaches a few cases a day and brings them back before you forget. Unlimited gives endless scrambles for the cases you pick.', [('Start learning OLL', pg.app('learn')), ('Endless scrambles', pg.app('unl'))])
     body += '''<h2>Common questions</h2>
@@ -862,6 +974,232 @@ def pll_case_body(pg, c, lang):
     return o
 
 
+# ---------- one page per OLL case (shape facts are computed from the picture) ----------
+OLL_ORDER = sorted(OLL)
+OLL_2LOOK = {21, 22, 23, 24, 25, 26, 27}       # step 2 of 2-look OLL
+OLL_SAME = {45: 'line', 44: 'L'}                # same alg as a 2-look step-1 alg
+
+
+def oll_slug(n, lang='en'):
+    return ('es/' if lang == 'es' else '') + f'oll/{n}/'
+
+
+def _rot(p):
+    g = [p[i * 5:i * 5 + 5] for i in range(5)]
+    return ''.join(g[4 - c][r] for r in range(5) for c in range(5))
+
+
+def oll_odds(p):
+    s, q = {p}, p
+    for _ in range(3):
+        q = _rot(q)
+        s.add(q)
+    return 216 // len(s)        # 216 ways the top can be oriented; a case covers 1, 2 or 4 of them
+
+
+def oll_facts(p):
+    e = [p[i] == '1' for i in (7, 11, 13, 17)]          # back, left, right, front edge
+    k = sum(e)
+    edges = 'dot' if k == 0 else 'cross' if k == 4 else ('line' if e[0] == e[3] else 'L') if k == 2 else 'odd'
+    corners = sum(p[i] == '1' for i in (6, 8, 16, 18))
+    return edges, corners
+
+
+def _es_dict():
+    """English->Spanish lines from the app dictionary (numbers written as #)."""
+    d = {}
+    for line in open(os.path.join(S, 'i18n', 'es.txt'), encoding='utf-8'):
+        if '\t' in line and not line.startswith('//'):
+            en, es_ = line.rstrip('\n').split('\t', 1)
+            d[en] = es_
+    return d
+
+
+def tr_es(s, d):
+    import re
+    nums = re.findall(r'\d+', s)
+    k = re.sub(r'\d+', '#', s)
+    if k not in d:
+        return None
+    it = iter(nums)
+    return re.sub('#', lambda m: next(it), d[k])
+
+
+OLL_T = {
+    'en': dict(
+        title='OLL {n} ({name}): algorithm and how to recognise it · cfop.io',
+        desc='The OLL {n} algorithm ({name}) for the Rubik\'s Cube: {alg}. With a picture, how to recognise it, a memory tip and a free trainer to drill it.',
+        h1='OLL {n}: {name}',
+        lede='OLL {n}, often called <b>{name}</b>, is one of the 57 OLL cases. OLL is the third step of CFOP: one algorithm that makes the whole top yellow.',
+        alg='The algorithm', hold='Turn the top until your cube looks like the picture (yellow on top), then do:',
+        tip='Memory tip', setup='Want to try it on a solved cube? Do this first to set it up:',
+        rec='How to recognise it',
+        edges={'dot': 'No top edge is yellow, just the centre: a <b>dot</b>.', 'line': 'Two edges and the centre make a yellow <b>line</b>.',
+               'L': 'Two edges and the centre make a small yellow <b>L</b>.', 'cross': 'The <b>yellow cross</b> is already made.'},
+        corners=['None of the 4 corners show yellow on top.', '<b>1</b> of the 4 corners shows yellow on top.', '<b>2</b> of the 4 corners show yellow on top.',
+                 '<b>3</b> of the 4 corners show yellow on top.', 'All <b>4</b> corners show yellow on top.'],
+        group='It\'s in the <a href="{u}">{g} group</a>, named after the shape the yellow makes.',
+        fam={'Cross (OCLL)': 'cross', 'Corners done': 'corners-done', 'T': 'T shape', 'P': 'P shape', 'C': 'C shape', 'W': 'W shape', 'Square': 'square',
+             'Lightning': 'lightning bolt', 'Fish': 'fish', 'Knight move': 'knight move', 'Awkward': 'awkward', 'L': 'L shape', 'I': 'I shape', 'Dot': 'dot'},
+        odds='How often it comes up', odds_t='About <b>1 in {k}</b> solves.',
+        two='Is it in 2-look OLL?',
+        two_y='Yes. It\'s one of the 7 cases in step 2 of <a href="{u}">2-look OLL</a>, so learn it early.',
+        two_s={'line': 'Not as a case, but you already know the alg: it\'s the yellow-line alg from step 1 of <a href="{u}">2-look OLL</a>.',
+               'L': 'Not as a case, but you already know the alg: it\'s the L-shape alg from step 1 of <a href="{u}">2-look OLL</a>.'},
+        two_n='No, it\'s a full-OLL case. Before you learn it, make sure you know <a href="{u}">2-look OLL</a> (10 algs).',
+        all='See all 57 OLLs', prev='Previous', next='Next',
+        go=('Practice OLL {n}', 'Drill it with real scrambles until your hands know it. Free, no account.', 'Practice OLL', 'All 57 OLLs'),
+        crumb=('OLL algorithms', 'oll-algorithms/'), twolook='guides/2-look-oll/', faq_h='Common questions',
+        q1='What is the algorithm for OLL {n}?', q2='How do I recognise OLL {n}?', q3='How often does OLL {n} come up?'),
+    'es': dict(
+        title='OLL {n} ({name}): algoritmo y cómo reconocerla · cfop.io',
+        desc='El algoritmo de la OLL {n} ({name}) del cubo de Rubik: {alg}. Con imagen, cómo reconocerla, un truco para recordarla y un entrenador gratis.',
+        h1='OLL {n}: {name}',
+        lede='La OLL {n}, a menudo llamada <b>{name}</b>, es uno de los 57 casos de OLL. La OLL es el tercer paso de CFOP: un algoritmo que pone toda la cara de arriba amarilla.',
+        alg='El algoritmo', hold='Gira la cara de arriba hasta que tu cubo se vea como en la imagen (amarillo arriba) y haz:',
+        tip='Truco para recordarla', setup='¿Quieres probarla con un cubo resuelto? Haz esto primero para prepararla:',
+        rec='Cómo reconocerla',
+        edges={'dot': 'Ninguna arista de arriba es amarilla, solo el centro: un <b>punto</b>.', 'line': 'Dos aristas y el centro forman una <b>línea</b> amarilla.',
+               'L': 'Dos aristas y el centro forman una pequeña <b>L</b> amarilla.', 'cross': 'La <b>cruz amarilla</b> ya está hecha.'},
+        corners=['Ninguna de las 4 esquinas tiene el amarillo arriba.', '<b>1</b> de las 4 esquinas tiene el amarillo arriba.', '<b>2</b> de las 4 esquinas tienen el amarillo arriba.',
+                 '<b>3</b> de las 4 esquinas tienen el amarillo arriba.', 'Las <b>4</b> esquinas tienen el amarillo arriba.'],
+        group='Está en el grupo <a href="{u}">{g}</a>, que se llama así por la forma que hace el amarillo.',
+        fam={'Cross (OCLL)': 'cruz', 'Corners done': 'esquinas hechas', 'T': 'forma de T', 'P': 'forma de P', 'C': 'forma de C', 'W': 'forma de W', 'Square': 'cuadrado',
+             'Lightning': 'rayo', 'Fish': 'pez', 'Knight move': 'salto de caballo', 'Awkward': 'formas raras', 'L': 'forma de L', 'I': 'forma de I', 'Dot': 'punto'},
+        odds='Cada cuánto sale', odds_t='Más o menos <b>1 de cada {k}</b> resoluciones.',
+        two='¿Está en la OLL en 2 pasos?',
+        two_y='Sí. Es uno de los 7 casos del paso 2 de la <a href="{u}">OLL en 2 pasos</a>, así que apréndela pronto.',
+        two_s={'line': 'No como caso, pero ya te sabes el alg: es el alg de la línea amarilla del paso 1 de la <a href="{u}">OLL en 2 pasos</a>.',
+               'L': 'No como caso, pero ya te sabes el alg: es el alg de la forma de L del paso 1 de la <a href="{u}">OLL en 2 pasos</a>.'},
+        two_n='No, es un caso de la OLL completa. Antes de aprenderla, asegúrate de saber la <a href="{u}">OLL en 2 pasos</a> (10 algs).',
+        all='Ver las 57 OLL', prev='Anterior', next='Siguiente',
+        go=('Practica la OLL {n}', 'Practícala con mezclas reales hasta que tus manos se la sepan. Gratis y sin cuenta.', 'Practicar OLL', 'Las 57 OLL'),
+        crumb=('Algoritmos OLL', 'es/algoritmos-oll/'), twolook='es/guias/oll-2-look/', faq_h='Preguntas comunes',
+        q1='¿Cuál es el algoritmo de la OLL {n}?', q2='¿Cómo reconozco la OLL {n}?', q3='¿Cada cuánto sale la OLL {n}?'),
+}
+OLL_GROUP_ID = {'en': lambda g: g.split()[0].lower(), 'es': lambda g: 'g-' + g.split()[0].lower()}
+
+
+def oll_case_body(pg, c, lang, esd=None):
+    T = OLL_T[lang]
+    n = c['n']
+    edges, corners = oll_facts(c['p'])
+    tip = c.get('tip') or ''
+    if lang == 'es' and tip:
+        tip = tr_es(tip, esd) or ''
+    gurl = pg.link(T['crumb'][1]) + '#' + OLL_GROUP_ID[lang](c['fam'])
+    rec = [T['edges'][edges], T['corners'][corners], T['group'].format(u=gurl, g=T['fam'][c['fam']])]
+    if n in OLL_2LOOK:
+        two = T['two_y']
+    elif n in OLL_SAME:
+        two = T['two_s'][OLL_SAME[n]]
+    else:
+        two = T['two_n']
+    two = two.format(u=pg.link(T['twolook']))
+    i = OLL_ORDER.index(n)
+    pv, nx = OLL_ORDER[i - 1], OLL_ORDER[(i + 1) % len(OLL_ORDER)]
+    k = oll_odds(c['p'])
+    name = esc(c['name'])
+    o = f'''<p class="lede">{T['lede'].format(n=n, name=name)}</p>
+<div class="cases one">{case_card(oll_svg(c['p'], f'OLL {n} {c["name"]}'), f'OLL {n}', '', '')}</div>
+<h2>{T['alg']}</h2><p>{T['hold']}</p><p class="bigalg">{a(c['alg'])}</p>
+{f'<p><b>{T["tip"]}:</b> {esc(tip)}</p>' if tip else ''}
+<p>{T['setup']} {a(c['setup'])}</p>
+<h2>{T['rec']}</h2><ul>{''.join(f'<li>{x}</li>' for x in rec)}</ul>
+<h2>{T['odds']}</h2><p>{T['odds_t'].format(k=k)}</p>
+<h2>{T['two']}</h2><p>{two}</p>
+{go_box(pg, T['go'][0].format(n=n), T['go'][1], [(T['go'][2], pg.app('unl')), (T['go'][3], pg.link(T['crumb'][1]))])}
+<p class="next">{T['prev']}: <a href="{pg.link(oll_slug(pv, lang))}">OLL {pv}</a> · {T['next']}: <a href="{pg.link(oll_slug(nx, lang))}">OLL {nx}</a> · <a href="{pg.link(T['crumb'][1])}">{T['all']}</a></p>
+<h2>{T['faq_h']}</h2>
+<h3>{T['q1'].format(n=n)}</h3><p>{esc(c['alg'])}</p>
+<h3>{T['q2'].format(n=n)}</h3><p>{' '.join(strip_tags(x) for x in rec[:2])}</p>
+<h3>{T['q3'].format(n=n)}</h3><p>{strip_tags(T['odds_t'].format(k=k))}</p>
+'''
+    return o
+
+
+# ---------- cube timer (a working timer first, then short answers) ----------
+TIMER_JS = open(os.path.join(S, 'timer.js')).read()
+TIMER_CSS = """<style>
+#timer{margin:8px 0 28px}.tscr{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:500;word-spacing:.25em;font-size:clamp(16px,2.2vw,19px);line-height:1.5}
+.tscr button,.tlast button,.tfoot button{all:unset;cursor:pointer;color:var(--mute);font-size:14px;word-spacing:normal;padding:4px 8px;border-radius:8px;white-space:nowrap}.tscr button:hover,.tlast button:hover,.tfoot button:hover{color:var(--ink);background:var(--soft)}
+.tpad{margin:12px 0 0;background:var(--pl);color:#f0efe9;border-radius:22px;min-height:clamp(220px,38vh,340px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-touch-callout:none;box-shadow:0 18px 40px -28px #000c;transition:box-shadow .25s}
+.ttime{font-size:clamp(64px,14vw,120px);font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1;transition:color .15s}
+.thint{color:#9a9ca5;font-size:15px;transition:opacity .2s}.tpad[data-h=hold] .ttime{color:#e23b2e}.tpad[data-h=go] .ttime{color:#3ccf7a}.tpad[data-s=run] .thint{opacity:.5}
+.tpad[data-s=insp] .ttime{color:var(--y)}
+.tstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 0}.tstats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.tstats span{display:block;font-size:13px;color:var(--mute)}.tstats b{font-size:20px;font-weight:500;font-variant-numeric:tabular-nums}
+.tlast{display:flex;gap:4px;justify-content:center;margin:8px 0 0}.tlast button[aria-pressed=true]{color:var(--ink);background:var(--soft)}
+.tlist{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:6px}.tlist li{margin:0;font-size:14px;font-variant-numeric:tabular-nums;background:var(--soft);border-radius:8px;padding:3px 9px;color:var(--body)}
+.tfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-size:14px;color:var(--mute)}.tfoot label{display:flex;gap:6px;align-items:center;cursor:pointer}
+body .bar,body .foot,body .tx,body .crumbs,body h1,.tscr,.tstats,.tfoot,.tlist{transition:opacity .25s}
+body.timing .bar,body.timing .foot,body.timing .tx,body.timing .crumbs,body.timing h1,body.timing .tscr,body.timing .tstats,body.timing .tfoot,body.timing .tlist{opacity:.06;pointer-events:none}
+@media(max-width:560px){.tstats{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){.tpad,.ttime,.thint{transition:none}}
+</style>"""
+
+TIMER = {
+    'en': dict(
+        path='timer/', title='Rubik\'s Cube timer: free, with scrambles, ao5 and ao12 · cfop.io',
+        desc='A free, simple Rubik\'s Cube timer. Hold space (or the timer on your phone), let go to start, and get a new scramble every solve. Tracks your best, ao5 and ao12.',
+        h1='Rubik\'s Cube timer', crumb=('Guides', 'guides/'),
+        js=dict(startHint='Hold space, let go to start', touchHint='Hold the timer, let go to start', stopHint='Any key or tap stops',
+                inspHint='Inspecting. Hold, then let go to start', clear='Clear times', sure='Tap again to clear'),
+        scr='Scramble', new='New scramble', best='Best', ao5='ao5', ao12='ao12', n='Solves', p2='+2', dnf='DNF', dl='Delete',
+        insp='15s inspection', saved='Saved on this device only.',
+        text='''<h2>How to use the timer</h2>
+<ol><li>Scramble your cube with the moves at the top, white on top and green in front.</li>
+<li>Hold the space bar (on a phone, hold the timer). When the time turns green, you're ready.</li>
+<li>Let go to start. Solve. Press any key, or tap, to stop.</li></ol>
+<p>Your times stay on this device. Nothing is sent anywhere, and there's no account.</p>
+<h2>What do ao5 and ao12 mean?</h2>
+<p><b>ao5</b> is your average of 5: the last 5 solves, with the best and worst dropped, averaged. <b>ao12</b> is the same over 12 solves. Competitions use averages because one lucky solve doesn't count for much. See <a href="{good}">what a good time is</a>.</p>
+<h2>What is inspection?</h2>
+<p>In competition you get 15 seconds to look at the cube before you start. Starting after 15 seconds adds 2 seconds (+2), and after 17 seconds the solve doesn't count (DNF). Turn on inspection above to practice like a competition, and use it to <a href="{cross}">plan your cross</a>.</p>
+<h2>About the scrambles</h2>
+<p>Each scramble is 20 random moves. Competitions use computer-made scrambles that pick a random position, but for practice, 20 random moves mix the cube just as well.</p>''',
+        go=('Getting slower in one step?', 'Time tells you how fast you are. Drills make you faster. Practice F2L, OLL and PLL with endless scrambles, free.', 'Drill F2L', 'How to get faster'),
+        good='guides/good-rubiks-cube-time/', cross='guides/how-to-plan-the-cross/', faster='guides/how-to-get-faster/'),
+    'es': dict(
+        path='es/cronometro/', title='Cronómetro para cubo de Rubik: gratis, con mezclas, ao5 y ao12 · cfop.io',
+        desc='Un cronómetro gratis y sencillo para el cubo de Rubik. Mantén la barra espaciadora (o el cronómetro en el móvil), suelta para empezar y recibe una mezcla nueva cada vez. Mejor, ao5 y ao12.',
+        h1='Cronómetro para cubo de Rubik', crumb=('Guías', 'es/guias/'),
+        js=dict(startHint='Mantén espacio, suelta para empezar', touchHint='Mantén el cronómetro, suelta para empezar', stopHint='Cualquier tecla o toque lo para',
+                inspHint='Inspección. Mantén y suelta para empezar', clear='Borrar tiempos', sure='Toca otra vez para borrar'),
+        scr='Mezcla', new='Nueva mezcla', best='Mejor', ao5='ao5', ao12='ao12', n='Resoluciones', p2='+2', dnf='DNF', dl='Borrar',
+        insp='Inspección de 15 s', saved='Se guarda solo en este dispositivo.',
+        text='''<h2>Cómo usar el cronómetro</h2>
+<ol><li>Mezcla el cubo con los movimientos de arriba, con el blanco arriba y el verde delante.</li>
+<li>Mantén pulsada la barra espaciadora (en el móvil, mantén el cronómetro). Cuando el tiempo se ponga verde, estás listo.</li>
+<li>Suelta para empezar. Resuelve. Pulsa cualquier tecla, o toca, para parar.</li></ol>
+<p>Tus tiempos se quedan en este dispositivo. No se envía nada y no hace falta cuenta.</p>
+<h2>¿Qué significan ao5 y ao12?</h2>
+<p><b>ao5</b> es tu media de 5: las últimas 5 resoluciones, quitando la mejor y la peor, en media. <b>ao12</b> es lo mismo con 12. En competición se usan medias porque una resolución con suerte no cuenta mucho. Mira <a href="{good}">qué es un buen tiempo</a>.</p>
+<h2>¿Qué es la inspección?</h2>
+<p>En competición tienes 15 segundos para mirar el cubo antes de empezar. Si empiezas pasados los 15 segundos se suman 2 segundos (+2), y pasados los 17 la resolución no cuenta (DNF). Activa la inspección arriba para practicar como en competición y úsala para <a href="{cross}">planear la cruz</a>.</p>
+<h2>Sobre las mezclas</h2>
+<p>Cada mezcla son 20 movimientos al azar. En competición se usan mezclas hechas por ordenador que eligen una posición al azar, pero para practicar, 20 movimientos al azar mezclan el cubo igual de bien.</p>''',
+        go=('¿Te atascas en un paso?', 'El cronómetro te dice lo rápido que eres. Practicar te hace más rápido. Practica F2L, OLL y PLL con mezclas sin fin, gratis.', 'Practicar F2L', 'Cómo ser más rápido'),
+        good='es/guias/buen-tiempo-cubo-de-rubik/', cross='es/guias/como-planear-la-cruz/', faster='es/guias/como-ser-mas-rapido/'),
+}
+
+
+def timer_body(pg, T):
+    js = json.dumps(T['js'], ensure_ascii=False)
+    return f'''{TIMER_CSS}
+<section id="timer" aria-label="{esc(T['h1'])}">
+<div class="tscr"><span id="tscr" aria-label="{esc(T['scr'])}" aria-live="polite"></span><button id="tnew" type="button">{esc(T['new'])}</button></div>
+<div class="tpad" id="tpad" data-s="idle" role="button" tabindex="-1"><div class="ttime" id="ttime" aria-live="off">0.00</div><div class="thint" id="thint"></div></div>
+<div class="tlast" id="tlast" hidden><button id="tp2" type="button" aria-pressed="false">{T['p2']}</button><button id="tdnf" type="button" aria-pressed="false">{T['dnf']}</button><button id="tdel" type="button">{esc(T['dl'])}</button></div>
+<div class="tstats"><div><span>{esc(T['best'])}</span><b id="tbest">–</b></div><div><span>{T['ao5']}</span><b id="tao5">–</b></div><div><span>{T['ao12']}</span><b id="tao12">–</b></div><div><span>{esc(T['n'])}</span><b id="tn">0</b></div></div>
+<ul class="tlist" id="tlist"></ul>
+<div class="tfoot"><label><input type="checkbox" id="tinsp"> {esc(T['insp'])}</label><span>{esc(T['saved'])} <span id="tclearw" hidden><button id="tclear" type="button">{esc(T['js']['clear'])}</button></span></span></div>
+</section>
+<div class="tx">{T['text'].format(good=pg.link(T['good']), cross=pg.link(T['cross']))}
+{go_box(pg, T['go'][0], T['go'][1], [(T['go'][2], pg.app('f2l')), (T['go'][3], pg.link(T['faster']))])}</div>
+<script>window.TIMER_TXT={js};{TIMER_JS}</script>'''
+
+
 # ---------- article: videos vs. a trainer (linked only from the FAQ) ----------
 ARTICLE = {
     'en': ('learn-algorithms/', 'How to memorize Rubik\'s Cube algorithms: why videos aren\'t enough · cfop.io',
@@ -1056,6 +1394,7 @@ def build():
     pg.ld[0]['hasPart'] += [{'@type': 'Article', 'headline': h, 'url': SITE + '/' + p} for p, t, d, h, b, f in ALGPAGES]
     out['guides/'] = render(pg, f'<p class="lede">Short guides to the CFOP method, written so anyone can follow them. Each one ends with a button that takes you straight to practice.</p><ul class="list">{items}</ul>'
                             f'<h2>Every algorithm</h2><p>All the cases for each step, with pictures. Every alg is checked with a cube simulator.</p><ul class="list">{algs}</ul>'
+                            f'<h2>Tools</h2><ul class="list"><li><a href="{pg.link("timer/")}"><b>Cube timer</b><span>A free timer with scrambles, ao5 and ao12.</span></a></li></ul>'
                             f'<p>Have a quick question? Try the <a href="{pg.link("faq/")}">FAQ</a>.</p>')
     # FAQ
     pg = Page('faq/', 'CFOP FAQ: algorithms, 2-look OLL and PLL, times and more · cfop.io',
@@ -1091,6 +1430,28 @@ def build():
             body = pll_case_body(pg, c, lang)
             pg.ld += faq_ld(pg, body)
             out[path] = render(pg, body)
+    # ---- cube timer, English and Spanish ----
+    for lang in ('en', 'es'):
+        T = TIMER[lang]
+        pg = Page(T['path'], T['title'], T['desc'], T['h1'], crumb=[T['crumb']], lang=lang,
+                  alts={l: TIMER[l]['path'] for l in TIMER})
+        pg.ld = [{'@type': 'WebApplication', 'name': T['h1'], 'url': pg.url(), 'description': T['desc'], 'inLanguage': lang,
+                  'applicationCategory': 'UtilitiesApplication', 'operatingSystem': 'Any', 'isAccessibleForFree': True,
+                  'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}}]
+        out[T['path']] = render(pg, timer_body(pg, T))
+    # ---- one page per OLL case, English and Spanish ----
+    esd = _es_dict()
+    for lang in ('en', 'es'):
+        T = OLL_T[lang]
+        for c in OLL.values():
+            path = oll_slug(c['n'], lang)
+            f = dict(n=c['n'], name=c['name'].replace(' (edges only)', ''), alg=c['alg'])
+            pg = Page(path, T['title'].format(**f), T['desc'].format(**f), T['h1'].format(**f),
+                      crumb=[T['crumb']], lang=lang, alts={'en': oll_slug(c['n']), 'es': oll_slug(c['n'], 'es')})
+            pg.ld = [article_ld(pg)]
+            body = oll_case_body(pg, c, lang, esd)
+            pg.ld += faq_ld(pg, body)
+            out[path] = render(pg, body)
     # ---- Spanish (src/pages_es.py) ----
     for en, path, title, desc, h1, blurb, fn in ES.GUIDES:
         pg = Page(path, title, desc, h1, crumb=[('Guías', ES.INDEX[0])], nav=None if getattr(fn, 'wide', False) else 'guides', lang='es', alts=ALTS[en], wide=getattr(fn, 'wide', False))
@@ -1105,7 +1466,7 @@ def build():
     items = ''.join(f'<li><a href="{pg.link(p)}"><b>{esc(h)}</b><span>{esc(b)}</span></a></li>' for e, p, t, d, h, b, f in ES.GUIDES)
     pg.ld = [{'@type': 'CollectionPage', 'name': 'Guías de cfop.io', 'url': pg.url(), 'description': pg.desc, 'inLanguage': 'es',
               'hasPart': [{'@type': 'Article', 'headline': h, 'url': SITE + '/' + p} for e, p, t, d, h, b, f in ES.GUIDES]}]
-    out[ipath] = render(pg, f'<p class="lede">{esc(ilede)}</p><ul class="list">{items}</ul><p>{imore.format(faq=pg.link(ES.FAQ_PAGE[0]))}</p>')
+    out[ipath] = render(pg, f'<p class="lede">{esc(ilede)}</p><ul class="list">{items}</ul><h2>Herramientas</h2><ul class="list"><li><a href="{pg.link("es/cronometro/")}"><b>Cronómetro</b><span>Un cronómetro gratis con mezclas, ao5 y ao12.</span></a></li></ul><p>{imore.format(faq=pg.link(ES.FAQ_PAGE[0]))}</p>')
     fpath, ftitle, fdesc, fh1, flede, (gt, gx) = ES.FAQ_PAGE
     pg = Page(fpath, ftitle, fdesc, fh1, crumb=[], nav='faq', lang='es', alts=ALTS['faq/'])
     qa = ES.faq_items(pg)
@@ -1128,6 +1489,11 @@ def build():
     for c in PLLC.values():
         urls.append(pll_slug(c['n']))
         ALTS[pll_slug(c['n'])] = {'en': pll_slug(c['n']), 'es': pll_slug(c['n'], 'es')}
+    urls.append(TIMER['en']['path'])
+    ALTS[TIMER['en']['path']] = {l: TIMER[l]['path'] for l in TIMER}
+    for n in OLL_ORDER:
+        urls.append(oll_slug(n))
+        ALTS[oll_slug(n)] = {'en': oll_slug(n), 'es': oll_slug(n, 'es')}
     urls += [l for k in urls for g, l in ALTS.get(k, {}).items() if g != 'en']
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
     alt_of = {p: alts for alts in ALTS.values() for p in alts.values()}
@@ -1150,10 +1516,15 @@ def build():
             f'- [FAQ]({SITE}/faq/): quick answers about CFOP and the site\n'
             f'- [Resources]({SITE}/resources/): the best free cube timers, speedcube shops and places to learn\n\n'
             '## Algorithms\n\n' + ''.join(f'- [{g[3]}]({SITE}/{g[0]}): {g[4]}\n' for g in ALGPAGES) + '\n'
+            '## Case pages\n\n'
+            f'- OLL 1 to 57, one page each with the alg, a picture, recognition and how often it comes up: {SITE}/oll/1/ to {SITE}/oll/57/ (e.g. [OLL 27 Sune]({SITE}/oll/27/))\n'
+            f'- All 21 PLLs, one page each: e.g. [T perm]({SITE}/pll/t-perm/), [J perm]({SITE}/pll/ja-perm/)\n\n'
+            '## Tools\n\n'
+            f'- [Rubik\'s Cube timer]({SITE}/timer/): free timer with scrambles, ao5, ao12 and optional 15s inspection. Times stay on the device.\n\n'
             '## Trainer\n\n'
             f'- [Beginner lessons]({SITE}/#beginner)\n- [F2L]({SITE}/#f2l)\n- [OLL]({SITE}/#oll)\n- [PLL]({SITE}/#pll)\n\n'
             '## En español\n\n' + f'- [cfop.io en español]({SITE}/es/): el mismo entrenador, en español\n' +
-            ''.join(f'- [{g[4]}]({SITE}/{g[1]}): {g[5]}\n' for g in ES.GUIDES) + f'- [Preguntas frecuentes]({SITE}/{ES.FAQ_PAGE[0]})\n')
+            ''.join(f'- [{g[4]}]({SITE}/{g[1]}): {g[5]}\n' for g in ES.GUIDES) + f'- [Preguntas frecuentes]({SITE}/{ES.FAQ_PAGE[0]})\n' + f'- [Cronómetro para cubo de Rubik]({SITE}/es/cronometro/)\n')
     open(os.path.join(R, 'llms.txt'), 'w').write(llms)
     print('sitemap.xml', len(urls), 'urls')
 
