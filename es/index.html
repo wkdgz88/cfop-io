@@ -319,7 +319,7 @@ body.running .bar{visibility:hidden}
 .hlinks button{min-height:32px;padding:0;border-radius:0;font-size:15px;border-bottom:1px solid var(--line)}
 .hlinks button:first-child{font-weight:600;border-color:var(--ink)}.hlinks button:hover{border-color:var(--ink)}
 .hnote{color:var(--mute);font-size:13px;max-width:620px;margin:28px 0 0;padding-top:20px;border-top:1px solid var(--line)}
-.foot{margin:clamp(40px,8vw,80px) 0 0;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--mute)}
+.foot{margin:clamp(40px,8vw,80px) 0 0;padding:20px 0 8px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;font-size:13px;color:var(--mute)}.foot .fl{display:flex;flex-wrap:wrap;gap:6px 20px}
 .foot a{color:inherit;text-decoration:none}.foot a:hover{color:var(--ink)}
 .sect{max-width:760px;margin:0}
 .shead{align-items:flex-start;gap:20px;margin:clamp(0px,2vw,16px) 0 18px}
@@ -602,6 +602,12 @@ body.running .bar{visibility:hidden}
 /* buddy tile: more breathing room around the cube */
 .bud:not(.big){width:84px;height:84px;border-radius:20px}
 @media(max-width:640px){.bud:not(.big){width:76px;height:76px;border-radius:18px}}
+.lxfs{text-transform:none;letter-spacing:0;font-weight:500;margin-left:4px}
+.lxq{width:20px;height:20px!important;min-height:0!important;min-width:0;flex:none;display:inline-grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--mute);font-size:12px;font-weight:600;margin-left:8px;padding:0;vertical-align:middle;line-height:18px}
+.lxsay b{color:var(--ink)}
+.lxhow .lxsolved{margin:18px 0 6px;padding:14px 16px;border-radius:14px;background:#ffd21f;color:#1a1a1a;font-size:17px;line-height:1.4}
+.lxhow .go kbd{color:var(--bg);border-color:rgba(255,255,255,.35);opacity:.8;margin-left:8px}
+.lxsteps{margin:14px 0 0;padding-left:22px;display:grid;gap:10px;font-size:16px;line-height:1.45}
 .lxlab{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:8px 0 -4px}
 .lxsm.sm b{font-size:clamp(16px,1.8vw,19px);min-width:36px;padding:5px 7px;border-radius:8px}
 
@@ -934,7 +940,7 @@ function libBind(){const q=$('q');q.oninput=e=>{L.q=e.target.value;const pos=q.s
 
 /* ---------- sheets ---------- */
 function openSheet(html){$('sb').innerHTML=`<button class="x" id="cl">Close<kbd>Esc</kbd></button>`+html;$('sheet').classList.add('on');$('cl').onclick=closeSheet;$('cl').focus()}
-function closeSheet(){const s=$('sheet');if(!s.classList.contains('on'))return;TU.on=false;TU.tok++;s.classList.remove('on','qlon','howon');try{if(history.state&&history.state.ov)history.back()}catch(e){}}
+function closeSheet(){const s=$('sheet');if(!s.classList.contains('on'))return;TU.on=false;TU.tok++;s.classList.remove('on','qlon','howon','lxhon');try{if(history.state&&history.state.ov)history.back()}catch(e){}}
 function openCase(n){const c=C[n],t=(S.times||{})[n]||[];openSheet(`<div class="learn" style="grid-template-columns:minmax(0,2fr) minmax(0,3fr)"><div><div class="cube">${svg(c.p,true)}</div><div class="front">front of the cube</div></div><div>
  <div class="meta"><span class="tag">${['Not started','Learning','Learned'][status(n)]}</span><span>OLL ${c.n} · ${c.fam}</span></div><h2 style="margin-top:8px">${c.name}</h2>
  <div class="alg" style="margin-top:16px">${c.alg}</div>${c.tip?`<p class="tip">${c.tip}</p>`:''}<p class="sub">Set it up from solved: ${c.setup}</p>${t.length?`<p class="sub">Recent times: ${t.map(fmtT).join(' · ')}</p>`:''}
@@ -1044,7 +1050,7 @@ const LXFROM={oll:'yellow on top',f2l:'white on the bottom, green in front',pll:
 const LXTHR={oll:[3000,7000],f2l:[2500,6000],pll:[4000,9000]};
 const LXHOLD={oll:'Start with a solved cube, yellow on top.',f2l:'Start with a solved cube, white on the bottom, green in front.',pll:'Start with a solved cube, yellow on top, green in front.'};
 const LXSEE={oll:'Front is the bottom edge of the picture.',f2l:'Ready for the front-right slot.',pll:'Turn the top to match if needed.'};
-const LXSET={oll:'Hold it with yellow on top, then do these moves:',f2l:'Hold it with white on the bottom and green in front, then do these moves:',pll:'Hold it with yellow on top and green in front, then do these moves:'};
+const LXSET={oll:'<b>Start from a solved cube.</b> Hold it with yellow on top, then do these moves:',f2l:'<b>Start from a solved cube.</b> Hold it with white on the bottom and green in front, then do these moves:',pll:'<b>Start from a solved cube.</b> Hold it with yellow on top and green in front, then do these moves:'};
 const LXGOAL={oll:'The whole top turns yellow.',f2l:'The pair drops into the front-right slot.',pll:'The cube is solved, maybe after one last U turn.'};
 let LX={oll:{},f2l:{},pll:{}};
 const LXK=m=>({learn:'oll','f2l-learn':'f2l','pll-learn':'pll'})[m];
@@ -1116,9 +1122,9 @@ function lxView(k){const L=LX[k];if(!L.built)lxBuild(k);
   <p class="lxsay">${LXSET[k]}</p><div class="lxsm">${L.scr.split(/\s+/).map(m=>`<b>${m}</b>`).join('')}</div></div>
   <div class="lxact"><button class="btn" id="lxgo">It looks like the picture<kbd>Space</kbd></button></div>`;
  else if(L.step==='study'){const again=L.reps>0||L.retry;body=`<div class="lxcol"><div class="seed big2">${it.draw(true)}</div>${lxTitle(it)}
-  ${L.sub?`<div class="lxlab">Set up</div><div class="lxsm">${L.scr.split(/\s+/).map(m=>`<b>${m}</b>`).join('')}</div>`:`<div class="lxlab">Solve</div>
+  ${L.sub?`<div class="lxlab">Set up <span class="lxfs">from a solved cube</span><button class="lxq" id="lxq" aria-label="How Learn works">?</button></div><div class="lxsm">${L.scr.split(/\s+/).map(m=>`<b>${m}</b>`).join('')}</div>`:`<div class="lxlab">Solve</div>
   ${lxAlg(k,it.alg,L.mi)}`}${it.tip&&!L.sub?`<p class="tip2">${it.tip}</p>`:''}
-  <div class="sub2 lxreps"><span class="rdots">${[0,1,2].map(i=>`<i class="${i<L.reps?'on':''}${i===L.reps-1?' new':''}"></i>`).join('')}</span>${L.reps>=3?'Feels automatic? Test yourself.':`Round ${L.reps+1} of 3`}</div></div>
+  <div class="sub2 lxreps"><span class="rdots">${[0,1,2].map(i=>`<i class="${i<=L.reps?'on':''}${i===L.reps?' new':''}"></i>`).join('')}</span>${L.reps>=3?'Feels automatic? Test yourself.':`Round ${L.reps+1} of 3`}</div></div>
   <div class="lxact">${L.sub?`<button class="btn" id="lxgo">Ready<kbd>Space</kbd></button>`:L.reps>=3?`<button class="btn" id="lxtest">Test me<kbd>Space</kbd></button><button class="lxq" id="lxrep">Practice more<kbd>P</kbd></button>`:`<button class="btn" id="lxrep">Done<kbd>Space</kbd></button><button class="lxq" id="lxtest">I already know it<kbd>T</kbd></button>`}</div>`}
  else if(L.step==='ready')body=`<p class="lxlead">From solved (${LXFROM[k]}), scramble with:</p>
   <div class="lxscr">${L.scr}</div><p class="sub2 c">Then start the clock and solve it without looking.</p><div class="lxact"><button class="btn" id="lxgo">Start the clock<kbd>Space</kbd></button></div>`;
@@ -1129,7 +1135,12 @@ function lxView(k){const L=LX[k];if(!L.built)lxBuild(k);
   <p class="sub2 c">${L.stuck?'No problem. Practise it a little more and try again.':'How did that feel?'}</p>
   <div class="lxrate2">${RATES.map((r,i)=>`<button class="${i===sg?'sug':''}" data-r="${r[0]}"><b>${r[1]}</b><small>${lxIv(k,r[0])}</small><kbd>${i+1}</kbd></button>`).join('')}</div>`}
  const ent=L.shown!==L.step+'|'+(L.cur&&L.cur.n)+'|'+L.reps;L.shown=L.step+'|'+(L.cur&&L.cur.n)+'|'+L.reps;return `<div class="lx" id="lx">${lxRail(k)}<div class="lxs ${L.step}${ent?' enter':''}">${body}</div></div>`}
-function lxBind(k){const L=LX[k],g=$('lxgo');if(g)g.onclick=()=>lxAdvance(k);const s=$('lxstuck');if(s)s.onclick=()=>lxReveal(k,true);
+function openLxHow(){if(!S.lxh){S.lxh=1;save()}
+ openSheet(`<div class="how lxhow"><h2>How Learn works</h2><div class="lxsolved"><b>Start with a solved cube.</b> Every round begins from solved. If yours is mixed up, solve it first.</div>
+ <ol class="lxsteps"><li><b>Set up.</b> Do the moves shown. Your cube now looks like the picture.</li><li><b>Solve.</b> Do the new moves to fix it. You're back to solved.</li><li><b>Repeat 3 times,</b> then test yourself with the clock.</li></ol>
+ <div class="hfoot"><span>Tap ? to see this again.</span><button class="go" id="lxhgo">Got it<kbd>Space</kbd></button></div></div>`);
+ $('sheet').classList.add('howon','lxhon');$('lxhgo').onclick=closeSheet}
+function lxBind(k){const L=LX[k],g=$('lxgo');const q=$('lxq');if(q)q.onclick=openLxHow;if(!S.lxh&&!L.intro&&!$('sheet').classList.contains('on'))setTimeout(()=>{if(!S.lxh&&$('lx')&&!$('sheet').classList.contains('on'))openLxHow()},250);if(g)g.onclick=()=>lxAdvance(k);const s=$('lxstuck');if(s)s.onclick=()=>lxReveal(k,true);
  const rp=$('lxrep');if(rp)rp.onclick=()=>lxRep(k);const ts=$('lxtest');if(ts)ts.onclick=()=>lxTest(k);
  document.querySelectorAll('[data-r]').forEach(x=>x.onclick=()=>lxRate(k,x.dataset.r));
  document.querySelectorAll('.chips b').forEach((b,i)=>b.onclick=()=>{L.mi=L.mi===i?-1:i;render()});
@@ -1177,7 +1188,7 @@ function todayLine(){const q={};['f2l','oll','pll'].forEach(k=>q[k]=dueOf(k));
  const rev=['f2l','oll','pll'].filter(k=>q[k].due.length),has=k=>q[k].due.length||q[k].fresh.length;
  const k=rev.includes(S.last)?S.last:rev[0]||(S.last&&has(S.last)?S.last:['f2l','oll','pll'].find(has));
  return `<div class="today"><div><b>Today</b><span>${parts.join(' · ')}</span></div></div>`}
-function footer(){return `<footer class="foot"><span>© ${new Date().getFullYear()} cfop.io</span><a href="guias/">Guides</a><a href="preguntas-frecuentes/">FAQ</a><a href="algoritmos-oll/">OLL algs</a><a href="algoritmos-pll/">PLL algs</a><a href="algoritmos-f2l/">F2L algs</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="https://github.com/wkdgz88/cfop-io/issues" rel="noopener">Feedback</a></footer>`}
+function footer(){return `<footer class="foot"><span>© ${new Date().getFullYear()} cfop.io</span><span class="fl"><a href="guias/">Guides</a><a href="preguntas-frecuentes/">FAQ</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a></span></footer>`}
 const JOKES=["I asked my cube how it was doing. It said it was a bit mixed up.", "Inspection time: fifteen seconds of pretending I have a plan.", "R U R' U'. R U R' U'. Sorry, my hands do this on their own now.", "Why did the cube go to school? To work on its algorithms.", "Cubers never argue. They just agree to rotate.", "PLL skip? Never heard of her.", "My cube has 43 quintillion ways to be wrong and only one way to be right. Relatable.", "Some people count sheep. I count OLL cases. There are 57, by the way.", "Sune walked so Antisune could walk backwards.", "I’m not slow. I’m doing a very long AUF.", "What’s a cuber’s favourite workout? Finger tricks.", "My cross is on the bottom. My hopes are on top.", "The T-perm is the only alg I can do in my sleep. I have checked.", "Why was the cube so calm? It had already been through every twist.", "Lost my cube for an hour. Turns out it was just going through a phase. Four phases, actually."];
 let JOKE=Math.floor(Math.random()*JOKES.length);
 function markDay(){const t=today(),d=S.days||(S.days=[]);if(!(d[d.length-1]>=t)){d.push(t);if(d.length>400)d.splice(0,d.length-400);save()}}
@@ -1265,14 +1276,14 @@ let AC=null;function sfx(k){if(S.sfx===false||matchMedia('(prefers-reduced-motio
  if(k==='turn'){noise(.06,1200,700,.1,2);tone(420,300,.05,.03,'sine',0)}
  else if(k==='poke')tone(440,240,.13,.1,'sine',0);
  else if(k==='spin')noise(.32,400,1100,.06,.8);
- else if(k==='hover')tone(200,190,.07,.018,'sine',0);
- else if(k==='click')tone(170,120,.1,.06,'sine',0)
+ else if(k==='hover')tone(520,470,.035,.03,'triangle',0);
+ else if(k==='click'){tone(360,230,.08,.07,'triangle',0);noise(.025,1300,0,.05,1.5)}
  else if(k==='solve'){tone(523,0,.5,.05,'sine',0);tone(784,0,.7,.04,'sine',.12)}}
 /* soft UI sounds on the big cards: low tick on hover (mouse only, after the first tap), soft thock on press */
 const SFXSEL='.hstep,.mi,.ctile,.ddgo';let SFXH=null,SFXT=0;
 document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||!AC)return;const el=e.target.closest&&e.target.closest(SFXSEL);if(!el||el===SFXH)return;SFXH=el;const n=performance.now();if(n-SFXT<70)return;SFXT=n;sfx('hover')},{passive:true});
 document.addEventListener('pointerout',e=>{if(SFXH&&!SFXH.contains(e.relatedTarget))SFXH=null},{passive:true});
-document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest(SFXSEL))sfx('click')},{passive:true});
+document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest(SFXSEL))sfx('click');else if(!AC&&S.sfx!==false){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(_){}}},{passive:true});
 const WEES=['Weee!','Wheee!','Round I go!','Wooo!','Spinny!'];
 const POKES=['Hehe.','That tickles!','Boop.','Hey!','Again?','I see you.'];
 function hcTap(x,y){const el=document.elementFromPoint(x,y);if(!el||!$('hcw').contains(el))return;hcWake();
@@ -1562,6 +1573,7 @@ document.addEventListener('keydown',e=>{const tg=document.activeElement.tagName;
  if(qlOpen()&&tg!=='INPUT'&&!e.metaKey&&!e.ctrlKey&&!e.altKey){if(e.key==='l'||e.key==='L')closeSheet();else if(e.key==='/'){e.preventDefault();$('qlq')?$('qlq').focus():(qlList(),$('qlq').focus())}else if(e.key==='Backspace'&&QL.det!=null){e.preventDefault();qlList()}return}
  if(UK&&!$('sheet').classList.contains('on')&&tg!=='INPUT'&&(e.key==='l'||e.key==='L')&&!e.metaKey&&!e.ctrlKey&&!e.altKey){openQL(UK);return}
  if(TU.on&&$('sheet').classList.contains('on')&&!e.metaKey&&!e.ctrlKey&&!e.altKey){if(e.key===' '||e.key==='ArrowRight'){e.preventDefault();tuNext()}else if(e.key==='ArrowLeft')tuBack();else if(e.key==='s'||e.key==='S')tuShow();else if(/^[1-5]$/.test(e.key)){const b=document.querySelectorAll('.tut [data-to]')[+e.key-1];if(b)b.click()}return}
+ if(e.key===' '&&$('sheet').classList.contains('lxhon')){e.preventDefault();closeSheet();return}
  if($('sheet').classList.contains('on')||tg==='INPUT'||e.metaKey||e.ctrlKey||e.altKey)return;
  if((e.key==='?'||e.key==='x'||e.key==='X')&&SOLVE.has(mode)&&T.st!=='run'&&DD.st!=='run'){openNota();return}
  if((e.key==='h'||e.key==='H')&&mode==='home'){openHow();return}

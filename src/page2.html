@@ -319,7 +319,7 @@ body.running .bar{visibility:hidden}
 .hlinks button{min-height:32px;padding:0;border-radius:0;font-size:15px;border-bottom:1px solid var(--line)}
 .hlinks button:first-child{font-weight:600;border-color:var(--ink)}.hlinks button:hover{border-color:var(--ink)}
 .hnote{color:var(--mute);font-size:13px;max-width:620px;margin:28px 0 0;padding-top:20px;border-top:1px solid var(--line)}
-.foot{margin:clamp(40px,8vw,80px) 0 0;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--mute)}
+.foot{margin:clamp(40px,8vw,80px) 0 0;padding:20px 0 8px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;font-size:13px;color:var(--mute)}.foot .fl{display:flex;flex-wrap:wrap;gap:6px 20px}
 .foot a{color:inherit;text-decoration:none}.foot a:hover{color:var(--ink)}
 .sect{max-width:760px;margin:0}
 .shead{align-items:flex-start;gap:20px;margin:clamp(0px,2vw,16px) 0 18px}
@@ -1058,7 +1058,7 @@ function todayLine(){const q={};['f2l','oll','pll'].forEach(k=>q[k]=dueOf(k));
  const rev=['f2l','oll','pll'].filter(k=>q[k].due.length),has=k=>q[k].due.length||q[k].fresh.length;
  const k=rev.includes(S.last)?S.last:rev[0]||(S.last&&has(S.last)?S.last:['f2l','oll','pll'].find(has));
  return `<div class="today"><div><b>Today</b><span>${parts.join(' · ')}</span></div></div>`}
-function footer(){return `<footer class="foot"><span>© ${new Date().getFullYear()} cfop.io</span><a href="guides/">Guides</a><a href="faq/">FAQ</a><a href="oll-algorithms/">OLL algs</a><a href="pll-algorithms/">PLL algs</a><a href="f2l-algorithms/">F2L algs</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="https://github.com/wkdgz88/cfop-io/issues" rel="noopener">Feedback</a></footer>`}
+function footer(){return `<footer class="foot"><span>© ${new Date().getFullYear()} cfop.io</span><span class="fl"><a href="guides/">Guides</a><a href="faq/">FAQ</a><a href="about.html">About</a><a href="privacy.html">Privacy</a></span></footer>`}
 const JOKES=["I asked my cube how it was doing. It said it was a bit mixed up.", "Inspection time: fifteen seconds of pretending I have a plan.", "R U R' U'. R U R' U'. Sorry, my hands do this on their own now.", "Why did the cube go to school? To work on its algorithms.", "Cubers never argue. They just agree to rotate.", "PLL skip? Never heard of her.", "My cube has 43 quintillion ways to be wrong and only one way to be right. Relatable.", "Some people count sheep. I count OLL cases. There are 57, by the way.", "Sune walked so Antisune could walk backwards.", "I’m not slow. I’m doing a very long AUF.", "What’s a cuber’s favourite workout? Finger tricks.", "My cross is on the bottom. My hopes are on top.", "The T-perm is the only alg I can do in my sleep. I have checked.", "Why was the cube so calm? It had already been through every twist.", "Lost my cube for an hour. Turns out it was just going through a phase. Four phases, actually."];
 let JOKE=Math.floor(Math.random()*JOKES.length);
 function markDay(){const t=today(),d=S.days||(S.days=[]);if(!(d[d.length-1]>=t)){d.push(t);if(d.length>400)d.splice(0,d.length-400);save()}}
