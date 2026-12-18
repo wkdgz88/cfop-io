@@ -63,7 +63,14 @@ for lang in LANGS:
     # links: shared files live one folder up; translated pages use their own slugs
     for a, b in m['links'].items():
         h = h.replace(f'href="{a}"', f'href="{b}"')
-    for f in ('favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'about.html', 'privacy.html'):
+    # the static intro that search engines read before the app starts, in this language
+    pre = re.search(r'<div class="home2 pre">.*?</div></main>', h, re.S)
+    if pre and 'pre' in m:
+        h = h.replace(pre.group(0), m['pre'] + '</main>', 1)
+    # English-only pages (no translation yet) live one folder up
+    for f in ('oll-algorithms/', 'pll-algorithms/', 'f2l-algorithms/', 'guides/how-to-solve-a-rubiks-cube/', 'resources/'):
+        h = h.replace(f'href="{f}"', f'href="../{f}"')
+    for f in ('favicon.svg', 'favicon-192.png', 'favicon-32.png', 'apple-touch-icon.png', 'about.html', 'privacy.html'):
         h = h.replace(f'href="{f}"', f'href="../{f}"')
     dj = json.dumps({'t': d['t']}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     h = h.replace('</head>', f'<script>window.I18N={dj};\n{JS}</script></head>', 1)

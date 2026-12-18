@@ -18,50 +18,84 @@ def guide(en, path, title, desc, h1, blurb):
     return deco
 
 
-@guide('guides/what-is-cfop/', 'es/guias/que-es-cfop/', '¿Qué es CFOP? El método para resolver el cubo de Rubik rápido · cfop.io',
-       'CFOP es la forma más popular de resolver el cubo de Rubik rápido. Conoce sus cuatro pasos (Cruz, F2L, OLL y PLL), cuántos algoritmos necesitas y por dónde empezar.',
-       '¿Qué es CFOP?', 'Los cuatro pasos, cuántos algoritmos necesitas de verdad y por dónde empezar.')
+@guide('guides/what-is-cfop/', 'es/guias/que-es-cfop/', '¿Qué es CFOP? El método para resolver el cubo de Rubik rápido, paso a paso · cfop.io',
+       'CFOP es la forma más popular de resolver el cubo de Rubik rápido. Conoce sus cuatro pasos (Cruz, F2L, OLL y PLL) explicados fácil, cuántos algoritmos necesitas, qué aprender primero y practica cada paso gratis.',
+       '¿Qué es CFOP?', 'Los cuatro pasos explicados fácil, cuántos algoritmos necesitas de verdad y por dónde empezar.')
 def g_what(pg):
-    return f'''
-<p class="lede">CFOP es la forma más popular de resolver el cubo de Rubik rápido. Resuelve el cubo en cuatro pasos, y el nombre es simplemente la primera letra de cada uno.</p>
-<p>La mayoría de los cuberos más rápidos del mundo lo usan. También es el siguiente paso ideal cuando ya sabes resolver el cubo con un método para principiantes. ¿Todavía no sabes resolverlo? Empieza con las <a href="{pg.app('beginner')}">lecciones para principiantes</a>, que te guían en tu primera resolución con tu propio cubo.</p>
+    sune, tperm = OLL[27], PLLC['T']
+    return f"""
+<p class="lede">CFOP es la forma más popular de resolver el cubo de Rubik rápido. Resuelve el cubo en cuatro pasos: <b>Cruz, F2L, OLL y PLL</b>. El nombre es simplemente la primera letra de cada paso (en inglés).</p>
+<p>La mayoría de los cuberos más rápidos del mundo lo usan. Es el siguiente paso natural cuando ya sabes resolver el cubo con un método para principiantes. ¿Todavía no sabes? Lee <a href="{pg.link('es/guias/como-resolver-el-cubo-de-rubik/')}">cómo resolver el cubo de Rubik</a>, o haz una <a href="{pg.app('beginner')}">resolución guiada</a> con tu propio cubo.</p>
 
-<h2>Los cuatro pasos</h2>
+<h2>Los cuatro pasos de un vistazo</h2>
 <ol>
-<li><b>Cruz (Cross).</b> Haz una cruz blanca abajo, con cada arista igualada con el centro que tiene al lado. Este paso lo piensas tú, sin algoritmos.</li>
-<li><b>F2L (First Two Layers, las dos primeras capas).</b> Junta una esquina y una arista arriba y mete la pareja en su hueco. Hazlo cuatro veces y las dos capas de abajo quedan listas.</li>
-<li><b>OLL (Orient the Last Layer, orientar la última capa).</b> Pon toda la cara de arriba amarilla. Los colores de los lados todavía pueden estar mezclados.</li>
-<li><b>PLL (Permute the Last Layer, permutar la última capa).</b> Mueve las piezas de arriba a su sitio. El cubo queda resuelto.</li>
+<li><b>Cruz (Cross).</b> Haz una cruz blanca abajo, con cada arista igualada con el centro de al lado. Sin algoritmos: lo piensas tú.</li>
+<li><b>F2L (First Two Layers, las dos primeras capas).</b> Junta una esquina con su arista arriba y mete la pareja en su hueco. Cuatro parejas y las dos capas de abajo quedan listas.</li>
+<li><b>OLL (Orient the Last Layer, orientar la última capa).</b> Pon toda la cara de arriba amarilla. Los lados todavía pueden estar mezclados.</li>
+<li><b>PLL (Permute the Last Layer, permutar la última capa).</b> Mueve las piezas de arriba a su sitio. Resuelto.</li>
 </ol>
 <div class="note"><p>Los cuberos sujetan el cubo con la cruz blanca <b>abajo</b> y el amarillo <b>arriba</b>. Todas las guías de esta web usan esa posición.</p></div>
 
-<h2>¿Cuántos algoritmos necesitas?</h2>
-<p>Un algoritmo (o "alg") es una lista corta de movimientos, como {a("R U R' U'")}, que hace una tarea concreta. El método completo tiene 57 casos de OLL y 21 de PLL. Parecen muchos, pero no los necesitas todos para empezar.</p>
-<p>Casi todo el mundo empieza con la <b>última capa en 4 pasos</b> (4-look): OLL en dos pasos y PLL en dos pasos. Son solo 10 algs de OLL y 6 de PLL, y varios son cortos.</p>
+<h2>Paso 1: Cruz</h2>
+<p><b>Objetivo:</b> las cuatro aristas blancas abajo, cada una igualada con el centro de al lado.</p>
+<p><b>¿Por qué directamente abajo?</b> En el método para principiantes primero haces una margarita arriba y luego bajas cada pétalo. En CFOP te saltas la margarita y haces la cruz directamente abajo. Ahorras movimientos, y la cara de arriba queda a la vista mientras buscas tus piezas de F2L.</p>
+<p><b>Cómo mejorar:</b></p>
 <ul>
-<li><a href="{pg.link('es/guias/oll-2-look/')}">OLL en 2 pasos</a>: 3 algs para la cruz amarilla y 7 para terminar la cara amarilla.</li>
-<li><a href="{pg.link('es/guias/pll-2-look/')}">PLL en 2 pasos</a>: 2 algs para las esquinas y 4 para las aristas.</li>
+<li>Localiza las cuatro aristas blancas antes de girar nada. En competición tienes 15 segundos para mirar primero.</li>
+<li>Resuelve dos aristas a la vez cuando ya estén juntas.</li>
+<li>Una buena cruz lleva 8 movimientos o menos. Si la tuya lleva 15, ve más despacio y planifica.</li>
+<li>Al principio cuesta porque no ves la cara de abajo. Se pasa en unos días.</li>
 </ul>
-<p>F2L tiene 41 casos, pero puedes resolver la mayoría entendiendo cómo se mueven las piezas. Mira <a href="{pg.link('es/guias/como-aprender-f2l/')}">cómo aprender F2L</a>.</p>
 
-<h2>¿Por dónde empiezo?</h2>
-<p>Si ya sabes resolver el cubo, aprende en este orden:</p>
+<h2>Paso 2: F2L (las dos primeras capas)</h2>
+<div class="cases one">{case_card(f2l_svg(F2L[1]['d'], 'Inserción básica de F2L'), 'Una pareja lista', 'Esquina y arista juntas arriba. Métela:', F2L[1]['alg'], iso=True)}</div>
+<p><b>Objetivo:</b> resolver las dos capas de abajo a la vez, una esquina y una arista cada vez.</p>
+<p><b>Por qué es más rápido:</b> el método para principiantes coloca cuatro esquinas y luego cuatro aristas: ocho tareas. F2L junta cada esquina con su arista primero, así que son cuatro tareas y muchos menos movimientos.</p>
+<p><b>Cómo aprenderlo:</b> empieza por las 4 inserciones básicas y luego aprende a formar parejas entendiéndolas, sin memorizar. Casi todos los cuberos hacen F2L así; se llama F2L intuitivo. <a href="{pg.link('es/guias/como-aprender-f2l/')}">Cómo aprender F2L</a> te lo explica, y tienes <a href="{pg.link('es/algoritmos-f2l/')}">los 41 casos de F2L</a> cuando los quieras.</p>
+<p><b>Pruébalo ya:</b> <a href="{pg.app('f2l-unl', ess=True)}">practica las 4 inserciones básicas</a> con mezclas sin fin.</p>
+
+<h2>Paso 3: OLL (orientar la última capa)</h2>
+<div class="cases one">{case_card(oll_svg(sune['p'], 'OLL 27 Sune'), 'Sune (OLL 27)', 'La primera OLL que aprende casi todo el mundo:', sune['alg'])}</div>
+<p><b>Objetivo:</b> poner toda la cara de arriba amarilla de una vez.</p>
+<p><b>Cómo aprenderla:</b> hay 57 casos de OLL, pero empiezas con la <a href="{pg.link('es/guias/oll-2-look/')}">OLL en 2 pasos</a>: 3 algs para la cruz amarilla y 7 para terminar la cara. Son 10 algs y resuelven cualquier caso. Más adelante cámbiala por la <a href="{pg.link('es/algoritmos-oll/')}">OLL completa</a>, unos pocos casos cada vez.</p>
+<p><b>Pruébalo ya:</b> <a href="{pg.app('unl', ess=True)}">practica los 7 casos de esquinas</a>, o deja que el <a href="{pg.app('learn')}">modo Aprender</a> te enseñe unos pocos al día.</p>
+
+<h2>Paso 4: PLL (permutar la última capa)</h2>
+<div class="cases one">{case_card(pll_svg(tperm['p'], 'T perm'), 'T perm', 'La PLL más conocida:', tperm['alg'])}</div>
+<p><b>Objetivo:</b> mover las piezas amarillas a su sitio para que todos los lados coincidan.</p>
+<p><b>Cómo aprenderla:</b> empieza con la <a href="{pg.link('es/guias/pll-2-look/')}">PLL en 2 pasos</a>: 2 algs para las esquinas y 4 para las aristas. Después aprende <a href="{pg.link('es/algoritmos-pll/')}">las 21 PLL</a>. Casi todo el mundo aprende la PLL completa antes que la OLL completa: tiene menos casos y la usas en casi cada resolución.</p>
+<p><b>Pruébalo ya:</b> <a href="{pg.app('pll-unl', ess=True)}">practica las 6 PLL esenciales</a>.</p>
+
+{go_box(pg, 'Practica cada paso', 'cfop.io te enseña unos pocos casos al día y te los repasa justo antes de que los olvides. Gratis y sin cuenta.', [('Practicar F2L', pg.app('f2l')), ('OLL', pg.app('oll')), ('PLL', pg.app('pll'))])}
+
+<h2>¿Cuántos algoritmos necesitas?</h2>
+<p>Un algoritmo (o "alg") es una lista corta de movimientos, como {a("R U R' U'")}, que hace una tarea concreta. CFOP completo tiene 57 algs de OLL y 21 de PLL. No los necesitas todos para empezar.</p>
+<ul>
+<li><b>Para empezar:</b> OLL en 2 pasos (10) y PLL en 2 pasos (6). Son 16 algs, y algunos muy cortos.</li>
+<li><b>Después:</b> la PLL completa, 21 algs.</li>
+<li><b>Luego:</b> la OLL completa, 57 algs.</li>
+<li><b>F2L:</b> 41 casos, pero puedes resolver casi todos entendiéndolos en vez de memorizarlos.</li>
+</ul>
+
+<h2>Tu camino, con tiempos aproximados</h2>
+<p>Cada uno va a su ritmo. Estos son tiempos típicos que la gente alcanza en cada etapa practicando con regularidad.</p>
 <ol>
-<li>Aprende a <a href="{pg.link('es/guias/notacion-del-cubo/')}">leer los movimientos</a> si aún no sabes.</li>
-<li>Haz la cruz abajo en vez de arriba.</li>
-<li>Aprende las cuatro inserciones básicas de F2L y luego empieza a formar parejas por tu cuenta.</li>
-<li>Aprende OLL en 2 pasos y PLL en 2 pasos.</li>
-<li>Más adelante, cámbialos por la PLL completa (21 algs) y después la OLL completa (57 algs).</li>
+<li><b>Método para principiantes:</b> las primeras resoluciones llevan unos minutos. Con práctica, de 1 a 2 minutos.</li>
+<li><b>Cruz abajo, F2L intuitivo, OLL y PLL en 2 pasos:</b> menos de un minuto, y luego hacia los 30 segundos.</li>
+<li><b>PLL completa y mejor F2L:</b> a menudo de 20 a 30 segundos.</li>
+<li><b>OLL completa y buen look-ahead:</b> menos de 20 segundos, y más rápido con el tiempo.</li>
 </ol>
-{go_box(pg, 'Empieza a practicar', 'cfop.io te enseña unos pocos casos al día y te los repasa justo antes de que se te olviden. Gratis y sin cuenta.', [('Practicar F2L', pg.app('f2l')), ('OLL', pg.app('oll')), ('PLL', pg.app('pll'))])}
-
-<h2>¿Qué tan rápido es CFOP?</h2>
-<p>Con la última capa en 4 pasos y un buen F2L, mucha gente baja de 30 segundos, y algunos de 20. Con la OLL y la PLL completas y mucha práctica, se puede ir mucho más rápido. Los mejores del mundo tienen medias de unos 4 o 5 segundos.</p>
-<p>La velocidad sale sobre todo del F2L. Mirar la siguiente pareja mientras resuelves la actual (el famoso look-ahead) ahorra más tiempo que aprender algs nuevos.</p>
+<p>La velocidad sale sobre todo del F2L. Buscar tu siguiente pareja mientras resuelves la actual (look-ahead) ahorra más tiempo que aprender algs nuevos. Los mejores del mundo tienen medias de unos 4 o 5 segundos.</p>
 
 <h2>¿Quién creó CFOP?</h2>
-<p>A CFOP también se le llama <b>método Fridrich</b>, por Jessica Fridrich. Ella publicó su versión en internet en 1997 y ayudó a hacerlo popular. Muchos cuberos aportaron las ideas de sus pasos.</p>
-'''
+<p>A CFOP también se le llama <b>método Fridrich</b>, por Jessica Fridrich. Publicó su versión en internet en 1997 y ayudó a hacerlo popular. Muchos cuberos aportaron las ideas de sus pasos.</p>
+
+<h2>Preguntas comunes</h2>
+<h3>¿CFOP es el método más rápido?</h3><p>Es el método más popular entre los cuberos más rápidos, y con él se han batido muchos récords del mundo. Otros métodos como Roux y ZZ también son muy rápidos. Para la mayoría, CFOP es el que tiene más ayuda disponible, así que es el más fácil de aprender.</p>
+<h3>¿Es difícil aprender CFOP?</h3><p>No más que el método para principiantes, solo más largo. Empieza con 16 algs y F2L intuitivo. El resto lo aprendes con unos pocos casos al día.</p>
+<h3>¿Pueden los niños aprender CFOP?</h3><p>Sí. Muchos de los cuberos más rápidos empezaron de niños. Si sabes resolver el cubo con el método para principiantes, estás listo.</p>
+<h3>¿Qué aprendo después de CFOP?</h3><p>Muchos cuberos rápidos añaden COLL o ZBLL, que resuelven más parte de la última capa de una vez. Son grupos grandes, así que apréndelos solo cuando tengas la OLL y la PLL completas bien sabidas.</p>
+"""
 
 
 @guide('guides/cube-notation/', 'es/guias/notacion-del-cubo/', 'Cómo leer la notación del cubo de Rubik (R, U, F, R\' y más) · cfop.io',
@@ -277,7 +311,9 @@ def faq_items(pg):
         ('¿Qué significan R, U y R\'?',
          f'<p>Son movimientos. R gira la cara derecha y U la de arriba. Un \' (prima) significa girar al revés, y un 2 significa girar dos veces. <a href="{L("es/guias/notacion-del-cubo/")}">Guía completa de notación</a>.</p>'),
         ('¿Cómo resuelvo el cubo de Rubik por primera vez?',
-         f'<p>Usa un método para principiantes: resuélvelo capa por capa, empezando por una cruz blanca. Las <a href="{pg.app("beginner")}">lecciones para principiantes de cfop.io</a> te guían paso a paso con tu propio cubo, con un cubo en 3D que muestra cada movimiento.</p>'),
+         f'<p>Usa un método para principiantes: resuélvelo capa por capa, empezando por una cruz blanca. Lee <a href="{L("es/guias/como-resolver-el-cubo-de-rubik/")}">cómo resolver el cubo de Rubik</a> en 8 pasos, o haz una <a href="{pg.app("beginner")}">resolución guiada</a> con tu propio cubo y un cubo en 3D que muestra cada movimiento.</p>'),
+        ('¿Dónde están todos los algoritmos de OLL, PLL y F2L?',
+         f'<p>Cada caso está en su página con una imagen: <a href="{L("es/algoritmos-oll/")}">los 57 algoritmos OLL</a>, <a href="{L("es/algoritmos-pll/")}">los 21 algoritmos PLL</a> y <a href="{L("es/algoritmos-f2l/")}">los 41 algoritmos F2L</a>. Cada alg está comprobado con un simulador.</p>'),
         ('¿Qué es F2L?',
          f'<p>F2L significa First Two Layers, las dos primeras capas. Es el segundo paso de CFOP. Juntas una esquina y una arista arriba y metes la pareja en su hueco, cuatro veces. <a href="{L("es/guias/como-aprender-f2l/")}">Cómo aprender F2L</a>.</p>'),
         ('¿Qué es una "perm" de PLL?',
@@ -295,3 +331,176 @@ def faq_items(pg):
         ('¿Dónde se guarda mi progreso?',
          f'<p>Se queda en tu navegador, en este dispositivo. Si borras los datos del navegador, se pierde. Mira la <a href="{L("privacy.html")}">política de privacidad</a> (en inglés).</p>'),
     ]
+
+
+# ---------- cómo resolver el cubo (método para principiantes) ----------
+# Same steps, moves and pictures as the English guide (B.BEG_PARTS), in Spanish.
+BEG_PARTS_ES = [
+    ('La margarita', 'Sujeta el cubo con el amarillo arriba. Sube las cuatro aristas blancas alrededor del centro amarillo, con el blanco mirando hacia arriba. Parece una flor.', [
+        ('En la capa del medio', 'Gira la cara que la sube directo arriba, con el blanco hacia arriba. Si ya hay un pétalo en ese sitio, gira primero la cara de arriba para dejar hueco.'),
+        ('Abajo, con el blanco hacia abajo', 'Gira la cara de arriba para que el sitio de encima quede libre. Luego gira esa cara dos veces.'),
+        ('Abajo, con el blanco hacia fuera', 'Gira esa cara una vez para llevarla a la capa del medio. Súbela como una arista del medio. Luego devuelve la primera cara.'),
+        ('Arriba, con el blanco hacia fuera', 'Gira esa cara una vez para bajarla a la capa del medio. Gira la cara de arriba para dejar hueco y luego súbela.')]),
+    ('Cruz blanca', 'Baja cada pétalo blanco, uno a uno, para hacer una cruz blanca abajo.', [
+        ('Cada pétalo', 'Elige un pétalo. Gira la cara de arriba hasta que su otro color coincida con el centro de debajo. Luego gira esa cara dos veces y el pétalo baja. Hazlo con los cuatro.')]),
+    ('Esquinas blancas', "Coloca las cuatro esquinas blancas. Un patrón corto, R U R' U', hace casi todo el trabajo. Solo tienes que repetirlo.", [
+        ('Esquina en la capa de arriba', 'Sus otros dos colores te dicen dónde va: entre los dos centros de esos colores. Gira la cara de arriba hasta que la esquina quede justo encima de ese sitio. Luego gira todo el cubo para que ese sitio quede delante a la derecha. Repite hasta que entre: 1, 3 o 5 veces.'),
+        ('En su sitio, pero girada', 'Ponla delante a la derecha y repite los mismos 4 movimientos hasta que el blanco quede abajo. Son 2 o 4 veces.'),
+        ('Abajo, en el sitio equivocado', 'Pon esa esquina delante a la derecha y haz los 4 movimientos una vez. Sube arriba. Ahora es una esquina de arriba.')]),
+    ('Capa del medio', 'Coloca las cuatro aristas de la capa del medio. Busca una arista arriba sin amarillo, alinéala y mándala a la izquierda o a la derecha.', [
+        ('Va a la derecha', 'Su color de arriba coincide con la cara derecha. Haz estos 8 movimientos.'),
+        ('Va a la izquierda', 'Su color de arriba coincide con la cara izquierda. Estos 8 movimientos son el espejo de los de la derecha.'),
+        ('Todas las aristas de arriba tienen amarillo', 'Hay una arista del medio atascada en el sitio equivocado o girada. Ponla delante a la derecha y haz los movimientos de "va a la derecha". Sube arriba. Luego vuelve a mirar.')]),
+    ('Cruz amarilla', 'Ahora la cara de arriba. Olvida las esquinas y mira las aristas amarillas. Forman un punto, una L, una línea o una cruz.', [
+        ('Punto', 'Sujeta el cubo como quieras y haz estos 6 movimientos una vez. Luego vuelve a mirar.'),
+        ('Forma de L', 'Gira la cara de arriba para que la L apunte atrás y a la izquierda, como en la imagen. Luego haz estos 6 movimientos.'),
+        ('Línea', 'Gira la cara de arriba para que la línea vaya de izquierda a derecha, como en la imagen. Luego haz estos 6 movimientos.')]),
+    ('Cara amarilla', 'Pon toda la cara de arriba amarilla. Lo hace un solo patrón de 7 movimientos. Cómo sujetas el cubo depende de cuántas esquinas ya tienen el amarillo arriba.', [
+        ('Ninguna esquina amarilla arriba', 'Gira la cara de arriba hasta que la esquina de delante a la izquierda tenga el amarillo en su lado izquierdo, como en la imagen. Haz estos 7 movimientos y vuelve a mirar.'),
+        ('Una esquina amarilla arriba', 'Gira la cara de arriba hasta que esa esquina quede delante a la izquierda, como en la imagen. Haz estos 7 movimientos. Puede que tengas que hacerlos dos veces.'),
+        ('Dos esquinas amarillas arriba', 'Gira la cara de arriba hasta que la esquina de delante a la izquierda tenga el amarillo mirando hacia ti, como en la imagen. Haz estos 7 movimientos y vuelve a mirar.')]),
+    ('Esquinas amarillas', 'Lleva las esquinas de arriba a su sitio. Busca dos esquinas iguales en un mismo lado.', [
+        ('Un lado tiene la pareja igual', 'Gira todo el cubo para que la pareja quede atrás. Haz estos 9 movimientos. Luego gira la cara de arriba hasta que las esquinas coincidan con sus lados.'),
+        ('Ninguna pareja igual', 'Haz estos 9 movimientos una vez desde cualquier lado. Después encontrarás una pareja igual.')]),
+    ('Aristas amarillas', '¡Último paso! Cambia de sitio las aristas de arriba hasta que todos los lados estén completos.', [
+        ('Un lado está terminado', 'Gira todo el cubo para que el lado terminado quede atrás. Haz estos 9 movimientos. Si todavía no está resuelto, hazlos otra vez.'),
+        ('Ningún lado está terminado', 'Haz estos 9 movimientos una vez desde cualquier lado. Después tendrás un lado terminado.')]),
+]
+assert [len(c) for _, _, c in BEG_PARTS_ES] == [len(c) for _, _, c in B.BEG_PARTS]
+
+
+def steps_es():
+    """(title, intro, [(label, moves, text)]) with the English moves."""
+    return [(t, intro, [(l, en[1], d) for (l, d), en in zip(cs, ecs)]) for (t, intro, cs), (_, _, ecs) in zip(BEG_PARTS_ES, B.BEG_PARTS)]
+
+
+@guide('guides/how-to-solve-a-rubiks-cube/', 'es/guias/como-resolver-el-cubo-de-rubik/', 'Cómo resolver el cubo de Rubik: método fácil para principiantes en 8 pasos · cfop.io',
+       'Resuelve el cubo de Rubik con el método para principiantes: 8 pasos sencillos con imágenes, de la margarita a las últimas aristas amarillas. Sin listas largas que memorizar. Pensado para que lo sigan hasta los niños.',
+       'Cómo resolver el cubo de Rubik', 'El método para principiantes en 8 pasos con imágenes. Empieza aquí si nunca lo has resuelto.')
+def g_beginner(pg):
+    o = f'''
+<p class="lede">La forma más fácil de resolver el cubo de Rubik es el método para principiantes. Construyes el cubo capa por capa, como una casa desde el suelo: primero una cruz blanca, luego las esquinas blancas, luego la capa del medio y por último la cara amarilla. Son 8 pasos y solo unos pocos grupos cortos de movimientos.</p>
+<p>Casi todo el mundo lo resuelve por primera vez en menos de una hora. Sujeta el cubo con el <b>amarillo arriba</b> y el <b>blanco abajo</b> todo el rato. ¿No conoces letras como {a("R")} y {a("U'")}? Lee primero <a href="{pg.link('es/guias/notacion-del-cubo/')}">cómo leer los movimientos</a>. Son dos minutos.</p>
+{go_box(pg, '¿Quieres ayuda con tu propio cubo?', 'La resolución guiada de cfop.io te pregunta qué ves, te enseña una imagen en 3D y te da solo los movimientos que necesitas. Guarda tu progreso.', [('Hacer una resolución guiada', pg.app('beginner'))])}
+<h2>Los 8 pasos</h2>
+<ol>''' + ''.join(f'<li><a href="#paso-{i+1}">{esc(t)}</a></li>' for i, (t, _, _) in enumerate(BEG_PARTS_ES)) + '</ol>'
+    for i, (t, intro, cases) in enumerate(steps_es()):
+        o += f'<h2 id="paso-{i+1}">Paso {i+1}: {esc(t)}</h2><p>{esc(intro)}</p><div class="cases">'
+        for j, (l, mv, d) in enumerate(cases):
+            o += case_card(B.img(pg, f'img/beginner/p{i+1}-{j+1}.webp', f'{t}: {l}'), l, esc(d), mv, iso=True)
+        o += '</div>'
+    o += f'''
+<div class="note"><p><b>¿Lo resolviste?</b> ¡Enhorabuena! Ya estás listo para ir más rápido. El método que usan casi todos los cuberos rápidos se llama CFOP. Lee <a href="{pg.link('es/guias/que-es-cfop/')}">qué es CFOP</a> para ver por dónde seguir.</p></div>
+<h2>Preguntas comunes</h2>
+<h3>¿Cuánto se tarda en aprender?</h3><p>Casi todo el mundo termina su primera resolución en 30 a 60 minutos con una guía. Tras una semana de práctica, muchos lo hacen de memoria en 2 o 3 minutos.</p>
+<h3>¿Tengo que memorizar muchos movimientos?</h3><p>No. El método para principiantes usa unos 6 patrones cortos, y los aprendes haciéndolos. El resto es girar el lado correcto hacia delante.</p>
+<h3>¿Y si me equivoco a mitad?</h3><p>Vuelve al primer paso que no esté terminado y sigue desde ahí. Nada de lo que hiciste se pierde para siempre.</p>
+'''
+    return o
+
+
+g_beginner.howto = ('Cómo resolver el cubo de Rubik con el método para principiantes', 'Cubo de Rubik 3x3', 'paso', steps_es)
+
+
+# ---------- algoritmos (todos los casos) ----------
+def _alg_faq(items):
+    return '<h2>Preguntas comunes</h2>' + ''.join(f'<h3>{q}</h3><p>{a_}</p>' for q, a_ in items)
+
+
+@guide('oll-algorithms/', 'es/algoritmos-oll/', 'Algoritmos OLL: los 57 casos con imágenes + entrenador OLL gratis · cfop.io',
+       'Los 57 algoritmos OLL del cubo de Rubik, con una imagen de cada caso, agrupados por forma. Cada alg está comprobado con un simulador. Incluye entrenador gratis.',
+       'Algoritmos OLL', 'Los 57 casos con imágenes, agrupados por forma.')
+def p_oll(pg):
+    cs = [dict(c, _o=c['n']) for c in OLL.values()]
+    order = ['Cross (OCLL)', 'Corners done', 'T', 'P', 'C', 'W', 'Square', 'Lightning', 'Fish', 'Knight move', 'Awkward', 'L', 'I', 'Dot']
+    names = {'Cross (OCLL)': 'Cruz amarilla ya hecha (OCLL)', 'Corners done': 'Todas las esquinas ya orientadas', 'T': 'Formas de T', 'P': 'Formas de P',
+             'C': 'Formas de C', 'W': 'Formas de W', 'Square': 'Cuadrados', 'Lightning': 'Rayos', 'Fish': 'Peces', 'Knight move': 'Saltos de caballo',
+             'Awkward': 'Formas raras', 'L': 'Formas de L', 'I': 'Formas de I (líneas)', 'Dot': 'Casos de punto (sin aristas amarillas)'}
+    ids = {g: 'g-' + g.split()[0].lower() for g in order}
+    notes = {'Cross (OCLL)': 'Son los 7 casos del paso 2 de la <a href="{0}">OLL en 2 pasos</a>. Apréndelos primero.',
+             'Corners done': 'Solo falta orientar las aristas.',
+             'Dot': 'Ninguna arista de arriba es amarilla todavía. Suelen ser los algs más largos, así que casi todo el mundo los deja para el final.'}
+    body = f'''
+<p class="lede">La OLL (Orient the Last Layer, orientar la última capa) es el tercer paso de CFOP. Pone toda la cara de arriba amarilla con un solo algoritmo. Hay 57 casos de OLL, y esta página muestra un algoritmo para cada uno.</p>
+<p>¿Empiezas con la OLL? No empieces aquí. Aprende primero la <a href="{pg.link('es/guias/oll-2-look/')}">OLL en 2 pasos</a>: solo necesita 10 algs y resuelve cualquier caso en dos pasos.</p>
+<div class="note"><p><b>Cómo leer las imágenes.</b> Miras la cara de arriba desde encima, con el amarillo arriba. Los cuadrados amarillos son pegatinas amarillas. Las tiras alrededor son pegatinas amarillas en los lados de la capa de arriba. Gira la cara de arriba hasta que tu cubo se parezca a la imagen y haz el alg. ¿No sabes qué significan las letras? Mira <a href="{pg.link('es/guias/notacion-del-cubo/')}">cómo leer los movimientos</a>.</p></div>
+<p>Los grupos se llaman según la forma que hacen las pegatinas amarillas arriba. Ir a: ''' + ', '.join(f'<a href="#{ids[n]}">{esc(names[n])}</a>' for n in order) + '.</p>'
+    for g, cases in B.groups(cs, 'fam', order):
+        body += f'<h2 id="{ids[g]}">{esc(names[g])}</h2>'
+        if g in notes:
+            body += '<p>' + notes[g].format(pg.link('es/guias/oll-2-look/')) + '</p>'
+        body += '<div class="cases">' + ''.join(case_card(oll_svg(c['p'], f'OLL {c["n"]} {c["name"]}'), f'OLL {c["n"]} · {c["name"]}', '', c['alg'], id=f'oll-{c["n"]}') for c in cases) + '</div>'
+        if g == 'Cross (OCLL)':
+            body += go_box(pg, 'Practica la OLL, no solo la leas', 'El modo Aprender te enseña unos pocos casos al día y te los repasa antes de que los olvides. Sin límite te da mezclas sin fin de los casos que elijas.', [('Aprender OLL', pg.app('learn')), ('Mezclas sin fin', pg.app('unl'))])
+    body += _alg_faq([('¿Cuántos algoritmos OLL hay?', 'Hay 57 casos de OLL, así que 57 algoritmos. Cuando la cara de arriba ya sale toda amarilla se llama OLL skip y no necesitas alg.'),
+                      ('¿Tengo que aprender los 57?', 'No. La OLL en 2 pasos resuelve todos los casos con solo 10 algs. Mucha gente sigue con ella hasta bajar de unos 20 segundos y luego aprende la OLL completa poco a poco.'),
+                      ('¿Qué OLL aprendo primero?', 'Empieza por los 7 casos con la cruz amarilla ya hecha, porque también los usas en la OLL en 2 pasos. Después aprende casos cortos como la OLL 45 (T) y la OLL 44 (P), de solo 6 movimientos.')])
+    body += go_box(pg, 'Practica los 57', 'Elige cualquier caso de la biblioteca y practícalo con mezclas reales. Gratis y sin cuenta.', [('Abrir el entrenador de OLL', pg.app('oll')), ('Biblioteca', pg.app('library'))])
+    return body
+
+
+@guide('pll-algorithms/', 'es/algoritmos-pll/', 'Algoritmos PLL: los 21 casos con imágenes + entrenador PLL gratis · cfop.io',
+       'Los 21 algoritmos PLL del cubo de Rubik, de la A perm a la Z perm, con imágenes y formas sencillas de reconocer cada uno. Comprobados con un simulador.',
+       'Algoritmos PLL', 'Los 21 casos con imágenes, agrupados por cómo se ven.')
+def p_pll(pg):
+    cs = [dict(c, _o=i) for i, c in enumerate(PLLC.values())]
+    order = ['Edges only', 'Corners only', 'Adjacent swap', 'Diagonal swap', 'G perms']
+    names = {'Edges only': 'Solo aristas', 'Corners only': 'Solo esquinas', 'Adjacent swap': 'Se cambian dos esquinas vecinas',
+             'Diagonal swap': 'Se cambian dos esquinas opuestas', 'G perms': 'G perms'}
+    notes = {'Edges only': 'Las esquinas ya están en su sitio: ves faros (dos pegatinas de esquina iguales) en todos los lados. Solo se mueven aristas.',
+             'Corners only': 'Las aristas ya están en su sitio. Solo se mueven esquinas.',
+             'Adjacent swap': 'Faros en un solo lado. Se cambian dos esquinas, y también algunas aristas.',
+             'Diagonal swap': 'Sin faros en ningún lado. Se cambian dos esquinas opuestas, y también algunas aristas.',
+             'G perms': 'Esquinas y aristas giran en ciclo. Son las más difíciles de distinguir, así que casi todo el mundo las deja para el final.'}
+    body = f'''
+<p class="lede">La PLL (Permute the Last Layer, permutar la última capa) es el último paso de CFOP. La cara de arriba ya es amarilla, y la PLL mueve las piezas de arriba a su sitio para resolver el cubo. Hay 21 casos de PLL, cada uno con nombre de letra, como la T perm o la Ua perm.</p>
+<p>¿Empiezas con la PLL? Empieza por la <a href="{pg.link('es/guias/pll-2-look/')}">PLL en 2 pasos</a>, que resuelve todos los casos con solo 6 algs. Casi todo el mundo aprende la PLL completa antes que la OLL completa: tiene menos casos y sale en cada resolución.</p>
+<div class="note"><p><b>Cómo leer las imágenes.</b> Miras la cara de arriba desde encima. Las tiras de colores alrededor son las pegatinas de los lados de la capa de arriba. Gira la cara de arriba hasta que tu cubo se parezca a la imagen y haz el alg. Al final puede que tengas que girar arriba una vez más.</p></div>'''
+    for g, cases in B.groups(cs, 'fam', order):
+        body += f'<h2>{esc(names[g])}</h2><p>{notes[g]}</p>'
+        body += '<div class="cases">' + ''.join(case_card(pll_svg(c['p'], c['name']), c['name'], '', c['alg'], id=c['n'].lower() + '-perm') for c in cases) + '</div>'
+        if g == 'Edges only':
+            body += go_box(pg, 'Practica la PLL, no solo la leas', 'El modo Aprender te enseña unas pocas PLL al día. Sin límite te da mezclas sin fin de las que elijas.', [('Aprender PLL', pg.app('pll-learn')), ('Mezclas sin fin', pg.app('pll-unl'))])
+    body += _alg_faq([('¿Cuántos algoritmos PLL hay?', 'Hay 21 casos de PLL, cada uno con su alg. A veces, tras la OLL, el cubo ya está resuelto salvo girar arriba. Eso se llama PLL skip.'),
+                      ('¿Qué PLL aprendo primero?', 'Primero las 6 de la PLL en 2 pasos: T, Y, Ua, Ub, H y Z. Después añade casos cortos y frecuentes como Aa, Ab, Ja y Jb. Deja las G perms para el final.'),
+                      ('¿Cuánto se tarda en aprender la PLL completa?', 'Aprendiendo 2 o 3 casos nuevos al día y repasando los viejos, casi todo el mundo se sabe las 21 en unas pocas semanas.')])
+    body += go_box(pg, 'Practica las 21', 'Practica cualquier PLL con mezclas reales o cronometra tus resoluciones. Gratis y sin cuenta.', [('Abrir el entrenador de PLL', pg.app('pll')), ('Biblioteca', pg.app('pll-lib'))])
+    return body
+
+
+@guide('f2l-algorithms/', 'es/algoritmos-f2l/', 'Algoritmos F2L: los 41 casos con imágenes + entrenador F2L gratis · cfop.io',
+       'Los 41 algoritmos F2L del cubo de Rubik, con una imagen en 3D de cada caso y alternativas sin girar el cubo. Y cómo aprender F2L entendiéndolo.',
+       'Algoritmos F2L', 'Los 41 casos con imágenes, agrupados por dónde están las piezas.')
+def p_f2l(pg):
+    cs = [dict(c, _o=c['n']) for c in F2L.values()]
+    order = ['Basic inserts', 'Both on top, white to the side', 'Both on top, white facing up', 'Corner in place, edge in U face',
+             'Edge in place, corner in U face', 'Edge and corner in place']
+    names = {'Basic inserts': 'Inserciones básicas', 'Both on top, white to the side': 'Las dos piezas arriba, blanco hacia un lado',
+             'Both on top, white facing up': 'Las dos piezas arriba, blanco hacia arriba', 'Corner in place, edge in U face': 'Esquina en el hueco, arista arriba',
+             'Edge in place, corner in U face': 'Arista en el hueco, esquina arriba', 'Edge and corner in place': 'Las dos piezas en el hueco'}
+    notes = {'Basic inserts': 'La pareja ya está hecha, o casi. Casi todos los demás casos acaban en una de estas, así que apréndelas primero.',
+             'Edge and corner in place': 'Las dos piezas están metidas en el hueco, pero mal colocadas. Son las que más vale la pena memorizar.'}
+    body = f'''
+<p class="lede">F2L (First Two Layers, las dos primeras capas) es el segundo paso de CFOP, justo después de la cruz. Juntas una esquina con su arista y metes la pareja en su hueco, cuatro veces. Hay 41 casos de F2L, y esta página muestra un algoritmo para cada uno.</p>
+<p>No hace falta memorizar los 41. Casi todos los cuberos resuelven F2L entendiendo cómo se mueven las piezas, y buscan solo los casos que les resultan lentos. <a href="{pg.link('es/guias/como-aprender-f2l/')}">Cómo aprender F2L</a> te explica cómo.</p>
+<div class="note"><p><b>Cómo leer las imágenes.</b> Cada caso se muestra en el hueco de delante a la derecha, con la cruz abajo. Mira la cara de arriba y la esquina de delante a la derecha de tu cubo. Si un alg empieza por {a("y")} o {a("y'")}, gira primero todo el cubo. La línea "O" es otra forma de hacerlo, a menudo sin girar el cubo.</p></div>'''
+    for g, cases in B.groups(cs, 'g', order):
+        body += f'<h2>{esc(names[g])}</h2>' + (f'<p>{notes[g]}</p>' if g in notes else '')
+        body += '<div class="cases">' + ''.join(case_card(f2l_svg(c['d'], c['name']), c['name'], '', c['alg'], iso=True, id=f'f2l-{c["n"]}', or_='O',
+                                                          alt=(c['fo'] if c['fo'] != c['alg'] else (c['alts'][0] if c['alts'] else None))) for c in cases) + '</div>'
+        if g == 'Basic inserts':
+            body += go_box(pg, 'Practica F2L, no solo lo leas', 'cfop.io te muestra un caso en cualquier hueco y tú lo resuelves. Mezclas sin fin y unos pocos casos nuevos al día.', [('Aprender F2L', pg.app('f2l-learn')), ('Mezclas sin fin', pg.app('f2l-unl'))])
+    body += _alg_faq([('¿Cuántos casos de F2L hay?', 'Hay 41 casos de F2L para un hueco. Los mismos casos salen en los cuatro huecos, solo que desde otro lado.'),
+                      ('¿Tengo que memorizar los algoritmos de F2L?', 'Al principio no. Casi todos aprenden F2L entendiendo cómo juntar esquina y arista, lo que se llama F2L intuitivo. Aprende algs solo para los casos que te resulten lentos, como cuando las dos piezas están atascadas en el hueco.'),
+                      ('¿Por qué mi F2L es lento?', 'Casi siempre son las pausas, no los giros. Practica girando más despacio y buscando tu siguiente pareja mientras resuelves la actual. A esto se le llama look-ahead.')])
+    body += go_box(pg, 'Practica los 41', 'Cada caso funciona en los cuatro huecos. Gratis y sin cuenta.', [('Abrir el entrenador de F2L', pg.app('f2l')), ('Biblioteca', pg.app('f2l-lib'))])
+    return body
+
+
+for _f in (p_oll, p_pll, p_f2l):
+    _f.wide = True
+
+
+# beginner guide first, then the other guides, then the algorithm pages
+_first = [g for g in GUIDES if g[1] == 'es/guias/como-resolver-el-cubo-de-rubik/']
+GUIDES[:] = _first + [g for g in GUIDES if g not in _first]
