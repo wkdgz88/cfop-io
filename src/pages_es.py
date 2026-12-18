@@ -306,6 +306,8 @@ def faq_items(pg):
          '<p>Depende de cuánto practiques. Mucha gente aprende la OLL y la PLL en 2 pasos en una o dos semanas de sesiones cortas cada día. La OLL y la PLL completas suelen llevar unos meses. Aprender 2 o 3 casos nuevos al día y repasar los viejos funciona mejor que darse un atracón.</p>'),
         ('¿Qué es un buen tiempo con CFOP?',
          '<p>Bajar del minuto es un gran primer objetivo. Con la última capa en 4 pasos y un F2L fluido, mucha gente baja de 30 segundos. Los mejores del mundo tienen medias de unos 4 o 5 segundos.</p>'),
+        ('¿Puedo aprender algoritmos solo viendo vídeos?',
+         f'<p>Los vídeos son geniales para aprender un alg, pero solo verlos casi nunca hace que se te quede. También tienes que recordarlo sin mirar y repasarlo durante unos días. <a href="{L("es/aprender-algoritmos/")}">Por qué los vídeos no bastan</a>.</p>'),
         ('¿Necesito un speedcube?',
          '<p>No, pero ayuda mucho. Un speedcube magnético barato gira mucho más suave que un cubo viejo de juguetería, así que los algs salen más fácil.</p>'),
         ('¿Qué significan R, U y R\'?',
