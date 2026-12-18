@@ -1110,15 +1110,15 @@ async function hcRun(){if(HC.busy)return;HC.busy=1;const t=HC.tok;while(HC.q.len
  if(t===HC.tok)HC.busy=0}
 /* soft home sounds: only after a tap, never on load; off via Settings or reduced motion */
 let AC=null;function sfx(k){if(S.sfx===false||matchMedia('(prefers-reduced-motion: reduce)').matches)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){return}
- const a=AC,t=a.currentTime,out=a.createGain();out.gain.value=.5;out.connect(a.destination);
- const tone=(f,f2,d,v,w,at)=>{const o=a.createOscillator(),g=a.createGain();o.type=w||'sine';o.frequency.setValueAtTime(f,t+at);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+at+d);g.gain.setValueAtTime(0,t+at);g.gain.linearRampToValueAtTime(v,t+at+.008);g.gain.exponentialRampToValueAtTime(.0001,t+at+d);o.connect(g);g.connect(out);o.start(t+at);o.stop(t+at+d+.02)};
+ const a=AC,t=a.currentTime,out=a.createGain();out.gain.value=.32;out.connect(a.destination);
+ const tone=(f,f2,d,v,w,at)=>{const o=a.createOscillator(),g=a.createGain();o.type=w||'sine';o.frequency.setValueAtTime(f,t+at);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+at+d);g.gain.setValueAtTime(0,t+at);g.gain.linearRampToValueAtTime(v,t+at+.018);g.gain.exponentialRampToValueAtTime(.0001,t+at+d);o.connect(g);g.connect(out);o.start(t+at);o.stop(t+at+d+.02)};
  const noise=(d,f,f2,v,q)=>{const n=a.createBufferSource(),b=a.createBuffer(1,Math.ceil(a.sampleRate*d),a.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;n.buffer=b;const bp=a.createBiquadFilter();bp.type='bandpass';bp.Q.value=q||1;bp.frequency.setValueAtTime(f,t);if(f2)bp.frequency.exponentialRampToValueAtTime(f2,t+d);const g=a.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+d*.3);g.gain.exponentialRampToValueAtTime(.0001,t+d);n.connect(bp);bp.connect(g);g.connect(out);n.start(t);n.stop(t+d)};
- if(k==='turn'){noise(.05,2400,1400,.18,3);tone(900,500,.04,.05,'triangle',0)}
- else if(k==='poke')tone(620,260,.12,.16,'sine',0);
- else if(k==='spin')noise(.32,500,1800,.09,.8);
- else if(k==='hover')tone(330,300,.06,.035,'sine',0);
- else if(k==='click'){tone(220,140,.09,.11,'sine',0);noise(.03,900,0,.05,1.5)}
- else if(k==='solve'){tone(784,0,.5,.07,'sine',0);tone(1175,0,.7,.06,'sine',.12)}}
+ if(k==='turn'){noise(.06,1200,700,.1,2);tone(420,300,.05,.03,'sine',0)}
+ else if(k==='poke')tone(440,240,.13,.1,'sine',0);
+ else if(k==='spin')noise(.32,400,1100,.06,.8);
+ else if(k==='hover')tone(200,190,.07,.018,'sine',0);
+ else if(k==='click')tone(170,120,.1,.06,'sine',0)
+ else if(k==='solve'){tone(523,0,.5,.05,'sine',0);tone(784,0,.7,.04,'sine',.12)}}
 /* soft UI sounds on the big cards: low tick on hover (mouse only, after the first tap), soft thock on press */
 const SFXSEL='.hstep,.mi,.ctile,.ddgo';let SFXH=null,SFXT=0;
 document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||!AC)return;const el=e.target.closest&&e.target.closest(SFXSEL);if(!el||el===SFXH)return;SFXH=el;const n=performance.now();if(n-SFXT<70)return;SFXT=n;sfx('hover')},{passive:true});
