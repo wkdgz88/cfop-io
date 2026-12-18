@@ -149,6 +149,7 @@ details div{padding:0 0 12px}details div p{margin:0 0 10px}
 .lsug a{color:inherit;text-decoration:none;font-weight:500;padding:6px 4px}.lsug a:hover{text-decoration:underline}
 .lsug button{all:unset;cursor:pointer;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;color:#9a9ca5;font-size:18px}.lsug button:hover{background:#2b2e36;color:#fff}
 @keyframes lsin{from{opacity:0;transform:translate(-50%,10px)}}
+.lang summary{width:auto!important;height:auto;min-height:36px;padding:0 10px 0 9px;gap:6px;display:flex!important;align-items:center;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:500;letter-spacing:.02em;color:var(--ink)}.lang summary::after{content:none!important}.lang summary .lchev{opacity:.55;transition:transform .2s}.lang[open] summary .lchev{transform:rotate(180deg)}@media(max-width:480px){.lang summary{padding:0 7px;gap:4px}.lang summary .lchev{display:none}}
 @media(prefers-reduced-motion:reduce){.lmenu,.lsug{animation:none}}
 @media(max-width:560px){.go{padding:18px}.go .btns,.go .btn{width:100%}}
 """
@@ -231,7 +232,7 @@ def render(pg, body, nxt=''):
         alts += f'<link rel="alternate" hreflang="x-default" href="{SITE}/{pg.alts["en"]}">'
     # every language is listed; a language without this page links to its home
     menu = ''.join(f'<a href="{pg.link(pg.alts.get(l, UI[l]["home_path"]))}" hreflang="{l}" lang="{l}">{n}</a>' for l, n in LANG_NAMES.items())
-    menu = f'<details class="lang"><summary aria-label="{u["Language"]}" title="{u["Language"]}">{GLOBE}</summary><div class="lmenu">{menu}</div></details>'
+    menu = f'<details class="lang"><summary aria-label="{u["Language"]}" title="{u["Language"]}">{GLOBE}<span class="lcode">{pg.lang.upper()}</span><svg class="lchev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="lmenu">{menu}</div></details>'
     og = SITE + '/og.png'
     return f'''<!DOCTYPE html>
 <html lang="{pg.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

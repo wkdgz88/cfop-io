@@ -31,7 +31,7 @@ import re
 LANGS = ['es']
 HOME_ALT = ''.join(f'<link rel="alternate" hreflang="{l}" href="https://cfop.io/{l}/">' for l in LANGS)
 HOME_ALT = '<link rel="alternate" hreflang="en" href="https://cfop.io/">' + HOME_ALT + '<link rel="alternate" hreflang="x-default" href="https://cfop.io/">'
-en = html.replace('__L_en__', './').replace('__L_es__', 'es/')
+en = html.replace('__LCODE__', 'EN').replace('__L_en__', './').replace('__L_es__', 'es/')
 en = en.replace('<link rel="canonical" href="https://cfop.io/">', '<link rel="canonical" href="https://cfop.io/">' + HOME_ALT)
 open(os.path.join(R, 'index.html'), 'w').write(en)
 JS = open(os.path.join(S, 'i18n.js')).read()
@@ -48,7 +48,7 @@ for lang in LANGS:
         assert k.count('#') == v.count('#'), ('numbers differ', k)
         d['t'][k] = v
     m = d['meta']
-    h = html.replace('__L_en__', '../').replace('__L_es__', './').replace('<link rel="canonical" href="https://cfop.io/">', '<link rel="canonical" href="https://cfop.io/">' + HOME_ALT)
+    h = html.replace('__LCODE__', lang.upper()).replace('__L_en__', '../').replace('__L_es__', './').replace('<link rel="canonical" href="https://cfop.io/">', '<link rel="canonical" href="https://cfop.io/">' + HOME_ALT)
     h = h.replace('<html lang="en">', f'<html lang="{lang}">', 1)
     h = re.sub(r'<title>[^<]*</title>', f'<title>{m["title"]}</title>', h, count=1)
     h = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{m["desc"]}">', h, count=1)
