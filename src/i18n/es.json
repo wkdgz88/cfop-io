@@ -1,0 +1,15 @@
+{
+"meta": {
+"title": "cfop.io · Entrenador de CFOP para F2L, OLL y PLL",
+"ogtitle": "cfop.io · Entrenador gratis de F2L, OLL y PLL",
+"desc": "Aprende y practica F2L, OLL y PLL del método CFOP para el cubo de Rubik 3x3. Modo Aprender con repetición espaciada, mezclas sin fin, cronómetro y biblioteca completa de casos. Gratis y sin cuenta.",
+"locale": "es_ES",
+"links": {
+"guides/": "guias/",
+"faq/": "preguntas-frecuentes/"
+},
+"os": "Cualquiera (navegador web)",
+"lddesc": "Entrenador gratis del método CFOP para el cubo de Rubik 3x3: aprende y practica F2L, OLL y PLL con repetición espaciada, mezclas sin fin y cronómetro."
+},
+"t": {}
+}

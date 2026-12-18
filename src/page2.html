@@ -604,12 +604,28 @@ body.running .bar{visibility:hidden}
 @media(max-width:640px){.bud:not(.big){width:76px;height:76px;border-radius:18px}}
 .lxlab{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:8px 0 -4px}
 .lxsm.sm b{font-size:clamp(16px,1.8vw,19px);min-width:36px;padding:5px 7px;border-radius:8px}
+
+/* language menu (globe) + language suggestion */
+.lang{position:relative}.lang summary{list-style:none;cursor:pointer;min-height:40px;width:36px;display:grid;place-items:center;border-radius:10px;color:var(--mute)}.lang summary::-webkit-details-marker{display:none}
+.lang summary:hover,.lang[open] summary{color:var(--ink);background:var(--soft)}
+.lmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:20;min-width:150px;background:var(--card,#fff);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 1px 2px #0000000d,0 14px 34px -14px #0000004d;animation:lmin .16s ease-out}
+.lmenu a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 12px;border-radius:9px;text-decoration:none;color:var(--ink);font-size:15px}.lmenu a:hover{background:var(--soft)}
+.lmenu a[aria-current]::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--ink)}
+@keyframes lmin{from{opacity:0;transform:translateY(-4px)}}
+.lsug{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:4px;background:#1c1e24;color:#f0efe9;border-radius:999px;padding:5px 5px 5px 16px;box-shadow:0 14px 34px -12px #000a;font-size:15px;white-space:nowrap;animation:lsin .5s .6s both cubic-bezier(.2,.8,.2,1)}
+.lsug a{color:inherit;text-decoration:none;font-weight:500;padding:6px 4px}.lsug a:hover{text-decoration:underline}
+.lsug button{all:unset;cursor:pointer;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;color:#9a9ca5;font-size:18px}.lsug button:hover{background:#2b2e36;color:#fff}
+@keyframes lsin{from{opacity:0;transform:translate(-50%,10px)}}
+.lang summary{width:auto!important;height:auto;min-height:36px;padding:0 10px 0 9px;gap:6px;display:flex!important;align-items:center;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:500;letter-spacing:.02em;color:var(--ink)}.lang summary::after{content:none!important}.lang summary .lchev{opacity:.55;transition:transform .2s}.lang[open] summary .lchev{transform:rotate(180deg)}@media(max-width:480px){.lang summary{padding:0 7px;gap:4px}.lang summary .lchev{display:none}}
+@media(prefers-reduced-motion:reduce){.lmenu,.lsug{animation:none}}
+@media(max-width:480px){.nfaq{display:none}}@media(max-width:400px){.bar .nav button{padding:0 5px;font-size:14px}.bar>div{gap:4px}.bar .logo{flex:none;margin-right:4px}}@media(max-width:430px){html:not([lang=en]) .bar .logo span{display:none}}
 </style></head><body>
 <header class="bar"><div>
  <a class="logo" href="#home" data-go="home" aria-label="cfop.io home"><svg viewBox="0 0 26 26"><rect width="26" height="26" rx="6" fill="#1c1e24"/><g fill="#ffd21f"><rect x="4" y="4" width="5" height="5" rx="1"/><rect x="10.5" y="4" width="5" height="5" rx="1" fill="#464953"/><rect x="17" y="4" width="5" height="5" rx="1"/><rect x="4" y="10.5" width="5" height="5" rx="1" fill="#464953"/><rect x="10.5" y="10.5" width="5" height="5" rx="1"/><rect x="17" y="10.5" width="5" height="5" rx="1" fill="#464953"/><rect x="4" y="17" width="5" height="5" rx="1"/><rect x="10.5" y="17" width="5" height="5" rx="1" fill="#464953"/><rect x="17" y="17" width="5" height="5" rx="1"/></g></svg><span>cfop.io</span></a>
  <nav class="nav" aria-label="Steps"><button data-go="beginner">Beginner</button><button data-go="f2l">F2L</button><button data-go="oll">OLL</button><button data-go="pll">PLL</button><a class="nfaq" href="faq/">FAQ</a></nav>
  <div style="flex:1"></div>
  <button class="helpb" id="helpb" aria-label="How cfop.io works" title="How cfop.io works (H)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.2-2.5 3.8"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg><span>How it works</span><kbd>H</kbd></button>
+ <details class="lang" id="lang"><summary aria-label="Language" title="Language"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9.3"/><path d="M2.9 12h18.2M12 2.7c2.5 2.6 3.7 5.7 3.7 9.3s-1.2 6.7-3.7 9.3c-2.5-2.6-3.7-5.7-3.7-9.3s1.2-6.7 3.7-9.3z"/></svg><span class="lcode" data-noi18n>__LCODE__</span><svg class="lchev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="lmenu" data-noi18n><a href="__L_en__" data-app hreflang="en" lang="en">English</a><a href="__L_es__" data-app hreflang="es" lang="es">Español</a></div></details>
  <button class="gear" id="gear" aria-label="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </div></header>
 <main id="main"></main>
@@ -1061,7 +1077,7 @@ function ddSquares(cls){const r=ddRec().r,set=ddSet().set;return `<div class="dd
 function ddCard(){const n=ddNo(),done=ddDone(),st=streak(),r=ddRec().r,started=r.length&&!done;
  return `<section class="ddc${done?' fin':''}" aria-label="Daily drill"><div class="ddbg" aria-hidden="true">${Array.from({length:7},(_,i)=>`<i style="--x:${(i*37)%100}%;--d:${16+(i*7)%12}s;--o:${-(i*5)%20}s;--c:${['#ffd21f','#2f9e5b','#2f6fd6','#e23b2e','#f08a24','#f4f4f0'][i%6]}"></i>`).join('')}</div>
  <div class="ddcube"><div class="hcw" id="hcw" tabindex="0" role="button" aria-label="Cube buddy: tap a side to turn it, drag to spin"><div class="hsway"><div class="hfloat"><div class="hpop"><div class="c3w huge" id="hcube"></div></div></div></div><span class="hshadow"></span><span class="hsay" id="hsay"></span><div class="hcap" id="hcap"></div></div></div>
- <div class="ddtx"><div class="ddeb">Daily drill #${n}<span>${new Date().toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})}</span>${st?`<span class="ddst on"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 2c1 3.5 5 6 5 11a5 5 0 0 1-10 0c0-2.2 1-3.8 2.3-5 .2 1.6 1 2.8 2.2 3.3C11 8.5 11.3 5 12 2z" fill="currentColor"/></svg><b>${st}</b> day streak</span>`:''}</div>
+ <div class="ddtx"><div class="ddeb">Daily drill #${n}<span>${new Date().toLocaleDateString(document.documentElement.lang,{weekday:'short',day:'numeric',month:'short'})}</span>${st?`<span class="ddst on"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 2c1 3.5 5 6 5 11a5 5 0 0 1-10 0c0-2.2 1-3.8 2.3-5 .2 1.6 1 2.8 2.2 3.3C11 8.5 11.3 5 12 2z" fill="currentColor"/></svg><b>${st}</b> day streak</span>`:''}</div>
  <h2>${done?`Done in ${fmtT(ddTotal())}s`:started?`${r.length} of 5 done`:'Five cases. Same for everyone.'}</h2>
  ${ddSquares()}</div>
  <div class="ddside">${done?`<button class="ddgo" id="ddshare">Share result</button>`:`<button class="ddgo" data-go="daily">${started?'Continue':'Start'}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>`}<span class="ddmeta">${done?'New one in':'About 2 min · next in'} <b id="ddleft">${ddLeft()}</b></span></div></section>`}
@@ -1432,4 +1448,8 @@ if(mode==='home'&&!S.how&&!(S.days&&S.days.length)&&!Object.keys(S.cards).length
  if(snap.exists){const r=snap.data();if(r&&r.cards&&(r.u||0)>(S.u||0)){S=Object.assign({},S,JSON.parse(JSON.stringify(r)));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}build();prog();if(mode!=='scan')render()}else if(snap.metadata&&snap.metadata.fromCache===false&&Object.keys(S.cards).length)push()}
  else if(snap.metadata&&snap.metadata.fromCache===false&&Object.keys(S.cards).length)push()}catch(e){}})();
 }
-</script></body></html>
+</script><script>
+/* language menu + gentle suggestion. Same code on every page; see src/lang.js */
+__LANGJS__
+</script>
+</body></html>

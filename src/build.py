@@ -16,8 +16,57 @@ def ren(o):
         return o
     return o
 html = open(os.path.join(S, 'page2.html')).read()
+html = html.replace('__LANGJS__', raw('lang.js'))
 for k, v in [('__DATA__', raw('oll.json')), ('__PLL__', dump(pll)), ('__SHORT__', raw('short.json')),
              ('__F2L__', dump(ren(f2l))), ('__PLLC__', raw('pll_cases.json'))]:
     html = html.replace(k, v)
 open(os.path.join(R, 'index.html'), 'w').write(html)
 print('index.html', len(html))
+
+# ---------- translated copies of the app (es/index.html ...) ----------
+# Same app, plus src/i18n.js and the language's dictionary src/i18n/<lang>.json.
+# Head tags (lang, title, description, canonical, og) come from the "meta" part
+# of the dictionary; hreflang tags link every language version together.
+import re
+LANGS = ['es']
+HOME_ALT = ''.join(f'<link rel="alternate" hreflang="{l}" href="https://cfop.io/{l}/">' for l in LANGS)
+HOME_ALT = '<link rel="alternate" hreflang="en" href="https://cfop.io/">' + HOME_ALT + '<link rel="alternate" hreflang="x-default" href="https://cfop.io/">'
+en = html.replace('__LCODE__', 'EN').replace('__L_en__', './').replace('__L_es__', 'es/')
+en = en.replace('<link rel="canonical" href="https://cfop.io/">', '<link rel="canonical" href="https://cfop.io/">' + HOME_ALT)
+open(os.path.join(R, 'index.html'), 'w').write(en)
+JS = open(os.path.join(S, 'i18n.js')).read()
+for lang in LANGS:
+    d = json.load(open(os.path.join(S, 'i18n', lang + '.json')))
+    for ln in open(os.path.join(S, 'i18n', lang + '.txt'), encoding='utf-8'):
+        ln = ln.rstrip('\n')
+        if not ln.strip() or ln.startswith('//'):
+            continue
+        k, v = ln.split('\t')
+        assert k not in d['t'] or d['t'][k] == v, ('duplicate', k)
+        # same tags, same order: the translation fills the English text nodes one by one
+        assert re.findall(r'<(/?[a-z]+)', k) == re.findall(r'<(/?[a-z]+)', v), ('tags differ', k)
+        assert k.count('#') == v.count('#'), ('numbers differ', k)
+        d['t'][k] = v
+    m = d['meta']
+    h = html.replace('__LCODE__', lang.upper()).replace('__L_en__', '../').replace('__L_es__', './').replace('<link rel="canonical" href="https://cfop.io/">', '<link rel="canonical" href="https://cfop.io/">' + HOME_ALT)
+    h = h.replace('<html lang="en">', f'<html lang="{lang}">', 1)
+    h = re.sub(r'<title>[^<]*</title>', f'<title>{m["title"]}</title>', h, count=1)
+    h = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{m["desc"]}">', h, count=1)
+    h = h.replace('<link rel="canonical" href="https://cfop.io/">', f'<link rel="canonical" href="https://cfop.io/{lang}/">', 1)
+    h = h.replace('<meta property="og:url" content="https://cfop.io/">', f'<meta property="og:url" content="https://cfop.io/{lang}/"><meta property="og:locale" content="{m["locale"]}">', 1)
+    h = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{m["ogtitle"]}">', h, count=1)
+    h = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{m["desc"]}">', h, count=1)
+    # structured data: language, URL and description
+    h = h.replace('"url":"https://cfop.io/","applicationCategory"', f'"url":"https://cfop.io/{lang}/","inLanguage":"{lang}","applicationCategory"', 1)
+    h = h.replace('"operatingSystem":"Any (web browser)"', f'"operatingSystem":"{m["os"]}"', 1)
+    h = re.sub(r'("@type":"WebApplication".*?"description":")[^"]*"', lambda x: x.group(1) + m['lddesc'] + '"', h, count=1)
+    # links: shared files live one folder up; translated pages use their own slugs
+    for a, b in m['links'].items():
+        h = h.replace(f'href="{a}"', f'href="{b}"')
+    for f in ('favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'about.html', 'privacy.html'):
+        h = h.replace(f'href="{f}"', f'href="../{f}"')
+    dj = json.dumps({'t': d['t']}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    h = h.replace('</head>', f'<script>window.I18N={dj};\n{JS}</script></head>', 1)
+    os.makedirs(os.path.join(R, lang), exist_ok=True)
+    open(os.path.join(R, lang, 'index.html'), 'w').write(h)
+    print(lang + '/index.html', len(h), len(d['t']), 'strings')
