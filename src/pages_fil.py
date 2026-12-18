@@ -89,7 +89,7 @@ def g_what(pg):
 <p>Kadalasan sa F2L nanggagaling ang bilis. Ang paghahanap ng susunod mong pair habang sino-solve mo ang kasalukuyan (look-ahead) ay mas nakakatipid ng oras kaysa pag-aaral ng bagong alg. Ang pinakamagagaling sa mundo ay may average na mga 4 o 5 segundo.</p>
 
 <h2>Sino ang gumawa ng CFOP?</h2>
-<p>Tinatawag din ang CFOP na <b>Fridrich method</b>, dahil kay Jessica Fridrich. Inilathala niya ang bersyon niya sa internet noong 1997 at tumulong siyang pasikatin ito. Maraming cuber ang nag-ambag ng mga ideya sa mga step.</p>
+<p>Tinatawag din ang CFOP na <b>Fridrich method</b>, mula sa pangalan ni Jessica Fridrich. Inilathala niya ang bersyon niya sa internet noong 1997 at tumulong siyang pasikatin ito. Maraming cuber ang nag-ambag ng mga ideya sa mga step.</p>
 
 <h2>{COMMON_Q}</h2>
 <h3>Ang CFOP ba ang pinakamabilis na method?</h3><p>Ito ang pinakasikat sa mga pinakamabibilis na cuber, at maraming world record ang nagawa gamit ito. Mabibilis din ang ibang method, gaya ng Roux at ZZ. Para sa karamihan, CFOP ang may pinakamaraming tutorial at tulong, kaya ito ang pinakamadaling aralin.</p>
@@ -139,7 +139,7 @@ def g_notation(pg):
 
 <h2>Ang middle layer</h2>
 <ul>
-<li>Ang {a("M")} ay umiikot sa middle layer sa pagitan ng L at R. Pareho ang ikot nito sa {a("L")}: <b>bumababa</b> ang harap.</li>
+<li>Iniikot ng {a("M")} ang middle layer sa pagitan ng L at R. Pareho ang ikot nito sa {a("L")}: <b>bumababa</b> ang harap.</li>
 <li>Ang {a("E")} ay ang middle layer sa pagitan ng U at D, at ang {a("S")} ay ang nasa pagitan ng F at B. Bihira mo silang kakailanganin.</li>
 </ul>
 
@@ -163,7 +163,7 @@ def g_oll(pg):
     return f'''
 <p class="lede">Ang OLL ang step kung saan gagawin mong dilaw ang buong mukha sa itaas. May 57 case ang full OLL. Ang 2-look OLL ay ginagawa ito sa dalawang mas maliit na step gamit lang ang 10 algorithm.</p>
 <ol><li><b>Step 1:</b> gumawa ng yellow cross (3 alg).</li><li><b>Step 2:</b> iharap pataas ang mga yellow corner (7 alg).</li></ol>
-<p>Hawakan ang cube na nasa itaas ang dilaw. Sa mga larawan, makikita mo ang mukha sa itaas, na parang nakatingin ka mula sa ibabaw. Ang mga dilaw na kuwadrado ay yellow sticker. Ang mga abo ay kahit anong ibang kulay. Ang maliliit na guhit sa paligid ay ang mga sticker sa gilid, na nakaharap palabas.</p>
+<p>Hawakan ang cube na nasa itaas ang dilaw. Sa mga larawan, makikita mo ang mukha sa itaas, na parang nakatingin ka mula sa ibabaw. Ang mga dilaw na kuwadrado ay yellow sticker. Ang mga gray ay kahit anong ibang kulay. Ang maliliit na guhit sa paligid ay ang mga sticker sa gilid, na nakaharap palabas.</p>
 
 <h2>Step 1: ang yellow cross</h2>
 <p>Tingnan lang ang apat na <b>edge</b> sa itaas (ang gitnang piraso sa bawat gilid). Kalimutan muna ang mga corner, malabo sila sa mga larawan. Makikita mo ang isa sa tatlong hugis na ito.</p>
@@ -188,7 +188,7 @@ def g_oll(pg):
 <div class="note"><p><b>Stuck ka?</b> Kung isang alg lang ang aaralin mo, gawin mo nang Sune. Kaya mong i-solve ang kahit alin sa 7 case na ito sa pag-Sune, pagtingin ulit, at pag-ulit. Medyo matagal lang.</p></div>
 
 <h2>Ano ang susunod?</h2>
-<p>Kapag madali na sa iyo ang 2-look OLL, aralin ang <a href="{pg.link('fil/guides/2-look-pll/')}">2-look PLL</a>. Pagkatapos niyan, halos lahat ay inaaral muna ang full PLL bago ang full OLL, kasi mas kaunti ang case at mas maraming oras ang natitipid ng bawat alg.</p>
+<p>Kapag madali na sa iyo ang 2-look OLL, aralin ang <a href="{pg.link('fil/guides/2-look-pll/')}">2-look PLL</a>. Pagkatapos niyan, halos lahat ay inaaral muna ang <a href="{pg.link('fil/pll-algorithms/')}">full PLL</a> bago ang <a href="{pg.link('fil/oll-algorithms/')}">full OLL</a>, kasi mas kaunti ang case at mas maraming oras ang natitipid ng bawat alg.</p>
 {go_box(pg, 'I-practice ang 2-look OLL', 'Sa 7 case na ito mismo nagsisimula ang Matuto mode, ilan bawat araw, at nirerepaso ang bawat isa bago mo makalimutan.', [('Magsimulang matuto', pg.app('learn')), ('Tingnan ang 57 OLL', pg.app('library'))])}
 '''
 
@@ -231,7 +231,7 @@ def g_pll(pg):
 {go_box(pg, 'I-practice ang 2-look PLL', 'I-practice lang ang 6 na case na ito na walang katapusang scramble, o aralin nang paunti-unti.', [('I-practice ang 6 essentials', pg.app('pll-unl', ess=True)), ('Aralin isa-isa', pg.app('pll-learn'))])}
 
 <h2>Ano ang susunod?</h2>
-<p>Aralin ang natitirang PLL nang paunti-unti. Magandang isunod ang Aa, Ab, Jb at Ja, kasi maiikli sila at madalas lumabas. Halos ganitong pagkakasunod din ang sinusunod ng Matuto mode ng trainer.</p>
+<p>Aralin ang natitirang <a href="{pg.link('fil/pll-algorithms/')}">PLL</a> nang paunti-unti. Magandang isunod ang Aa, Ab, Jb at Ja, kasi maiikli sila at madalas lumabas. Halos ganitong pagkakasunod din ang sinusunod ng Matuto mode ng trainer.</p>
 {go_box(pg, 'Ang 21 PLL', 'Tingnan ang bawat case kasama ang algorithm nito at piliin ang gusto mong i-practice.', [('Buksan ang PLL library', pg.app('pll-lib'))])}
 '''
 
@@ -264,13 +264,13 @@ def g_f2l(pg):
 <p>Halos lahat ng F2L case ay kayang i-solve sa pag-iisip imbes na pagme-memorize. Ilang tip:</p>
 <ul>
 <li><b>Ilayo ang edge.</b> Ikutin ang mukha sa itaas para hindi nakapatong ang edge sa slot na gusto mong gamitin.</li>
-<li><b>Gumamit ng bakanteng slot.</b> Ilabas ang piraso gamit ang {a("R U R'")} o {a("R U' R'")}, iayos, tapos ibalik.</li>
-<li><b>Maghanap ng basic insert.</b> Ang goal mo palagi ay gawing isa sa 4 na nasa itaas ang case.</li>
+<li><b>Gumamit ng bakanteng slot.</b> Ilabas ang pair gamit ang {a("R U R'")} o {a("R U' R'")}, iayos, tapos ibalik.</li>
+<li><b>Gumawa ng basic insert.</b> Ang goal mo palagi ay gawing isa sa 4 na nasa itaas ang case.</li>
 <li><b>Bagalan mo.</b> Ang mabagal pero tuloy-tuloy ay mas mabilis kaysa nagmamadali pero may mahahabang hinto. Look-ahead ang tawag dito.</li>
 </ul>
 
 <h2>Kailan aaralin ang mga F2L algorithm</h2>
-<p>May 41 na F2L case. Hindi mo kailangang i-memorize lahat. Kapag kaya mo nang bumuo ng pair nang mag-isa, hanapin ang mga case na parang mabagal o awkward, gaya ng kapag parehong piraso ay naipit na sa slot. Nasa cfop.io library ang 41, bawat isa sa lahat ng slot.</p>
+<p>May 41 na F2L case. Hindi mo kailangang i-memorize lahat. Kapag kaya mo nang bumuo ng pair nang mag-isa, hanapin ang mga case na parang mabagal o awkward, gaya ng kapag parehong piraso ay naipit na sa slot. Tingnan ang <a href="{pg.link('fil/f2l-algorithms/')}">41 na F2L algorithm</a> na may larawan.</p>
 {go_box(pg, 'Tingnan ang 41 case', 'Bawat isa ay may sariling alg, larawan, at gumagana sa kahit alin sa apat na slot.', [('Buksan ang F2L library', pg.app('f2l-lib')), ('Matuto ng F2L', pg.app('f2l-learn'))])}
 '''
 
@@ -346,7 +346,7 @@ BEG_PARTS_FIL = [
         ('Bawat petal', 'Pumili ng isang petal. Ikutin ang mukha sa itaas hanggang tumugma ang isa pa nitong kulay sa center sa ilalim nito. Tapos ikutin ang mukhang iyon nang dalawang beses at bababa ang petal. Gawin ito sa apat.')]),
     ('White corners', "Ipasok ang apat na white corner. Isang maikling pattern, R U R' U', ang gumagawa ng halos lahat ng trabaho. Uulit-ulitin mo lang.", [
         ('Corner sa top layer', 'Sinasabi ng dalawa pa nitong kulay kung saan ito pupunta: sa pagitan ng dalawang center na may ganoong kulay. Ikutin ang mukha sa itaas hanggang nasa ibabaw mismo ng puwestong iyon ang corner. Tapos ikutin ang buong cube para mapunta sa front-right ang puwestong iyon. Ulitin hanggang pumasok: 1, 3 o 5 beses.'),
-        ('Nasa tamang puwesto pero baliktad', 'Ilagay ang corner sa front-right at ulitin ang parehong 4 na move hanggang nasa ilalim na ang puti. 2 o 4 na beses iyan.'),
+        ('Nasa tamang puwesto pero naka-twist', 'Ilagay ang corner sa front-right at ulitin ang parehong 4 na move hanggang nasa ilalim na ang puti. 2 o 4 na beses iyan.'),
         ('Nasa ilalim pero maling puwesto', 'Ilagay ang corner na iyon sa front-right at gawin ang 4 na move nang isang beses. Aakyat ito. Corner na ito sa itaas ngayon.')]),
     ('Middle layer', 'Ipasok ang apat na edge ng middle layer. Maghanap ng edge sa itaas na walang dilaw, ihanay, at ipadala sa kaliwa o kanan.', [
         ('Papuntang kanan', 'Tugma ang kulay nito sa itaas sa kanang mukha. Gawin ang 8 move na ito.'),
@@ -393,8 +393,8 @@ def g_beginner(pg):
     o += f'''
 <div class="note"><p><b>Nabuo mo na?</b> Congrats! Handa ka nang bumilis. CFOP ang tawag sa method na gamit ng halos lahat ng mabibilis na cuber. Basahin ang <a href="{pg.link('fil/guides/ano-ang-cfop/')}">ano ang CFOP</a> para makita ang susunod na step.</p></div>
 <h2>{COMMON_Q}</h2>
-<h3>Gaano katagal bago ito matutunan?</h3><p>Halos lahat ay natatapos ang unang solve sa loob ng 30 hanggang 60 minuto gamit ang guide. Pagkatapos ng isang linggong practice, marami na ang nakakabuo nang walang tinitingnan sa loob ng 2 o 3 minuto.</p>
-<h3>Kailangan ko bang i-memorize ang maraming move?</h3><p>Hindi. Mga 6 na maikling pattern lang ang gamit ng beginner method, at matututunan mo habang ginagawa. Ang natitira ay ang pagharap lang ng tamang gilid.</p>
+<h3>Gaano katagal bago ito matutunan?</h3><p>Halos lahat ay natatapos ang unang solve sa loob ng 30 hanggang 60 minuto gamit ang guide. Pagkatapos ng isang linggong practice, marami na ang nakakabuo nang hindi na tumitingin sa guide, sa loob ng 2 o 3 minuto.</p>
+<h3>Kailangan ko bang i-memorize ang maraming move?</h3><p>Hindi. Mga 6 na maikling pattern lang ang gamit ng beginner method, at matututunan mo habang ginagawa. Ang natitira ay pag-ikot lang ng cube para nasa harap ang tamang gilid.</p>
 <h3>Paano kung magkamali ako sa gitna?</h3><p>Bumalik sa unang step na hindi pa tapos at ituloy mula roon. Walang nawawala nang tuluyan sa mga nagawa mo.</p>
 '''
     return o
@@ -493,7 +493,7 @@ def p_f2l(pg):
             body += go_box(pg, 'I-practice ang F2L, huwag lang basahin', 'Ipapakita ng cfop.io ang isang case sa kahit anong slot at ikaw ang magso-solve. Walang katapusang scramble at ilang bagong case bawat araw.', [('Matuto ng F2L', pg.app('f2l-learn')), ('Walang katapusang scramble', pg.app('f2l-unl'))])
     body += _alg_faq([('Ilang F2L case mayroon?', 'May 41 F2L case para sa isang slot. Lumalabas ang parehong mga case sa apat na slot, sa ibang gilid lang.'),
                       ('Kailangan ko bang i-memorize ang mga F2L algorithm?', 'Sa umpisa, hindi. Halos lahat ay natututo ng F2L sa pag-intindi kung paano pagsasamahin ang corner at edge, na tinatawag na intuitive F2L. Mag-aral lang ng alg para sa mga case na parang mabagal, gaya ng kapag naipit sa slot ang parehong piraso.'),
-                      ('Bakit mabagal ang F2L ko?', 'Kadalasan dahil sa mga hinto, hindi sa pag-ikot. Mag-practice na mas mabagal ang ikot habang hinahanap mo ang susunod mong pair habang sino-solve ang kasalukuyan. Look-ahead ang tawag dito.')])
+                      ('Bakit mabagal ang F2L ko?', 'Kadalasan dahil sa mga hinto, hindi sa pag-ikot. Mag-practice nang mas mabagal ang ikot, at hanapin ang susunod mong pair habang sino-solve mo pa ang kasalukuyan. Look-ahead ang tawag dito.')])
     body += go_box(pg, 'I-practice ang 41', 'Gumagana ang bawat case sa apat na slot. Libre at walang account.', [('Buksan ang F2L trainer', pg.app('f2l')), ('Library', pg.app('f2l-lib'))])
     return body
 

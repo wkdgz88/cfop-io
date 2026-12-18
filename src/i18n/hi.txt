@@ -48,7 +48,7 @@ Cube buddy: tap a side to turn it, drag to spin	क्यूब दोस्त:
 Tap to turn · Drag to spin	टैप से साइड घुमाएँ · ड्रैग से पूरा घुमाएँ
 Tap my sides!	मेरी साइड्स पर टैप करें!
 Hey!	अरे!
-Hehe.	हीहे।
+Hehe.	हेहे।
 Boop.	बूप।
 That tickles!	गुदगुदी हो रही है!
 I see you.	मैं आपको देख रहा हूँ।
@@ -475,7 +475,7 @@ Your first pattern	आपका पहला पैटर्न
 Find a middle edge	बीच वाला एज ढूँढें
 How did that feel?	कैसा लगा?
 All done for today	आज के लिए सब हो गया
-Solved! Nice hands.	सॉल्व! क्या हाथ हैं।
+Solved! Nice hands.	सॉल्व हो गया! क्या हाथ हैं।
 Line left to right.	लाइन बाएँ से दाएँ।
 L at the back left.	L पीछे-बाएँ।
 You can read moves!	आप मूव्स पढ़ सकते हैं!
@@ -504,7 +504,7 @@ White bottom, green front	नीचे सफ़ेद, सामने हर�
 Look at the corners again	फिर से कॉर्नर्स देखें
 The whole bottom is white	पूरा नीचे वाला फ़ेस सफ़ेद है
 Make the whole top yellow	पूरा ऊपर वाला फ़ेस पीला करें
-Solved! Faster next time.	सॉल्व! अगली बार और फ़ास्ट।
+Solved! Faster next time.	सॉल्व हो गया! अगली बार और फ़ास्ट।
 All # middle edges are in	बीच वाले सारे # एज लग गए
 Finish the cube. # cases.	क्यूब पूरा करें। # केस।
 Find the next white corner	अगला सफ़ेद कॉर्नर ढूँढें

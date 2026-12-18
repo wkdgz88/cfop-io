@@ -111,8 +111,8 @@ Ready for your first OLL case?	Ready ka na ba sa unang OLL case mo?
 Ready for your first F#L case?	Ready ka na ba sa unang F#L case mo?
 Ready for your first PLL case?	Ready ka na ba sa unang PLL case mo?
 Keep practising the basics	Ituloy ang practice sa basics
-About # min · next in	Mga # min · susunod sa
-About # min · next in <b>#h #m</b>	Mga # min · susunod sa <b>#h #m</b>
+About # min · next in	Mga # min · susunod pagkalipas ng
+About # min · next in <b>#h #m</b>	Mga # min · susunod pagkalipas ng <b>#h #m</b>
 Your cube is waiting where you left it.	Naghihintay ang cube mo kung saan mo ito iniwan.
 Take breaks whenever you like. It saves your place.	Mag-break ka kahit kailan. Naka-save kung nasaan ka na.
 PLL · Stage # of #	PLL · Stage # sa #
@@ -149,12 +149,12 @@ The pair is ready or one move away. Most other cases end with one of these.	Read
 // ---- modes, toolbars ----
 Next	Susunod
 Done	Tapos
-Start	Simula
+Start	Simulan
 Solve	I-solve
 Space	Space
 Next<kbd>Space</kbd>	Susunod<kbd>Space</kbd>
 Done<kbd>Space</kbd>	Tapos<kbd>Space</kbd>
-Start<kbd>Space</kbd>	Simula<kbd>Space</kbd>
+Start<kbd>Space</kbd>	Simulan<kbd>Space</kbd>
 Moves	Moves
 How to read moves	Paano basahin ang moves
 How to read the moves	Paano basahin ang mga move

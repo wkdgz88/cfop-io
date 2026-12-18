@@ -45,7 +45,7 @@
 - [cfop.io हिंदी में: वही ट्रेनर, हिंदी में](https://cfop.io/hi/)
 - [रूबिक क्यूब कैसे solve करें](https://cfop.io/hi/guides/rubiks-cube-kaise-solve-kare/): बिगिनर तरीका, 8 स्टेप में, तस्वीरों के साथ। अगर आपने कभी क्यूब solve नहीं किया, तो यहाँ से शुरू करें।
 - [CFOP क्या है?](https://cfop.io/hi/guides/cfop-kya-hai/): चारों स्टेप आसान भाषा में, असल में कितने एल्गोरिदम चाहिए, और शुरुआत कहाँ से करें।
-- [क्यूब के मूव कैसे पढ़ें](https://cfop.io/hi/guides/cube-notation/): R, U, F और R' का मतलब, साथ में डबल मूव और रोटेशन।
+- [क्यूब के मूव कैसे पढ़ें](https://cfop.io/hi/guides/cube-notation/): R, U, F और R' का मतलब, साथ में वाइड मूव और रोटेशन।
 - [2-look OLL](https://cfop.io/hi/guides/2-look-oll/): ऊपर का फ़ेस 10 alg से पीला बनाएँ। पूरे OLL से पहले यहीं से शुरू करें।
 - [2-look PLL](https://cfop.io/hi/guides/2-look-pll/): क्यूब 6 alg से पूरा करें: 2 कॉर्नर के लिए और 4 एज के लिए।
 - [F2L कैसे सीखें](https://cfop.io/hi/guides/f2l-kaise-seekhe/): 4 बेसिक इन्सर्ट, पेयर कैसे बनते हैं, और प्रैक्टिस कैसे करें।
