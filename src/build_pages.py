@@ -249,7 +249,7 @@ def render(pg, body, nxt=''):
 <meta property="og:title" content="{esc(pg.title)}"><meta property="og:description" content="{esc(pg.desc)}">
 <meta property="og:image" content="{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{pg.link('favicon.svg')}" type="image/svg+xml"><link rel="icon" href="{pg.link('favicon-32.png')}" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="{pg.link('apple-touch-icon.png')}">
+<link rel="icon" href="{pg.link('favicon.svg')}" type="image/svg+xml"><link rel="icon" href="{pg.link('favicon-192.png')}" sizes="192x192" type="image/png"><link rel="icon" href="{pg.link('favicon-32.png')}" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="{pg.link('apple-touch-icon.png')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>{CSS.strip()}</style>
 {f'<script type="application/ld+json">{ldjson}</script>' if ldjson else ''}

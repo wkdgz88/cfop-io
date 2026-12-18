@@ -70,7 +70,7 @@ for lang in LANGS:
     # English-only pages (no translation yet) live one folder up
     for f in ('oll-algorithms/', 'pll-algorithms/', 'f2l-algorithms/', 'guides/how-to-solve-a-rubiks-cube/', 'resources/'):
         h = h.replace(f'href="{f}"', f'href="../{f}"')
-    for f in ('favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'about.html', 'privacy.html'):
+    for f in ('favicon.svg', 'favicon-192.png', 'favicon-32.png', 'apple-touch-icon.png', 'about.html', 'privacy.html'):
         h = h.replace(f'href="{f}"', f'href="../{f}"')
     dj = json.dumps({'t': d['t']}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     h = h.replace('</head>', f'<script>window.I18N={dj};\n{JS}</script></head>', 1)
