@@ -967,7 +967,7 @@ function lxView(k){const L=LX[k];if(!L.built)lxBuild(k);
  else if(L.step==='study'){const again=L.reps>0||L.retry;body=`<div class="lxcol"><div class="seed big2">${it.draw(true)}</div>${lxTitle(it)}
   ${again?`<div class="lxlab">Set up</div><div class="lxsm sm">${L.scr.split(/\s+/).map(m=>`<b>${m}</b>`).join('')}</div><div class="lxlab">Solve</div>`:`<div class="lxlab">Solve</div>`}
   ${lxAlg(k,it.alg,L.mi)}${it.tip?`<p class="tip2">${it.tip}</p>`:''}
-  <div class="sub2 lxreps"><span class="rdots">${[0,1,2].map(i=>`<i class="${i<L.reps?'on':''}${i===L.reps-1?' new':''}"></i>`).join('')}</span>${L.reps>=3?'Feels automatic? Test yourself.':L.reps?'Nice. Again, then press Space.':'Do it 3 times. Press Space after each one.'}</div></div>
+  <div class="sub2 lxreps"><span class="rdots">${[0,1,2].map(i=>`<i class="${i<L.reps?'on':''}${i===L.reps-1?' new':''}"></i>`).join('')}</span>${L.reps>=3?'Feels automatic? Test yourself.':`Round ${L.reps+1} of 3`}</div></div>
   <div class="lxact">${L.reps>=3?`<button class="btn" id="lxtest">Test me<kbd>Space</kbd></button><button class="lxq" id="lxrep">Practice more<kbd>P</kbd></button>`:`<button class="btn" id="lxrep">Done<kbd>Space</kbd></button><button class="lxq" id="lxtest">I already know it<kbd>T</kbd></button>`}</div>`}
  else if(L.step==='ready')body=`<p class="lxlead">From solved (${LXFROM[k]}), scramble with:</p>
   <div class="lxscr">${L.scr}</div><p class="sub2 c">Then start the clock and solve it without looking.</p><div class="lxact"><button class="btn" id="lxgo">Start the clock<kbd>Space</kbd></button></div>`;
