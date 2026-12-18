@@ -16,22 +16,25 @@
   document.addEventListener('click', e => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { menu.open = false; e.stopImmediatePropagation(); } }, true);
 
-  // Spanish browser on an English page: offer the Spanish page once, quietly.
+  // Browser in a language we have, on an English page: offer that page once, quietly.
   // Never redirect (search engines and people sharing links both need the URL to mean one language).
   if (L !== 'en' || pref) return;
-  const want = (navigator.languages || [navigator.language || '']).find(x => /^es\b/i.test(x));
-  if (!want) return;
-  const es = menu.querySelector('a[hreflang="es"]');
+  const SAY = { es: 'Ver cfop.io en español', hi: 'cfop.io हिन्दी में देखें', fil: 'Tingnan ang cfop.io sa Filipino' };
+  const code = x => (/^(fil|tl)\b/i.test(x) ? 'fil' : x.slice(0, 2).toLowerCase());
+  const want = (navigator.languages || [navigator.language || '']).map(code).find(c => c === 'en' || SAY[c]);
+  if (!want || want === 'en') return;
+  const es = menu.querySelector(`a[hreflang="${want}"]`);
   const calm = () => !location.hash || /^#(home|oll|f2l|pll|beginner)?$/.test(location.hash);
   if (!es || !calm()) return;
   const bar = document.createElement('div');
   bar.className = 'lsug';
-  bar.setAttribute('lang', 'es');
+  bar.setAttribute('lang', want);
   bar.setAttribute('data-noi18n', '');
-  bar.innerHTML = '<a>Ver cfop.io en español</a><button type="button" aria-label="Cerrar">×</button>';
+  bar.innerHTML = '<a></a><button type="button" aria-label="×">×</button>';
+  bar.querySelector('a').textContent = SAY[want];
   const go = bar.querySelector('a');
   go.href = es.getAttribute('href') + (es.dataset.app != null ? location.hash : '');
-  go.addEventListener('click', () => remember('es'));
+  go.addEventListener('click', () => remember(want));
   const close = () => { bar.remove(); window.removeEventListener('hashchange', hc); };
   const hc = () => { if (!calm()) close(); };
   bar.querySelector('button').addEventListener('click', () => { remember('en'); close(); });
