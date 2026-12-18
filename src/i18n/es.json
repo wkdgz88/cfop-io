@@ -1,0 +1,16 @@
+{
+"meta": {
+"title": "cfop.io · Entrenador de CFOP para F2L, OLL y PLL",
+"ogtitle": "cfop.io · Entrenador gratis de F2L, OLL y PLL",
+"desc": "Aprende y practica F2L, OLL y PLL del método CFOP para el cubo de Rubik 3x3. Modo Aprender con repetición espaciada, mezclas sin fin, cronómetro y biblioteca completa de casos. Gratis y sin cuenta.",
+"locale": "es_ES",
+"links": {
+"guides/": "guias/",
+"faq/": "preguntas-frecuentes/"
+},
+"os": "Cualquiera (navegador web)",
+"lddesc": "Entrenador gratis del método CFOP para el cubo de Rubik 3x3: aprende y practica F2L, OLL y PLL con repetición espaciada, mezclas sin fin y cronómetro.",
+"pre": "<div class=\"home2 pre\"><h1>Aprende a resolver el cubo. Después, hazlo rápido.</h1><p class=\"lead\">cfop.io es un entrenador gratuito de CFOP, el método que usan casi todos los speedcubers para resolver el cubo de Rubik 3x3. ¿Eres nuevo? Empieza con el método para principiantes. ¿Ya lo resuelves? Aprende F2L, OLL y PLL con unos pocos casos al día. Gratis y sin cuenta.</p><p class=\"hnote\">CFOP significa Cruz, F2L (las dos primeras capas), OLL (orientar la última capa) y PLL (permutar la última capa). La cruz la haces tú; cfop.io entrena los tres pasos siguientes. Cada paso tiene un modo Aprender que enseña unos pocos casos al día y te los repasa justo antes de que los olvides, mezclas sin fin, un cronómetro y una biblioteca con todos los casos.</p><p class=\"hnote\">Para empezar: <a href=\"guias/que-es-cfop/\">¿Qué es CFOP?</a> · <a href=\"guias/notacion-del-cubo/\">Cómo leer los movimientos</a> · <a href=\"guias/oll-2-look/\">OLL en 2 pasos</a> · <a href=\"guias/pll-2-look/\">PLL en 2 pasos</a> · <a href=\"guias/como-aprender-f2l/\">Cómo aprender F2L</a> · <a href=\"preguntas-frecuentes/\">Preguntas frecuentes</a></p></div>"
+},
+"t": {}
+}

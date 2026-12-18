@@ -25,3 +25,13 @@
 - [F2L](https://cfop.io/#f2l)
 - [OLL](https://cfop.io/#oll)
 - [PLL](https://cfop.io/#pll)
+
+## En español
+
+- [cfop.io en español](https://cfop.io/es/): el mismo entrenador, en español
+- [¿Qué es CFOP?](https://cfop.io/es/guias/que-es-cfop/): Los cuatro pasos, cuántos algoritmos necesitas de verdad y por dónde empezar.
+- [Cómo leer los movimientos del cubo](https://cfop.io/es/guias/notacion-del-cubo/): Qué significan R, U, F y R', más los movimientos dobles y las rotaciones.
+- [OLL en 2 pasos](https://cfop.io/es/guias/oll-2-look/): Pon la cara de arriba amarilla con 10 algs. Empieza por aquí antes de la OLL completa.
+- [PLL en 2 pasos](https://cfop.io/es/guias/pll-2-look/): Termina el cubo con 6 algs: 2 para las esquinas y 4 para las aristas.
+- [Cómo aprender F2L](https://cfop.io/es/guias/como-aprender-f2l/): Las 4 inserciones básicas, cómo se forman las parejas y cómo practicar.
+- [Preguntas frecuentes](https://cfop.io/es/preguntas-frecuentes/)
