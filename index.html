@@ -985,7 +985,7 @@ function lxBind(k){const L=LX[k],g=$('lxgo');if(g)g.onclick=()=>lxAdvance(k);con
  const m=$('more');if(m)m.onclick=()=>lxMore(k);const r=$('rnd');if(r)r.onclick=()=>lxRnd(k);
  const ck=$('lxclk');if(ck)ck.onclick=()=>lxAdvance(k);
  if(L.step==='run'){document.body.classList.add('running');lxTick(k)}}
-function lxRep(k){const L=LX[k],now=performance.now();if(now-(L.rt||0)<2000){const b=$('lxrep');if(b){b.classList.remove('nudge');void b.offsetWidth;b.classList.add('nudge')}return}L.reps++;L.rt=now;L.mi=-1;L.scr=lxItem(k,L.cur.n).scr();render()}
+function lxRep(k){const L=LX[k],now=performance.now();if(L.rt&&now-L.rt<600){const b=$('lxrep');if(b){b.classList.remove('nudge');void b.offsetWidth;b.classList.add('nudge')}return}L.reps++;L.rt=now;L.mi=-1;L.scr=lxItem(k,L.cur.n).scr();render()}
 function lxTest(k){const L=LX[k];if(L.step!=='study')return;L.step='ready';L.mi=-1;L.scr=lxItem(k,L.cur.n).scr();render()}
 function lxAdvance(k){const L=LX[k];if(!L.cur)return;
  if(L.intro){L.intro=false;render();window.scrollTo(0,0);return}
@@ -1006,7 +1006,7 @@ function lxMore(k){const L=LX[k],f=lxOrder(k).filter(n=>!lxStore(k)[n]).slice(0,
 function lxRnd(k){const L=LX[k],ids=Object.keys(lxStore(k)).map(x=>isNaN(+x)?x:+x).sort(()=>Math.random()-.5).slice(0,15);if(!ids.length)return lxMore(k);L.session=ids.map(n=>({n,isNew:false}));L.total=L.session.length;L.log=[];lxStart(k,L.session.shift()||null);render()}
 function lxKey(k,e){const L=LX[k];
  if(L.step==='done'){if(e.key==='n'||e.key==='N'){if(lxLearned(k)<lxTotal(k))lxMore(k)}else if(e.key==='r'||e.key==='R')lxRnd(k);return}
- if(e.key===' '||e.key==='Enter'){e.preventDefault();const now=performance.now();if(!e.repeat&&now-(L.kt||0)>450){L.kt=now;lxAdvance(k)}return}
+ if(e.key===' '||e.key==='Enter'){e.preventDefault();const now=performance.now();if(!e.repeat&&!(L.kt&&now-L.kt<450)){L.kt=now;lxAdvance(k)}return}
  if(L.step==='run'){if(e.key==='h'||e.key==='H')lxReveal(k,true);return}
  if(L.step==='study'&&(e.key==='t'||e.key==='T')){lxTest(k);return}
  if(L.step==='study'&&(e.key==='p'||e.key==='P')){lxRep(k);return}
