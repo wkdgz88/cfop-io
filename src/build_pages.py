@@ -139,7 +139,7 @@ details{border-bottom:1px solid var(--line);padding:4px 0}summary{cursor:pointer
 summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--mute);font-weight:400}details[open] summary:after{content:"\\2212"}
 details div{padding:0 0 12px}details div p{margin:0 0 10px}
 .next{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:16px}
-.foot{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--mute)}.foot a{text-decoration:none}.foot a:hover{color:var(--ink)}
+.foot{margin-top:64px;padding:20px 0 8px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;font-size:13px;color:var(--mute)}.foot .fl{display:flex;flex-wrap:wrap;gap:6px 20px}.foot a{text-decoration:none}.foot a:hover{color:var(--ink)}
 .grow{flex:1}.lang{position:relative;margin-left:auto}.lang summary{list-style:none;cursor:pointer;width:38px;height:38px;display:grid;place-items:center;border-radius:10px;color:var(--mute)}.lang summary::-webkit-details-marker{display:none}
 .lang summary:hover,.lang[open] summary{color:var(--ink);background:var(--soft)}
 .lmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:20;min-width:150px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 1px 2px #0000000d,0 14px 34px -14px #0000004d;animation:lmin .16s ease-out}
@@ -236,8 +236,6 @@ def render(pg, body, nxt=''):
     # every language is listed; a language without this page links to its home
     menu = ''.join(f'<a href="{pg.link(pg.alts.get(l, UI[l]["home_path"]))}" hreflang="{l}" lang="{l}">{n}</a>' for l, n in LANG_NAMES.items())
     menu = f'<details class="lang"><summary aria-label="{u["Language"]}" title="{u["Language"]}">{GLOBE}<span class="lcode">{pg.lang.upper()}</span><svg class="lchev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="lmenu">{menu}</div></details>'
-    algfoot = ''.join(f'<a href="{pg.link(p)}">{n}</a>' for n, p in ({'en': [('OLL algs', 'oll-algorithms/'), ('PLL algs', 'pll-algorithms/'), ('F2L algs', 'f2l-algorithms/')],
-                                                                     'es': [('Algs OLL', 'es/algoritmos-oll/'), ('Algs PLL', 'es/algoritmos-pll/'), ('Algs F2L', 'es/algoritmos-f2l/')]}.get(pg.lang, [])))
     og = SITE + '/og.png'
     return f'''<!DOCTYPE html>
 <html lang="{pg.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -260,7 +258,7 @@ def render(pg, body, nxt=''):
 {body}
 {nxt}
 </article>
-<footer class="foot"><span>© 2026 cfop.io</span><a href="{pg.link(u['guides'])}">{u['Guides']}</a><a href="{pg.link(u['faq'])}">{u['FAQ']}</a>{algfoot}<a href="{pg.link('about.html')}">{u['About']}</a><a href="{pg.link('privacy.html')}">{u['Privacy']}</a><a href="https://github.com/wkdgz88/cfop-io/issues" rel="noopener">{u['Feedback']}</a></footer>
+<footer class="foot"><span>© 2026 cfop.io</span><span class="fl"><a href="{pg.link(u['guides'])}">{u['Guides']}</a><a href="{pg.link(u['faq'])}">{u['FAQ']}</a><a href="{pg.link('about.html')}">{u['About']}</a><a href="{pg.link('privacy.html')}">{u['Privacy']}</a></span></footer>
 </main><script>{LANG_JS}</script></body></html>
 '''
 

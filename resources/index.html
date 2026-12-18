@@ -42,7 +42,7 @@ details{border-bottom:1px solid var(--line);padding:4px 0}summary{cursor:pointer
 summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--mute);font-weight:400}details[open] summary:after{content:"\2212"}
 details div{padding:0 0 12px}details div p{margin:0 0 10px}
 .next{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:16px}
-.foot{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--mute)}.foot a{text-decoration:none}.foot a:hover{color:var(--ink)}
+.foot{margin-top:64px;padding:20px 0 8px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;font-size:13px;color:var(--mute)}.foot .fl{display:flex;flex-wrap:wrap;gap:6px 20px}.foot a{text-decoration:none}.foot a:hover{color:var(--ink)}
 .grow{flex:1}.lang{position:relative;margin-left:auto}.lang summary{list-style:none;cursor:pointer;width:38px;height:38px;display:grid;place-items:center;border-radius:10px;color:var(--mute)}.lang summary::-webkit-details-marker{display:none}
 .lang summary:hover,.lang[open] summary{color:var(--ink);background:var(--soft)}
 .lmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:20;min-width:150px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 1px 2px #0000000d,0 14px 34px -14px #0000004d;animation:lmin .16s ease-out}
@@ -68,7 +68,7 @@ details div{padding:0 0 12px}details div p{margin:0 0 10px}
 
 
 </article>
-<footer class="foot"><span>© 2026 cfop.io</span><a href="../guides/">Guides</a><a href="../faq/">FAQ</a><a href="../oll-algorithms/">OLL algs</a><a href="../pll-algorithms/">PLL algs</a><a href="../f2l-algorithms/">F2L algs</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="https://github.com/wkdgz88/cfop-io/issues" rel="noopener">Feedback</a></footer>
+<footer class="foot"><span>© 2026 cfop.io</span><span class="fl"><a href="../guides/">Guides</a><a href="../faq/">FAQ</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a></span></footer>
 </main><script>(() => {
   const L = (document.documentElement.lang || 'en').slice(0, 2);
   const menu = document.querySelector('.lang');
