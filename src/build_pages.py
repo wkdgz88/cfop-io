@@ -864,6 +864,73 @@ def pll_case_body(pg, c, lang):
     return o
 
 
+# ---------- article: videos vs. a trainer (linked only from the FAQ) ----------
+ARTICLE = {
+    'en': ('learn-algorithms/', 'How to memorize Rubik\'s Cube algorithms: why videos aren\'t enough · cfop.io',
+           'Watching alg videos teaches you an algorithm, but it rarely makes it stick. Here\'s why, and the simple practice routine that does: recall, spaced review and real reps.',
+           'Why watching videos won\'t make algorithms stick'),
+    'es': ('es/aprender-algoritmos/', 'Cómo memorizar algoritmos del cubo de Rubik: por qué los vídeos no bastan · cfop.io',
+           'Ver vídeos de algoritmos te enseña un alg, pero casi nunca hace que se te quede. Te contamos por qué y la rutina sencilla que sí funciona: recordar, repasar espaciado y repetir de verdad.',
+           'Por qué ver vídeos no basta para memorizar algoritmos'),
+}
+
+
+def article_body(pg, lang):
+    if lang == 'es':
+        return f'''
+<p class="lede">Los vídeos son geniales para <b>aprender</b> un algoritmo. Pero para que se te <b>quede</b>, tienes que practicarlo tú: recordarlo sin mirar, repasarlo justo antes de olvidarlo y hacerlo con mezclas reales.</p>
+<h2>Los vídeos enseñan</h2>
+<p>Un buen vídeo te muestra el caso, los movimientos y los trucos de dedos mejor que cualquier texto. Para la primera vez que ves un alg, son perfectos.</p>
+<h2>Pero ver no es lo mismo que saber</h2>
+<p>Cuando sigues un vídeo, el alg está en la pantalla. Lo haces bien, así que parece que ya te lo sabes. Al día siguiente, en mitad de una resolución, no te sale. Reconocer algo no es lo mismo que recordarlo tú solo.</p>
+<h2>Lo que hace que un alg se quede</h2>
+<ul>
+<li><b>Recordar sin mirar.</b> Intentar sacar el alg de memoria, aunque falles, lo fija mucho más que volver a verlo.</li>
+<li><b>Repasar en el momento justo.</b> Repasar un caso justo cuando está a punto de olvidarse funciona mejor que repetirlo veinte veces seguidas. Se llama repetición espaciada.</li>
+<li><b>Reconocer el caso.</b> En una resolución real nadie te dice qué caso es. Tienes que verlo en tu cubo y saber qué alg toca.</li>
+<li><b>Pocos casos a la vez.</b> 2 o 3 casos nuevos al día, bien aprendidos, son más que 20 vistos de pasada.</li>
+</ul>
+<h2>Una rutina sencilla</h2>
+<ol>
+<li>Mira un vídeo o la imagen del caso para aprender el alg.</li>
+<li>Hazlo despacio unas cuantas veces en tu cubo.</li>
+<li>Al día siguiente, intenta recordarlo sin mirar.</li>
+<li>Practícalo con mezclas reales hasta que lo reconozcas al instante.</li>
+</ol>
+<p>Eso es justo lo que hace cfop.io. El modo Aprender te da unos pocos casos al día y te los repasa antes de que se te olviden. Sin límite te da mezclas reales de los casos que elijas.</p>
+{go_box(pg, 'Prueba con unos pocos casos hoy', 'Gratis y sin cuenta.', [('Aprender PLL', pg.app('pll-learn')), ('Aprender OLL', pg.app('learn'))])}
+<h2>Preguntas comunes</h2>
+<h3>¿Cuál es la forma más rápida de memorizar algoritmos?</h3><p>Aprende pocos casos a la vez, intenta recordarlos sin mirar y repásalos al día siguiente y unos días después. Practicarlos con mezclas reales te ayuda a reconocer el caso, no solo los movimientos.</p>
+<h3>¿Entonces no debo ver vídeos?</h3><p>Sí, míralos. Son la mejor forma de aprender un alg nuevo y sus trucos de dedos. Solo no te quedes ahí: después, practícalo.</p>
+'''
+    return f'''
+<p class="lede">Videos are great for <b>learning</b> an algorithm. But to make it <b>stick</b>, you have to practice it yourself: recall it without looking, review it just before you'd forget it, and do it from real scrambles.</p>
+<h2>Videos teach</h2>
+<p>A good video shows you the case, the moves and the fingertricks better than any text can. For the first time you see an alg, they're perfect.</p>
+<h2>But watching isn't knowing</h2>
+<p>When you follow a video, the alg is right there on the screen. You get it right, so it feels like you know it. The next day, in the middle of a solve, it's gone. Recognising something isn't the same as remembering it on your own.</p>
+<h2>What actually makes an alg stick</h2>
+<ul>
+<li><b>Recall without looking.</b> Trying to pull the alg from memory, even if you get it wrong, locks it in far better than watching it again.</li>
+<li><b>Review at the right time.</b> Going over a case just as you're about to forget it works better than doing it twenty times in a row. This is called spaced repetition.</li>
+<li><b>Recognise the case.</b> In a real solve nobody tells you which case it is. You have to spot it on your cube and know which alg it needs.</li>
+<li><b>A few cases at a time.</b> 2 or 3 new cases a day, learned properly, beat 20 you watched once.</li>
+</ul>
+<h2>A simple routine</h2>
+<ol>
+<li>Watch a video or look at the case picture to learn the alg.</li>
+<li>Do it slowly a few times on your cube.</li>
+<li>The next day, try to recall it without looking.</li>
+<li>Practice it from real scrambles until you spot the case instantly.</li>
+</ol>
+<p>That's exactly what cfop.io does. Learn mode gives you a few cases a day and brings them back before you forget. Unlimited gives you real scrambles of the cases you pick.</p>
+{go_box(pg, 'Try a few cases today', 'Free, no account.', [('Learn PLL', pg.app('pll-learn')), ('Learn OLL', pg.app('learn'))])}
+<h2>Common questions</h2>
+<h3>What's the fastest way to memorize algorithms?</h3><p>Learn a few cases at a time, try to recall them without looking, and review them the next day and again a few days later. Practicing from real scrambles teaches you to recognise the case, not just the moves.</p>
+<h3>So should I stop watching videos?</h3><p>No, keep watching them. They're the best way to learn a new alg and its fingertricks. Just don't stop there: practice it afterwards.</p>
+'''
+
+
 # ---------- FAQ ----------
 def faq_items(pg):
     L = pg.link
@@ -890,6 +957,8 @@ def faq_items(pg):
          '<p>Getting under a minute is a great first goal. With 4-look last layer and smooth F2L, many people reach under 30 seconds. The best solvers in the world average around 4 to 5 seconds.</p>'),
         ('Do I need a speedcube?',
          f'<p>No, but it helps a lot. A cheap magnetic speedcube turns much more smoothly than an old store-bought cube, so algs are easier to do. See <a href="{L("resources/")}">where to buy one</a>.</p>'),
+        ('Can I learn algorithms just by watching videos?',
+         f'<p>Videos are great for learning an alg, but watching alone rarely makes it stick. You also need to recall it without looking and review it over a few days. <a href="{L("learn-algorithms/")}">Why videos aren\'t enough</a>.</p>'),
         ('What timer should I use?',
          f'<p>csTimer is the free timer most cubers use on a computer. cfop.io has a timer built into each step too. More timers and other good sites are on our <a href="{L("resources/")}">resources page</a>.</p>'),
         ('What do R, U and R\' mean?',
@@ -1002,6 +1071,15 @@ def build():
     body += go_box(pg, 'Ready to practice?', 'Pick a step and start. No account needed.', [('F2L', pg.app('f2l')), ('OLL', pg.app('oll')), ('PLL', pg.app('pll'))])
     out['faq/'] = render(pg, body)
 
+    # ---- article (only linked from the FAQ) ----
+    for lang in ('en', 'es'):
+        path, title, desc, h1 = ARTICLE[lang]
+        pg = Page(path, title, desc, h1, crumb=[(UI[lang]['FAQ'], UI[lang]['faq'])], lang=lang,
+                  alts={l: ARTICLE[l][0] for l in ARTICLE})
+        pg.ld = [article_ld(pg)]
+        body = article_body(pg, lang)
+        pg.ld += faq_ld(pg, body)
+        out[path] = render(pg, body)
     # ---- one page per PLL case, English and Spanish ----
     for lang in ('en', 'es'):
         T = PLL_T[lang]
@@ -1047,6 +1125,8 @@ def build():
         print(path + 'index.html', len(doc))
 
     urls = ['', 'guides/'] + [g[0] for g in GUIDES] + [g[0] for g in ALGPAGES] + ['faq/', 'resources/', 'about.html', 'privacy.html']
+    urls.append(ARTICLE['en'][0])
+    ALTS[ARTICLE['en'][0]] = {l: ARTICLE[l][0] for l in ARTICLE}
     for c in PLLC.values():
         urls.append(pll_slug(c['n']))
         ALTS[pll_slug(c['n'])] = {'en': pll_slug(c['n']), 'es': pll_slug(c['n'], 'es')}
