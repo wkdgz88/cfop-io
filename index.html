@@ -1116,14 +1116,14 @@ let AC=null;function sfx(k){if(S.sfx===false||matchMedia('(prefers-reduced-motio
  if(k==='turn'){noise(.06,1200,700,.1,2);tone(420,300,.05,.03,'sine',0)}
  else if(k==='poke')tone(440,240,.13,.1,'sine',0);
  else if(k==='spin')noise(.32,400,1100,.06,.8);
- else if(k==='hover')tone(200,190,.07,.018,'sine',0);
- else if(k==='click')tone(170,120,.1,.06,'sine',0)
+ else if(k==='hover')tone(520,470,.035,.03,'triangle',0);
+ else if(k==='click'){tone(360,230,.08,.07,'triangle',0);noise(.025,1300,0,.05,1.5)}
  else if(k==='solve'){tone(523,0,.5,.05,'sine',0);tone(784,0,.7,.04,'sine',.12)}}
 /* soft UI sounds on the big cards: low tick on hover (mouse only, after the first tap), soft thock on press */
 const SFXSEL='.hstep,.mi,.ctile,.ddgo';let SFXH=null,SFXT=0;
 document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||!AC)return;const el=e.target.closest&&e.target.closest(SFXSEL);if(!el||el===SFXH)return;SFXH=el;const n=performance.now();if(n-SFXT<70)return;SFXT=n;sfx('hover')},{passive:true});
 document.addEventListener('pointerout',e=>{if(SFXH&&!SFXH.contains(e.relatedTarget))SFXH=null},{passive:true});
-document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest(SFXSEL))sfx('click')},{passive:true});
+document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest(SFXSEL))sfx('click');else if(!AC&&S.sfx!==false){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(_){}}},{passive:true});
 const WEES=['Weee!','Wheee!','Round I go!','Wooo!','Spinny!'];
 const POKES=['Hehe.','That tickles!','Boop.','Hey!','Again?','I see you.'];
 function hcTap(x,y){const el=document.elementFromPoint(x,y);if(!el||!$('hcw').contains(el))return;hcWake();
