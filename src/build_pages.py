@@ -139,8 +139,33 @@ summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var
 details div{padding:0 0 12px}details div p{margin:0 0 10px}
 .next{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:16px}
 .foot{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--mute)}.foot a{text-decoration:none}.foot a:hover{color:var(--ink)}
+.grow{flex:1}.lang{position:relative;margin-left:auto}.lang summary{list-style:none;cursor:pointer;width:38px;height:38px;display:grid;place-items:center;border-radius:10px;color:var(--mute)}.lang summary::-webkit-details-marker{display:none}
+.lang summary:hover,.lang[open] summary{color:var(--ink);background:var(--soft)}
+.lmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:20;min-width:150px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 1px 2px #0000000d,0 14px 34px -14px #0000004d;animation:lmin .16s ease-out}
+.lmenu a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 12px;border-radius:9px;text-decoration:none;font-size:15px}.lmenu a:hover{background:var(--soft)}
+.lmenu a[aria-current]::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--ink)}
+@keyframes lmin{from{opacity:0;transform:translateY(-4px)}}
+.lsug{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:4px;background:#1c1e24;color:#f0efe9;border-radius:999px;padding:5px 5px 5px 16px;box-shadow:0 14px 34px -12px #000a;font-size:15px;white-space:nowrap;animation:lsin .5s .6s both cubic-bezier(.2,.8,.2,1)}
+.lsug a{color:inherit;text-decoration:none;font-weight:500;padding:6px 4px}.lsug a:hover{text-decoration:underline}
+.lsug button{all:unset;cursor:pointer;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;color:#9a9ca5;font-size:18px}.lsug button:hover{background:#2b2e36;color:#fff}
+@keyframes lsin{from{opacity:0;transform:translate(-50%,10px)}}
+@media(prefers-reduced-motion:reduce){.lmenu,.lsug{animation:none}}
 @media(max-width:560px){.go{padding:18px}.go .btns,.go .btn{width:100%}}
 """
+
+
+UI = {
+    'en': {'home_path': '', 'Home': 'Home', 'Beginner': 'Beginner', 'Guides': 'Guides', 'FAQ': 'FAQ', 'About': 'About',
+           'Privacy': 'Privacy', 'Feedback': 'Feedback', 'Next': 'Next', 'locale': 'en_US', 'guides': 'guides/', 'faq': 'faq/',
+           'Language': 'Language', 'site': 'cfop.io home'},
+    'es': {'home_path': 'es/', 'Home': 'Inicio', 'Beginner': 'Principiante', 'Guides': 'Guías', 'FAQ': 'Preguntas', 'About': 'Acerca de',
+           'Privacy': 'Privacidad', 'Feedback': 'Comentarios', 'Next': 'Siguiente', 'locale': 'es_ES', 'guides': 'es/guias/',
+           'faq': 'es/preguntas-frecuentes/', 'Language': 'Idioma', 'site': 'Inicio de cfop.io'},
+}
+LANG_NAMES = {'en': 'English', 'es': 'Español'}
+GLOBE = ('<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">'
+         '<circle cx="12" cy="12" r="9.3"/><path d="M2.9 12h18.2M12 2.7c2.5 2.6 3.7 5.7 3.7 9.3s-1.2 6.7-3.7 9.3c-2.5-2.6-3.7-5.7-3.7-9.3s1.2-6.7 3.7-9.3z"/></svg>')
+LANG_JS = open(os.path.join(S, 'lang.js')).read()
 
 
 def esc(s):
@@ -148,8 +173,13 @@ def esc(s):
 
 
 class Page:
-    def __init__(self, path, title, desc, h1, crumb=None, ld=None, nav=None):
+    def __init__(self, path, title, desc, h1, crumb=None, ld=None, nav=None, lang='en', alts=None):
         self.path, self.title, self.desc, self.h1, self.crumb, self.ld, self.nav = path, title, desc, h1, crumb, ld or [], nav
+        self.lang = lang
+        self.ui = UI[lang]
+        self.home = UI[lang]['home_path']
+        # alts: {lang: path} of every language version of this page (hreflang)
+        self.alts = alts or {lang: path}
         depth = path.count('/')
         self.root = '../' * depth
 
@@ -163,7 +193,7 @@ class Page:
         return (self.root + path) or './'
 
     def app(self, hash_, ess=False):
-        return self.link('') + ('?set=ess' if ess else '') + '#' + hash_
+        return self.link(self.home) + ('?set=ess' if ess else '') + '#' + hash_
 
 
 def go_box(pg, title, text, buttons):
@@ -185,24 +215,31 @@ def render(pg, body, nxt=''):
     crumbs = ''
     ld = list(pg.ld)
     if pg.crumb:
-        items = [('Home', '')] + pg.crumb
+        items = [(pg.ui['Home'], pg.home)] + pg.crumb
         crumbs = '<p class="crumbs">' + ' › '.join(
             f'<a href="{pg.link(p)}">{esc(n)}</a>' for n, p in items) + '</p>'
         ld.append({'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': SITE + '/' + p}
             for i, (n, p) in enumerate(items + [(pg.h1, pg.path)])]})
     ldjson = json.dumps({'@context': 'https://schema.org', '@graph': ld}, ensure_ascii=False, separators=(',', ':')) if ld else ''
+    u = pg.ui
     nav = ''.join(f'<a href="{h}"{" aria-current=\"page\"" if pg.nav == k else ""}>{n}</a>' for k, n, h in [
-        ('beginner', 'Beginner', pg.app('beginner')), ('f2l', 'F2L', pg.app('f2l')), ('oll', 'OLL', pg.app('oll')), ('pll', 'PLL', pg.app('pll')),
-        ('guides', 'Guides', pg.link('guides/')), ('faq', 'FAQ', pg.link('faq/'))])
+        ('beginner', u['Beginner'], pg.app('beginner')), ('f2l', 'F2L', pg.app('f2l')), ('oll', 'OLL', pg.app('oll')), ('pll', 'PLL', pg.app('pll')),
+        ('guides', u['Guides'], pg.link(u['guides'])), ('faq', u['FAQ'], pg.link(u['faq']))])
+    alts = ''.join(f'<link rel="alternate" hreflang="{l}" href="{SITE}/{p}">' for l, p in pg.alts.items())
+    if len(pg.alts) > 1 and 'en' in pg.alts:
+        alts += f'<link rel="alternate" hreflang="x-default" href="{SITE}/{pg.alts["en"]}">'
+    # every language is listed; a language without this page links to its home
+    menu = ''.join(f'<a href="{pg.link(pg.alts.get(l, UI[l]["home_path"]))}" hreflang="{l}" lang="{l}">{n}</a>' for l, n in LANG_NAMES.items())
+    menu = f'<details class="lang"><summary aria-label="{u["Language"]}" title="{u["Language"]}">{GLOBE}</summary><div class="lmenu">{menu}</div></details>'
     og = SITE + '/og.png'
     return f'''<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{pg.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(pg.title)}</title>
 <meta name="description" content="{esc(pg.desc)}">
-<link rel="canonical" href="{pg.url()}">
+<link rel="canonical" href="{pg.url()}">{alts}
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3593326267271250" crossorigin="anonymous"></script>
-<meta property="og:type" content="article"><meta property="og:site_name" content="cfop.io"><meta property="og:url" content="{pg.url()}">
+<meta property="og:type" content="article"><meta property="og:site_name" content="cfop.io"><meta property="og:url" content="{pg.url()}"><meta property="og:locale" content="{pg.ui['locale']}">
 <meta property="og:title" content="{esc(pg.title)}"><meta property="og:description" content="{esc(pg.desc)}">
 <meta property="og:image" content="{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -211,25 +248,25 @@ def render(pg, body, nxt=''):
 <style>{CSS.strip()}</style>
 {f'<script type="application/ld+json">{ldjson}</script>' if ldjson else ''}
 </head><body>
-<header class="bar"><div><a class="logo" href="{pg.link('')}" aria-label="cfop.io home">{LOGO}<span>cfop.io</span></a><nav aria-label="Site">{nav}</nav></div></header>
+<header class="bar"><div><a class="logo" href="{pg.link(pg.home)}" aria-label="{u['site']}">{LOGO}<span>cfop.io</span></a><nav aria-label="Site">{nav}</nav><span class="grow"></span>{menu}</div></header>
 <main><article>
 {crumbs}<h1>{esc(pg.h1)}</h1>
 {body}
 {nxt}
 </article>
-<footer class="foot"><span>© 2026 cfop.io</span><a href="{pg.link('guides/')}">Guides</a><a href="{pg.link('faq/')}">FAQ</a><a href="{pg.link('about.html')}">About</a><a href="{pg.link('privacy.html')}">Privacy</a><a href="https://github.com/wkdgz88/cfop-io/issues" rel="noopener">Feedback</a></footer>
-</main></body></html>
+<footer class="foot"><span>© 2026 cfop.io</span><a href="{pg.link(u['guides'])}">{u['Guides']}</a><a href="{pg.link(u['faq'])}">{u['FAQ']}</a><a href="{pg.link('about.html')}">{u['About']}</a><a href="{pg.link('privacy.html')}">{u['Privacy']}</a><a href="https://github.com/wkdgz88/cfop-io/issues" rel="noopener">{u['Feedback']}</a></footer>
+</main><script>{LANG_JS}</script></body></html>
 '''
 
 
 def article_ld(pg):
     return {'@type': 'Article', 'headline': pg.h1, 'description': pg.desc, 'url': pg.url(), 'image': SITE + '/og.png',
-            'inLanguage': 'en', 'dateModified': TODAY, 'author': {'@type': 'Organization', 'name': 'cfop.io', 'url': SITE + '/'},
+            'inLanguage': pg.lang, 'dateModified': TODAY, 'author': {'@type': 'Organization', 'name': 'cfop.io', 'url': SITE + '/'},
             'publisher': {'@type': 'Organization', 'name': 'cfop.io', 'url': SITE + '/', 'logo': SITE + '/favicon.svg'}}
 
 
 def nxt(pg, path, title):
-    return f'<p class="next">Next: <a href="{pg.link(path)}">{esc(title)}</a></p>'
+    return f'<p class="next">{pg.ui["Next"]}: <a href="{pg.link(path)}">{esc(title)}</a></p>'
 
 
 # ---------- guides ----------
@@ -515,10 +552,15 @@ def strip_tags(s):
 
 def build():
     check_pages()
+    import pages_es as ES
+    # every page's language versions, for hreflang: {en path: {lang: path}}
+    ALTS = {'': {'en': '', 'es': 'es/'}, 'guides/': {'en': 'guides/', 'es': ES.INDEX[0]}, 'faq/': {'en': 'faq/', 'es': ES.FAQ_PAGE[0]}}
+    for g in ES.GUIDES:
+        ALTS[g[0]] = {'en': g[0], 'es': g[1]}
     out = {}
     # guides
     for path, title, desc, h1, blurb, fn in GUIDES:
-        pg = Page(path, title, desc, h1, crumb=[('Guides', 'guides/')], nav='guides')
+        pg = Page(path, title, desc, h1, crumb=[('Guides', 'guides/')], nav='guides', alts=ALTS.get(path))
         pg.ld = [article_ld(pg)]
         order = [g[0] for g in GUIDES]
         i = order.index(path)
@@ -527,7 +569,7 @@ def build():
     # guides index
     pg = Page('guides/', 'CFOP guides: notation, F2L, 2-look OLL and PLL · cfop.io',
               'Short, simple guides to the CFOP method for the Rubik\'s Cube: what CFOP is, how to read moves, F2L, 2-look OLL and 2-look PLL.',
-              'Guides', crumb=[], nav='guides')
+              'Guides', crumb=[], nav='guides', alts=ALTS['guides/'])
     items = ''.join(f'<li><a href="{pg.link(p)}"><b>{esc(h)}</b><span>{esc(b)}</span></a></li>' for p, t, d, h, b, f in GUIDES)
     pg.ld = [{'@type': 'CollectionPage', 'name': 'cfop.io guides', 'url': pg.url(), 'description': pg.desc,
               'hasPart': [{'@type': 'Article', 'headline': h, 'url': SITE + '/' + p} for p, t, d, h, b, f in GUIDES]}]
@@ -536,7 +578,7 @@ def build():
     # FAQ
     pg = Page('faq/', 'CFOP FAQ: algorithms, 2-look OLL and PLL, times and more · cfop.io',
               'Quick answers about the CFOP method: what it stands for, how many algorithms it has, 2-look OLL and PLL, what to learn first, and how cfop.io works.',
-              'Frequently asked questions', crumb=[], nav='faq')
+              'Frequently asked questions', crumb=[], nav='faq', alts=ALTS['faq/'])
     qa = faq_items(pg)
     pg.ld = [{'@type': 'FAQPage', 'url': pg.url(), 'mainEntity': [
         {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': strip_tags(ans).strip()}} for q, ans in qa]}]
@@ -545,6 +587,29 @@ def build():
     body += go_box(pg, 'Ready to practise?', 'Pick a step and start. No account needed.', [('F2L', pg.app('f2l')), ('OLL', pg.app('oll')), ('PLL', pg.app('pll'))])
     out['faq/'] = render(pg, body)
 
+    # ---- Spanish (src/pages_es.py) ----
+    for en, path, title, desc, h1, blurb, fn in ES.GUIDES:
+        pg = Page(path, title, desc, h1, crumb=[('Guías', ES.INDEX[0])], nav='guides', lang='es', alts=ALTS[en])
+        pg.ld = [article_ld(pg)]
+        i = [g[1] for g in ES.GUIDES].index(path)
+        n = ES.GUIDES[(i + 1) % len(ES.GUIDES)]
+        out[path] = render(pg, fn(pg), nxt(pg, n[1], n[4]))
+    ipath, ititle, idesc, ih1, ilede, imore = ES.INDEX
+    pg = Page(ipath, ititle, idesc, ih1, crumb=[], nav='guides', lang='es', alts=ALTS['guides/'])
+    items = ''.join(f'<li><a href="{pg.link(p)}"><b>{esc(h)}</b><span>{esc(b)}</span></a></li>' for e, p, t, d, h, b, f in ES.GUIDES)
+    pg.ld = [{'@type': 'CollectionPage', 'name': 'Guías de cfop.io', 'url': pg.url(), 'description': pg.desc, 'inLanguage': 'es',
+              'hasPart': [{'@type': 'Article', 'headline': h, 'url': SITE + '/' + p} for e, p, t, d, h, b, f in ES.GUIDES]}]
+    out[ipath] = render(pg, f'<p class="lede">{esc(ilede)}</p><ul class="list">{items}</ul><p>{imore.format(faq=pg.link(ES.FAQ_PAGE[0]))}</p>')
+    fpath, ftitle, fdesc, fh1, flede, (gt, gx) = ES.FAQ_PAGE
+    pg = Page(fpath, ftitle, fdesc, fh1, crumb=[], nav='faq', lang='es', alts=ALTS['faq/'])
+    qa = ES.faq_items(pg)
+    pg.ld = [{'@type': 'FAQPage', 'url': pg.url(), 'inLanguage': 'es', 'mainEntity': [
+        {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': strip_tags(ans).strip()}} for q, ans in qa]}]
+    body = '<p class="lede">' + flede.format(guides=pg.link(ES.INDEX[0])) + '</p>'
+    body += ''.join(f'<details{" open" if i < 3 else ""}><summary>{esc(q)}</summary><div>{ans}</div></details>' for i, (q, ans) in enumerate(qa))
+    body += go_box(pg, gt, gx, [('F2L', pg.app('f2l')), ('OLL', pg.app('oll')), ('PLL', pg.app('pll'))])
+    out[fpath] = render(pg, body)
+
     for path, doc in out.items():
         d = os.path.join(R, path)
         os.makedirs(d, exist_ok=True)
@@ -552,8 +617,16 @@ def build():
         print(path + 'index.html', len(doc))
 
     urls = ['', 'guides/'] + [g[0] for g in GUIDES] + ['faq/', 'about.html', 'privacy.html']
-    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    sm += ''.join(f'  <url><loc>{SITE}/{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls)
+    urls += [l for k in urls for g, l in ALTS.get(k, {}).items() if g != 'en']
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+    alt_of = {p: alts for alts in ALTS.values() for p in alts.values()}
+    def sm_alts(u):
+        al = alt_of.get(u)
+        if not al:
+            return ''
+        x = ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}/{p}"/>' for l, p in al.items())
+        return x + f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/{al["en"]}"/>'
+    sm += ''.join(f'  <url><loc>{SITE}/{u}</loc><lastmod>{TODAY}</lastmod>{sm_alts(u)}</url>\n' for u in urls)
     sm += '</urlset>\n'
     open(os.path.join(R, 'sitemap.xml'), 'w').write(sm)
     open(os.path.join(R, 'robots.txt'), 'w').write(
@@ -565,7 +638,9 @@ def build():
             '## Guides\n\n' + ''.join(f'- [{g[3]}]({SITE}/{g[0]}): {g[4]}\n' for g in GUIDES) +
             f'- [FAQ]({SITE}/faq/): quick answers about CFOP and the site\n\n'
             '## Trainer\n\n'
-            f'- [Beginner lessons]({SITE}/#beginner)\n- [F2L]({SITE}/#f2l)\n- [OLL]({SITE}/#oll)\n- [PLL]({SITE}/#pll)\n')
+            f'- [Beginner lessons]({SITE}/#beginner)\n- [F2L]({SITE}/#f2l)\n- [OLL]({SITE}/#oll)\n- [PLL]({SITE}/#pll)\n\n'
+            '## En español\n\n' + f'- [cfop.io en español]({SITE}/es/): el mismo entrenador, en español\n' +
+            ''.join(f'- [{g[4]}]({SITE}/{g[1]}): {g[5]}\n' for g in ES.GUIDES) + f'- [Preguntas frecuentes]({SITE}/{ES.FAQ_PAGE[0]})\n')
     open(os.path.join(R, 'llms.txt'), 'w').write(llms)
     print('sitemap.xml', len(urls), 'urls')
 
