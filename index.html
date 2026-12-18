@@ -795,7 +795,7 @@ function openCase(n){const c=C[n],t=(S.times||{})[n]||[];openSheet(`<div class="
 function openSettings(){const draw=()=>{openSheet(`<div class="set"><h2>Settings</h2>
  <div class="sl"><div><b>New cases per day</b><div class="sub">For each of F2L, OLL and PLL</div></div><div class="step"><button id="dm" aria-label="Fewer">−</button><b>${S.perDay}</b><button id="dp" aria-label="More">+</button></div></div>
  <label class="sl tog" style="color:inherit"><div><b>I already know 2-look OLL</b><div class="sub">Counts the 7 cross cases plus T and P as started</div></div><input type="checkbox" id="k2" ${S.knows2look?'checked':''}></label>
- <label class="sl tog" style="color:inherit"><div><b>Sounds</b><div class="sub">Soft sounds when you play with the home cube</div></div><input type="checkbox" id="sfxo" ${S.sfx!==false?'checked':''}></label>
+ <label class="sl tog" style="color:inherit"><div><b>Sounds</b><div class="sub">Soft clicks on buttons and the home cube</div></div><input type="checkbox" id="sfxo" ${S.sfx!==false?'checked':''}></label>
  <div class="sub" id="sync">${docRef?'Progress saves to your account and follows you to other devices.':'Progress saves in this browser.'}</div>
  <div><button class="danger" id="reset">Reset all progress</button></div></div>`);
  const set=v=>{S.perDay=Math.max(1,Math.min(10,v));save();build();draw();if(mode==='learn')render()};
@@ -1116,7 +1116,14 @@ let AC=null;function sfx(k){if(S.sfx===false||matchMedia('(prefers-reduced-motio
  if(k==='turn'){noise(.05,2400,1400,.18,3);tone(900,500,.04,.05,'triangle',0)}
  else if(k==='poke')tone(620,260,.12,.16,'sine',0);
  else if(k==='spin')noise(.32,500,1800,.09,.8);
+ else if(k==='hover')tone(330,300,.06,.035,'sine',0);
+ else if(k==='click'){tone(220,140,.09,.11,'sine',0);noise(.03,900,0,.05,1.5)}
  else if(k==='solve'){tone(784,0,.5,.07,'sine',0);tone(1175,0,.7,.06,'sine',.12)}}
+/* soft UI sounds on the big cards: low tick on hover (mouse only, after the first tap), soft thock on press */
+const SFXSEL='.hstep,.mi,.ctile,.ddgo';let SFXH=null,SFXT=0;
+document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||!AC)return;const el=e.target.closest&&e.target.closest(SFXSEL);if(!el||el===SFXH)return;SFXH=el;const n=performance.now();if(n-SFXT<70)return;SFXT=n;sfx('hover')},{passive:true});
+document.addEventListener('pointerout',e=>{if(SFXH&&!SFXH.contains(e.relatedTarget))SFXH=null},{passive:true});
+document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest(SFXSEL))sfx('click')},{passive:true});
 const WEES=['Weee!','Wheee!','Round I go!','Wooo!','Spinny!'];
 const POKES=['Hehe.','That tickles!','Boop.','Hey!','Again?','I see you.'];
 function hcTap(x,y){const el=document.elementFromPoint(x,y);if(!el||!$('hcw').contains(el))return;hcWake();
