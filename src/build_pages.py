@@ -115,7 +115,7 @@ a{color:inherit}:focus-visible{outline:3px solid #e23b2e;outline-offset:2px}
 nav{display:flex;gap:2px;flex-wrap:wrap}nav a{color:var(--mute);text-decoration:none;padding:6px 10px;border-radius:8px;font-size:15px}nav a:hover,nav a[aria-current]{color:var(--ink)}nav a[aria-current]{background:var(--soft)}
 main{max-width:1080px;margin:0 auto;padding:clamp(20px,4vw,48px) max(3vw,16px) 40px}
 article{max-width:680px}article.wide{max-width:none}.wide>p,.wide>ul,.wide>ol,.wide>.note,.wide>.go,.wide>h2{max-width:680px}
-.case[id]{scroll-margin-top:16px}.cases.one{grid-template-columns:minmax(150px,200px)}.case small{color:var(--mute);font-size:13px;line-height:1.4}.case .alt{font-size:13px;color:var(--mute);margin:0}
+.case[id]{scroll-margin-top:16px}.cases.one{grid-template-columns:minmax(150px,200px)}.bigalg .alg{white-space:normal;font-size:20px;line-height:1.7;padding:4px 10px}.case small{color:var(--mute);font-size:13px;line-height:1.4}.case .alt{font-size:13px;color:var(--mute);margin:0}
 .crumbs{font-size:14px;color:var(--mute);margin:0 0 14px}.crumbs a{text-decoration:none}.crumbs a:hover{color:var(--ink)}
 h1{font-size:clamp(30px,4.4vw,42px);line-height:1.12;margin:0 0 14px;letter-spacing:-.015em}
 .lede{font-size:clamp(18px,2vw,20px);color:var(--body);margin:0 0 8px}
@@ -677,7 +677,7 @@ def p_pll(pg):
 <div class="note"><p><b>How to read the pictures.</b> You are looking down at the top. The coloured strips around the edge are the side stickers of the top layer. Turn the top until your cube matches, then do the alg. At the end, you may need one more turn of the top.</p></div>'''
     for g, cases in groups(cs, 'fam', order):
         body += f'<h2>{esc(names[g])}</h2><p>{notes[g]}</p>'
-        body += '<div class="cases">' + ''.join(case_card(pll_svg(c['p'], c['name']), c['name'], '', c['alg'], id=c['n'].lower() + '-perm') for c in cases) + '</div>'
+        body += '<div class="cases">' + ''.join(case_card(pll_svg(c['p'], c['name']), c['name'], f'<a href="{pg.link(pll_slug(c["n"]))}">How to recognise it →</a>', c['alg'], id=c['n'].lower() + '-perm') for c in cases) + '</div>'
         if g == 'Edges only':
             body += go_box(pg, 'Drill PLL, not just read it', 'Learn mode teaches a few PLLs a day. Unlimited gives endless scrambles for the ones you pick.', [('Start learning PLL', pg.app('pll-learn')), ('Endless scrambles', pg.app('pll-unl'))])
     body += '''<h2>Common questions</h2>
@@ -756,6 +756,110 @@ def p_resources(pg):
 <h3>What is the best timer for speedcubing?</h3><p>On a computer, csTimer is the most popular. It's free, runs in your browser and works offline. For competitions, cubers use a stackmat timer with touch pads.</p>
 <h3>What speedcube should a beginner buy?</h3><p>Any budget magnetic 3x3 from a cube shop. They usually cost about the same as a toy-store cube but turn much more smoothly. Save expensive flagship cubes for later.</p>
 <h3>Where can I practice algorithms?</h3><p>Right here. cfop.io drills <a href="{pg.link('oll-algorithms/')}">OLL</a>, <a href="{pg.link('pll-algorithms/')}">PLL</a> and <a href="{pg.link('f2l-algorithms/')}">F2L</a> with spaced repetition and endless scrambles, for free.</p>
+'''
+    return o
+
+
+# ---------- one page per PLL case (recognition facts are computed from the picture) ----------
+PLL_ODDS = {'H': 72, 'E': 36, 'Na': 36, 'Nb': 36, 'Z': 36}  # everything else: 1 in 18
+PLL_ORDER = [c['n'] for c in PLLC.values()]
+
+
+def pll_slug(n, lang='en'):
+    return ('es/' if lang == 'es' else '') + 'pll/' + n.lower() + '-perm/'
+
+
+def pll_sides(p):
+    return {'back': p[1:4], 'left': p[5] + p[10] + p[15], 'right': p[9] + p[14] + p[19], 'front': p[21:24]}
+
+
+def pll_facts(c):
+    s = pll_sides(c['p'])
+    hl = [k for k, v in s.items() if v[0] == v[2]]
+    bars = [k for k, v in s.items() if v[0] == v[1] == v[2]]
+    blocks = [k for k, v in s.items() if (v[0] == v[1]) != (v[1] == v[2])]
+    return hl, bars, blocks
+
+
+PLL_T = {
+    'en': dict(
+        title='{n} perm: algorithm, how to recognise it and practice it · cfop.io',
+        desc='The {n} perm PLL algorithm for the Rubik\'s Cube, with a picture, an easy way to recognise it, how often it comes up, and a free trainer to drill it.',
+        h1='{n} perm', blurb='Algorithm, recognition and practice.',
+        side={'back': 'back', 'left': 'left', 'right': 'right', 'front': 'front'},
+        fam={'Edges only': 'Only edges move. The corners are already in place.', 'Corners only': 'Only corners move. The edges are already in place.',
+             'Adjacent swap': 'Two corners next to each other swap places, and some edges move too.',
+             'Diagonal swap': 'Two corners across from each other swap places, and some edges move too.',
+             'G perms': 'Three corners and three edges cycle around. It\'s one of the four G perms, the hardest PLLs to tell apart.'},
+        lede='The {n} perm is one of the 21 PLL cases, the last step of CFOP. {fam}',
+        alg='The algorithm', hold='Hold the cube so the top looks like the picture, then do:',
+        rec='How to recognise it', look='Look at the side stickers of the top layer, all the way round.',
+        hl0='There are <b>no headlights</b> on any side. (Headlights are two matching corner stickers on the same side.)',
+        hl1='There are <b>headlights on one side only</b>, on the {s} in the picture.',
+        hl4='There are <b>headlights on every side</b>.',
+        bar='One side is <b>fully solved</b> (all three stickers match), on the {s} in the picture.',
+        block='Two stickers next to each other match, a <b>block</b>, on the {s}.',
+        odds='How often it comes up', odds_t='About <b>1 in {k}</b> solves.',
+        two='Is it in 2-look PLL?', two_y='Yes. It\'s one of the 6 cases in <a href="{u}">2-look PLL</a>, so learn it early.',
+        two_n='No, it\'s a full-PLL case. Before you learn it, make sure you know the 6 cases in <a href="{u}">2-look PLL</a>.',
+        all='See all 21 PLLs', prev='Previous', next='Next',
+        go=('Practice the {n} perm', 'Drill it with real scrambles until your hands know it. Free, no account.', 'Practice PLL', 'All 21 PLLs'),
+        sides_word=lambda xs, side: ' and '.join(side[x] for x in xs),
+        crumb=('PLL algorithms', 'pll-algorithms/'), twolook='guides/2-look-pll/', faq_h='Common questions',
+        q1='What does the {n} perm do?', q2='How do I recognise the {n} perm?'),
+    'es': dict(
+        title='{n} perm: algoritmo, cómo reconocerla y practicarla · cfop.io',
+        desc='El algoritmo de la {n} perm (PLL) del cubo de Rubik, con imagen, una forma fácil de reconocerla, cada cuánto sale y un entrenador gratis para practicarla.',
+        h1='{n} perm', blurb='Algoritmo, cómo reconocerla y práctica.',
+        side={'back': 'lado de atrás', 'left': 'lado izquierdo', 'right': 'lado derecho', 'front': 'lado de delante'},
+        fam={'Edges only': 'Solo se mueven aristas. Las esquinas ya están en su sitio.', 'Corners only': 'Solo se mueven esquinas. Las aristas ya están en su sitio.',
+             'Adjacent swap': 'Se cambian dos esquinas vecinas, y también se mueven algunas aristas.',
+             'Diagonal swap': 'Se cambian dos esquinas opuestas, y también se mueven algunas aristas.',
+             'G perms': 'Tres esquinas y tres aristas giran en ciclo. Es una de las cuatro G perms, las PLL más difíciles de distinguir.'},
+        lede='La {n} perm es uno de los 21 casos de PLL, el último paso de CFOP. {fam}',
+        alg='El algoritmo', hold='Sujeta el cubo para que la cara de arriba se vea como en la imagen y haz:',
+        rec='Cómo reconocerla', look='Mira las pegatinas de los lados de la capa de arriba, dando toda la vuelta.',
+        hl0='<b>No hay faros</b> en ningún lado. (Los faros son dos pegatinas de esquina iguales en el mismo lado.)',
+        hl1='Hay <b>faros en un solo lado</b>: el {s} en la imagen.',
+        hl4='Hay <b>faros en todos los lados</b>.',
+        bar='Un lado está <b>completo</b> (las tres pegatinas iguales): el {s} en la imagen.',
+        block='Dos pegatinas vecinas coinciden, un <b>bloque</b>, en el {s}.',
+        odds='Cada cuánto sale', odds_t='Más o menos <b>1 de cada {k}</b> resoluciones.',
+        two='¿Está en la PLL en 2 pasos?', two_y='Sí. Es uno de los 6 casos de la <a href="{u}">PLL en 2 pasos</a>, así que apréndela pronto.',
+        two_n='No, es un caso de la PLL completa. Antes de aprenderla, asegúrate de saber los 6 casos de la <a href="{u}">PLL en 2 pasos</a>.',
+        all='Ver las 21 PLL', prev='Anterior', next='Siguiente',
+        go=('Practica la {n} perm', 'Practícala con mezclas reales hasta que tus manos se la sepan. Gratis y sin cuenta.', 'Practicar PLL', 'Las 21 PLL'),
+        sides_word=lambda xs, side: ' y '.join(side[x] for x in xs),
+        crumb=('Algoritmos PLL', 'es/algoritmos-pll/'), twolook='es/guias/pll-2-look/', faq_h='Preguntas comunes',
+        q1='¿Qué hace la {n} perm?', q2='¿Cómo reconozco la {n} perm?'),
+}
+TWO_LOOK_PLL = {'T', 'Y', 'Ua', 'Ub', 'H', 'Z'}
+
+
+def pll_case_body(pg, c, lang):
+    T = PLL_T[lang]
+    n = c['n']
+    hl, bars, blocks = pll_facts(c)
+    side = T['side']
+    rec = [T['look'], T['hl0'] if not hl else T['hl4'] if len(hl) == 4 else T['hl1'].format(s=side[hl[0]])]
+    if bars:
+        rec.append(T['bar'].format(s=side[bars[0]]))
+    elif blocks and len(hl) != 4:
+        rec.append(T['block'].format(s=T['sides_word'](blocks, side)))
+    two = T['two_y' if n in TWO_LOOK_PLL else 'two_n'].format(u=pg.link(T['twolook']))
+    i = PLL_ORDER.index(n)
+    pv, nx = PLL_ORDER[i - 1], PLL_ORDER[(i + 1) % len(PLL_ORDER)]
+    o = f'''<p class="lede">{T['lede'].format(n=n, fam=T['fam'][c['fam']])}</p>
+<div class="cases one">{case_card(pll_svg(c['p'], c['name']), c['name'], '', '')}</div>
+<h2>{T['alg']}</h2><p>{T['hold']}</p><p class="bigalg">{a(c['alg'])}</p>
+<h2>{T['rec']}</h2><ul>{''.join(f'<li>{x}</li>' for x in rec)}</ul>
+<h2>{T['odds']}</h2><p>{T['odds_t'].format(k=PLL_ODDS.get(n, 18))}</p>
+<h2>{T['two']}</h2><p>{two}</p>
+{go_box(pg, T['go'][0].format(n=n), T['go'][1], [(T['go'][2], pg.app('pll-unl')), (T['go'][3], pg.link(T['crumb'][1]))])}
+<p class="next">{T['prev']}: <a href="{pg.link(pll_slug(pv, lang))}">{pv} perm</a> · {T['next']}: <a href="{pg.link(pll_slug(nx, lang))}">{nx} perm</a> · <a href="{pg.link(T['crumb'][1])}">{T['all']}</a></p>
+<h2>{T['faq_h']}</h2>
+<h3>{T['q1'].format(n=n)}</h3><p>{T['fam'][c['fam']]}</p>
+<h3>{T['q2'].format(n=n)}</h3><p>{' '.join(strip_tags(x) for x in rec[1:])}</p>
 '''
     return o
 
@@ -898,6 +1002,19 @@ def build():
     body += go_box(pg, 'Ready to practice?', 'Pick a step and start. No account needed.', [('F2L', pg.app('f2l')), ('OLL', pg.app('oll')), ('PLL', pg.app('pll'))])
     out['faq/'] = render(pg, body)
 
+    # ---- one page per PLL case, English and Spanish ----
+    for lang in ('en', 'es'):
+        T = PLL_T[lang]
+        for c in PLLC.values():
+            path = pll_slug(c['n'], lang)
+            pg = Page(path, T['title'].format(n=c['n']), T['desc'].format(n=c['n']), T['h1'].format(n=c['n']),
+                      crumb=[T['crumb']], lang=lang, alts={'en': pll_slug(c['n']), 'es': pll_slug(c['n'], 'es')})
+            pg.ld = [article_ld(pg)]
+            if lang == 'es':
+                pg.ld[0]['inLanguage'] = 'es'
+            body = pll_case_body(pg, c, lang)
+            pg.ld += faq_ld(pg, body)
+            out[path] = render(pg, body)
     # ---- Spanish (src/pages_es.py) ----
     for en, path, title, desc, h1, blurb, fn in ES.GUIDES:
         pg = Page(path, title, desc, h1, crumb=[('Guías', ES.INDEX[0])], nav=None if getattr(fn, 'wide', False) else 'guides', lang='es', alts=ALTS[en], wide=getattr(fn, 'wide', False))
@@ -930,6 +1047,9 @@ def build():
         print(path + 'index.html', len(doc))
 
     urls = ['', 'guides/'] + [g[0] for g in GUIDES] + [g[0] for g in ALGPAGES] + ['faq/', 'resources/', 'about.html', 'privacy.html']
+    for c in PLLC.values():
+        urls.append(pll_slug(c['n']))
+        ALTS[pll_slug(c['n'])] = {'en': pll_slug(c['n']), 'es': pll_slug(c['n'], 'es')}
     urls += [l for k in urls for g, l in ALTS.get(k, {}).items() if g != 'en']
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
     alt_of = {p: alts for alts in ALTS.values() for p in alts.values()}

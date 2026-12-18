@@ -458,7 +458,7 @@ def p_pll(pg):
 <div class="note"><p><b>Cómo leer las imágenes.</b> Miras la cara de arriba desde encima. Las tiras de colores alrededor son las pegatinas de los lados de la capa de arriba. Gira la cara de arriba hasta que tu cubo se parezca a la imagen y haz el alg. Al final puede que tengas que girar arriba una vez más.</p></div>'''
     for g, cases in B.groups(cs, 'fam', order):
         body += f'<h2>{esc(names[g])}</h2><p>{notes[g]}</p>'
-        body += '<div class="cases">' + ''.join(case_card(pll_svg(c['p'], c['name']), c['name'], '', c['alg'], id=c['n'].lower() + '-perm') for c in cases) + '</div>'
+        body += '<div class="cases">' + ''.join(case_card(pll_svg(c['p'], c['name']), c['name'], f'<a href="{pg.link(B.pll_slug(c["n"], "es"))}">Cómo reconocerla →</a>', c['alg'], id=c['n'].lower() + '-perm') for c in cases) + '</div>'
         if g == 'Edges only':
             body += go_box(pg, 'Practica la PLL, no solo la leas', 'El modo Aprender te enseña unas pocas PLL al día. Sin límite te da mezclas sin fin de las que elijas.', [('Aprender PLL', pg.app('pll-learn')), ('Mezclas sin fin', pg.app('pll-unl'))])
     body += _alg_faq([('¿Cuántos algoritmos PLL hay?', 'Hay 21 casos de PLL, cada uno con su alg. A veces, tras la OLL, el cubo ya está resuelto salvo girar arriba. Eso se llama PLL skip.'),
