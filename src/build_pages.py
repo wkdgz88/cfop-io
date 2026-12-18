@@ -353,7 +353,7 @@ g_beginner.howto = ('How to solve a Rubik\'s Cube with the beginner method', '3x
 
 
 @guide('guides/what-is-cfop/', 'What is CFOP? The Rubik\'s Cube speed method, explained step by step · cfop.io',
-       'CFOP is the most popular way to solve a Rubik\'s Cube fast. Learn the four steps (Cross, F2L, OLL, PLL) in plain words, how many algorithms you need, what to learn first, and practise each step free.',
+       'CFOP is the most popular way to solve a Rubik\'s Cube fast. Learn the four steps (Cross, F2L, OLL, PLL) in plain words, how many algorithms you need, what to learn first, and practice each step free.',
        'What is CFOP?', 'The four steps in plain words, how many algorithms you really need, and where to start.')
 def g_what(pg):
     sune, tperm = OLL[27], PLLC['T']
@@ -400,7 +400,7 @@ def g_what(pg):
 <p><b>How to learn it:</b> start with <a href="{pg.link('guides/2-look-pll/')}">2-look PLL</a>: 2 algs for the corners and 4 for the edges. Then learn <a href="{pg.link('pll-algorithms/')}">all 21 PLLs</a>. Most people learn full PLL before full OLL, because there are fewer cases and you use one in almost every solve.</p>
 <p><b>Try it now:</b> <a href="{pg.app('pll-unl', ess=True)}">drill the 6 essential PLLs</a>.</p>
 
-{go_box(pg, 'Practise every step', 'cfop.io teaches a few cases a day and brings them back just before you forget. Free, no account.', [('Practise F2L', pg.app('f2l')), ('OLL', pg.app('oll')), ('PLL', pg.app('pll'))])}
+{go_box(pg, 'Practice every step', 'cfop.io teaches a few cases a day and brings them back just before you forget. Free, no account.', [('Practice F2L', pg.app('f2l')), ('OLL', pg.app('oll')), ('PLL', pg.app('pll'))])}
 
 <h2>How many algorithms do you need?</h2>
 <p>An algorithm (or "alg") is a short list of moves, like {a("R U R' U'")}, that does one job. Full CFOP has 57 OLL and 21 PLL algs. You don't need them all to start.</p>
@@ -521,7 +521,7 @@ def g_oll(pg):
 
 <h2>What next?</h2>
 <p>Once 2-look OLL feels easy, learn <a href="{pg.link('guides/2-look-pll/')}">2-look PLL</a>. After that, most people learn <a href="{pg.link('pll-algorithms/')}">full PLL</a> before <a href="{pg.link('oll-algorithms/')}">full OLL</a>, because there are fewer cases and it saves more time per alg.</p>
-{go_box(pg, 'Practise 2-look OLL now', 'Learn mode starts with these exact 7 cases, a few a day, and brings them back before you forget.', [('Start learning', pg.app('learn')), ('See all 57 OLLs', pg.app('library'))])}
+{go_box(pg, 'Practice 2-look OLL now', 'Learn mode starts with these exact 7 cases, a few a day, and brings them back before you forget.', [('Start learning', pg.app('learn')), ('See all 57 OLLs', pg.app('library'))])}
 '''
 
 
@@ -560,7 +560,7 @@ def g_pll(pg):
 <div class="cases">{edges}</div>
 <p>At the end, turn the top with {a("U")} if it needs it, and you're done.</p>
 <div class="note"><p><b>Can't tell Ua from Ub?</b> Just do Ua. If the cube isn't solved, do Ua one more time. Two Ua perms make a Ub perm.</p></div>
-{go_box(pg, 'Practise 2-look PLL', 'Drill just these 6 cases with endless scrambles, or learn them a few at a time.', [('Drill the 6 essentials', pg.app('pll-unl', ess=True)), ('Learn them one by one', pg.app('pll-learn'))])}
+{go_box(pg, 'Practice 2-look PLL', 'Drill just these 6 cases with endless scrambles, or learn them a few at a time.', [('Drill the 6 essentials', pg.app('pll-unl', ess=True)), ('Learn them one by one', pg.app('pll-learn'))])}
 
 <h2>What next?</h2>
 <p>Learn the rest of <a href="{pg.link('pll-algorithms/')}">PLL</a> a few at a time. Good next ones are Aa, Ab, Jb and Ja, because they are short and show up often. The trainer's Learn mode goes in that kind of order.</p>
@@ -569,8 +569,8 @@ def g_pll(pg):
 
 
 @guide('guides/how-to-learn-f2l/', 'How to learn F2L: the 4 basic inserts and how to pair pieces · cfop.io',
-       'A simple F2L guide for beginners: what F2L is, the 4 basic inserts, how to pair a corner and edge, and how to practise all 41 cases.',
-       'How to learn F2L', 'The 4 basic inserts, how pairing works, and how to practise.')
+       'A simple F2L guide for beginners: what F2L is, the 4 basic inserts, how to pair a corner and edge, and how to practice all 41 cases.',
+       'How to learn F2L', 'The 4 basic inserts, how pairing works, and how to practice.')
 def g_f2l(pg):
     cards = ''.join(case_card(f2l_svg(F2L[n]['d'], F2L[n]['name']), F2L[n]['name'].replace('F2L', 'Insert'),
                               esc(F2L[n]['desc'].replace('Corner on top, ', 'Corner on top with ').replace('. Edge on top.', '.')), F2L[n]['alg'], iso=True)
@@ -654,7 +654,7 @@ def p_oll(pg):
 <h3>Do I need to learn all 57?</h3><p>No. 2-look OLL solves every case with just 10 algs, in two steps. Many people stay with 2-look OLL until they are under about 20 seconds, then learn full OLL a few cases at a time.</p>
 <h3>Which OLL should I learn first?</h3><p>Start with the 7 cases where the yellow cross is already made, because you also use them in 2-look OLL. Then learn short ones like OLL 45 (T) and OLL 44 (P), which are only 6 moves.</p>
 '''
-    body += go_box(pg, 'Practise all 57', 'Pick any cases from the library and drill them with real scrambles. Free, no account.', [('Open the OLL trainer', pg.app('oll')), ('Library', pg.app('library'))])
+    body += go_box(pg, 'Practice all 57', 'Pick any cases from the library and drill them with real scrambles. Free, no account.', [('Open the OLL trainer', pg.app('oll')), ('Library', pg.app('library'))])
     return body
 
 
@@ -685,7 +685,7 @@ def p_pll(pg):
 <h3>Which PLL should I learn first?</h3><p>Learn the 6 from 2-look PLL first: T, Y, Ua, Ub, H and Z. Then add short, common ones like Aa, Ab, Ja and Jb. Leave the G perms for last.</p>
 <h3>How long does it take to learn full PLL?</h3><p>Learning 2 or 3 new cases a day and reviewing the old ones, most people know all 21 in a few weeks.</p>
 '''
-    body += go_box(pg, 'Practise all 21', 'Drill any PLLs with real scrambles, or time your solves. Free, no account.', [('Open the PLL trainer', pg.app('pll')), ('Library', pg.app('pll-lib'))])
+    body += go_box(pg, 'Practice all 21', 'Drill any PLLs with real scrambles, or time your solves. Free, no account.', [('Open the PLL trainer', pg.app('pll')), ('Library', pg.app('pll-lib'))])
     return body
 
 
@@ -714,9 +714,9 @@ def p_f2l(pg):
     body += '''<h2>Common questions</h2>
 <h3>How many F2L cases are there?</h3><p>There are 41 F2L cases for one slot. The same cases come up in all four slots, just from a different side.</p>
 <h3>Should I memorise F2L algorithms?</h3><p>Not at first. Most cubers learn F2L by understanding how to pair a corner and edge, which is called intuitive F2L. Learn algs only for cases that feel slow, like when both pieces are stuck in the slot.</p>
-<h3>Why are my F2L times slow?</h3><p>Usually it's the pauses, not the turning. Practise turning slower and looking for your next pair while you solve the current one. This is called look-ahead.</p>
+<h3>Why are my F2L times slow?</h3><p>Usually it's the pauses, not the turning. Practice turning slower and looking for your next pair while you solve the current one. This is called look-ahead.</p>
 '''
-    body += go_box(pg, 'Practise all 41', 'Every case works in all four slots. Free, no account.', [('Open the F2L trainer', pg.app('f2l')), ('Library', pg.app('f2l-lib'))])
+    body += go_box(pg, 'Practice all 41', 'Every case works in all four slots. Free, no account.', [('Open the F2L trainer', pg.app('f2l')), ('Library', pg.app('f2l-lib'))])
     return body
 
 
@@ -755,7 +755,7 @@ def p_resources(pg):
     o += f'''<h2>Common questions</h2>
 <h3>What is the best timer for speedcubing?</h3><p>On a computer, csTimer is the most popular. It's free, runs in your browser and works offline. For competitions, cubers use a stackmat timer with touch pads.</p>
 <h3>What speedcube should a beginner buy?</h3><p>Any budget magnetic 3x3 from a cube shop. They usually cost about the same as a toy-store cube but turn much more smoothly. Save expensive flagship cubes for later.</p>
-<h3>Where can I practise algorithms?</h3><p>Right here. cfop.io drills <a href="{pg.link('oll-algorithms/')}">OLL</a>, <a href="{pg.link('pll-algorithms/')}">PLL</a> and <a href="{pg.link('f2l-algorithms/')}">F2L</a> with spaced repetition and endless scrambles, for free.</p>
+<h3>Where can I practice algorithms?</h3><p>Right here. cfop.io drills <a href="{pg.link('oll-algorithms/')}">OLL</a>, <a href="{pg.link('pll-algorithms/')}">PLL</a> and <a href="{pg.link('f2l-algorithms/')}">F2L</a> with spaced repetition and endless scrambles, for free.</p>
 '''
     return o
 
@@ -781,7 +781,7 @@ def faq_items(pg):
         ('What is the difference between OLL and PLL?',
          '<p>OLL makes the top all one colour (yellow). PLL then moves those yellow pieces into the right places, so the sides match and the cube is solved.</p>'),
         ('How long does it take to learn CFOP?',
-         '<p>It depends on how much you practise. Many people learn 2-look OLL and PLL in a week or two of short daily sessions. Full OLL and PLL often take a few months. Learning 2 or 3 new cases a day and reviewing old ones works better than cramming.</p>'),
+         '<p>It depends on how much you practice. Many people learn 2-look OLL and PLL in a week or two of short daily sessions. Full OLL and PLL often take a few months. Learning 2 or 3 new cases a day and reviewing old ones works better than cramming.</p>'),
         ('What is a good time with CFOP?',
          '<p>Getting under a minute is a great first goal. With 4-look last layer and smooth F2L, many people reach under 30 seconds. The best solvers in the world average around 4 to 5 seconds.</p>'),
         ('Do I need a speedcube?',
@@ -895,7 +895,7 @@ def build():
         {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': strip_tags(ans).strip()}} for q, ans in qa]}]
     body = '<p class="lede">Quick answers about CFOP and about this site. For step-by-step help, see the <a href="' + pg.link('guides/') + '">guides</a>.</p>'
     body += ''.join(f'<details{" open" if i < 3 else ""}><summary>{esc(q)}</summary><div>{ans}</div></details>' for i, (q, ans) in enumerate(qa))
-    body += go_box(pg, 'Ready to practise?', 'Pick a step and start. No account needed.', [('F2L', pg.app('f2l')), ('OLL', pg.app('oll')), ('PLL', pg.app('pll'))])
+    body += go_box(pg, 'Ready to practice?', 'Pick a step and start. No account needed.', [('F2L', pg.app('f2l')), ('OLL', pg.app('oll')), ('PLL', pg.app('pll'))])
     out['faq/'] = render(pg, body)
 
     # ---- Spanish (src/pages_es.py) ----

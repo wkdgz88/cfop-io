@@ -9,7 +9,7 @@
 - [How to read cube moves](https://cfop.io/guides/cube-notation/): What R, U, F and R' mean, plus wide moves and rotations.
 - [2-look OLL](https://cfop.io/guides/2-look-oll/): Make the top yellow with 10 algs. Start here before full OLL.
 - [2-look PLL](https://cfop.io/guides/2-look-pll/): Finish the cube with 6 algs: 2 for corners, 4 for edges.
-- [How to learn F2L](https://cfop.io/guides/how-to-learn-f2l/): The 4 basic inserts, how pairing works, and how to practise.
+- [How to learn F2L](https://cfop.io/guides/how-to-learn-f2l/): The 4 basic inserts, how pairing works, and how to practice.
 - [FAQ](https://cfop.io/faq/): quick answers about CFOP and the site
 - [Resources](https://cfop.io/resources/): the best free cube timers, speedcube shops and places to learn
 
