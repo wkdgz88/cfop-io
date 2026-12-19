@@ -740,3 +740,9 @@ The whole bottom is white<kbd>#</kbd>	Seluruh sisi bawah sudah putih<kbd>#</kbd>
 Or turn the cube y' so the slot is front-right, then: *	Atau putar rubik dengan y' supaya slot-nya di depan-kanan, lalu: *
 Or turn the cube y# so the slot is front-right, then: *	Atau putar rubik dengan y# supaya slot-nya di depan-kanan, lalu: *
 The bright part of each cube is the part that turns. The arrow shows which way.	Bagian yang terang di setiap rubik adalah bagian yang berputar. Panahnya menunjukkan arahnya.
+Scramble from solved · yellow top, green front	Acak dari rubik yang sudah jadi · kuning di atas, hijau di depan
+Scramble from solved · white bottom, green front	Acak dari rubik yang sudah jadi · putih di bawah, hijau di depan
+Pair goes in the front-right slot	Pair masuk ke slot depan-kanan
+Pair goes in the front-left slot	Pair masuk ke slot depan-kiri
+Pair goes in the back-right slot	Pair masuk ke slot belakang-kanan
+Pair goes in the back-left slot	Pair masuk ke slot belakang-kiri

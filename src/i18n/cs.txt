@@ -740,3 +740,9 @@ The whole bottom is white<kbd>#</kbd>	Celá spodní strana je bílá<kbd>#</kbd>
 Or turn the cube y' so the slot is front-right, then: *	Nebo otoč kostku o y', ať je slot vpředu vpravo, a pak: *
 Or turn the cube y# so the slot is front-right, then: *	Nebo otoč kostku o y#, ať je slot vpředu vpravo, a pak: *
 The bright part of each cube is the part that turns. The arrow shows which way.	Světlá část každé kostky je ta, která se otáčí. Šipka ukazuje směr.
+Scramble from solved · yellow top, green front	Zamíchej ze složené kostky · žlutá nahoře, zelená vpředu
+Scramble from solved · white bottom, green front	Zamíchej ze složené kostky · bílá dole, zelená vpředu
+Pair goes in the front-right slot	Pár jde do slotu vpředu vpravo
+Pair goes in the front-left slot	Pár jde do slotu vpředu vlevo
+Pair goes in the back-right slot	Pár jde do slotu vzadu vpravo
+Pair goes in the back-left slot	Pár jde do slotu vzadu vlevo
