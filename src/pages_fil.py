@@ -88,6 +88,14 @@ def g_what(pg):
 </ol>
 <p>Kadalasan sa F2L nanggagaling ang bilis. Ang paghahanap ng susunod mong pair habang sino-solve mo ang kasalukuyan (look-ahead) ay mas nakakatipid ng oras kaysa pag-aaral ng bagong alg. Ang pinakamagagaling sa mundo ay may average na mga 4 o 5 segundo.</p>
 
+<h2>CFOP, Roux at ZZ</h2>
+<p>Hindi lang CFOP ang speed method. Ang dalawa pang malalaki ay:</p>
+<ul>
+<li><b>Roux</b>: bumubuo ng dalawang 1x2x3 block sa kaliwa at kanan, tapos tinatapos ang gitnang layer at ang itaas. Mas kaunti ang moves at algs, pero mas madalas ang pag-ikot ng gitnang slice (M moves).</li>
+<li><b>ZZ</b>: inaayos muna ang orientation ng lahat ng edge, para ma-solve ang natitira gamit lang ang kaliwa, kanan at itaas na turns.</li>
+</ul>
+<p>Kayang umabot sa ilalim ng 10 segundo gamit ang tatlo. Para sa karamihan, CFOP ang pinakamagandang simulan, dahil ito ang may pinakamaraming tutorial, algs at practice tools. Susunod: <a href="{pg.link('fil/guides/paano-bumilis/')}">paano bumilis</a> at <a href="{pg.link('fil/guides/paano-mag-plano-ng-cross/')}">paano mag-plano ng cross</a>.</p>
+
 <h2>Sino ang gumawa ng CFOP?</h2>
 <p>Tinatawag din ang CFOP na <b>Fridrich method</b>, mula sa pangalan ni Jessica Fridrich. Inilathala niya ang bersyon niya sa internet noong 1997 at tumulong siyang pasikatin ito. Maraming cuber ang nag-ambag ng mga ideya sa mga step.</p>
 
@@ -273,6 +281,110 @@ def g_f2l(pg):
 <p>May 41 na F2L case. Hindi mo kailangang i-memorize lahat. Kapag kaya mo nang bumuo ng pair nang mag-isa, hanapin ang mga case na parang mabagal o awkward, gaya ng kapag parehong piraso ay naipit na sa slot. Tingnan ang <a href="{pg.link('fil/f2l-algorithms/')}">41 na F2L algorithm</a> na may larawan.</p>
 {go_box(pg, 'Tingnan ang 41 case', 'Bawat isa ay may sariling alg, larawan, at gumagana sa kahit alin sa apat na slot.', [('Buksan ang F2L library', pg.app('f2l-lib')), ('Matuto ng F2L', pg.app('f2l-learn'))])}
 '''
+
+
+# ---------- pagbilis (sagot sa mga eksaktong tanong na sine-search ng tao) ----------
+@guide('guides/how-to-get-faster/', 'fil/guides/paano-bumilis/', "Paano bumilis sa Rubik's Cube: simpleng plano sa bawat level · cfop.io",
+       "Paano bumilis sa Rubik's Cube: bawasan ang pagtigil, i-plano ang cross, aralin muna ang 2-look tapos buong CFOP, at i-drill ang algs hanggang automatic. Malinaw na plano sa bawat oras.",
+       "Paano bumilis sa Rubik's Cube", 'Saan talaga napupunta ang oras mo, at ano ang susunod na aaralin sa bawat level.')
+def g_faster(pg):
+    L = pg.link
+    return f'''
+<p class="lede">Karamihan ng oras mo ay nasasayang sa <b>pagtigil</b>, hindi sa mabagal na pag-ikot. Para bumilis, aralin ang CFOP isa-isang step, i-plano ang cross bago magsimula, hanapin ang susunod na piece habang umiikot, at i-drill ang algs hanggang hindi mo na kailangang isipin.</p>
+
+<h2>Saan napupunta ang oras mo</h2>
+<p>I-video ang isa mong solve at panoorin ulit. Makikita mo ang mga sandaling tumitigil ang kamay mo habang hinahanap ng mata ang susunod na piece. Mas malaki ang oras na kinakain ng mga pagtigil na iyon kaysa sa mismong pag-ikot. Kaya ang pinakamabilis na paraan para bumilis ay hindi ang umikot nang mas mabilis. Kundi ang tumigil nang mas kaunti.</p>
+
+<h2>Ano ang susunod, ayon sa oras mo</h2>
+<h3>Lagpas 1 minuto</h3>
+<p>Masanay muna sa <a href="{L('fil/guides/paano-buuin-ang-rubiks-cube/')}">beginner method</a>, tapos palitan ang last layer ng <a href="{L('fil/guides/2-look-oll/')}">2-look OLL</a> at <a href="{L('fil/guides/2-look-pll/')}">2-look PLL</a>. 16 na maiikling alg lang, at ito ang pinakamalaking talon na gagawin mo.</p>
+<h3>1 minuto hanggang 40 segundo</h3>
+<p>Palitan ang beginner first layers ng <a href="{L('fil/guides/paano-matuto-ng-f2l/')}">F2L</a>: ipares ang corner sa edge nito at ipasok nang sabay. Simulan nang gawin ang cross sa ilalim para kita mo ang mga susunod na piece.</p>
+<h3>40 hanggang 25 segundo</h3>
+<p>Aralin ang <a href="{L('fil/pll-algorithms/')}">buong PLL</a> (21 algs). Lumalabas ito sa bawat solve, kaya mabilis ang balik. Sanayin ang <a href="{L('fil/guides/paano-mag-plano-ng-cross/')}">pag-plano ng buong cross</a> sa inspection.</p>
+<h3>25 hanggang 15 segundo</h3>
+<p>Aralin ang <a href="{L('fil/oll-algorithms/')}">buong OLL</a> nang paunti-unti, at sanayin ang look-ahead sa F2L: umikot nang sapat na bagal para hindi ka na tumitigil.</p>
+<h3>Mas mababa sa 15 segundo</h3>
+<p>Dito na mahalaga ang maliliit na bagay: mas magandang F2L algs para sa mahihirap na case, mas kaunting cube rotation, at pag-solve kahit anong kulay ang nasa ilalim.</p>
+
+<h2>Limang habit na nagpapabilis sa kahit anong level</h2>
+<ol>
+<li><b>Bumagal para bumilis.</b> Gumawa ng ilang solve sa kalahating bilis nang walang kahit isang tigil. Parang mabagal, pero bababa ang oras mo.</li>
+<li><b>Gamitin ang inspection.</b> Sa competition, may 15 segundo kang tingnan ang cube bago magsimula. Gamitin ito para i-plano ang cross.</li>
+<li><b>Mag-drill, huwag lang manood.</b> Natututo ka ng alg sa isang panood. Pero ang paulit-ulit na pag-alala ang nagpapatanda nito.</li>
+<li><b>I-practice ang mabagal na part.</b> I-time ang bawat step. Kung kalahati ng solve mo ay F2L, F2L ang i-drill.</li>
+<li><b>Kumuha ng speedcube.</b> Ang magnetic speedcube ay smooth at hindi naiipit. Hindi ka nito bibilisin nang mag-isa, pero pinipigilan ka ng luma at matigas na cube.</li>
+</ol>
+{go_box(pg, 'I-drill ang step na nagpapabagal sa iyo', 'Ang Matuto mode ay nagtuturo ng ilang case bawat araw at ibinabalik bago mo makalimutan. Libre, walang account.', [('I-drill ang F2L', pg.app('f2l')), ('I-drill ang OLL', pg.app('oll')), ('I-drill ang PLL', pg.app('pll'))])}
+''' + _alg_faq([('Gaano katagal bago maging sub-1 minute?', 'Sa ilang maiikling practice session bawat linggo, karamihan ay umaabot sa ilalim ng isang minuto sa loob ng ilang linggo, kapag natutunan na ang 2-look OLL at PLL.'),
+                ('Kailangan ko bang aralin lahat ng algs para bumilis?', 'Hindi. Sa 2-look OLL, buong PLL at intuitive F2L, maraming tao ang umaabot sa ilalim ng 20 segundo. Ang buong OLL ang pinakamakakatulong pagkatapos noon.'),
+                ('Bumibilis ba ako sa mas magandang cube?', 'Kaunti. Mas smooth at stable ang magnetic speedcube kaysa sa cube sa tindahan, kaya hindi ka naiipit. Mas mahalaga pa rin ang practice.')]) + \
+        f'<p>Gusto mong i-track ang progress mo? Gamitin ang libreng <a href="{L("fil/timer/")}">cube timer</a>.</p>'
+
+
+@guide('guides/how-to-plan-the-cross/', 'fil/guides/paano-mag-plano-ng-cross/', "Paano mag-plano ng cross sa Rubik's Cube (8 moves o mas kaunti) · cfop.io",
+       'Paano i-plano at gawin nang mas mabilis ang white cross: i-plano sa inspection, gawin sa ilalim, at sa 8 moves o mas kaunti. Simpleng tips at drills para sa beginners.',
+       'Paano mag-plano ng cross', 'I-plano bago magsimula, gawin sa ilalim, sa 8 moves o mas kaunti.')
+def g_cross(pg):
+    return f'''
+<p class="lede">Ang cross ang unang step ng CFOP: apat na puting edge sa paligid ng puting center, bawat isa tugma sa center ng gilid nito. Kayang gawin ang kahit anong cross sa <b>8 moves o mas kaunti</b>, at ang magagaling na cuber ay pina-plano ang buong cross bago pa umikot.</p>
+
+<h2>Gawin ito sa ilalim</h2>
+<p>Sa umpisa, maraming gumagawa ng cross sa itaas para kita nila. Sa CFOP, ginagawa ito sa <b>ilalim</b>, dahil ang susunod na step, ang F2L, ay itinatayo sa ibabaw nito. Kung laging nasa ilalim ang puti, hindi mo na kailangang baligtarin ang cube pagkatapos ng cross. Mahirap sa unang ilang araw, tapos masasanay ka.</p>
+
+<h2>Paano ito i-plano, step by step</h2>
+<ol>
+<li><b>Hanapin ang apat na puting edge.</b> Bago umikot ng kahit ano, alamin kung nasaan ang bawat isa.</li>
+<li><b>I-plano ang unang dalawa.</b> Pumili ng dalawang edge na madaling ibaba, at isipin ang moves.</li>
+<li><b>Bantayan ang iba.</b> Tingnan kung saan mapupunta ang huling dalawang edge pagkatapos ng unang moves mo.</li>
+<li><b>Gawin nang tuloy-tuloy.</b> Gawin ang buong cross nang isang tirada, habang hinahanap na ng mata ang unang F2L pair.</li>
+</ol>
+<p>Sa umpisa, huwag munang alalahanin ang pag-plano ng apat. Magandang simula na ang dalawa. Sa competition, may 15 segundo kang tingnan ang cube bago magsimula. Tinatawag itong inspection, at dito mo pina-plano ang cross.</p>
+
+<h2>Tips para sa mas maikling cross</h2>
+<ul>
+<li><b>Ilagay ang mga edge ayon sa isa't isa.</b> Kung magkatabi na ang dalawang puting edge sa tamang ayos, puwede mo silang ipasok nang sabay.</li>
+<li><b>Ayusin ang mga center sa huli.</b> Puwede mong buuin ang cross na tama ang ayos ng edges, tapos ikutin ang bottom layer nang isang beses sa dulo para tumugma.</li>
+<li><b>Bilangin ang moves mo.</b> Kung madalas lagpas 8 moves ang cross mo, may mas maikling paraan. Ulitin ang parehong scramble at hanapin ito.</li>
+</ul>
+
+<h2>Isang simpleng drill</h2>
+<p>Mag-scramble, tumingin nang 15 segundo, pumikit, at subukang gawin ang cross nang hindi tumitingin. Dumilat at i-check. Madalas kang magkakamali sa umpisa, at iyon ang punto: tinuturuan ka nitong mag-plano sa halip na mag-react.</p>
+{go_box(pg, 'Susunod: ang unang dalawang layer', 'Pagkatapos ng cross ay F2L, kung saan napupunta ang pinakamalaking parte ng oras mo. I-drill ito nang walang katapusang scramble.', [('Aralin ang F2L', pg.app('f2l-learn')), ('F2L guide', pg.link('fil/guides/paano-matuto-ng-f2l/'))])}
+''' + _alg_faq([('Ilang moves dapat ang cross?', 'Kayang gawin ang kahit anong cross sa 8 moves o mas kaunti, at ang pinakamaikling white cross ay mga 6 moves sa average. Kung madalas 10 pataas ang sa iyo, sanayin ang pag-plano.'),
+                ('Dapat bang sa ilalim ko gawin ang cross?', 'Oo, para sa CFOP. Kapag nasa ilalim ang cross, kita mo ang mga piece na kailangan mo sa F2L, at hindi mo na kailangang baligtarin ang cube.'),
+                ('Anong kulay ang uunahin ko?', 'Puti ang inuuna ng karamihan, at okay iyon. Kayang magsimula ng ilang mabibilis na cuber sa kahit anong kulay, kaya mas madalas silang makakuha ng madaling cross. Aralin iyon mamaya.')])
+
+
+@guide('guides/good-rubiks-cube-time/', 'fil/guides/magandang-oras/', "Ano ang magandang oras sa Rubik's Cube? Average na oras ayon sa level · cfop.io",
+       "Ano ang magandang oras sa pag-solve ng Rubik's Cube? Mas mababa sa 1 minuto ay maganda para sa beginner, mas mababa sa 30 segundo ay mabilis, at mas mababa sa 20 ay napakagaling. Oras sa bawat level.",
+       "Ano ang magandang oras sa Rubik's Cube?", 'Karaniwang oras sa bawat level, at ano ang aaralin para umabot sa susunod.')
+def g_goodtime(pg):
+    rows = [('Unang solve', 'madalas 5 hanggang 30 minuto', 'Normal na normal. Sinusundan mo pa lang ang steps sa unang beses.'),
+            ('Beginner method', '1 hanggang 2 minuto', 'Kaya mo nang i-solve nang walang tinitingnan.'),
+            ('2-look OLL at PLL', '40 segundo hanggang 1 minuto', 'Gamit mo na ang mga unang step ng CFOP.'),
+            ('Buong PLL, may F2L na', '25 hanggang 40 segundo', 'Mas mabilis kaysa sa halos lahat ng kakilala mo.'),
+            ('Buong CFOP', 'mas mababa sa 20 segundo', 'Napakagaling. Maraming cuber ang target ang "sub-20".'),
+            ('Top competitors', 'average na mas mababa sa 7 segundo', 'Ilang taon ng araw-araw na practice.')]
+    tbl = ''.join(f'<tr><td>{esc(a_)}</td><td><b>{esc(b)}</b></td><td>{esc(c)}</td></tr>' for a_, b, c in rows)
+    L = pg.link
+    return f'''
+<p class="lede">Para sa beginner, magandang oras na ang pag-solve sa <b>mas mababa sa 1 minuto</b>. Mabilis na ang mas mababa sa 30 segundo, at napakagaling ang mas mababa sa 20. Kaya itong i-solve ng pinakamagagaling sa mundo sa mas mababa sa 3 segundo, pero ilang taon iyon.</p>
+
+<h2>Oras sa bawat level</h2>
+<p>Tantiya lang ito, mga karaniwang oras. Iba-iba ang bilis ng pagkatuto ng bawat isa.</p>
+<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Level</th><th>Karaniwang oras</th><th>Ibig sabihin</th></tr></thead><tbody>{tbl}</tbody></table></div>
+
+<h2>Ano ang ibig sabihin ng "sub-20" at "ao5"</h2>
+<p>Ang <b>sub-20</b> ay "mas mababa sa 20 segundo". Ginagamit ito ng mga cuber para sa goals: sub-1 (minuto), sub-30, sub-20, sub-10.</p>
+<p>Ang <b>ao5</b> ay "average of 5". Gagawa ka ng 5 solve, tatanggalin ang pinakamabilis at pinakamabagal, at kukunin ang average ng gitnang 3. Ganito nagra-ranking sa competition, para hindi masyadong bumilang ang isang suwerteng solve. Ang <b>ao12</b> ay pareho, sa 12 solve.</p>
+
+<h2>Paano umabot sa susunod na level</h2>
+<p>Ang talon mula beginner hanggang mabilis ay karamihang pag-aaral ng <a href="{L('fil/guides/ano-ang-cfop/')}">CFOP</a> isa-isang step at pag-practice nang walang tigil. Tingnan ang <a href="{L('fil/guides/paano-bumilis/')}">paano bumilis</a> para sa plano sa bawat level.</p>
+{go_box(pg, 'Alamin ang oras mo', 'Libreng cube timer na may scramble, ao5 at ao12. Nasa device mo lang ang oras mo.', [('Buksan ang timer', L('fil/timer/')), ('Bumilis', L('fil/guides/paano-bumilis/'))])}
+''' + _alg_faq([('Ano ang magandang oras para sa beginner?', 'Magandang goal para sa beginner ang mas mababa sa 1 minuto. Maayos na rin ang mas mababa sa 2 minuto gamit ang beginner method.'),
+                ("Ano ang average na oras sa pag-solve ng Rubik's Cube?", 'Karamihan ng natuto gamit ang beginner method ay umaabot ng 1 hanggang 2 minuto. Ang mga natuto ng CFOP ay kadalasang bumababa sa 30 segundo.'),
+                ('Maganda na ba ang 30 segundo?', 'Oo. Mas mabilis ang 30 segundo kaysa sa halos lahat ng marunong mag-solve ng cube. Ang susunod na goal ay sub-20.')])
 
 
 INDEX = ('fil/guides/', 'CFOP tutorial Tagalog: mga guide sa Rubik\'s Cube notation, F2L, 2-look OLL at PLL · cfop.io',
