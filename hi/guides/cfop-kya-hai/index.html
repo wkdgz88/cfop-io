@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CFOP क्या है? CFOP method in Hindi: रूबिक क्यूब तेज़ी से solve करने का तरीका · cfop.io</title>
+<meta name="description" content="CFOP method in Hindi: रूबिक क्यूब को तेज़ी से solve करने का सबसे पॉपुलर तरीका। चारों स्टेप (क्रॉस, F2L, OLL और PLL) आसान भाषा में, कितने एल्गोरिदम चाहिए, पहले क्या सीखें, और हर स्टेप की फ्री प्रैक्टिस।">
+<link rel="canonical" href="https://cfop.io/hi/guides/cfop-kya-hai/"><link rel="alternate" hreflang="en" href="https://cfop.io/guides/what-is-cfop/"><link rel="alternate" hreflang="es" href="https://cfop.io/es/guias/que-es-cfop/"><link rel="alternate" hreflang="hi" href="https://cfop.io/hi/guides/cfop-kya-hai/"><link rel="alternate" hreflang="tl" href="https://cfop.io/fil/guides/ano-ang-cfop/"><link rel="alternate" hreflang="x-default" href="https://cfop.io/guides/what-is-cfop/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3593326267271250" crossorigin="anonymous"></script>
+<meta property="og:type" content="article"><meta property="og:site_name" content="cfop.io"><meta property="og:url" content="https://cfop.io/hi/guides/cfop-kya-hai/"><meta property="og:locale" content="hi_IN">
+<meta property="og:title" content="CFOP क्या है? CFOP method in Hindi: रूबिक क्यूब तेज़ी से solve करने का तरीका · cfop.io"><meta property="og:description" content="CFOP method in Hindi: रूबिक क्यूब को तेज़ी से solve करने का सबसे पॉपुलर तरीका। चारों स्टेप (क्रॉस, F2L, OLL और PLL) आसान भाषा में, कितने एल्गोरिदम चाहिए, पहले क्या सीखें, और हर स्टेप की फ्री प्रैक्टिस।">
+<meta property="og:image" content="https://cfop.io/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml"><link rel="icon" href="../../../favicon-192.png" sizes="192x192" type="image/png"><link rel="icon" href="../../../favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--bg:light-dark(#f3f1eb,#111216);--ink:light-dark(#16171b,#ecebe6);--mute:light-dark(#6a6c73,#9a9ca5);--line:light-dark(#e0ddd4,#272930);--card:light-dark(#fff,#1a1c21);--soft:light-dark(#ebe8e0,#22242b);--body:light-dark(#33353b,#c9cad0);--pl:#1c1e24;--y:#ffd21f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Rubik,system-ui,sans-serif}
+a{color:inherit}:focus-visible{outline:3px solid #e23b2e;outline-offset:2px}
+.bar{border-bottom:1px solid var(--line)}.bar>div{max-width:1080px;margin:0 auto;padding:12px max(3vw,16px);display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;text-decoration:none}.logo svg{width:22px;height:22px}
+nav{display:flex;gap:2px;flex-wrap:wrap}nav a{color:var(--mute);text-decoration:none;padding:6px 10px;border-radius:8px;font-size:15px}nav a:hover,nav a[aria-current]{color:var(--ink)}nav a[aria-current]{background:var(--soft)}
+main{max-width:1080px;margin:0 auto;padding:clamp(20px,4vw,48px) max(3vw,16px) 40px}
+article{max-width:680px}article.wide{max-width:none}.wide>p,.wide>ul,.wide>ol,.wide>.note,.wide>.go,.wide>h2{max-width:680px}
+.case[id]{scroll-margin-top:16px}.cases.one{grid-template-columns:minmax(150px,200px)}.bigalg .alg{white-space:normal;font-size:20px;line-height:1.7;padding:4px 10px}.case small{color:var(--mute);font-size:13px;line-height:1.4}.case .alt{font-size:13px;color:var(--mute);margin:0}
+.crumbs{font-size:14px;color:var(--mute);margin:0 0 14px}.crumbs a{text-decoration:none}.crumbs a:hover{color:var(--ink)}
+h1{font-size:clamp(30px,4.4vw,42px);line-height:1.12;margin:0 0 14px;letter-spacing:-.015em}
+.lede{font-size:clamp(18px,2vw,20px);color:var(--body);margin:0 0 8px}
+h2{font-size:22px;line-height:1.25;margin:44px 0 8px;letter-spacing:-.005em}h3{font-size:18px;margin:26px 0 4px}
+p,li{color:var(--body)}li{margin:4px 0}
+.alg{font-weight:500;word-spacing:.2em;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:2px 8px;white-space:nowrap;font-size:.95em}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:18px 0 8px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 2px #0000000a,0 8px 24px -18px #0003}
+.case .pic{background:var(--pl);border-radius:12px;padding:14px;width:112px;align-self:center}.case .pic.iso{background:none;padding:0;width:120px}
+.case .pic svg,.case .pic img{display:block;width:100%;height:auto}
+.case b{font-size:16px}.case p{margin:0;font-size:15px}.case .alg{white-space:normal;display:block;font-size:15px;padding:6px 10px}
+.go{margin:30px 0;background:var(--pl);color:#f0efe9;border-radius:20px;padding:22px 24px;display:flex;gap:16px 24px;align-items:center;flex-wrap:wrap;box-shadow:0 18px 40px -28px #000c}
+.go div{flex:1 1 260px}.go strong{display:block;font-size:19px;margin-bottom:2px}.go p{margin:0;color:#b9bbc3;font-size:15px}
+.go .btns{display:flex;gap:8px;flex-wrap:wrap;flex:0 1 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:12px;text-decoration:none;font-weight:700;background:var(--y);color:#16171b;white-space:nowrap}
+.btn:hover{filter:brightness(1.05)}.btn.alt{background:#2b2e36;color:#f0efe9;font-weight:500}.btn.alt:hover{background:#353944}
+.note{background:var(--soft);border-radius:14px;padding:14px 18px;margin:20px 0;font-size:16px}.note p{margin:0}
+.list{list-style:none;padding:0;display:grid;gap:12px;margin:24px 0}.list a{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;text-decoration:none;box-shadow:0 1px 2px #0000000a}
+.list a:hover{border-color:var(--mute)}.list b{display:block;font-size:18px}.list span{color:var(--mute);font-size:15px}
+details{border-bottom:1px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:500;font-size:18px;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--mute);font-weight:400}details[open] summary:after{content:"\2212"}
+details div{padding:0 0 12px}details div p{margin:0 0 10px}
+.next{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:16px}
+.foot{margin-top:64px;padding:20px 0 8px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;font-size:13px;color:var(--mute)}.foot .fl{display:flex;flex-wrap:wrap;gap:6px 20px}.foot a{text-decoration:none}.foot a:hover{color:var(--ink)}
+.grow{flex:1}.lang{position:relative;margin-left:auto}.lang summary{list-style:none;cursor:pointer;width:38px;height:38px;display:grid;place-items:center;border-radius:10px;color:var(--mute)}.lang summary::-webkit-details-marker{display:none}
+.lang summary:hover,.lang[open] summary{color:var(--ink);background:var(--soft)}
+.lmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:20;min-width:150px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 1px 2px #0000000d,0 14px 34px -14px #0000004d;animation:lmin .16s ease-out}
+.lmenu a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 12px;border-radius:9px;text-decoration:none;font-size:15px}.lmenu a:hover{background:var(--soft)}
+.lmenu a[aria-current]::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--ink)}
+@keyframes lmin{from{opacity:0;transform:translateY(-4px)}}
+.lsug{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:4px;background:#1c1e24;color:#f0efe9;border-radius:999px;padding:5px 5px 5px 16px;box-shadow:0 14px 34px -12px #000a;font-size:15px;white-space:nowrap;animation:lsin .5s .6s both cubic-bezier(.2,.8,.2,1)}
+.lsug a{color:inherit;text-decoration:none;font-weight:500;padding:6px 4px}.lsug a:hover{text-decoration:underline}
+.lsug button{all:unset;cursor:pointer;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;color:#9a9ca5;font-size:18px}.lsug button:hover{background:#2b2e36;color:#fff}
+@keyframes lsin{from{opacity:0;transform:translate(-50%,10px)}}
+.lang summary{width:auto!important;height:auto;min-height:36px;padding:0 10px 0 9px;gap:6px;display:flex!important;align-items:center;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:500;letter-spacing:.02em;color:var(--ink)}.lang summary::after{content:none!important}.lang summary .lchev{opacity:.55;transition:transform .2s}.lang[open] summary .lchev{transform:rotate(180deg)}@media(max-width:480px){.lang summary{padding:0 7px;gap:4px}.lang summary .lchev{display:none}}
+.tbl{border-collapse:collapse;width:100%;margin:16px 0;font-size:15px}.tbl th,.tbl td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}.tbl th{font-size:13px;color:var(--mute);font-weight:500}.tbl td{color:var(--body)}
+@media(prefers-reduced-motion:reduce){.lmenu,.lsug{animation:none}}
+@media(max-width:560px){.go{padding:18px}.go .btns,.go .btn{width:100%}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"CFOP क्या है?","description":"CFOP method in Hindi: रूबिक क्यूब को तेज़ी से solve करने का सबसे पॉपुलर तरीका। चारों स्टेप (क्रॉस, F2L, OLL और PLL) आसान भाषा में, कितने एल्गोरिदम चाहिए, पहले क्या सीखें, और हर स्टेप की फ्री प्रैक्टिस।","url":"https://cfop.io/hi/guides/cfop-kya-hai/","image":"https://cfop.io/og.png","inLanguage":"hi","dateModified":"2026-12-19","author":{"@type":"Organization","name":"cfop.io","url":"https://cfop.io/"},"publisher":{"@type":"Organization","name":"cfop.io","url":"https://cfop.io/","logo":"https://cfop.io/favicon.svg"}},{"@type":"FAQPage","url":"https://cfop.io/hi/guides/cfop-kya-hai/","mainEntity":[{"@type":"Question","name":"क्या CFOP सबसे तेज़ तरीका है?","acceptedAnswer":{"@type":"Answer","text":"सबसे तेज़ क्यूबर में यह सबसे पॉपुलर तरीका है, और इससे कई वर्ल्ड रिकॉर्ड बने हैं। Roux और ZZ जैसे दूसरे तरीके भी बहुत तेज़ हैं। ज़्यादातर लोगों के लिए CFOP पर सबसे ज़्यादा मदद मिलती है, इसलिए इसे सीखना सबसे आसान है।"}},{"@type":"Question","name":"क्या CFOP सीखना मुश्किल है?","acceptedAnswer":{"@type":"Answer","text":"बिगिनर तरीके से ज़्यादा मुश्किल नहीं, बस थोड़ा लंबा है। 16 alg और इंट्यूटिव F2L से शुरू करें। बाकी रोज़ कुछ केस करके सीख लें।"}},{"@type":"Question","name":"क्या बच्चे CFOP सीख सकते हैं?","acceptedAnswer":{"@type":"Answer","text":"हाँ। कई सबसे तेज़ क्यूबर ने बचपन में शुरुआत की थी। अगर आप बिगिनर तरीके से क्यूब solve कर लेते हैं, तो आप तैयार हैं।"}},{"@type":"Question","name":"CFOP के बाद क्या सीखें?","acceptedAnswer":{"@type":"Answer","text":"कई तेज़ क्यूबर COLL या ZBLL जोड़ते हैं, जो आखिरी लेयर का ज़्यादा हिस्सा एक बार में solve करते हैं। ये बड़े सेट हैं, इसलिए इन्हें तभी सीखें जब पूरा OLL और PLL अच्छे से आ जाए।"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"होम","item":"https://cfop.io/hi/"},{"@type":"ListItem","position":2,"name":"गाइड","item":"https://cfop.io/hi/guides/"},{"@type":"ListItem","position":3,"name":"CFOP क्या है?","item":"https://cfop.io/hi/guides/cfop-kya-hai/"}]}]}</script>
+</head><body>
+<header class="bar"><div><a class="logo" href="../../../hi/" aria-label="cfop.io होम"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#1c1e24"/><g fill="#ffd21f"><rect x="4" y="4" width="5" height="5" rx="1"/><rect x="10.5" y="4" width="5" height="5" rx="1" fill="#464953"/><rect x="17" y="4" width="5" height="5" rx="1"/><rect x="4" y="10.5" width="5" height="5" rx="1" fill="#464953"/><rect x="10.5" y="10.5" width="5" height="5" rx="1"/><rect x="17" y="10.5" width="5" height="5" rx="1" fill="#464953"/><rect x="4" y="17" width="5" height="5" rx="1"/><rect x="10.5" y="17" width="5" height="5" rx="1" fill="#464953"/><rect x="17" y="17" width="5" height="5" rx="1"/></g></svg><span>cfop.io</span></a><nav aria-label="Site"><a href="../../../hi/#beginner">शुरुआत</a><a href="../../../hi/#f2l">F2L</a><a href="../../../hi/#oll">OLL</a><a href="../../../hi/#pll">PLL</a><a href="../../../hi/guides/" aria-current="page">गाइड</a><a href="../../../hi/faq/">सवाल</a></nav><span class="grow"></span><details class="lang"><summary aria-label="भाषा" title="भाषा"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.3"/><path d="M2.9 12h18.2M12 2.7c2.5 2.6 3.7 5.7 3.7 9.3s-1.2 6.7-3.7 9.3c-2.5-2.6-3.7-5.7-3.7-9.3s1.2-6.7 3.7-9.3z"/></svg><span class="lcode">HI</span><svg class="lchev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="lmenu"><a href="../../../guides/what-is-cfop/" hreflang="en" lang="en">English</a><a href="../../../es/guias/que-es-cfop/" hreflang="es" lang="es">Español</a><a href="../../../hi/guides/cfop-kya-hai/" hreflang="hi" lang="hi">हिन्दी</a><a href="../../../fil/guides/ano-ang-cfop/" hreflang="fil" lang="fil">Filipino</a></div></details></div></header>
+<main><article>
+<p class="crumbs"><a href="../../../hi/">होम</a> › <a href="../../../hi/guides/">गाइड</a></p><h1>CFOP क्या है?</h1>
+
+<p class="lede">CFOP रूबिक क्यूब को तेज़ी से solve करने का सबसे पॉपुलर तरीका है। यह क्यूब को चार स्टेप में solve करता है: <b>क्रॉस, F2L, OLL और PLL</b>। नाम बस हर स्टेप का पहला अक्षर है (अंग्रेज़ी में)।</p>
+<p>दुनिया के ज़्यादातर सबसे तेज़ क्यूबर यही तरीका इस्तेमाल करते हैं। अगर आप बिगिनर तरीके से क्यूब solve कर लेते हैं, तो यह अगला सही कदम है। अभी तक नहीं आता? पढ़ें <a href="../../../hi/guides/rubiks-cube-kaise-solve-kare/">रूबिक क्यूब कैसे solve करें</a>, या अपने क्यूब के साथ <a href="../../../hi/#beginner">गाइडेड solve</a> करें।</p>
+
+<h2>चारों स्टेप एक नज़र में</h2>
+<ol>
+<li><b>क्रॉस (Cross)।</b> नीचे सफ़ेद क्रॉस बनाएँ, हर एज साइड के सेंटर से मैच करे। कोई एल्गोरिदम नहीं: यहाँ आप खुद सोचते हैं।</li>
+<li><b>F2L (First Two Layers, पहली दो लेयर)।</b> ऊपर एक कॉर्नर को उसके एज से जोड़ें और पेयर को उसके स्लॉट में डालें। चार पेयर, और नीचे की दो लेयर तैयार।</li>
+<li><b>OLL (Orient the Last Layer, आखिरी लेयर को orient करना)।</b> ऊपर का पूरा फ़ेस पीला बनाएँ। साइड अभी मिक्स हो सकती हैं।</li>
+<li><b>PLL (Permute the Last Layer, आखिरी लेयर को permute करना)।</b> ऊपर के पीस सही जगह पर ले जाएँ। बस, क्यूब solve।</li>
+</ol>
+<div class="note"><p>क्यूबर क्यूब को ऐसे पकड़ते हैं कि सफ़ेद क्रॉस <b>नीचे</b> हो और पीला <b>ऊपर</b>। इस साइट की सारी गाइड यही पोज़िशन इस्तेमाल करती हैं।</p></div>
+
+<h2>स्टेप 1: क्रॉस</h2>
+<p><b>लक्ष्य:</b> चारों सफ़ेद एज नीचे, हर एक साइड के सेंटर से मैच करता हुआ।</p>
+<p><b>सीधे नीचे क्यों?</b> बिगिनर तरीके में आप पहले ऊपर डेज़ी (फूल) बनाते हैं और फिर हर पंखुड़ी को नीचे लाते हैं। CFOP में आप डेज़ी छोड़ देते हैं और क्रॉस सीधे नीचे बनाते हैं। इससे मूव बचते हैं, और F2L के पीस ढूँढते समय ऊपर का फ़ेस आपको दिखता रहता है।</p>
+<p><b>बेहतर कैसे बनें:</b></p>
+<ul>
+<li>कुछ भी घुमाने से पहले चारों सफ़ेद एज ढूँढ लें। कॉम्पिटिशन में पहले देखने के लिए 15 सेकंड मिलते हैं।</li>
+<li>जब दो एज पहले से साथ हों, तो दोनों को एक साथ solve करें।</li>
+<li>अच्छा क्रॉस 8 या उससे कम मूव में बनता है। अगर आपका 15 ले रहा है, तो धीरे चलें और प्लान करें।</li>
+<li>शुरू में मुश्किल लगता है क्योंकि नीचे का फ़ेस दिखता नहीं। कुछ ही दिनों में आदत हो जाती है।</li>
+</ul>
+
+<h2>स्टेप 2: F2L (पहली दो लेयर)</h2>
+<div class="cases one"><div class="case"><div class="pic iso"><svg viewBox="-30 -32 60 63" role="img" aria-label="F2L का बेसिक इन्सर्ट"><polygon points="0.00,-30.00 8.66,-25.00 0.00,-20.00 -8.66,-25.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="8.66,-25.00 17.32,-20.00 8.66,-15.00 0.00,-20.00" fill="#2f9e5b" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="17.32,-20.00 25.98,-15.00 17.32,-10.00 8.66,-15.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="-8.66,-25.00 0.00,-20.00 -8.66,-15.00 -17.32,-20.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="0.00,-20.00 8.66,-15.00 0.00,-10.00 -8.66,-15.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="8.66,-15.00 17.32,-10.00 8.66,-5.00 0.00,-10.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="-17.32,-20.00 -8.66,-15.00 -17.32,-10.00 -25.98,-15.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="-8.66,-15.00 0.00,-10.00 -8.66,-5.00 -17.32,-10.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="0.00,-10.00 8.66,-5.00 0.00,0.00 -8.66,-5.00" fill="#e23b2e" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="-25.98,-15.00 -17.32,-10.00 -17.32,0.00 -25.98,-5.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="-17.32,-10.00 -8.66,-5.00 -8.66,5.00 -17.32,0.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="-8.66,-5.00 0.00,0.00 0.00,10.00 -8.66,5.00" fill="#2f9e5b" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="-25.98,-5.00 -17.32,0.00 -17.32,10.00 -25.98,5.00" fill="#2f9e5b" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="-17.32,0.00 -8.66,5.00 -8.66,15.00 -17.32,10.00" fill="#2f9e5b" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="-8.66,5.00 0.00,10.00 0.00,20.00 -8.66,15.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="-25.98,5.00 -17.32,10.00 -17.32,20.00 -25.98,15.00" fill="#2f9e5b" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="-17.32,10.00 -8.66,15.00 -8.66,25.00 -17.32,20.00" fill="#2f9e5b" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="-8.66,15.00 0.00,20.00 0.00,30.00 -8.66,25.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="0.00,0.00 8.66,-5.00 8.66,5.00 0.00,10.00" fill="#f4f4f0" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="8.66,-5.00 17.32,-10.00 17.32,0.00 8.66,5.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="17.32,-10.00 25.98,-15.00 25.98,-5.00 17.32,0.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="0.00,10.00 8.66,5.00 8.66,15.00 0.00,20.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="8.66,5.00 17.32,0.00 17.32,10.00 8.66,15.00" fill="#e23b2e" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="17.32,0.00 25.98,-5.00 25.98,5.00 17.32,10.00" fill="#e23b2e" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="0.00,20.00 8.66,15.00 8.66,25.00 0.00,30.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="8.66,15.00 17.32,10.00 17.32,20.00 8.66,25.00" fill="#e23b2e" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="17.32,10.00 25.98,5.00 25.98,15.00 17.32,20.00" fill="#e23b2e" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/></svg></div><b>तैयार पेयर</b><p>कॉर्नर और एज ऊपर साथ में। स्लॉट में डालें:</p><span class="alg">R U R&#x27;</span></div></div>
+<p><b>लक्ष्य:</b> नीचे की दोनों लेयर एक साथ solve करना, एक बार में एक कॉर्नर और एक एज।</p>
+<p><b>यह तेज़ क्यों है:</b> बिगिनर तरीका चार कॉर्नर डालता है और फिर चार एज: आठ काम। F2L में आप पहले हर कॉर्नर को उसके एज से जोड़ते हैं, तो काम सिर्फ़ चार रह जाते हैं और मूव बहुत कम लगते हैं।</p>
+<p><b>कैसे सीखें:</b> 4 बेसिक इन्सर्ट से शुरू करें, फिर रटने के बजाय समझकर पेयर बनाना सीखें। लगभग सभी क्यूबर F2L ऐसे ही करते हैं; इसे इंट्यूटिव F2L कहते हैं। <a href="../../../hi/guides/f2l-kaise-seekhe/">F2L कैसे सीखें</a> में सब समझाया है, और जब चाहें <a href="../../../hi/f2l-algorithms/">F2L के 41 केस</a> देख सकते हैं।</p>
+<p><b>अभी आज़माएँ:</b> अनगिनत स्क्रैम्बल के साथ <a href="../../../hi/?set=ess#f2l-unl">4 बेसिक इन्सर्ट की प्रैक्टिस करें</a>।</p>
+
+<h2>स्टेप 3: OLL (आखिरी लेयर को orient करना)</h2>
+<div class="cases one"><div class="case"><div class="pic"><svg viewBox="-3 -3 92 92" role="img" aria-label="OLL 27 Sune"><rect x="11.5" y="1.5" width="20" height="7" rx="3" fill="#ffd21f"/><rect x="34.5" y="1.5" width="20" height="7" rx="3" fill="#464953"/><rect x="57.5" y="1.5" width="20" height="7" rx="3" fill="#464953"/><rect x="1.5" y="11.5" width="7" height="20" rx="3" fill="#464953"/><rect x="11.5" y="11.5" width="20" height="20" rx="3" fill="#464953"/><rect x="34.5" y="11.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="57.5" y="11.5" width="20" height="20" rx="3" fill="#464953"/><rect x="80.5" y="11.5" width="7" height="20" rx="3" fill="#ffd21f"/><rect x="1.5" y="34.5" width="7" height="20" rx="3" fill="#464953"/><rect x="11.5" y="34.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="34.5" y="34.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="57.5" y="34.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="80.5" y="34.5" width="7" height="20" rx="3" fill="#464953"/><rect x="1.5" y="57.5" width="7" height="20" rx="3" fill="#464953"/><rect x="11.5" y="57.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="34.5" y="57.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="57.5" y="57.5" width="20" height="20" rx="3" fill="#464953"/><rect x="80.5" y="57.5" width="7" height="20" rx="3" fill="#464953"/><rect x="11.5" y="80.5" width="20" height="7" rx="3" fill="#464953"/><rect x="34.5" y="80.5" width="20" height="7" rx="3" fill="#464953"/><rect x="57.5" y="80.5" width="20" height="7" rx="3" fill="#ffd21f"/></svg></div><b>Sune (OLL 27)</b><p>पहला OLL जो लगभग हर कोई सीखता है:</p><span class="alg">R U R&#x27; U R U2 R&#x27;</span></div></div>
+<p><b>लक्ष्य:</b> ऊपर का पूरा फ़ेस एक ही बार में पीला बनाना।</p>
+<p><b>कैसे सीखें:</b> OLL के 57 केस हैं, लेकिन शुरुआत <a href="../../../hi/guides/2-look-oll/">2-look OLL</a> से करें: पीले क्रॉस के लिए 3 alg और फ़ेस पूरा करने के लिए 7। कुल 10 alg, और ये हर केस solve कर देते हैं। बाद में, थोड़े-थोड़े केस करके <a href="../../../hi/oll-algorithms/">पूरा OLL</a> सीख लें।</p>
+<p><b>अभी आज़माएँ:</b> <a href="../../../hi/?set=ess#unl">कॉर्नर वाले 7 केस की प्रैक्टिस करें</a>, या <a href="../../../hi/#learn">सीखें मोड</a> को रोज़ कुछ केस सिखाने दें।</p>
+
+<h2>स्टेप 4: PLL (आखिरी लेयर को permute करना)</h2>
+<div class="cases one"><div class="case"><div class="pic"><svg viewBox="-3 -3 92 92" role="img" aria-label="T perm"><rect x="11.5" y="1.5" width="20" height="7" rx="3" fill="#2f6fd6"/><rect x="34.5" y="1.5" width="20" height="7" rx="3" fill="#2f6fd6"/><rect x="57.5" y="1.5" width="20" height="7" rx="3" fill="#e23b2e"/><rect x="1.5" y="11.5" width="7" height="20" rx="3" fill="#f08a24"/><rect x="11.5" y="11.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="34.5" y="11.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="57.5" y="11.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="80.5" y="11.5" width="7" height="20" rx="3" fill="#2f9e5b"/><rect x="1.5" y="34.5" width="7" height="20" rx="3" fill="#e23b2e"/><rect x="11.5" y="34.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="34.5" y="34.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="57.5" y="34.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="80.5" y="34.5" width="7" height="20" rx="3" fill="#f08a24"/><rect x="1.5" y="57.5" width="7" height="20" rx="3" fill="#f08a24"/><rect x="11.5" y="57.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="34.5" y="57.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="57.5" y="57.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="80.5" y="57.5" width="7" height="20" rx="3" fill="#2f6fd6"/><rect x="11.5" y="80.5" width="20" height="7" rx="3" fill="#2f9e5b"/><rect x="34.5" y="80.5" width="20" height="7" rx="3" fill="#2f9e5b"/><rect x="57.5" y="80.5" width="20" height="7" rx="3" fill="#e23b2e"/></svg></div><b>T perm</b><p>सबसे मशहूर PLL:</p><span class="alg">R U R&#x27; U&#x27; R&#x27; F R2 U&#x27; R&#x27; U&#x27; R U R&#x27; F&#x27;</span></div></div>
+<p><b>लक्ष्य:</b> पीले पीस को सही जगह पर ले जाना, ताकि सारी साइड मैच हो जाएँ।</p>
+<p><b>कैसे सीखें:</b> <a href="../../../hi/guides/2-look-pll/">2-look PLL</a> से शुरू करें: कॉर्नर के लिए 2 alg और एज के लिए 4। फिर <a href="../../../hi/pll-algorithms/">सभी 21 PLL</a> सीखें। लगभग हर कोई पूरा OLL से पहले पूरा PLL सीखता है: इसमें केस कम हैं और यह लगभग हर solve में काम आता है।</p>
+<p><b>अभी आज़माएँ:</b> <a href="../../../hi/?set=ess#pll-unl">6 ज़रूरी PLL की प्रैक्टिस करें</a>।</p>
+
+<aside class="go"><div><strong>हर स्टेप की प्रैक्टिस करें</strong><p>cfop.io रोज़ कुछ केस सिखाता है और हर केस को भूलने से ठीक पहले दोहराता है। फ्री, और कोई अकाउंट नहीं।</p></div><div class="btns"><a class="btn" href="../../../hi/#f2l">F2L प्रैक्टिस</a><a class="btn alt" href="../../../hi/#oll">OLL</a><a class="btn alt" href="../../../hi/#pll">PLL</a></div></aside>
+
+<h2>कितने एल्गोरिदम चाहिए?</h2>
+<p>एल्गोरिदम (या "alg") मूव की एक छोटी लिस्ट है, जैसे <span class="alg">R U R&#x27; U&#x27;</span>, जो एक खास काम करती है। पूरे CFOP में 57 OLL alg और 21 PLL alg हैं। शुरू करने के लिए सब नहीं चाहिए।</p>
+<ul>
+<li><b>शुरुआत:</b> 2-look OLL (10) और 2-look PLL (6)। कुल 16 alg, और कुछ तो बहुत छोटे हैं।</li>
+<li><b>उसके बाद:</b> पूरा PLL, 21 alg।</li>
+<li><b>फिर:</b> पूरा OLL, 57 alg।</li>
+<li><b>F2L:</b> 41 केस, लेकिन लगभग सब रटने के बजाय समझकर solve हो जाते हैं।</li>
+</ul>
+
+<h2>आपका रास्ता, अंदाज़न टाइम के साथ</h2>
+<p>हर कोई अपनी रफ़्तार से आगे बढ़ता है। रेगुलर प्रैक्टिस करने पर लोग हर स्टेज में आम तौर पर ये टाइम छूते हैं।</p>
+<ol>
+<li><b>बिगिनर तरीका:</b> पहले solve में कुछ मिनट लगते हैं। प्रैक्टिस से 1 से 2 मिनट।</li>
+<li><b>नीचे क्रॉस, इंट्यूटिव F2L, 2-look OLL और PLL:</b> एक मिनट से कम, फिर लगभग 30 सेकंड।</li>
+<li><b>पूरा PLL और बेहतर F2L:</b> अक्सर 20 से 30 सेकंड।</li>
+<li><b>पूरा OLL और अच्छा look-ahead:</b> 20 सेकंड से कम, और समय के साथ और तेज़।</li>
+</ol>
+<p>स्पीड ज़्यादातर F2L से आती है। मौजूदा पेयर solve करते हुए अगला पेयर ढूँढना (look-ahead) नए alg सीखने से ज़्यादा टाइम बचाता है। दुनिया के टॉप क्यूबर का एवरेज लगभग 4 या 5 सेकंड है।</p>
+
+<h2>CFOP किसने बनाया?</h2>
+<p>CFOP को <b>Fridrich method</b> भी कहते हैं, Jessica Fridrich के नाम पर। उन्होंने 1997 में अपना वर्ज़न इंटरनेट पर डाला और इसे पॉपुलर बनाने में मदद की। स्टेप के आइडिया में कई क्यूबर का योगदान है।</p>
+
+<h2>आम सवाल</h2>
+<h3>क्या CFOP सबसे तेज़ तरीका है?</h3><p>सबसे तेज़ क्यूबर में यह सबसे पॉपुलर तरीका है, और इससे कई वर्ल्ड रिकॉर्ड बने हैं। Roux और ZZ जैसे दूसरे तरीके भी बहुत तेज़ हैं। ज़्यादातर लोगों के लिए CFOP पर सबसे ज़्यादा मदद मिलती है, इसलिए इसे सीखना सबसे आसान है।</p>
+<h3>क्या CFOP सीखना मुश्किल है?</h3><p>बिगिनर तरीके से ज़्यादा मुश्किल नहीं, बस थोड़ा लंबा है। 16 alg और इंट्यूटिव F2L से शुरू करें। बाकी रोज़ कुछ केस करके सीख लें।</p>
+<h3>क्या बच्चे CFOP सीख सकते हैं?</h3><p>हाँ। कई सबसे तेज़ क्यूबर ने बचपन में शुरुआत की थी। अगर आप बिगिनर तरीके से क्यूब solve कर लेते हैं, तो आप तैयार हैं।</p>
+<h3>CFOP के बाद क्या सीखें?</h3><p>कई तेज़ क्यूबर COLL या ZBLL जोड़ते हैं, जो आखिरी लेयर का ज़्यादा हिस्सा एक बार में solve करते हैं। ये बड़े सेट हैं, इसलिए इन्हें तभी सीखें जब पूरा OLL और PLL अच्छे से आ जाए।</p>
+
+<p class="next">आगे: <a href="../../../hi/guides/cube-notation/">क्यूब के मूव कैसे पढ़ें</a></p>
+</article>
+<footer class="foot"><span>© 2026 cfop.io</span><span class="fl"><a href="../../../hi/guides/">गाइड</a><a href="../../../hi/faq/">सवाल</a><a href="../../../about.html">About</a><a href="../../../privacy.html">Privacy</a></span></footer>
+</main><script>(() => {
+  const L = (document.documentElement.lang || 'en').slice(0, 2);
+  const menu = document.querySelector('.lang');
+  if (!menu) return;
+  let pref = null;
+  try { pref = localStorage.getItem('cfop-lang'); } catch (e) {}
+  const remember = l => { try { localStorage.setItem('cfop-lang', l); } catch (e) {} };
+  menu.querySelectorAll('a[hreflang]').forEach(a => {
+    if (a.hreflang === L) a.setAttribute('aria-current', 'true');
+    // keep the same screen of the app (#oll, #pll-learn...) when switching
+    a.addEventListener('click', () => {
+      remember(a.hreflang);
+      if (a.dataset.app != null && location.hash) a.href = a.getAttribute('href').split('#')[0] + location.hash;
+    });
+  });
+  document.addEventListener('click', e => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { menu.open = false; e.stopImmediatePropagation(); } }, true);
+
+  // Browser in a language we have, on an English page: offer that page once, quietly.
+  // Never redirect (search engines and people sharing links both need the URL to mean one language).
+  if (L !== 'en' || pref) return;
+  const SAY = { es: 'Ver cfop.io en español', hi: 'cfop.io हिन्दी में देखें', fil: 'Tingnan ang cfop.io sa Filipino' };
+  const code = x => (/^(fil|tl)\b/i.test(x) ? 'fil' : x.slice(0, 2).toLowerCase());
+  const want = (navigator.languages || [navigator.language || '']).map(code).find(c => c === 'en' || SAY[c]);
+  if (!want || want === 'en') return;
+  const es = menu.querySelector(`a[hreflang="${want}"]`);
+  const calm = () => !location.hash || /^#(home|oll|f2l|pll|beginner)?$/.test(location.hash);
+  if (!es || !calm()) return;
+  const bar = document.createElement('div');
+  bar.className = 'lsug';
+  bar.setAttribute('lang', want);
+  bar.setAttribute('data-noi18n', '');
+  bar.innerHTML = '<a></a><button type="button" aria-label="×">×</button>';
+  bar.querySelector('a').textContent = SAY[want];
+  const go = bar.querySelector('a');
+  go.href = es.getAttribute('href') + (es.dataset.app != null ? location.hash : '');
+  go.addEventListener('click', () => remember(want));
+  const close = () => { bar.remove(); window.removeEventListener('hashchange', hc); };
+  const hc = () => { if (!calm()) close(); };
+  bar.querySelector('button').addEventListener('click', () => { remember('en'); close(); });
+  window.addEventListener('hashchange', hc);
+  document.body.appendChild(bar);
+})();
+</script></body></html>

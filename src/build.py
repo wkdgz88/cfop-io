@@ -28,10 +28,15 @@ print('index.html', len(html))
 # Head tags (lang, title, description, canonical, og) come from the "meta" part
 # of the dictionary; hreflang tags link every language version together.
 import re
-LANGS = ['es']
-HOME_ALT = ''.join(f'<link rel="alternate" hreflang="{l}" href="https://cfop.io/{l}/">' for l in LANGS)
+LANGS = ['es', 'hi', 'fil']
+NAMES = {'en': 'English', 'es': 'Español', 'hi': 'हिन्दी', 'fil': 'Filipino'}
+HL = {'fil': 'tl'}  # hreflang wants ISO 639-1: Filipino is listed as Tagalog (tl)
+HOME_ALT = ''.join(f'<link rel="alternate" hreflang="{HL.get(l, l)}" href="https://cfop.io/{l}/">' for l in LANGS)
 HOME_ALT = '<link rel="alternate" hreflang="en" href="https://cfop.io/">' + HOME_ALT + '<link rel="alternate" hreflang="x-default" href="https://cfop.io/">'
-en = html.replace('__LCODE__', 'EN').replace('__L_en__', './').replace('__L_es__', 'es/')
+def langmenu(here):
+    up = '' if here == 'en' else '../'
+    return ''.join(f'<a href="{(up or "./") if l == "en" else up + l + "/"}" data-app hreflang="{l}" lang="{l}">{n}</a>'.replace(f'href="../{here}/"', 'href="./"') for l, n in NAMES.items())
+en = html.replace('__LCODE__', 'EN').replace('__LANGMENU__', langmenu('en'))
 en = en.replace('<link rel="canonical" href="https://cfop.io/">', '<link rel="canonical" href="https://cfop.io/">' + HOME_ALT)
 open(os.path.join(R, 'index.html'), 'w').write(en)
 JS = open(os.path.join(S, 'i18n.js')).read()
@@ -46,9 +51,11 @@ for lang in LANGS:
         # same tags, same order: the translation fills the English text nodes one by one
         assert re.findall(r'<(/?[a-z]+)', k) == re.findall(r'<(/?[a-z]+)', v), ('tags differ', k)
         assert k.count('#') == v.count('#'), ('numbers differ', k)
+        pieces = lambda x: [q for q in re.split(r'<[^>]+>', x.replace('*', '')) if q.strip()]
+        assert len(pieces(k)) == len(pieces(v)), ('text pieces differ', lang, k)
         d['t'][k] = v
     m = d['meta']
-    h = html.replace('__LCODE__', lang.upper()).replace('__L_en__', '../').replace('__L_es__', './').replace('<link rel="canonical" href="https://cfop.io/">', '<link rel="canonical" href="https://cfop.io/">' + HOME_ALT)
+    h = html.replace('__LCODE__', lang.upper()).replace('__LANGMENU__', langmenu(lang)).replace('<link rel="canonical" href="https://cfop.io/">', '<link rel="canonical" href="https://cfop.io/">' + HOME_ALT)
     h = h.replace('<html lang="en">', f'<html lang="{lang}">', 1)
     h = re.sub(r'<title>[^<]*</title>', f'<title>{m["title"]}</title>', h, count=1)
     h = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{m["desc"]}">', h, count=1)
@@ -69,7 +76,8 @@ for lang in LANGS:
         h = h.replace(pre.group(0), m['pre'] + '</main>', 1)
     # English-only pages (no translation yet) live one folder up
     for f in ('oll-algorithms/', 'pll-algorithms/', 'f2l-algorithms/', 'guides/how-to-solve-a-rubiks-cube/', 'resources/'):
-        h = h.replace(f'href="{f}"', f'href="../{f}"')
+        if f not in m['links']:  # translated pages may keep the English slug under their own folder
+            h = h.replace(f'href="{f}"', f'href="../{f}"')
     for f in ('favicon.svg', 'favicon-192.png', 'favicon-32.png', 'apple-touch-icon.png', 'about.html', 'privacy.html'):
         h = h.replace(f'href="{f}"', f'href="../{f}"')
     dj = json.dumps({'t': d['t']}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')

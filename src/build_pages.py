@@ -165,7 +165,12 @@ UI = {
            'Privacy': 'Privacidad', 'Feedback': 'Comentarios', 'Next': 'Siguiente', 'locale': 'es_ES', 'guides': 'es/guias/',
            'faq': 'es/preguntas-frecuentes/', 'Language': 'Idioma', 'site': 'Inicio de cfop.io'},
 }
-LANG_NAMES = {'en': 'English', 'es': 'Español'}
+UI['hi'] = {'home_path': 'hi/', 'Home': 'होम', 'Beginner': 'शुरुआत', 'Guides': 'गाइड', 'FAQ': 'सवाल', 'About': 'About', 'Privacy': 'Privacy',
+            'Feedback': 'Feedback', 'Next': 'आगे', 'locale': 'hi_IN', 'guides': 'hi/guides/', 'faq': 'hi/faq/', 'Language': 'भाषा', 'site': 'cfop.io होम'}
+UI['fil'] = {'home_path': 'fil/', 'Home': 'Home', 'Beginner': 'Baguhan', 'Guides': 'Mga guide', 'FAQ': 'FAQ', 'About': 'About', 'Privacy': 'Privacy',
+             'Feedback': 'Feedback', 'Next': 'Susunod', 'locale': 'fil_PH', 'guides': 'fil/guides/', 'faq': 'fil/faq/', 'Language': 'Wika', 'site': 'cfop.io home'}
+LANG_NAMES = {'en': 'English', 'es': 'Español', 'hi': 'हिन्दी', 'fil': 'Filipino'}
+HL = {'fil': 'tl'}  # hreflang wants ISO 639-1: Filipino is listed as Tagalog (tl)
 GLOBE = ('<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">'
          '<circle cx="12" cy="12" r="9.3"/><path d="M2.9 12h18.2M12 2.7c2.5 2.6 3.7 5.7 3.7 9.3s-1.2 6.7-3.7 9.3c-2.5-2.6-3.7-5.7-3.7-9.3s1.2-6.7 3.7-9.3z"/></svg>')
 LANG_JS = open(os.path.join(S, 'lang.js')).read()
@@ -231,7 +236,7 @@ def render(pg, body, nxt=''):
     nav = ''.join(f'<a href="{h}"{" aria-current=\"page\"" if pg.nav == k else ""}>{n}</a>' for k, n, h in [
         ('beginner', u['Beginner'], pg.app('beginner')), ('f2l', 'F2L', pg.app('f2l')), ('oll', 'OLL', pg.app('oll')), ('pll', 'PLL', pg.app('pll')),
         ('guides', u['Guides'], pg.link(u['guides'])), ('faq', u['FAQ'], pg.link(u['faq']))])
-    alts = ''.join(f'<link rel="alternate" hreflang="{l}" href="{SITE}/{p}">' for l, p in pg.alts.items())
+    alts = ''.join(f'<link rel="alternate" hreflang="{HL.get(l, l)}" href="{SITE}/{p}">' for l, p in pg.alts.items())
     if len(pg.alts) > 1 and 'en' in pg.alts:
         alts += f'<link rel="alternate" hreflang="x-default" href="{SITE}/{pg.alts["en"]}">'
     # every language is listed; a language without this page links to its home
@@ -1328,7 +1333,7 @@ def strip_tags(s):
 def faq_ld(pg, body):
     """FAQPage data for a page's visible "Common questions" section (h3 question + p answer)."""
     import re
-    i = max(body.find('<h2>Common questions</h2>'), body.find('<h2>Preguntas comunes</h2>'))
+    i = max(body.find(f'<h2>{h}</h2>') for h in ('Common questions', 'Preguntas comunes', 'आम सवाल', 'Mga karaniwang tanong', 'Perguntas comuns'))
     if i < 0:
         return []
     qa = re.findall(r'<h3>(.*?)</h3>\s*<p>(.*?)</p>', body[i:], re.S)
@@ -1350,11 +1355,18 @@ def howto_ld(pg, fn):
 
 def build():
     check_pages()
-    import pages_es as ES
+    import pages_es as ES, pages_hi, pages_fil
+    ES.LANG, ES.CRUMB, ES.INDEX_NAME = 'es', 'Guías', 'Guías de cfop.io'
+    ES.LLMS = ('En español', 'cfop.io en español: el mismo entrenador, en español', 'Preguntas frecuentes')
+    MODS = [ES, pages_hi, pages_fil]
     # every page's language versions, for hreflang: {en path: {lang: path}}
-    ALTS = {'': {'en': '', 'es': 'es/'}, 'guides/': {'en': 'guides/', 'es': ES.INDEX[0]}, 'faq/': {'en': 'faq/', 'es': ES.FAQ_PAGE[0]}}
-    for g in ES.GUIDES:
-        ALTS[g[0]] = {'en': g[0], 'es': g[1]}
+    ALTS = {'': {'en': ''}, 'guides/': {'en': 'guides/'}, 'faq/': {'en': 'faq/'}}
+    for M in MODS:
+        ALTS[''][M.LANG] = M.LANG + '/'
+        ALTS['guides/'][M.LANG] = M.INDEX[0]
+        ALTS['faq/'][M.LANG] = M.FAQ_PAGE[0]
+        for g in M.GUIDES:
+            ALTS.setdefault(g[0], {'en': g[0]})[M.LANG] = g[1]
     out = {}
     # guides
     for path, title, desc, h1, blurb, fn in GUIDES:
@@ -1452,30 +1464,33 @@ def build():
             body = oll_case_body(pg, c, lang, esd)
             pg.ld += faq_ld(pg, body)
             out[path] = render(pg, body)
-    # ---- Spanish (src/pages_es.py) ----
-    for en, path, title, desc, h1, blurb, fn in ES.GUIDES:
-        pg = Page(path, title, desc, h1, crumb=[('Guías', ES.INDEX[0])], nav=None if getattr(fn, 'wide', False) else 'guides', lang='es', alts=ALTS[en], wide=getattr(fn, 'wide', False))
-        pg.ld = [article_ld(pg)]
-        i = [g[1] for g in ES.GUIDES].index(path)
-        n = ES.GUIDES[(i + 1) % len(ES.GUIDES)]
-        body = fn(pg)
-        pg.ld += faq_ld(pg, body) + howto_ld(pg, fn)
-        out[path] = render(pg, body, nxt(pg, n[1], n[4]))
-    ipath, ititle, idesc, ih1, ilede, imore = ES.INDEX
-    pg = Page(ipath, ititle, idesc, ih1, crumb=[], nav='guides', lang='es', alts=ALTS['guides/'])
-    items = ''.join(f'<li><a href="{pg.link(p)}"><b>{esc(h)}</b><span>{esc(b)}</span></a></li>' for e, p, t, d, h, b, f in ES.GUIDES)
-    pg.ld = [{'@type': 'CollectionPage', 'name': 'Guías de cfop.io', 'url': pg.url(), 'description': pg.desc, 'inLanguage': 'es',
-              'hasPart': [{'@type': 'Article', 'headline': h, 'url': SITE + '/' + p} for e, p, t, d, h, b, f in ES.GUIDES]}]
-    out[ipath] = render(pg, f'<p class="lede">{esc(ilede)}</p><ul class="list">{items}</ul><h2>Herramientas</h2><ul class="list"><li><a href="{pg.link("es/cronometro/")}"><b>Cronómetro</b><span>Un cronómetro gratis con mezclas, ao5 y ao12.</span></a></li></ul><p>{imore.format(faq=pg.link(ES.FAQ_PAGE[0]))}</p>')
-    fpath, ftitle, fdesc, fh1, flede, (gt, gx) = ES.FAQ_PAGE
-    pg = Page(fpath, ftitle, fdesc, fh1, crumb=[], nav='faq', lang='es', alts=ALTS['faq/'])
-    qa = ES.faq_items(pg)
-    pg.ld = [{'@type': 'FAQPage', 'url': pg.url(), 'inLanguage': 'es', 'mainEntity': [
-        {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': strip_tags(ans).strip()}} for q, ans in qa]}]
-    body = '<p class="lede">' + flede.format(guides=pg.link(ES.INDEX[0])) + '</p>'
-    body += ''.join(f'<details{" open" if i < 3 else ""}><summary>{esc(q)}</summary><div>{ans}</div></details>' for i, (q, ans) in enumerate(qa))
-    body += go_box(pg, gt, gx, [('F2L', pg.app('f2l')), ('OLL', pg.app('oll')), ('PLL', pg.app('pll'))])
-    out[fpath] = render(pg, body)
+    # ---- other languages (src/pages_<lang>.py) ----
+    for ES in MODS:
+        L = ES.LANG
+        for en, path, title, desc, h1, blurb, fn in ES.GUIDES:
+            pg = Page(path, title, desc, h1, crumb=[(ES.CRUMB, ES.INDEX[0])], nav=None if getattr(fn, 'wide', False) else 'guides', lang=L, alts=ALTS[en], wide=getattr(fn, 'wide', False))
+            pg.ld = [article_ld(pg)]
+            i = [g[1] for g in ES.GUIDES].index(path)
+            n = ES.GUIDES[(i + 1) % len(ES.GUIDES)]
+            body = fn(pg)
+            pg.ld += faq_ld(pg, body) + howto_ld(pg, fn)
+            out[path] = render(pg, body, nxt(pg, n[1], n[4]))
+        ipath, ititle, idesc, ih1, ilede, imore = ES.INDEX
+        pg = Page(ipath, ititle, idesc, ih1, crumb=[], nav='guides', lang=L, alts=ALTS['guides/'])
+        items = ''.join(f'<li><a href="{pg.link(p)}"><b>{esc(h)}</b><span>{esc(b)}</span></a></li>' for e, p, t, d, h, b, f in ES.GUIDES)
+        pg.ld = [{'@type': 'CollectionPage', 'name': ES.INDEX_NAME, 'url': pg.url(), 'description': pg.desc, 'inLanguage': L,
+                  'hasPart': [{'@type': 'Article', 'headline': h, 'url': SITE + '/' + p} for e, p, t, d, h, b, f in ES.GUIDES]}]
+        tools = f'<h2>Herramientas</h2><ul class="list"><li><a href="{pg.link("es/cronometro/")}"><b>Cronómetro</b><span>Un cronómetro gratis con mezclas, ao5 y ao12.</span></a></li></ul>' if L == 'es' else ''
+        out[ipath] = render(pg, f'<p class="lede">{esc(ilede)}</p><ul class="list">{items}</ul>{tools}<p>{imore.format(faq=pg.link(ES.FAQ_PAGE[0]))}</p>')
+        fpath, ftitle, fdesc, fh1, flede, (gt, gx) = ES.FAQ_PAGE
+        pg = Page(fpath, ftitle, fdesc, fh1, crumb=[], nav='faq', lang=L, alts=ALTS['faq/'])
+        qa = ES.faq_items(pg)
+        pg.ld = [{'@type': 'FAQPage', 'url': pg.url(), 'inLanguage': L, 'mainEntity': [
+            {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': strip_tags(ans).strip()}} for q, ans in qa]}]
+        body = '<p class="lede">' + flede.format(guides=pg.link(ES.INDEX[0])) + '</p>'
+        body += ''.join(f'<details{" open" if i < 3 else ""}><summary>{esc(q)}</summary><div>{ans}</div></details>' for i, (q, ans) in enumerate(qa))
+        body += go_box(pg, gt, gx, [('F2L', pg.app('f2l')), ('OLL', pg.app('oll')), ('PLL', pg.app('pll'))])
+        out[fpath] = render(pg, body)
 
     for path, doc in out.items():
         d = os.path.join(R, path)
@@ -1501,7 +1516,7 @@ def build():
         al = alt_of.get(u)
         if not al:
             return ''
-        x = ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}/{p}"/>' for l, p in al.items())
+        x = ''.join(f'<xhtml:link rel="alternate" hreflang="{HL.get(l, l)}" href="{SITE}/{p}"/>' for l, p in al.items())
         return x + f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/{al["en"]}"/>'
     sm += ''.join(f'  <url><loc>{SITE}/{u}</loc><lastmod>{TODAY}</lastmod>{sm_alts(u)}</url>\n' for u in urls)
     sm += '</urlset>\n'
@@ -1522,9 +1537,9 @@ def build():
             '## Tools\n\n'
             f'- [Rubik\'s Cube timer]({SITE}/timer/): free timer with scrambles, ao5, ao12 and optional 15s inspection. Times stay on the device.\n\n'
             '## Trainer\n\n'
-            f'- [Beginner lessons]({SITE}/#beginner)\n- [F2L]({SITE}/#f2l)\n- [OLL]({SITE}/#oll)\n- [PLL]({SITE}/#pll)\n\n'
-            '## En español\n\n' + f'- [cfop.io en español]({SITE}/es/): el mismo entrenador, en español\n' +
-            ''.join(f'- [{g[4]}]({SITE}/{g[1]}): {g[5]}\n' for g in ES.GUIDES) + f'- [Preguntas frecuentes]({SITE}/{ES.FAQ_PAGE[0]})\n' + f'- [Cronómetro para cubo de Rubik]({SITE}/es/cronometro/)\n')
+            f'- [Beginner lessons]({SITE}/#beginner)\n- [F2L]({SITE}/#f2l)\n- [OLL]({SITE}/#oll)\n- [PLL]({SITE}/#pll)\n\n' +
+            ''.join(f'## {M.LLMS[0]}\n\n- [{M.LLMS[1]}]({SITE}/{M.LANG}/)\n' +
+                    ''.join(f'- [{g[4]}]({SITE}/{g[1]}): {g[5]}\n' for g in M.GUIDES) + f'- [{M.LLMS[2]}]({SITE}/{M.FAQ_PAGE[0]})\n\n' for M in MODS))
     open(os.path.join(R, 'llms.txt'), 'w').write(llms)
     print('sitemap.xml', len(urls), 'urls')
 

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fil"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ano ang CFOP? CFOP tutorial Tagalog: paano mag-solve ng Rubik&#x27;s Cube nang mabilis · cfop.io</title>
+<meta name="description" content="Ang CFOP ang pinakasikat na paraan para mabilis na ma-solve ang Rubik&#x27;s Cube. CFOP tutorial Tagalog: ang apat na step (Cross, F2L, OLL at PLL) na madaling intindihin, ilang algorithm ang kailangan mo, ano ang unang aaralin, at libreng practice sa bawat step.">
+<link rel="canonical" href="https://cfop.io/fil/guides/ano-ang-cfop/"><link rel="alternate" hreflang="en" href="https://cfop.io/guides/what-is-cfop/"><link rel="alternate" hreflang="es" href="https://cfop.io/es/guias/que-es-cfop/"><link rel="alternate" hreflang="hi" href="https://cfop.io/hi/guides/cfop-kya-hai/"><link rel="alternate" hreflang="tl" href="https://cfop.io/fil/guides/ano-ang-cfop/"><link rel="alternate" hreflang="x-default" href="https://cfop.io/guides/what-is-cfop/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3593326267271250" crossorigin="anonymous"></script>
+<meta property="og:type" content="article"><meta property="og:site_name" content="cfop.io"><meta property="og:url" content="https://cfop.io/fil/guides/ano-ang-cfop/"><meta property="og:locale" content="fil_PH">
+<meta property="og:title" content="Ano ang CFOP? CFOP tutorial Tagalog: paano mag-solve ng Rubik&#x27;s Cube nang mabilis · cfop.io"><meta property="og:description" content="Ang CFOP ang pinakasikat na paraan para mabilis na ma-solve ang Rubik&#x27;s Cube. CFOP tutorial Tagalog: ang apat na step (Cross, F2L, OLL at PLL) na madaling intindihin, ilang algorithm ang kailangan mo, ano ang unang aaralin, at libreng practice sa bawat step.">
+<meta property="og:image" content="https://cfop.io/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml"><link rel="icon" href="../../../favicon-192.png" sizes="192x192" type="image/png"><link rel="icon" href="../../../favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--bg:light-dark(#f3f1eb,#111216);--ink:light-dark(#16171b,#ecebe6);--mute:light-dark(#6a6c73,#9a9ca5);--line:light-dark(#e0ddd4,#272930);--card:light-dark(#fff,#1a1c21);--soft:light-dark(#ebe8e0,#22242b);--body:light-dark(#33353b,#c9cad0);--pl:#1c1e24;--y:#ffd21f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Rubik,system-ui,sans-serif}
+a{color:inherit}:focus-visible{outline:3px solid #e23b2e;outline-offset:2px}
+.bar{border-bottom:1px solid var(--line)}.bar>div{max-width:1080px;margin:0 auto;padding:12px max(3vw,16px);display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;text-decoration:none}.logo svg{width:22px;height:22px}
+nav{display:flex;gap:2px;flex-wrap:wrap}nav a{color:var(--mute);text-decoration:none;padding:6px 10px;border-radius:8px;font-size:15px}nav a:hover,nav a[aria-current]{color:var(--ink)}nav a[aria-current]{background:var(--soft)}
+main{max-width:1080px;margin:0 auto;padding:clamp(20px,4vw,48px) max(3vw,16px) 40px}
+article{max-width:680px}article.wide{max-width:none}.wide>p,.wide>ul,.wide>ol,.wide>.note,.wide>.go,.wide>h2{max-width:680px}
+.case[id]{scroll-margin-top:16px}.cases.one{grid-template-columns:minmax(150px,200px)}.bigalg .alg{white-space:normal;font-size:20px;line-height:1.7;padding:4px 10px}.case small{color:var(--mute);font-size:13px;line-height:1.4}.case .alt{font-size:13px;color:var(--mute);margin:0}
+.crumbs{font-size:14px;color:var(--mute);margin:0 0 14px}.crumbs a{text-decoration:none}.crumbs a:hover{color:var(--ink)}
+h1{font-size:clamp(30px,4.4vw,42px);line-height:1.12;margin:0 0 14px;letter-spacing:-.015em}
+.lede{font-size:clamp(18px,2vw,20px);color:var(--body);margin:0 0 8px}
+h2{font-size:22px;line-height:1.25;margin:44px 0 8px;letter-spacing:-.005em}h3{font-size:18px;margin:26px 0 4px}
+p,li{color:var(--body)}li{margin:4px 0}
+.alg{font-weight:500;word-spacing:.2em;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:2px 8px;white-space:nowrap;font-size:.95em}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:18px 0 8px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 2px #0000000a,0 8px 24px -18px #0003}
+.case .pic{background:var(--pl);border-radius:12px;padding:14px;width:112px;align-self:center}.case .pic.iso{background:none;padding:0;width:120px}
+.case .pic svg,.case .pic img{display:block;width:100%;height:auto}
+.case b{font-size:16px}.case p{margin:0;font-size:15px}.case .alg{white-space:normal;display:block;font-size:15px;padding:6px 10px}
+.go{margin:30px 0;background:var(--pl);color:#f0efe9;border-radius:20px;padding:22px 24px;display:flex;gap:16px 24px;align-items:center;flex-wrap:wrap;box-shadow:0 18px 40px -28px #000c}
+.go div{flex:1 1 260px}.go strong{display:block;font-size:19px;margin-bottom:2px}.go p{margin:0;color:#b9bbc3;font-size:15px}
+.go .btns{display:flex;gap:8px;flex-wrap:wrap;flex:0 1 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:12px;text-decoration:none;font-weight:700;background:var(--y);color:#16171b;white-space:nowrap}
+.btn:hover{filter:brightness(1.05)}.btn.alt{background:#2b2e36;color:#f0efe9;font-weight:500}.btn.alt:hover{background:#353944}
+.note{background:var(--soft);border-radius:14px;padding:14px 18px;margin:20px 0;font-size:16px}.note p{margin:0}
+.list{list-style:none;padding:0;display:grid;gap:12px;margin:24px 0}.list a{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;text-decoration:none;box-shadow:0 1px 2px #0000000a}
+.list a:hover{border-color:var(--mute)}.list b{display:block;font-size:18px}.list span{color:var(--mute);font-size:15px}
+details{border-bottom:1px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:500;font-size:18px;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--mute);font-weight:400}details[open] summary:after{content:"\2212"}
+details div{padding:0 0 12px}details div p{margin:0 0 10px}
+.next{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:16px}
+.foot{margin-top:64px;padding:20px 0 8px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;font-size:13px;color:var(--mute)}.foot .fl{display:flex;flex-wrap:wrap;gap:6px 20px}.foot a{text-decoration:none}.foot a:hover{color:var(--ink)}
+.grow{flex:1}.lang{position:relative;margin-left:auto}.lang summary{list-style:none;cursor:pointer;width:38px;height:38px;display:grid;place-items:center;border-radius:10px;color:var(--mute)}.lang summary::-webkit-details-marker{display:none}
+.lang summary:hover,.lang[open] summary{color:var(--ink);background:var(--soft)}
+.lmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:20;min-width:150px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 1px 2px #0000000d,0 14px 34px -14px #0000004d;animation:lmin .16s ease-out}
+.lmenu a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 12px;border-radius:9px;text-decoration:none;font-size:15px}.lmenu a:hover{background:var(--soft)}
+.lmenu a[aria-current]::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--ink)}
+@keyframes lmin{from{opacity:0;transform:translateY(-4px)}}
+.lsug{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:4px;background:#1c1e24;color:#f0efe9;border-radius:999px;padding:5px 5px 5px 16px;box-shadow:0 14px 34px -12px #000a;font-size:15px;white-space:nowrap;animation:lsin .5s .6s both cubic-bezier(.2,.8,.2,1)}
+.lsug a{color:inherit;text-decoration:none;font-weight:500;padding:6px 4px}.lsug a:hover{text-decoration:underline}
+.lsug button{all:unset;cursor:pointer;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;color:#9a9ca5;font-size:18px}.lsug button:hover{background:#2b2e36;color:#fff}
+@keyframes lsin{from{opacity:0;transform:translate(-50%,10px)}}
+.lang summary{width:auto!important;height:auto;min-height:36px;padding:0 10px 0 9px;gap:6px;display:flex!important;align-items:center;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:500;letter-spacing:.02em;color:var(--ink)}.lang summary::after{content:none!important}.lang summary .lchev{opacity:.55;transition:transform .2s}.lang[open] summary .lchev{transform:rotate(180deg)}@media(max-width:480px){.lang summary{padding:0 7px;gap:4px}.lang summary .lchev{display:none}}
+.tbl{border-collapse:collapse;width:100%;margin:16px 0;font-size:15px}.tbl th,.tbl td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}.tbl th{font-size:13px;color:var(--mute);font-weight:500}.tbl td{color:var(--body)}
+@media(prefers-reduced-motion:reduce){.lmenu,.lsug{animation:none}}
+@media(max-width:560px){.go{padding:18px}.go .btns,.go .btn{width:100%}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Ano ang CFOP?","description":"Ang CFOP ang pinakasikat na paraan para mabilis na ma-solve ang Rubik's Cube. CFOP tutorial Tagalog: ang apat na step (Cross, F2L, OLL at PLL) na madaling intindihin, ilang algorithm ang kailangan mo, ano ang unang aaralin, at libreng practice sa bawat step.","url":"https://cfop.io/fil/guides/ano-ang-cfop/","image":"https://cfop.io/og.png","inLanguage":"fil","dateModified":"2026-12-19","author":{"@type":"Organization","name":"cfop.io","url":"https://cfop.io/"},"publisher":{"@type":"Organization","name":"cfop.io","url":"https://cfop.io/","logo":"https://cfop.io/favicon.svg"}},{"@type":"FAQPage","url":"https://cfop.io/fil/guides/ano-ang-cfop/","mainEntity":[{"@type":"Question","name":"Ang CFOP ba ang pinakamabilis na method?","acceptedAnswer":{"@type":"Answer","text":"Ito ang pinakasikat sa mga pinakamabibilis na cuber, at maraming world record ang nagawa gamit ito. Mabibilis din ang ibang method, gaya ng Roux at ZZ. Para sa karamihan, CFOP ang may pinakamaraming tutorial at tulong, kaya ito ang pinakamadaling aralin."}},{"@type":"Question","name":"Mahirap bang aralin ang CFOP?","acceptedAnswer":{"@type":"Answer","text":"Hindi ito mas mahirap kaysa beginner method, mas mahaba lang. Magsimula sa 16 na alg at intuitive F2L. Ang iba, aaralin mo nang paunti-unti, ilang case bawat araw."}},{"@type":"Question","name":"Kaya ba ng mga bata ang CFOP?","acceptedAnswer":{"@type":"Answer","text":"Oo. Maraming pinakamabibilis na cuber ang nagsimula noong bata pa sila. Kung kaya mo nang buuin ang cube gamit ang beginner method, handa ka na."}},{"@type":"Question","name":"Ano ang aaralin pagkatapos ng CFOP?","acceptedAnswer":{"@type":"Answer","text":"Maraming mabibilis na cuber ang nagdadagdag ng COLL o ZBLL, na nagso-solve ng mas malaking bahagi ng last layer nang sabay. Malalaking set ang mga ito, kaya aralin mo lang kapag kabisado mo na ang full OLL at PLL."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cfop.io/fil/"},{"@type":"ListItem","position":2,"name":"Mga guide","item":"https://cfop.io/fil/guides/"},{"@type":"ListItem","position":3,"name":"Ano ang CFOP?","item":"https://cfop.io/fil/guides/ano-ang-cfop/"}]}]}</script>
+</head><body>
+<header class="bar"><div><a class="logo" href="../../../fil/" aria-label="cfop.io home"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#1c1e24"/><g fill="#ffd21f"><rect x="4" y="4" width="5" height="5" rx="1"/><rect x="10.5" y="4" width="5" height="5" rx="1" fill="#464953"/><rect x="17" y="4" width="5" height="5" rx="1"/><rect x="4" y="10.5" width="5" height="5" rx="1" fill="#464953"/><rect x="10.5" y="10.5" width="5" height="5" rx="1"/><rect x="17" y="10.5" width="5" height="5" rx="1" fill="#464953"/><rect x="4" y="17" width="5" height="5" rx="1"/><rect x="10.5" y="17" width="5" height="5" rx="1" fill="#464953"/><rect x="17" y="17" width="5" height="5" rx="1"/></g></svg><span>cfop.io</span></a><nav aria-label="Site"><a href="../../../fil/#beginner">Baguhan</a><a href="../../../fil/#f2l">F2L</a><a href="../../../fil/#oll">OLL</a><a href="../../../fil/#pll">PLL</a><a href="../../../fil/guides/" aria-current="page">Mga guide</a><a href="../../../fil/faq/">FAQ</a></nav><span class="grow"></span><details class="lang"><summary aria-label="Wika" title="Wika"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.3"/><path d="M2.9 12h18.2M12 2.7c2.5 2.6 3.7 5.7 3.7 9.3s-1.2 6.7-3.7 9.3c-2.5-2.6-3.7-5.7-3.7-9.3s1.2-6.7 3.7-9.3z"/></svg><span class="lcode">FIL</span><svg class="lchev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="lmenu"><a href="../../../guides/what-is-cfop/" hreflang="en" lang="en">English</a><a href="../../../es/guias/que-es-cfop/" hreflang="es" lang="es">Español</a><a href="../../../hi/guides/cfop-kya-hai/" hreflang="hi" lang="hi">हिन्दी</a><a href="../../../fil/guides/ano-ang-cfop/" hreflang="fil" lang="fil">Filipino</a></div></details></div></header>
+<main><article>
+<p class="crumbs"><a href="../../../fil/">Home</a> › <a href="../../../fil/guides/">Mga guide</a></p><h1>Ano ang CFOP?</h1>
+
+<p class="lede">Ang CFOP ang pinakasikat na paraan para mabilis na ma-solve ang Rubik's Cube. Sa apat na step nito binubuo ang cube: <b>Cross, F2L, OLL at PLL</b>. Ang pangalan ay galing lang sa unang letra ng bawat step.</p>
+<p>Ito ang gamit ng karamihan sa pinakamabibilis na cuber sa mundo. Ito rin ang natural na susunod na step kapag kaya mo nang buuin ang cube gamit ang beginner method. Hindi mo pa kaya? Basahin ang <a href="../../../fil/guides/paano-buuin-ang-rubiks-cube/">paano buuin ang Rubik's Cube</a>, o subukan ang <a href="../../../fil/#beginner">guided solve</a> gamit ang sarili mong cube.</p>
+
+<h2>Ang apat na step, sa isang tingin</h2>
+<ol>
+<li><b>Cross.</b> Gumawa ng white cross sa ilalim, at dapat tugma ang bawat edge sa center sa gilid nito. Walang algorithm dito: ikaw ang mag-iisip.</li>
+<li><b>F2L (First Two Layers, ang unang dalawang layer).</b> Pagsamahin ang isang corner at ang edge nito sa itaas, tapos ipasok ang pair sa slot nito. Apat na pair, at tapos na ang dalawang layer sa ilalim.</li>
+<li><b>OLL (Orient the Last Layer).</b> Gawing dilaw ang buong mukha sa itaas. Puwedeng magulo pa ang mga gilid.</li>
+<li><b>PLL (Permute the Last Layer).</b> Ilipat ang mga piraso sa itaas sa tamang puwesto. Tapos, solved na!</li>
+</ol>
+<div class="note"><p>Hawak ng mga cuber ang cube na nasa <b>ilalim</b> ang white cross at nasa <b>itaas</b> ang dilaw. Ganito ang hawak sa lahat ng guide sa site na ito.</p></div>
+
+<h2>Step 1: Cross</h2>
+<p><b>Goal:</b> ang apat na white edge sa ilalim, at tugma ang bawat isa sa center sa gilid nito.</p>
+<p><b>Bakit diretso sa ilalim?</b> Sa beginner method, gagawa ka muna ng daisy sa itaas, tapos ibababa mo ang bawat petal. Sa CFOP, lalaktawan mo ang daisy at gagawin mo agad ang cross sa ilalim. Mas kaunti ang moves, at kita mo pa ang itaas habang hinahanap mo ang mga F2L piece mo.</p>
+<p><b>Paano gumaling:</b></p>
+<ul>
+<li>Hanapin muna ang apat na white edge bago ka mag-ikot ng kahit ano. Sa competition, may 15 segundo ka para tumingin muna.</li>
+<li>Sabay mong i-solve ang dalawang edge kapag magkatabi na sila.</li>
+<li>Ang magandang cross ay 8 moves o mas kaunti. Kung 15 ang sa iyo, bagalan mo at magplano.</li>
+<li>Mahirap sa umpisa kasi hindi mo kita ang ilalim. Mawawala rin iyan pagkalipas ng ilang araw.</li>
+</ul>
+
+<h2>Step 2: F2L (ang unang dalawang layer)</h2>
+<div class="cases one"><div class="case"><div class="pic iso"><svg viewBox="-30 -32 60 63" role="img" aria-label="Basic F2L insert"><polygon points="0.00,-30.00 8.66,-25.00 0.00,-20.00 -8.66,-25.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="8.66,-25.00 17.32,-20.00 8.66,-15.00 0.00,-20.00" fill="#2f9e5b" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="17.32,-20.00 25.98,-15.00 17.32,-10.00 8.66,-15.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="-8.66,-25.00 0.00,-20.00 -8.66,-15.00 -17.32,-20.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="0.00,-20.00 8.66,-15.00 0.00,-10.00 -8.66,-15.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="8.66,-15.00 17.32,-10.00 8.66,-5.00 0.00,-10.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="-17.32,-20.00 -8.66,-15.00 -17.32,-10.00 -25.98,-15.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="-8.66,-15.00 0.00,-10.00 -8.66,-5.00 -17.32,-10.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="0.00,-10.00 8.66,-5.00 0.00,0.00 -8.66,-5.00" fill="#e23b2e" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="-25.98,-15.00 -17.32,-10.00 -17.32,0.00 -25.98,-5.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="-17.32,-10.00 -8.66,-5.00 -8.66,5.00 -17.32,0.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="-8.66,-5.00 0.00,0.00 0.00,10.00 -8.66,5.00" fill="#2f9e5b" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="-25.98,-5.00 -17.32,0.00 -17.32,10.00 -25.98,5.00" fill="#2f9e5b" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="-17.32,0.00 -8.66,5.00 -8.66,15.00 -17.32,10.00" fill="#2f9e5b" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="-8.66,5.00 0.00,10.00 0.00,20.00 -8.66,15.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="-25.98,5.00 -17.32,10.00 -17.32,20.00 -25.98,15.00" fill="#2f9e5b" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="-17.32,10.00 -8.66,15.00 -8.66,25.00 -17.32,20.00" fill="#2f9e5b" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="-8.66,15.00 0.00,20.00 0.00,30.00 -8.66,25.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="0.00,0.00 8.66,-5.00 8.66,5.00 0.00,10.00" fill="#f4f4f0" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="8.66,-5.00 17.32,-10.00 17.32,0.00 8.66,5.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="17.32,-10.00 25.98,-15.00 25.98,-5.00 17.32,0.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="0.00,10.00 8.66,5.00 8.66,15.00 0.00,20.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="8.66,5.00 17.32,0.00 17.32,10.00 8.66,15.00" fill="#e23b2e" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="17.32,0.00 25.98,-5.00 25.98,5.00 17.32,10.00" fill="#e23b2e" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="0.00,20.00 8.66,15.00 8.66,25.00 0.00,30.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="8.66,15.00 17.32,10.00 17.32,20.00 8.66,25.00" fill="#e23b2e" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="17.32,10.00 25.98,5.00 25.98,15.00 17.32,20.00" fill="#e23b2e" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/></svg></div><b>Isang pair na handa na</b><p>Magkasama na ang corner at edge sa itaas. Ipasok sa slot:</p><span class="alg">R U R&#x27;</span></div></div>
+<p><b>Goal:</b> i-solve nang sabay ang dalawang layer sa ilalim, isang corner at isang edge sa bawat pagkakataon.</p>
+<p><b>Bakit mas mabilis:</b> sa beginner method, apat na corner muna, tapos apat na edge: walong trabaho. Sa F2L, pinagsasama mo muna ang bawat corner at edge nito, kaya apat na trabaho lang at mas kaunti ang moves.</p>
+<p><b>Paano aralin:</b> magsimula sa 4 na basic insert, tapos matutong bumuo ng pair sa pag-intindi, hindi sa pagme-memorize. Ganito ang F2L ng halos lahat ng cuber; tinatawag itong intuitive F2L. Nandito ang lahat sa <a href="../../../fil/guides/paano-matuto-ng-f2l/">paano matuto ng F2L</a>, at nandiyan din ang <a href="../../../fil/f2l-algorithms/">41 na F2L case</a> kapag kailangan mo.</p>
+<p><b>Subukan ngayon:</b> <a href="../../../fil/?set=ess#f2l-unl">i-practice ang 4 na basic insert</a> na walang katapusang scramble.</p>
+
+<h2>Step 3: OLL (Orient the Last Layer)</h2>
+<div class="cases one"><div class="case"><div class="pic"><svg viewBox="-3 -3 92 92" role="img" aria-label="OLL 27 Sune"><rect x="11.5" y="1.5" width="20" height="7" rx="3" fill="#ffd21f"/><rect x="34.5" y="1.5" width="20" height="7" rx="3" fill="#464953"/><rect x="57.5" y="1.5" width="20" height="7" rx="3" fill="#464953"/><rect x="1.5" y="11.5" width="7" height="20" rx="3" fill="#464953"/><rect x="11.5" y="11.5" width="20" height="20" rx="3" fill="#464953"/><rect x="34.5" y="11.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="57.5" y="11.5" width="20" height="20" rx="3" fill="#464953"/><rect x="80.5" y="11.5" width="7" height="20" rx="3" fill="#ffd21f"/><rect x="1.5" y="34.5" width="7" height="20" rx="3" fill="#464953"/><rect x="11.5" y="34.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="34.5" y="34.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="57.5" y="34.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="80.5" y="34.5" width="7" height="20" rx="3" fill="#464953"/><rect x="1.5" y="57.5" width="7" height="20" rx="3" fill="#464953"/><rect x="11.5" y="57.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="34.5" y="57.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="57.5" y="57.5" width="20" height="20" rx="3" fill="#464953"/><rect x="80.5" y="57.5" width="7" height="20" rx="3" fill="#464953"/><rect x="11.5" y="80.5" width="20" height="7" rx="3" fill="#464953"/><rect x="34.5" y="80.5" width="20" height="7" rx="3" fill="#464953"/><rect x="57.5" y="80.5" width="20" height="7" rx="3" fill="#ffd21f"/></svg></div><b>Sune (OLL 27)</b><p>Ang unang OLL na inaaral ng halos lahat:</p><span class="alg">R U R&#x27; U R U2 R&#x27;</span></div></div>
+<p><b>Goal:</b> gawing dilaw ang buong mukha sa itaas nang isang bagsakan.</p>
+<p><b>Paano aralin:</b> may 57 OLL case, pero magsisimula ka sa <a href="../../../fil/guides/2-look-oll/">2-look OLL</a>: 3 alg para sa yellow cross at 7 para tapusin ang mukha. 10 alg lang iyan at kaya na nito ang kahit anong case. Pagkatapos, lumipat sa <a href="../../../fil/oll-algorithms/">full OLL</a>, ilang case lang bawat beses.</p>
+<p><b>Subukan ngayon:</b> <a href="../../../fil/?set=ess#unl">i-practice ang 7 corner case</a>, o hayaan ang <a href="../../../fil/#learn">Matuto mode</a> na magturo ng ilan bawat araw.</p>
+
+<h2>Step 4: PLL (Permute the Last Layer)</h2>
+<div class="cases one"><div class="case"><div class="pic"><svg viewBox="-3 -3 92 92" role="img" aria-label="T perm"><rect x="11.5" y="1.5" width="20" height="7" rx="3" fill="#2f6fd6"/><rect x="34.5" y="1.5" width="20" height="7" rx="3" fill="#2f6fd6"/><rect x="57.5" y="1.5" width="20" height="7" rx="3" fill="#e23b2e"/><rect x="1.5" y="11.5" width="7" height="20" rx="3" fill="#f08a24"/><rect x="11.5" y="11.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="34.5" y="11.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="57.5" y="11.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="80.5" y="11.5" width="7" height="20" rx="3" fill="#2f9e5b"/><rect x="1.5" y="34.5" width="7" height="20" rx="3" fill="#e23b2e"/><rect x="11.5" y="34.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="34.5" y="34.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="57.5" y="34.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="80.5" y="34.5" width="7" height="20" rx="3" fill="#f08a24"/><rect x="1.5" y="57.5" width="7" height="20" rx="3" fill="#f08a24"/><rect x="11.5" y="57.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="34.5" y="57.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="57.5" y="57.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="80.5" y="57.5" width="7" height="20" rx="3" fill="#2f6fd6"/><rect x="11.5" y="80.5" width="20" height="7" rx="3" fill="#2f9e5b"/><rect x="34.5" y="80.5" width="20" height="7" rx="3" fill="#2f9e5b"/><rect x="57.5" y="80.5" width="20" height="7" rx="3" fill="#e23b2e"/></svg></div><b>T perm</b><p>Ang pinakasikat na PLL:</p><span class="alg">R U R&#x27; U&#x27; R&#x27; F R2 U&#x27; R&#x27; U&#x27; R U R&#x27; F&#x27;</span></div></div>
+<p><b>Goal:</b> ilipat ang mga dilaw na piraso sa tamang puwesto, para tugma na ang lahat ng gilid.</p>
+<p><b>Paano aralin:</b> magsimula sa <a href="../../../fil/guides/2-look-pll/">2-look PLL</a>: 2 alg para sa mga corner at 4 para sa mga edge. Tapos aralin ang <a href="../../../fil/pll-algorithms/">21 na PLL</a>. Halos lahat ay inaaral muna ang full PLL bago ang full OLL: mas kaunti ang case at gamit mo ito sa halos bawat solve.</p>
+<p><b>Subukan ngayon:</b> <a href="../../../fil/?set=ess#pll-unl">i-practice ang 6 na essential PLL</a>.</p>
+
+<aside class="go"><div><strong>I-practice ang bawat step</strong><p>Nagtuturo ang cfop.io ng ilang case bawat araw at nirerepaso ang bawat isa bago mo makalimutan. Libre at walang account.</p></div><div class="btns"><a class="btn" href="../../../fil/#f2l">I-practice ang F2L</a><a class="btn alt" href="../../../fil/#oll">OLL</a><a class="btn alt" href="../../../fil/#pll">PLL</a></div></aside>
+
+<h2>Ilang algorithm ang kailangan mo?</h2>
+<p>Ang algorithm (o "alg") ay maikling listahan ng moves, gaya ng <span class="alg">R U R&#x27; U&#x27;</span>, na may isang partikular na trabaho. Sa full CFOP, may 57 OLL alg at 21 PLL alg. Hindi mo kailangan lahat iyan para magsimula.</p>
+<ul>
+<li><b>Para magsimula:</b> 2-look OLL (10) at 2-look PLL (6). 16 alg iyan, at may ilang sobrang ikli.</li>
+<li><b>Sunod:</b> ang full PLL, 21 alg.</li>
+<li><b>Pagkatapos:</b> ang full OLL, 57 alg.</li>
+<li><b>F2L:</b> 41 case, pero halos lahat kayang i-solve sa pag-intindi imbes na pagme-memorize.</li>
+</ul>
+
+<h2>Ang daan mo, kasama ang tantiyang oras</h2>
+<p>Kanya-kanyang bilis ang bawat isa. Ito ang karaniwang oras na naaabot ng mga tao sa bawat yugto kapag regular silang nagpa-practice.</p>
+<ol>
+<li><b>Beginner method:</b> ilang minuto ang mga unang solve. Kapag na-practice, 1 hanggang 2 minuto.</li>
+<li><b>Cross sa ilalim, intuitive F2L, 2-look OLL at PLL:</b> wala pang isang minuto, tapos malapit sa 30 segundo.</li>
+<li><b>Full PLL at mas magandang F2L:</b> madalas 20 hanggang 30 segundo.</li>
+<li><b>Full OLL at magandang look-ahead:</b> wala pang 20 segundo, at bibilis pa habang tumatagal.</li>
+</ol>
+<p>Kadalasan sa F2L nanggagaling ang bilis. Ang paghahanap ng susunod mong pair habang sino-solve mo ang kasalukuyan (look-ahead) ay mas nakakatipid ng oras kaysa pag-aaral ng bagong alg. Ang pinakamagagaling sa mundo ay may average na mga 4 o 5 segundo.</p>
+
+<h2>Sino ang gumawa ng CFOP?</h2>
+<p>Tinatawag din ang CFOP na <b>Fridrich method</b>, mula sa pangalan ni Jessica Fridrich. Inilathala niya ang bersyon niya sa internet noong 1997 at tumulong siyang pasikatin ito. Maraming cuber ang nag-ambag ng mga ideya sa mga step.</p>
+
+<h2>Mga karaniwang tanong</h2>
+<h3>Ang CFOP ba ang pinakamabilis na method?</h3><p>Ito ang pinakasikat sa mga pinakamabibilis na cuber, at maraming world record ang nagawa gamit ito. Mabibilis din ang ibang method, gaya ng Roux at ZZ. Para sa karamihan, CFOP ang may pinakamaraming tutorial at tulong, kaya ito ang pinakamadaling aralin.</p>
+<h3>Mahirap bang aralin ang CFOP?</h3><p>Hindi ito mas mahirap kaysa beginner method, mas mahaba lang. Magsimula sa 16 na alg at intuitive F2L. Ang iba, aaralin mo nang paunti-unti, ilang case bawat araw.</p>
+<h3>Kaya ba ng mga bata ang CFOP?</h3><p>Oo. Maraming pinakamabibilis na cuber ang nagsimula noong bata pa sila. Kung kaya mo nang buuin ang cube gamit ang beginner method, handa ka na.</p>
+<h3>Ano ang aaralin pagkatapos ng CFOP?</h3><p>Maraming mabibilis na cuber ang nagdadagdag ng COLL o ZBLL, na nagso-solve ng mas malaking bahagi ng last layer nang sabay. Malalaking set ang mga ito, kaya aralin mo lang kapag kabisado mo na ang full OLL at PLL.</p>
+
+<p class="next">Susunod: <a href="../../../fil/guides/cube-notation/">Paano basahin ang cube moves</a></p>
+</article>
+<footer class="foot"><span>© 2026 cfop.io</span><span class="fl"><a href="../../../fil/guides/">Mga guide</a><a href="../../../fil/faq/">FAQ</a><a href="../../../about.html">About</a><a href="../../../privacy.html">Privacy</a></span></footer>
+</main><script>(() => {
+  const L = (document.documentElement.lang || 'en').slice(0, 2);
+  const menu = document.querySelector('.lang');
+  if (!menu) return;
+  let pref = null;
+  try { pref = localStorage.getItem('cfop-lang'); } catch (e) {}
+  const remember = l => { try { localStorage.setItem('cfop-lang', l); } catch (e) {} };
+  menu.querySelectorAll('a[hreflang]').forEach(a => {
+    if (a.hreflang === L) a.setAttribute('aria-current', 'true');
+    // keep the same screen of the app (#oll, #pll-learn...) when switching
+    a.addEventListener('click', () => {
+      remember(a.hreflang);
+      if (a.dataset.app != null && location.hash) a.href = a.getAttribute('href').split('#')[0] + location.hash;
+    });
+  });
+  document.addEventListener('click', e => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { menu.open = false; e.stopImmediatePropagation(); } }, true);
+
+  // Browser in a language we have, on an English page: offer that page once, quietly.
+  // Never redirect (search engines and people sharing links both need the URL to mean one language).
+  if (L !== 'en' || pref) return;
+  const SAY = { es: 'Ver cfop.io en español', hi: 'cfop.io हिन्दी में देखें', fil: 'Tingnan ang cfop.io sa Filipino' };
+  const code = x => (/^(fil|tl)\b/i.test(x) ? 'fil' : x.slice(0, 2).toLowerCase());
+  const want = (navigator.languages || [navigator.language || '']).map(code).find(c => c === 'en' || SAY[c]);
+  if (!want || want === 'en') return;
+  const es = menu.querySelector(`a[hreflang="${want}"]`);
+  const calm = () => !location.hash || /^#(home|oll|f2l|pll|beginner)?$/.test(location.hash);
+  if (!es || !calm()) return;
+  const bar = document.createElement('div');
+  bar.className = 'lsug';
+  bar.setAttribute('lang', want);
+  bar.setAttribute('data-noi18n', '');
+  bar.innerHTML = '<a></a><button type="button" aria-label="×">×</button>';
+  bar.querySelector('a').textContent = SAY[want];
+  const go = bar.querySelector('a');
+  go.href = es.getAttribute('href') + (es.dataset.app != null ? location.hash : '');
+  go.addEventListener('click', () => remember(want));
+  const close = () => { bar.remove(); window.removeEventListener('hashchange', hc); };
+  const hc = () => { if (!calm()) close(); };
+  bar.querySelector('button').addEventListener('click', () => { remember('en'); close(); });
+  window.addEventListener('hashchange', hc);
+  document.body.appendChild(bar);
+})();
+</script></body></html>

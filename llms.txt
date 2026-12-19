@@ -40,7 +40,7 @@
 
 ## En español
 
-- [cfop.io en español](https://cfop.io/es/): el mismo entrenador, en español
+- [cfop.io en español: el mismo entrenador, en español](https://cfop.io/es/)
 - [Cómo resolver el cubo de Rubik](https://cfop.io/es/guias/como-resolver-el-cubo-de-rubik/): El método para principiantes en 8 pasos con imágenes. Empieza aquí si nunca lo has resuelto.
 - [¿Qué es CFOP?](https://cfop.io/es/guias/que-es-cfop/): Los cuatro pasos explicados fácil, cuántos algoritmos necesitas de verdad y por dónde empezar.
 - [Cómo leer los movimientos del cubo](https://cfop.io/es/guias/notacion-del-cubo/): Qué significan R, U, F y R', más los movimientos dobles y las rotaciones.
@@ -54,4 +54,32 @@
 - [Algoritmos PLL](https://cfop.io/es/algoritmos-pll/): Los 21 casos con imágenes, agrupados por cómo se ven.
 - [Algoritmos F2L](https://cfop.io/es/algoritmos-f2l/): Los 41 casos con imágenes, agrupados por dónde están las piezas.
 - [Preguntas frecuentes](https://cfop.io/es/preguntas-frecuentes/)
-- [Cronómetro para cubo de Rubik](https://cfop.io/es/cronometro/)
+
+## हिंदी में
+
+- [cfop.io हिंदी में: वही ट्रेनर, हिंदी में](https://cfop.io/hi/)
+- [रूबिक क्यूब कैसे solve करें](https://cfop.io/hi/guides/rubiks-cube-kaise-solve-kare/): बिगिनर तरीका, 8 स्टेप में, तस्वीरों के साथ। अगर आपने कभी क्यूब solve नहीं किया, तो यहाँ से शुरू करें।
+- [CFOP क्या है?](https://cfop.io/hi/guides/cfop-kya-hai/): चारों स्टेप आसान भाषा में, असल में कितने एल्गोरिदम चाहिए, और शुरुआत कहाँ से करें।
+- [क्यूब के मूव कैसे पढ़ें](https://cfop.io/hi/guides/cube-notation/): R, U, F और R' का मतलब, साथ में वाइड मूव और रोटेशन।
+- [2-look OLL](https://cfop.io/hi/guides/2-look-oll/): ऊपर का फ़ेस 10 alg से पीला बनाएँ। पूरे OLL से पहले यहीं से शुरू करें।
+- [2-look PLL](https://cfop.io/hi/guides/2-look-pll/): क्यूब 6 alg से पूरा करें: 2 कॉर्नर के लिए और 4 एज के लिए।
+- [F2L कैसे सीखें](https://cfop.io/hi/guides/f2l-kaise-seekhe/): 4 बेसिक इन्सर्ट, पेयर कैसे बनते हैं, और प्रैक्टिस कैसे करें।
+- [OLL एल्गोरिदम](https://cfop.io/hi/oll-algorithms/): सभी 57 केस तस्वीरों के साथ, शेप के हिसाब से ग्रुप में।
+- [PLL एल्गोरिदम](https://cfop.io/hi/pll-algorithms/): सभी 21 केस तस्वीरों के साथ, दिखने के हिसाब से ग्रुप में।
+- [F2L एल्गोरिदम](https://cfop.io/hi/f2l-algorithms/): सभी 41 केस तस्वीरों के साथ, पीस कहाँ हैं उसके हिसाब से ग्रुप में।
+- [अक्सर पूछे जाने वाले सवाल](https://cfop.io/hi/faq/)
+
+## Sa Filipino
+
+- [cfop.io sa Filipino: ang parehong trainer, sa Filipino](https://cfop.io/fil/)
+- [Paano buuin ang Rubik's Cube](https://cfop.io/fil/guides/paano-buuin-ang-rubiks-cube/): Ang beginner method sa 8 step na may larawan. Dito magsimula kung hindi mo pa nabubuo ang cube kahit minsan.
+- [Ano ang CFOP?](https://cfop.io/fil/guides/ano-ang-cfop/): Ang apat na step na madaling intindihin, ilang algorithm talaga ang kailangan mo, at saan magsisimula.
+- [Paano basahin ang cube moves](https://cfop.io/fil/guides/cube-notation/): Ano ang ibig sabihin ng R, U, F at R', pati wide moves at rotations.
+- [2-look OLL](https://cfop.io/fil/guides/2-look-oll/): Gawing dilaw ang mukha sa itaas gamit ang 10 alg. Dito magsimula bago ang full OLL.
+- [2-look PLL](https://cfop.io/fil/guides/2-look-pll/): Tapusin ang cube gamit ang 6 na alg: 2 para sa corners at 4 para sa edges.
+- [Paano matuto ng F2L](https://cfop.io/fil/guides/paano-matuto-ng-f2l/): Ang 4 na basic insert, paano nabubuo ang mga pair, at paano mag-practice.
+- [OLL algorithms](https://cfop.io/fil/oll-algorithms/): Ang 57 case na may larawan, naka-grupo ayon sa hugis.
+- [PLL algorithms](https://cfop.io/fil/pll-algorithms/): Ang 21 case na may larawan, naka-grupo ayon sa itsura.
+- [F2L algorithms](https://cfop.io/fil/f2l-algorithms/): Ang 41 case na may larawan, naka-grupo ayon sa kung nasaan ang mga piraso.
+- [FAQ](https://cfop.io/fil/faq/)
+
