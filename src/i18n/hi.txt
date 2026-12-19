@@ -740,3 +740,9 @@ The whole bottom is white<kbd>#</kbd>	पूरा नीचे वाला फ
 Or turn the cube y' so the slot is front-right, then: *	या क्यूब को y' से घुमाएँ ताकि स्लॉट सामने-दाएँ हो, फिर: *
 Or turn the cube y# so the slot is front-right, then: *	या क्यूब को y# से घुमाएँ ताकि स्लॉट सामने-दाएँ हो, फिर: *
 The bright part of each cube is the part that turns. The arrow shows which way.	हर क्यूब का चमकीला हिस्सा वो है जो घूमता है। तीर बताता है किस तरफ़।
+Scramble from solved · yellow top, green front	सॉल्व्ड क्यूब से स्क्रैम्बल करें · ऊपर पीला, सामने हरा
+Scramble from solved · white bottom, green front	सॉल्व्ड क्यूब से स्क्रैम्बल करें · नीचे सफ़ेद, सामने हरा
+Pair goes in the front-right slot	पेयर सामने-दाएँ स्लॉट में जाएगा
+Pair goes in the front-left slot	पेयर सामने-बाएँ स्लॉट में जाएगा
+Pair goes in the back-right slot	पेयर पीछे-दाएँ स्लॉट में जाएगा
+Pair goes in the back-left slot	पेयर पीछे-बाएँ स्लॉट में जाएगा

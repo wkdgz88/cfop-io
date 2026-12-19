@@ -742,3 +742,9 @@ The whole bottom is white<kbd>#</kbd>	Toda la cara de abajo es blanca<kbd>#</kbd
 Or turn the cube y' so the slot is front-right, then: *	O gira el cubo con y' para que el hueco quede delante a la derecha, y luego: *
 Or turn the cube y# so the slot is front-right, then: *	O gira el cubo con y# para que el hueco quede delante a la derecha, y luego: *
 The bright part of each cube is the part that turns. The arrow shows which way.	La parte brillante de cada cubo es la que gira. La flecha indica hacia dónde.
+Scramble from solved · yellow top, green front	Mezcla desde resuelto · amarillo arriba, verde delante
+Scramble from solved · white bottom, green front	Mezcla desde resuelto · blanco abajo, verde delante
+Pair goes in the front-right slot	La pareja va en el hueco de delante a la derecha
+Pair goes in the front-left slot	La pareja va en el hueco de delante a la izquierda
+Pair goes in the back-right slot	La pareja va en el hueco de atrás a la derecha
+Pair goes in the back-left slot	La pareja va en el hueco de atrás a la izquierda

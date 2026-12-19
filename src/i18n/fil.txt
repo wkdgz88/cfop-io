@@ -740,3 +740,9 @@ The whole bottom is white<kbd>#</kbd>	White ang buong ilalim<kbd>#</kbd>
 Or turn the cube y' so the slot is front-right, then: *	O i-y' ang cube para nasa front-right ang slot, tapos: *
 Or turn the cube y# so the slot is front-right, then: *	O i-y# ang cube para nasa front-right ang slot, tapos: *
 The bright part of each cube is the part that turns. The arrow shows which way.	Ang maliwanag na part ng bawat cube ay ang part na umiikot. Pinapakita ng arrow kung saang direksyon.
+Scramble from solved · yellow top, green front	Scramble mula sa solved · yellow sa taas, green sa harap
+Scramble from solved · white bottom, green front	Scramble mula sa solved · white sa baba, green sa harap
+Pair goes in the front-right slot	Sa front-right slot papunta ang pair
+Pair goes in the front-left slot	Sa front-left slot papunta ang pair
+Pair goes in the back-right slot	Sa back-right slot papunta ang pair
+Pair goes in the back-left slot	Sa back-left slot papunta ang pair

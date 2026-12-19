@@ -740,3 +740,9 @@ The whole bottom is white<kbd>#</kbd>	Toda a face de baixo está branca<kbd>#</k
 Or turn the cube y' so the slot is front-right, then: *	Ou gire o cubo com y' para o slot ficar na frente à direita e faça: *
 Or turn the cube y# so the slot is front-right, then: *	Ou gire o cubo com y# para o slot ficar na frente à direita e faça: *
 The bright part of each cube is the part that turns. The arrow shows which way.	A parte clara de cada cubo é a parte que gira. A seta mostra para que lado.
+Scramble from solved · yellow top, green front	Embaralhe a partir do resolvido · amarelo em cima, verde na frente
+Scramble from solved · white bottom, green front	Embaralhe a partir do resolvido · branco embaixo, verde na frente
+Pair goes in the front-right slot	O par vai no slot da frente à direita
+Pair goes in the front-left slot	O par vai no slot da frente à esquerda
+Pair goes in the back-right slot	O par vai no slot de trás à direita
+Pair goes in the back-left slot	O par vai no slot de trás à esquerda
