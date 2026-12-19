@@ -60,7 +60,7 @@
 - [cfop.io em português: o mesmo treinador, em português](https://cfop.io/pt/)
 - [Como montar o cubo mágico](https://cfop.io/pt/guias/como-montar-o-cubo-magico/): O método para iniciantes em 8 passos com imagens. Comece aqui se você nunca montou o cubo.
 - [O que é CFOP?](https://cfop.io/pt/guias/o-que-e-cfop/): As quatro etapas explicadas de um jeito fácil, quantos algoritmos você realmente precisa e por onde começar.
-- [Como ler os movimentos do cubo](https://cfop.io/pt/guias/notacao-do-cubo/): O que significam R, U, F e R', mais os movimentos duplos e as rotações.
+- [Como ler os movimentos do cubo](https://cfop.io/pt/guias/notacao-do-cubo/): O que significam R, U, F e R', mais os movimentos largos (wide) e as rotações.
 - [OLL 2-look](https://cfop.io/pt/guias/oll-2-look/): Deixe a face de cima amarela com 10 algs. Comece por aqui antes da OLL completa.
 - [PLL 2-look](https://cfop.io/pt/guias/pll-2-look/): Termine o cubo com 6 algs: 2 para as quinas e 4 para os meios.
 - [Como aprender F2L](https://cfop.io/pt/guias/como-aprender-f2l/): As 4 inserções básicas, como os pares se formam e como treinar.
@@ -103,7 +103,7 @@
 - [Cara menyelesaikan rubik](https://cfop.io/id/panduan/cara-menyelesaikan-rubik/): Metode pemula dalam 8 langkah dengan gambar. Mulai dari sini kalau kamu belum pernah menyelesaikan rubik.
 - [Apa itu CFOP?](https://cfop.io/id/panduan/apa-itu-cfop/): Empat tahap yang dijelaskan dengan mudah, berapa rumus yang benar-benar kamu butuhkan, dan mulai dari mana.
 - [Cara membaca langkah rubik](https://cfop.io/id/panduan/notasi-rubik/): Arti R, U, F dan R', plus wide move dan rotasi.
-- [OLL 2-look](https://cfop.io/id/panduan/oll-2-look/): Bikin sisi atas jadi kuning dengan 10 rumus. Mulai dari sini sebelum full OLL.
+- [OLL 2-look](https://cfop.io/id/panduan/oll-2-look/): Buat sisi atas jadi kuning dengan 10 rumus. Mulai dari sini sebelum full OLL.
 - [PLL 2-look](https://cfop.io/id/panduan/pll-2-look/): Selesaikan rubik dengan 6 rumus: 2 untuk corner dan 4 untuk edge.
 - [Cara belajar F2L](https://cfop.io/id/panduan/cara-belajar-f2l/): 4 insert dasar, cara pair terbentuk, dan cara latihannya.
 - [Rumus OLL](https://cfop.io/id/rumus-oll/): 57 case dengan gambar, dikelompokkan menurut bentuk.

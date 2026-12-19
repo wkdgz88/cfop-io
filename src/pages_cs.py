@@ -59,7 +59,7 @@ def g_what(pg):
 <h2>Krok 3: OLL (Orient the Last Layer)</h2>
 <div class="cases one">{case_card(oll_svg(sune['p'], 'OLL 27 Sune'), 'Sune (OLL 27)', 'První OLL algoritmus, který se naučí skoro každý:', sune['alg'])}</div>
 <p><b>Cíl:</b> udělat celou horní stranu žlutou jedním algoritmem.</p>
-<p><b>Jak se to naučit:</b> OLL má 57 případů, ale ty začneš s <a href="{pg.link('cs/navody/oll-2-look/')}">OLL 2-look</a>: 3 algoritmy na žlutý kříž a 7 na dokončení strany. Jen 10 algoritmů a zvládneš jakýkoli případ. Potom přejdi na <a href="{pg.link('cs/algoritmy-oll/')}">celé OLL</a>, pár případů po druhém.</p>
+<p><b>Jak se to naučit:</b> OLL má 57 případů, ale ty začneš s <a href="{pg.link('cs/navody/oll-2-look/')}">OLL 2-look</a>: 3 algoritmy na žlutý kříž a 7 na dokončení strany. Jen 10 algoritmů a zvládneš jakýkoli případ. Později ho postupně vyměň za <a href="{pg.link('cs/algoritmy-oll/')}">celé OLL</a>, vždy pár případů najednou.</p>
 <p><b>Zkus to hned:</b> <a href="{pg.app('unl', ess=True)}">trénuj 7 rohových případů</a>, nebo nech <a href="{pg.app('learn')}">režim Učit se</a>, ať tě každý den naučí pár případů.</p>
 
 <h2>Krok 4: PLL (Permute the Last Layer)</h2>
@@ -87,7 +87,15 @@ def g_what(pg):
 <li><b>Celé PLL a lepší F2L:</b> často 20 až 30 sekund.</li>
 <li><b>Celé OLL a dobrý look-ahead:</b> pod 20 sekund a časem ještě rychleji.</li>
 </ol>
-<p>Rychlost většinou přichází z F2L. Hledat další pár, zatímco skládáš ten současný (look-ahead), ušetří víc času než učit se nové algoritmy. Nejlepší skladači na světě mají průměr kolem 4 až 5 sekund.</p>
+<p>Rychlost většinou přichází z F2L. Hledat další pár, zatímco skládáš ten současný (look-ahead), ušetří víc času než učit se nové algoritmy. Nejlepší skladači na světě mají průměr pod 5 sekund.</p>
+
+<h2>CFOP, Roux a ZZ</h2>
+<p>CFOP není jediná rychlá metoda. Další dvě velké jsou:</p>
+<ul>
+<li><b>Roux</b> postaví vlevo a vpravo dva bloky 1x2x3 a pak dokončí prostřední vrstvu a horní stranu. Potřebuje méně tahů a méně algoritmů, ale víc otáčení prostřední vrstvou (tahy M).</li>
+<li><b>ZZ</b> na začátku srovná orientaci všech hran, takže zbytek složíš jen tahy levé, pravé a horní strany.</li>
+</ul>
+<p>Se všemi třemi se dá dostat pod 10 sekund. Pro většinu lidí je CFOP nejlepší začátek, protože k němu je zdaleka nejvíc návodů, algoritmů a nástrojů na trénink.</p>
 
 <h2>Kdo vymyslel CFOP?</h2>
 <p>CFOP se taky říká <b>Fridrichova metoda</b>, podle Jessiky Fridrich. Svou verzi zveřejnila na internetu v roce 1997 a pomohla ji proslavit. Nápady pro jednotlivé kroky přidalo mnoho skladačů.</p>
@@ -174,7 +182,7 @@ def g_oll(pg):
 {case_card(oll_svg(P_DOT, 'Žlutá tečka'), 'Tečka', 'Udělej jednou algoritmus na čáru. Teď máš L nebo čáru, tak udělej jejich algoritmus.', DOT)}
 </div>
 <p>U tečky můžeš taky udělat rovnou dlouhý algoritmus pod ní naráz. Je to algoritmus na čáru a po něm stejný pohyb, ale se širokým {a("f")}.</p>
-<p>Všechny tři algoritmy stojí na stejném nápadu: {a("F")}, krátký pohyb a pak {a("F'")}. Pokud už znáš {a("R U R' U'")}, znáš skoro všechno.</p>
+<p>Všechny tři algoritmy stojí na stejném nápadu: {a("F")}, krátký pohyb a pak {a("F'")}. Pokud už znáš {a("R U R' U'")}, většinu z nich vlastně umíš.</p>
 {go_box(pg, 'Máš kříž?', 'Teď trénuj 7 rohových případů. cfop.io ti dá nekonečné zamíchání jen s těmi 7 případy.', [('Trénovat 7 základních případů', pg.app('unl', ess=True)), ('Učit se po jednom', pg.app('learn'))])}
 
 <h2>Krok 2: žlutá strana (7 případů)</h2>
@@ -435,7 +443,7 @@ def p_oll(pg):
         if g == 'Cross (OCLL)':
             body += go_box(pg, 'OLL trénuj, ne jen čti', 'Režim Učit se tě každý den naučí pár případů a každý zopakuje dřív, než ho zapomeneš. Bez omezení ti dává nekonečné zamíchání z případů, které si vybereš.', [('Učit se OLL', pg.app('learn')), ('Nekonečné zamíchání', pg.app('unl'))])
     body += _alg_faq([('Kolik je OLL algoritmů?', 'OLL má 57 případů, takže 57 algoritmů. Když je horní strana hned celá žlutá, říká se tomu OLL skip a žádný algoritmus nepotřebuješ.'),
-                      ('Musím se naučit všech 57?', 'Ne. OLL 2-look vyřeší všechny případy jen s 10 algoritmy. Hodně lidí ho používá zhruba do 20 sekund a pak se celé OLL učí postupně.'),
+                      ('Musím se naučit všech 57?', 'Ne. OLL 2-look vyřeší všechny případy jen s 10 algoritmy. Hodně lidí u něj zůstane, dokud nejsou zhruba pod 20 sekund, a pak se celé OLL učí postupně, pár případů najednou.'),
                       ('Které OLL se učit jako první?', 'Začni 7 případy, kde už je žlutý kříž hotový, protože je používáš i v OLL 2-look. Pak se nauč krátké případy jako OLL 45 (T) a OLL 44 (P), které mají jen 6 tahů.')])
     body += go_box(pg, 'Trénuj všech 57', 'Vyber si v knihovně jakýkoli případ a trénuj ho se skutečným zamícháním. Zdarma, bez účtu.', [('Otevřít OLL trenažér', pg.app('oll')), ('Knihovna', pg.app('library'))])
     return body

@@ -96,7 +96,7 @@ details div{padding:0 0 12px}details div p{margin:0 0 10px}
 <h2>Krok 3: OLL (Orient the Last Layer)</h2>
 <div class="cases one"><div class="case"><div class="pic"><svg viewBox="-3 -3 92 92" role="img" aria-label="OLL 27 Sune"><rect x="11.5" y="1.5" width="20" height="7" rx="3" fill="#ffd21f"/><rect x="34.5" y="1.5" width="20" height="7" rx="3" fill="#464953"/><rect x="57.5" y="1.5" width="20" height="7" rx="3" fill="#464953"/><rect x="1.5" y="11.5" width="7" height="20" rx="3" fill="#464953"/><rect x="11.5" y="11.5" width="20" height="20" rx="3" fill="#464953"/><rect x="34.5" y="11.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="57.5" y="11.5" width="20" height="20" rx="3" fill="#464953"/><rect x="80.5" y="11.5" width="7" height="20" rx="3" fill="#ffd21f"/><rect x="1.5" y="34.5" width="7" height="20" rx="3" fill="#464953"/><rect x="11.5" y="34.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="34.5" y="34.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="57.5" y="34.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="80.5" y="34.5" width="7" height="20" rx="3" fill="#464953"/><rect x="1.5" y="57.5" width="7" height="20" rx="3" fill="#464953"/><rect x="11.5" y="57.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="34.5" y="57.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="57.5" y="57.5" width="20" height="20" rx="3" fill="#464953"/><rect x="80.5" y="57.5" width="7" height="20" rx="3" fill="#464953"/><rect x="11.5" y="80.5" width="20" height="7" rx="3" fill="#464953"/><rect x="34.5" y="80.5" width="20" height="7" rx="3" fill="#464953"/><rect x="57.5" y="80.5" width="20" height="7" rx="3" fill="#ffd21f"/></svg></div><b>Sune (OLL 27)</b><p>První OLL algoritmus, který se naučí skoro každý:</p><span class="alg">R U R&#x27; U R U2 R&#x27;</span></div></div>
 <p><b>Cíl:</b> udělat celou horní stranu žlutou jedním algoritmem.</p>
-<p><b>Jak se to naučit:</b> OLL má 57 případů, ale ty začneš s <a href="../../../cs/navody/oll-2-look/">OLL 2-look</a>: 3 algoritmy na žlutý kříž a 7 na dokončení strany. Jen 10 algoritmů a zvládneš jakýkoli případ. Potom přejdi na <a href="../../../cs/algoritmy-oll/">celé OLL</a>, pár případů po druhém.</p>
+<p><b>Jak se to naučit:</b> OLL má 57 případů, ale ty začneš s <a href="../../../cs/navody/oll-2-look/">OLL 2-look</a>: 3 algoritmy na žlutý kříž a 7 na dokončení strany. Jen 10 algoritmů a zvládneš jakýkoli případ. Později ho postupně vyměň za <a href="../../../cs/algoritmy-oll/">celé OLL</a>, vždy pár případů najednou.</p>
 <p><b>Zkus to hned:</b> <a href="../../../cs/?set=ess#unl">trénuj 7 rohových případů</a>, nebo nech <a href="../../../cs/#learn">režim Učit se</a>, ať tě každý den naučí pár případů.</p>
 
 <h2>Krok 4: PLL (Permute the Last Layer)</h2>
@@ -124,7 +124,15 @@ details div{padding:0 0 12px}details div p{margin:0 0 10px}
 <li><b>Celé PLL a lepší F2L:</b> často 20 až 30 sekund.</li>
 <li><b>Celé OLL a dobrý look-ahead:</b> pod 20 sekund a časem ještě rychleji.</li>
 </ol>
-<p>Rychlost většinou přichází z F2L. Hledat další pár, zatímco skládáš ten současný (look-ahead), ušetří víc času než učit se nové algoritmy. Nejlepší skladači na světě mají průměr kolem 4 až 5 sekund.</p>
+<p>Rychlost většinou přichází z F2L. Hledat další pár, zatímco skládáš ten současný (look-ahead), ušetří víc času než učit se nové algoritmy. Nejlepší skladači na světě mají průměr pod 5 sekund.</p>
+
+<h2>CFOP, Roux a ZZ</h2>
+<p>CFOP není jediná rychlá metoda. Další dvě velké jsou:</p>
+<ul>
+<li><b>Roux</b> postaví vlevo a vpravo dva bloky 1x2x3 a pak dokončí prostřední vrstvu a horní stranu. Potřebuje méně tahů a méně algoritmů, ale víc otáčení prostřední vrstvou (tahy M).</li>
+<li><b>ZZ</b> na začátku srovná orientaci všech hran, takže zbytek složíš jen tahy levé, pravé a horní strany.</li>
+</ul>
+<p>Se všemi třemi se dá dostat pod 10 sekund. Pro většinu lidí je CFOP nejlepší začátek, protože k němu je zdaleka nejvíc návodů, algoritmů a nástrojů na trénink.</p>
 
 <h2>Kdo vymyslel CFOP?</h2>
 <p>CFOP se taky říká <b>Fridrichova metoda</b>, podle Jessiky Fridrich. Svou verzi zveřejnila na internetu v roce 1997 a pomohla ji proslavit. Nápady pro jednotlivé kroky přidalo mnoho skladačů.</p>

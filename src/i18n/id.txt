@@ -45,7 +45,7 @@ Five cases. Same for everyone.	Lima kasus. Sama untuk semua orang.
 About # minutes	Sekitar # menit
 day streak	hari berturut-turut
 Cube buddy: tap a side to turn it, drag to spin	Teman rubik: ketuk satu sisi untuk memutarnya, geser untuk memutar rubiknya
-Tap to turn · Drag to spin	Ketuk untuk memutar · Geser untuk berputar
+Tap to turn · Drag to spin	Ketuk untuk memutar · Geser untuk memutar rubik
 Tap my sides!	Ketuk sisiku!
 Hey!	Hei!
 Hehe.	Hehe.
@@ -56,12 +56,12 @@ Again?	Lagi?
 Weee!	Wiii!
 
 // ---- jokes ----
-I’m not slow. I’m doing a very long AUF.	Aku nggak lambat. Aku lagi bikin AUF yang panjang banget.
+I’m not slow. I’m doing a very long AUF.	Aku tidak lambat. Aku sedang melakukan AUF yang panjang sekali.
 Sune walked so Antisune could walk backwards.	Sune berjalan duluan supaya Antisune bisa jalan mundur.
 My cross is on the bottom. My hopes are on top.	Cross-ku di bawah. Harapanku di atas.
 What’s a cuber’s favourite workout? Finger tricks.	Olahraga favorit cuber? Finger tricks.
 Inspection time: fifteen seconds of pretending I have a plan.	Waktu inspeksi: lima belas detik pura-pura punya rencana.
-I asked my cube how it was doing. It said it was a bit mixed up.	Aku tanya rubikku lagi gimana kabarnya. Katanya lagi agak acak-acakan.
+I asked my cube how it was doing. It said it was a bit mixed up.	Aku tanya rubikku apa kabarnya. Katanya dia lagi agak acak-acakan.
 Some people count sheep. I count OLL cases. There are #, by the way.	Ada yang menghitung domba. Aku menghitung kasus OLL. Ada #, omong-omong.
 Still building this one. Shh.	Yang ini masih dibuat. Sst.
 
@@ -113,7 +113,7 @@ Ready for your first PLL case?	Siap untuk kasus PLL pertamamu?
 Keep practising the basics	Terus latih dasarnya
 About # min · next in	Sekitar # mnt · berikutnya dalam
 About # min · next in <b>#h #m</b>	Sekitar # mnt · berikutnya dalam <b>#j #m</b>
-Your cube is waiting where you left it.	Rubikmu menunggu di posisi terakhir kamu tinggalkan.
+Your cube is waiting where you left it.	Rubikmu menunggu persis seperti saat kamu tinggalkan.
 Take breaks whenever you like. It saves your place.	Istirahat kapan saja. Posisimu tersimpan.
 PLL · Stage # of #	PLL · Tahap # dari #
 OLL · Stage # of #	OLL · Tahap # dari #
@@ -242,8 +242,8 @@ Alternatives: *	Alternatif: *
 Building blocks.	Bagian dasar.
 Diagram.	Diagram.
 Wide moves.	Gerakan wide.
-<b>Building blocks.</b> Sexy move R U R' U'. Sledgehammer R' F R F'. Sune R U R' U R U# R'. T alg F R U R' U' F'. Spot these inside long algs and you only remember the glue.	<b>Bagian dasar.</b> Sexy move R U R' U'. Sledgehammer R' F R F'. Sune R U R' U R U# R'. Rumus T F R U R' U' F'. Kalau kamu bisa menemukan ini di dalam rumus panjang, kamu cuma perlu ingat penyambungnya.
-Sexy move R U R' U'. Sledgehammer R' F R F'. Sune R U R' U R U# R'. T alg F R U R' U' F'. Spot these inside long algs and you only remember the glue.	Sexy move R U R' U'. Sledgehammer R' F R F'. Sune R U R' U R U# R'. Rumus T F R U R' U' F'. Kalau kamu bisa menemukan ini di dalam rumus panjang, kamu cuma perlu ingat penyambungnya.
+<b>Building blocks.</b> Sexy move R U R' U'. Sledgehammer R' F R F'. Sune R U R' U R U# R'. T alg F R U R' U' F'. Spot these inside long algs and you only remember the glue.	<b>Bagian dasar.</b> Sexy move R U R' U'. Sledgehammer R' F R F'. Sune R U R' U R U# R'. Rumus T: F R U R' U' F'. Kalau kamu bisa menemukan ini di dalam rumus panjang, kamu cuma perlu ingat penyambungnya.
+Sexy move R U R' U'. Sledgehammer R' F R F'. Sune R U R' U R U# R'. T alg F R U R' U' F'. Spot these inside long algs and you only remember the glue.	Sexy move R U R' U'. Sledgehammer R' F R F'. Sune R U R' U R U# R'. Rumus T: F R U R' U' F'. Kalau kamu bisa menemukan ini di dalam rumus panjang, kamu cuma perlu ingat penyambungnya.
 <b>Diagram.</b> The big squares are the top of the cube, yellow side up. The thin bars are the side stickers of the top layer. The bottom of the picture is the side facing you.	<b>Diagram.</b> Kotak besar adalah sisi atas rubik, dengan kuning menghadap atas. Garis tipis adalah stiker samping dari layer atas. Bagian bawah gambar adalah sisi yang menghadap kamu.
 The big squares are the top of the cube, yellow side up. The thin bars are the side stickers of the top layer. The bottom of the picture is the side facing you.	Kotak besar adalah sisi atas rubik, dengan kuning menghadap atas. Garis tipis adalah stiker samping dari layer atas. Bagian bawah gambar adalah sisi yang menghadap kamu.
 <b>Wide moves.</b> Lowercase letters turn two layers together: r is R plus the middle slice, l is L plus the middle slice, f is F plus the slice behind it. M is the middle slice, turning like L.	<b>Gerakan wide.</b> Huruf kecil memutar dua layer sekaligus: r adalah R ditambah slice tengah, l adalah L ditambah slice tengah, f adalah F ditambah slice di belakangnya. M adalah slice tengah, berputar seperti L.
@@ -418,7 +418,7 @@ It goes to the left	Masuk ke kiri
 It goes to the right	Masuk ke kanan
 Its top colour matches the right side. Do these # moves.	Warna atasnya sama dengan sisi kanan. Lakukan # gerakan ini.
 Its top colour matches the left side. These # moves are the mirror of the right ones.	Warna atasnya sama dengan sisi kiri. # gerakan ini adalah cermin dari gerakan yang ke kanan.
-A middle edge is stuck in the wrong spot, or flipped. Hold it at the front right and do the “goes right” moves. It pops up to the top. Then look again.	Ada edge tengah yang nyangkut di tempat yang salah, atau terbalik. Taruh di depan-kanan dan lakukan gerakan “masuk ke kanan”. Edge-nya naik ke atas. Lalu lihat lagi.
+A middle edge is stuck in the wrong spot, or flipped. Hold it at the front right and do the “goes right” moves. It pops up to the top. Then look again.	Ada edge tengah yang tersangkut di tempat yang salah, atau terbalik. Taruh di depan-kanan dan lakukan gerakan “masuk ke kanan”. Edge-nya naik ke atas. Lalu lihat lagi.
 Now the top. Ignore the corners and look at the yellow edges. They make a dot, an L, a line or a cross.	Sekarang sisi atas. Abaikan corner dan lihat edge kuning. Bentuknya titik, L, garis, atau cross.
 Dot	Titik
 L shape	Bentuk L
@@ -459,7 +459,7 @@ Diagonal swaps	Tukar diagonal
 Two corners up	Dua corner kuning di atas
 All sides match	Semua sisi sudah sama
 Finish the cube	Selesaikan rubik
-More side swaps	Tukar samping lainnya
+More side swaps	Tukar bersebelahan lainnya
 See your result	Lihat hasilmu
 Your #-look set	Set #-look-mu
 Look at the top	Lihat sisi atas
@@ -473,7 +473,7 @@ White facing down	Putih menghadap bawah
 Match the corners	Samakan corner
 Your first pattern	Pola pertamamu
 Find a middle edge	Cari edge tengah
-How did that feel?	Gimana rasanya?
+How did that feel?	Bagaimana rasanya?
 All done for today	Semua beres untuk hari ini
 Solved! Nice hands.	Selesai! Tanganmu jago.
 Line left to right.	Garis dari kiri ke kanan.
@@ -519,10 +519,10 @@ practise again	latih lagi
 Both on top, white facing up	Keduanya di atas, putih menghadap atas
 Both on top, white to the side	Keduanya di atas, putih ke samping
 Point your camera at the top	Arahkan kamera ke sisi atas
-You learned them all. Legend.	Kamu sudah hafal semuanya. Suhu banget.
+You learned them all. Legend.	Kamu sudah hafal semuanya. Hebat sekali!
 yellow on top, green in front	kuning di atas, hijau di depan
 white on the bottom, green in front	putih di bawah, hijau di depan
-PLL skip? Never heard of her.	PLL skip? Kenal aja nggak.
+PLL skip? Never heard of her.	PLL skip? Belum pernah dengar tuh.
 Nice. Keep drilling this one.	Mantap. Terus latih yang ini.
 How many sides are fully done?	Berapa sisi yang sudah selesai penuh?
 Make the top yellow. # cases.	Buat sisi atas kuning. # kasus.
@@ -558,13 +558,13 @@ Is there a side where both corners match?	Ada sisi yang kedua corner-nya sama?
 The pair drops into the front-right slot.	Pair-nya masuk ke slot depan-kanan.
 Front right, the # moves once to pop it up.	Depan-kanan, # gerakan sekali untuk menaikkannya.
 Where is a white corner that is not in yet?	Di mana corner putih yang belum masuk?
-Cubers never argue. They just agree to rotate.	Cuber nggak pernah bertengkar. Mereka cuma sepakat gantian muter.
+Cubers never argue. They just agree to rotate.	Cuber tidak pernah bertengkar. Mereka cuma sepakat untuk berputar.
 Make room above it, then turn that side twice.	Beri ruang di atasnya, lalu putar sisi itu dua kali.
 Front right, repeat the # moves: # or # times.	Depan-kanan, ulangi # gerakan: # atau # kali.
 Where is a white edge that is not a petal yet?	Di mana edge putih yang belum jadi kelopak?
 The cube is solved, maybe after one last U turn.	Rubiknya selesai, mungkin setelah satu putaran U terakhir.
-Stuck edge at the front right, “goes right” moves.	Edge yang nyangkut di depan-kanan, gerakan “masuk ke kanan”.
-No problem. Practise it a little more and try again.	Nggak apa-apa. Latih sedikit lagi lalu coba lagi.
+Stuck edge at the front right, “goes right” moves.	Edge yang tersangkut di depan-kanan, gerakan “masuk ke kanan”.
+No problem. Practise it a little more and try again.	Tidak apa-apa. Latih sedikit lagi lalu coba lagi.
 Timed solves, with the solution shown after each one	Solve pakai timer, solusinya ditunjukkan setelah tiap solve
 Match the colour, then turn that side twice. All four.	Samakan warnanya, lalu putar sisi itu dua kali. Keempatnya.
 Endless scrambles. Essentials (#-look PLL) or your picks	Acakan tanpa henti. Wajib (PLL #-look) atau pilihanmu
@@ -583,11 +583,11 @@ Now look at the corners on top. How many have yellow facing up?	Sekarang lihat c
 R U R' U'. R U R' U'. Sorry, my hands do this on their own now.	R U R' U'. R U R' U'. Maaf, tanganku sekarang gerak sendiri.
 The T-perm is the only alg I can do in my sleep. I have checked.	T-perm satu-satunya rumus yang bisa kulakukan sambil tidur. Sudah kucoba.
 Progress saves to your account and follows you to other devices.	Progres tersimpan di akunmu dan ikut ke perangkat lain.
-Why was the cube so calm? It had already been through every twist.	Kenapa rubik itu santai banget? Dia sudah pernah ngalamin semua putaran hidup.
+Why was the cube so calm? It had already been through every twist.	Kenapa rubik itu santai sekali? Dia sudah pernah mengalami semua putaran hidup.
 Corners swap across the top. Save these for when the others feel easy.	Corner bertukar menyilang di atas. Simpan yang ini sampai yang lain terasa mudah.
 Corner and edge are both on top. Join them into a pair, then drop it in.	Corner dan edge sama-sama di atas. Gabungkan jadi pair, lalu masukkan.
-Each solve, the help gets a little lighter. Soon you won’t need it at all.	Setiap solve, bantuannya makin berkurang. Sebentar lagi kamu nggak butuh sama sekali.
-The edge is already in its slot. Same idea: lift it out, pair, put it back.	Edge sudah di slot-nya. Idenya sama: keluarkan, pasangkan, masukkan lagi.
+Each solve, the help gets a little lighter. Soon you won’t need it at all.	Setiap solve, bantuannya makin berkurang. Sebentar lagi kamu tidak membutuhkannya sama sekali.
+The edge is already in its slot. Same idea: lift it out, pair, put it back.	Edge sudah di slot-nya. Idenya sama: angkat keluar, pasangkan, masukkan lagi.
 Four moves in a row. Watch a move, do it on your cube, then press Next move.	Empat gerakan berturut-turut. Lihat satu gerakan, lakukan di rubikmu, lalu tekan Gerakan berikutnya.
 Turn the top so the corners match their sides. How many sides are fully done?	Putar sisi atas supaya corner sama dengan sisinya. Berapa sisi yang sudah selesai penuh?
 No yellow edges on top at all. These have the longest algs, so they come last.	Sama sekali tidak ada edge kuning di atas. Rumusnya paling panjang, jadi ditaruh terakhir.
@@ -596,8 +596,8 @@ Both pieces are in the slot, but stuck the wrong way. Rare, so they come last.	K
 Only look at the edges on top, not the corners. What shape does the yellow make?	Lihat edge di atas saja, bukan corner. Kuningnya membentuk apa?
 White points at the ceiling, so you turn it to the side first. A little trickier.	Putihnya menghadap langit-langit, jadi kamu putar ke samping dulu. Sedikit lebih sulit.
 Three corners and three edges all move. The trickiest to spot, so they come last.	Tiga corner dan tiga edge bergerak semua. Paling sulit dikenali, jadi ditaruh terakhir.
-The corner is already in its slot. Lift it out, pair it with the edge, put it back.	Corner sudah di slot-nya. Keluarkan, pasangkan dengan edge, masukkan lagi.
-My cube has # quintillion ways to be wrong and only one way to be right. Relatable.	Rubikku punya # kuintiliun cara untuk salah dan cuma satu cara untuk benar. Relate banget.
+The corner is already in its slot. Lift it out, pair it with the edge, put it back.	Corner sudah di slot-nya. Angkat keluar, pasangkan dengan edge, masukkan lagi.
+My cube has # quintillion ways to be wrong and only one way to be right. Relatable.	Rubikku punya # kuintiliun cara untuk salah dan cuma satu cara untuk benar. Aku banget.
 Look under your cube: a white cross. Each white edge matches the centre next to it. Nice!	Lihat bawah rubikmu: cross putih. Setiap edge putih sama dengan center di sebelahnya. Mantap!
 Short algs made from moves you already know. T and P are also the edge algs in #-look OLL.	Rumus pendek dari gerakan yang sudah kamu tahu. T dan P juga rumus edge di OLL #-look.
 Lines and L shapes on top. The biggest group, but mirror pairs make it lighter than it looks.	Garis dan bentuk L di atas. Kelompok terbesar, tapi pasangan cermin membuatnya lebih ringan dari kelihatannya.
@@ -711,7 +711,7 @@ All # middle edges are in<kbd>#</kbd>	Semua # edge tengah sudah masuk<kbd>#</kbd
 Unlimited · as many reps as you like	Tanpa batas · ulangi sebanyak yang kamu mau
 Scramble · white bottom, green front · back-right slot	Acakan · putih di bawah, hijau di depan · slot belakang-kanan
 A new scramble every time, so you learn the pattern, not the scramble.	Acakan baru setiap kali, jadi kamu belajar polanya, bukan acakannya.
-Easy ones come back in a week. Tricky ones come back tomorrow. You just open Today on the home page.	Yang gampang muncul lagi seminggu kemudian. Yang sulit muncul lagi besok. Kamu tinggal buka Hari ini di beranda.
+Easy ones come back in a week. Tricky ones come back tomorrow. You just open Today on the home page.	Yang gampang muncul lagi seminggu kemudian. Yang sulit muncul lagi besok. Kamu tinggal buka Today (Hari ini) di beranda.
 Keep going: The daisy	Lanjut: Daisy
 Keep going: White corners	Lanjut: Corner putih
 Keep going: Middle layer	Lanjut: Layer tengah
@@ -733,7 +733,7 @@ Part # of # · Yellow face	Bagian # dari # · Sisi kuning
 Part # of # · Yellow corners	Bagian # dari # · Corner kuning
 Part # of # · Yellow edges	Bagian # dari # · Edge kuning
 Got it	Oke
-Round I go!	Muter dulu ah!
+Round I go!	Putar-putar dulu!
 The whole bottom is white<kbd>#</kbd>	Seluruh sisi bawah sudah putih<kbd>#</kbd>
 # of # · PLL · Yellow top, green front	# dari # · PLL · Kuning di atas, hijau di depan
 # of # · OLL · Yellow top, green front	# dari # · OLL · Kuning di atas, hijau di depan

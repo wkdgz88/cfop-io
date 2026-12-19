@@ -10,6 +10,8 @@ import build_pages as B
 from build_pages import a, case_card, go_box, oll_svg, pll_svg, f2l_svg, esc, OLL, PLL, PLLC, F2L, LINE, ELL, DOT, P_LINE, P_ELL, P_DOT
 
 GUIDES = []
+# App dictionary (English -> Indonesian), reused for the F2L case descriptions on id/rumus-f2l/.
+F2L_T = dict(l.rstrip('\n').split('\t', 1) for l in open(B.os.path.join(B.S, 'i18n', 'id.txt'), encoding='utf-8') if '\t' in l and not l.startswith('//'))
 COMMON_Q = 'Pertanyaan umum'
 
 
@@ -31,49 +33,49 @@ def g_what(pg):
 
 <h2>Empat tahap, sekilas</h2>
 <ol>
-<li><b>Cross.</b> Bikin cross putih di bawah, dengan tiap edge cocok dengan center di sampingnya. Nggak ada rumus: kamu yang mikir.</li>
+<li><b>Cross.</b> Buat cross putih di bawah, dengan tiap edge cocok dengan center di sampingnya. Tidak ada rumus, kamu pikirkan sendiri.</li>
 <li><b>F2L (First Two Layers, dua layer pertama).</b> Gabungkan satu corner dengan edge-nya di atas, lalu masukkan pair itu ke slot-nya. Empat pair, dan dua layer bawah selesai.</li>
-<li><b>OLL (Orient the Last Layer).</b> Bikin seluruh sisi atas jadi kuning. Bagian sampingnya boleh masih acak.</li>
+<li><b>OLL (Orient the Last Layer).</b> Buat seluruh sisi atas jadi kuning. Bagian sampingnya boleh masih acak.</li>
 <li><b>PLL (Permute the Last Layer).</b> Pindahkan kepingan atas ke tempat yang benar. Beres, rubik selesai!</li>
 </ol>
 <div class="note"><p>Cuber memegang rubik dengan cross putih di <b>bawah</b> dan kuning di <b>atas</b>. Semua panduan di situs ini pakai posisi itu.</p></div>
 
 <h2>Tahap 1: Cross</h2>
 <p><b>Tujuan:</b> empat edge putih di bawah, masing-masing cocok dengan center di sampingnya.</p>
-<p><b>Kenapa langsung di bawah?</b> Di metode pemula, kamu bikin daisy dulu di atas, lalu turunkan tiap kelopaknya. Di CFOP, kamu lewati daisy dan langsung bikin cross di bawah. Langkahnya lebih sedikit, dan kamu tetap bisa lihat bagian atas sambil mencari kepingan F2L berikutnya.</p>
+<p><b>Kenapa langsung di bawah?</b> Di metode pemula, kamu membuat daisy dulu di atas, lalu turunkan tiap kelopaknya. Di CFOP, kamu lewati daisy dan langsung membuat cross di bawah. Langkahnya lebih sedikit, dan kamu tetap bisa lihat bagian atas sambil mencari kepingan F2L berikutnya.</p>
 <p><b>Cara jadi jago:</b></p>
 <ul>
 <li>Cari keempat edge putih dulu sebelum memutar apa pun. Di kompetisi, kamu dapat 15 detik untuk mengamati dulu.</li>
 <li>Selesaikan dua edge sekaligus kalau posisinya sudah bersebelahan.</li>
 <li>Cross yang bagus itu 8 langkah atau kurang. Kalau punyamu 15, pelan-pelan dan rencanakan dulu.</li>
-<li>Awalnya terasa susah karena kamu nggak bisa lihat bagian bawah. Rasa itu hilang setelah beberapa hari.</li>
+<li>Awalnya terasa aneh karena kamu tidak bisa melihat bagian bawah. Rasa itu hilang setelah beberapa hari.</li>
 </ul>
 
 <h2>Tahap 2: F2L (dua layer pertama)</h2>
-<div class="cases one">{case_card(f2l_svg(F2L[1]['d'], 'Basic F2L insert'), 'Satu pair yang sudah siap', 'Corner dan edge sudah nyatu di atas. Masukkan ke slot:', F2L[1]['alg'], iso=True)}</div>
+<div class="cases one">{case_card(f2l_svg(F2L[1]['d'], 'Basic F2L insert'), 'Satu pair yang sudah siap', 'Corner dan edge sudah menyatu di atas. Masukkan ke slot:', F2L[1]['alg'], iso=True)}</div>
 <p><b>Tujuan:</b> selesaikan dua layer bawah sekaligus, satu corner dan satu edge setiap kali.</p>
 <p><b>Kenapa lebih cepat:</b> di metode pemula, kamu pasang empat corner dulu, lalu empat edge: delapan pekerjaan. Di F2L, kamu gabungkan dulu tiap corner dengan edge-nya, jadi cuma empat pekerjaan dan langkahnya lebih sedikit.</p>
-<p><b>Cara belajarnya:</b> mulai dari 4 insert dasar, lalu belajar bikin pair dengan memahami, bukan menghafal. Hampir semua cuber main F2L begini; namanya intuitive F2L. Semuanya ada di <a href="{pg.link('id/panduan/cara-belajar-f2l/')}">cara belajar F2L</a>, dan <a href="{pg.link('id/rumus-f2l/')}">41 case F2L</a> juga tersedia kalau kamu butuh.</p>
+<p><b>Cara belajarnya:</b> mulai dari 4 insert dasar, lalu belajar membuat pair dengan memahami, bukan menghafal. Hampir semua cuber menyelesaikan F2L dengan cara ini; namanya intuitive F2L. Semuanya ada di <a href="{pg.link('id/panduan/cara-belajar-f2l/')}">cara belajar F2L</a>, dan <a href="{pg.link('id/rumus-f2l/')}">41 case F2L</a> juga tersedia kalau kamu butuh.</p>
 <p><b>Coba sekarang:</b> <a href="{pg.app('f2l-unl', ess=True)}">latih 4 insert dasar</a> dengan scramble tanpa henti.</p>
 
 <h2>Tahap 3: OLL (Orient the Last Layer)</h2>
 <div class="cases one">{case_card(oll_svg(sune['p'], 'OLL 27 Sune'), 'Sune (OLL 27)', 'OLL pertama yang dipelajari hampir semua orang:', sune['alg'])}</div>
-<p><b>Tujuan:</b> bikin seluruh sisi atas kuning dalam sekali jalan.</p>
+<p><b>Tujuan:</b> membuat seluruh sisi atas kuning dalam sekali jalan.</p>
 <p><b>Cara belajarnya:</b> ada 57 case OLL, tapi kamu mulai dari <a href="{pg.link('id/panduan/oll-2-look/')}">OLL 2-look</a>: 3 rumus untuk cross kuning dan 7 untuk menyelesaikan sisinya. Cuma 10 rumus dan sudah bisa menangani case apa pun. Setelah itu, lanjut ke <a href="{pg.link('id/rumus-oll/')}">full OLL</a>, beberapa case setiap kali.</p>
 <p><b>Coba sekarang:</b> <a href="{pg.app('unl', ess=True)}">latih 7 case corner</a>, atau biarkan <a href="{pg.app('learn')}">mode Belajar</a> mengajarkan beberapa case tiap hari.</p>
 
 <h2>Tahap 4: PLL (Permute the Last Layer)</h2>
 <div class="cases one">{case_card(pll_svg(tperm['p'], 'T perm'), 'T perm', 'PLL yang paling terkenal:', tperm['alg'])}</div>
 <p><b>Tujuan:</b> pindahkan kepingan kuning ke tempat yang benar, supaya semua sisi samping cocok.</p>
-<p><b>Cara belajarnya:</b> mulai dari <a href="{pg.link('id/panduan/pll-2-look/')}">PLL 2-look</a>: 2 rumus untuk corner dan 4 untuk edge. Lalu pelajari <a href="{pg.link('id/rumus-pll/')}">21 PLL</a>. Kebanyakan orang belajar full PLL sebelum full OLL: case-nya lebih sedikit dan kepakai hampir di setiap solve.</p>
+<p><b>Cara belajarnya:</b> mulai dari <a href="{pg.link('id/panduan/pll-2-look/')}">PLL 2-look</a>: 2 rumus untuk corner dan 4 untuk edge. Lalu pelajari <a href="{pg.link('id/rumus-pll/')}">21 PLL</a>. Kebanyakan orang belajar full PLL sebelum full OLL: case-nya lebih sedikit dan terpakai hampir di setiap solve.</p>
 <p><b>Coba sekarang:</b> <a href="{pg.app('pll-unl', ess=True)}">latih 6 PLL wajib</a>.</p>
 
 {go_box(pg, 'Latih tiap tahap', 'cfop.io mengajarkan beberapa case tiap hari dan mengulang tiap case sebelum kamu lupa. Gratis, tanpa akun.', [('Latih F2L', pg.app('f2l')), ('OLL', pg.app('oll')), ('PLL', pg.app('pll'))])}
 
 <h2>Berapa rumus yang kamu butuhkan?</h2>
-<p>Rumus (atau algoritma, "alg") adalah urutan langkah pendek, seperti {a("R U R' U'")}, yang punya satu tugas tertentu. CFOP lengkap punya 57 rumus OLL dan 21 rumus PLL. Kamu nggak butuh semuanya untuk mulai.</p>
+<p>Rumus (atau algoritma, "alg") adalah urutan langkah pendek, seperti {a("R U R' U'")}, yang punya satu tugas tertentu. CFOP lengkap punya 57 rumus OLL dan 21 rumus PLL. Kamu tidak butuh semuanya untuk mulai.</p>
 <ul>
-<li><b>Untuk mulai:</b> OLL 2-look (10) dan PLL 2-look (6). Totalnya 16 rumus, dan beberapa pendek banget.</li>
+<li><b>Untuk mulai:</b> OLL 2-look (10) dan PLL 2-look (6). Totalnya 16 rumus, dan beberapa di antaranya pendek sekali.</li>
 <li><b>Berikutnya:</b> full PLL, 21 rumus.</li>
 <li><b>Setelah itu:</b> full OLL, 57 rumus.</li>
 <li><b>F2L:</b> 41 case, tapi kebanyakan bisa diselesaikan dengan memahami, bukan menghafal.</li>
@@ -87,14 +89,22 @@ def g_what(pg):
 <li><b>Full PLL dan F2L yang lebih bagus:</b> sering 20 sampai 30 detik.</li>
 <li><b>Full OLL dan look-ahead yang bagus:</b> di bawah 20 detik, dan makin cepat seiring waktu.</li>
 </ol>
-<p>Biasanya kecepatan datang dari F2L. Mencari pair berikutnya sambil menyelesaikan pair yang sekarang (look-ahead) menghemat lebih banyak waktu daripada belajar rumus baru. Cuber terbaik dunia punya rata-rata sekitar 4 atau 5 detik.</p>
+<p>Biasanya kecepatan datang dari F2L. Mencari pair berikutnya sambil menyelesaikan pair yang sekarang (look-ahead) menghemat lebih banyak waktu daripada belajar rumus baru. Rata-rata cuber terbaik dunia di bawah 5 detik.</p>
+
+<h2>CFOP vs Roux dan ZZ</h2>
+<p>CFOP bukan satu-satunya metode speedcubing. Dua metode besar lainnya:</p>
+<ul>
+<li><b>Roux</b> menyusun dua blok 1x2x3 di kiri dan kanan, lalu menyelesaikan layer tengah dan sisi atas. Gerakan dan rumusnya lebih sedikit, tapi lebih banyak memutar slice tengah (gerakan M).</li>
+<li><b>ZZ</b> dimulai dengan membetulkan orientasi semua edge, jadi sisanya bisa diselesaikan cuma dengan putaran kiri, kanan, dan atas.</li>
+</ul>
+<p>Ketiganya bisa membawa kamu ke bawah 10 detik. Untuk kebanyakan orang, CFOP adalah tempat mulai terbaik, karena tutorial, rumus, dan alat latihannya paling banyak.</p>
 
 <h2>Siapa yang menciptakan CFOP?</h2>
 <p>CFOP juga disebut <b>metode Fridrich</b>, dari nama Jessica Fridrich. Dia memublikasikan versinya di internet tahun 1997 dan ikut membuatnya populer. Banyak cuber yang menyumbang ide untuk tahap-tahapnya.</p>
 
 <h2>{COMMON_Q}</h2>
 <h3>Apakah CFOP metode tercepat?</h3><p>CFOP paling populer di kalangan cuber tercepat, dan banyak rekor dunia dibuat pakai metode ini. Metode lain seperti Roux dan ZZ juga cepat. Buat kebanyakan orang, CFOP punya tutorial dan bantuan paling banyak, jadi paling gampang dipelajari.</p>
-<h3>Apakah CFOP susah dipelajari?</h3><p>Nggak lebih susah dari metode pemula, cuma lebih panjang. Mulai dari 16 rumus dan intuitive F2L. Sisanya dipelajari sedikit-sedikit, beberapa case tiap hari.</p>
+<h3>Apakah CFOP susah dipelajari?</h3><p>Tidak lebih susah dari metode pemula, cuma lebih panjang. Mulai dari 16 rumus dan intuitive F2L. Sisanya dipelajari sedikit-sedikit, beberapa case tiap hari.</p>
 <h3>Apakah anak-anak bisa belajar CFOP?</h3><p>Bisa. Banyak cuber tercepat mulai waktu masih kecil. Kalau kamu sudah bisa menyelesaikan rubik dengan metode pemula, kamu sudah siap.</p>
 <h3>Apa yang dipelajari setelah CFOP?</h3><p>Banyak cuber cepat menambah COLL atau ZBLL, yang menyelesaikan bagian last layer lebih banyak sekaligus. Set-nya besar, jadi pelajari hanya setelah kamu hafal full OLL dan PLL.</p>
 """
@@ -150,20 +160,20 @@ def g_notation(pg):
 <li>{a("y")} memutar seluruh rubik seperti {a("U")}.</li>
 <li>{a("z")} memutar seluruh rubik seperti {a("F")}.</li>
 </ul>
-<p>Rotasi nggak mengubah susunan rubik sama sekali. Rotasi cuma mengubah sisi mana yang menghadap kamu.</p>
+<p>Rotasi tidak mengubah susunan rubik sama sekali. Rotasi cuma mengubah sisi mana yang menghadap kamu.</p>
 '''
 
 
 @guide('guides/2-look-oll/', 'id/panduan/oll-2-look/', 'Rumus OLL 2-look: 10 rumus rubik 3x3 dengan gambar · cfop.io',
-       'Pelajari OLL 2-look: 3 rumus untuk bikin cross kuning dan 7 rumus untuk menyelesaikan sisi kuning rubik 3x3. Dengan gambar, penjelasan simpel, dan trainer gratis.',
-       'OLL 2-look', 'Bikin sisi atas jadi kuning dengan 10 rumus. Mulai dari sini sebelum full OLL.')
+       'Pelajari OLL 2-look: 3 rumus untuk membuat cross kuning dan 7 rumus untuk menyelesaikan sisi kuning rubik 3x3. Dengan gambar, penjelasan simpel, dan trainer gratis.',
+       'OLL 2-look', 'Buat sisi atas jadi kuning dengan 10 rumus. Mulai dari sini sebelum full OLL.')
 def g_oll(pg):
     ess = [27, 26, 21, 22, 23, 24, 25]
     nick = {27: 'Sune', 26: 'Antisune', 21: 'H', 22: 'Pi', 23: 'U', 24: 'T', 25: 'L'}
     cards = ''.join(case_card(oll_svg(OLL[n]['p'], f'OLL {n} {OLL[n]["name"]}'), f'{nick[n]} (OLL {n})', '', OLL[n]['alg']) for n in ess)
     return f'''
-<p class="lede">OLL adalah tahap di mana kamu bikin seluruh sisi atas jadi kuning. Full OLL punya 57 case. OLL 2-look membaginya jadi dua tahap yang lebih kecil dengan cuma 10 rumus.</p>
-<ol><li><b>Tahap 1:</b> bikin cross kuning (3 rumus).</li><li><b>Tahap 2:</b> hadapkan corner kuning ke atas (7 rumus).</li></ol>
+<p class="lede">OLL adalah tahap di mana kamu membuat seluruh sisi atas jadi kuning. Full OLL punya 57 case. OLL 2-look membaginya jadi dua tahap yang lebih kecil dengan cuma 10 rumus.</p>
+<ol><li><b>Tahap 1:</b> membuat cross kuning (3 rumus).</li><li><b>Tahap 2:</b> hadapkan corner kuning ke atas (7 rumus).</li></ol>
 <p>Pegang rubik dengan kuning di atas. Gambar-gambarnya menunjukkan sisi atas, seolah kamu melihat dari atas. Kotak kuning adalah stiker kuning. Kotak abu-abu adalah warna lain apa saja. Garis kecil di sekelilingnya adalah stiker samping yang menghadap ke luar.</p>
 
 <h2>Tahap 1: cross kuning</h2>
@@ -175,7 +185,7 @@ def g_oll(pg):
 </div>
 <p>Untuk titik, kamu juga bisa langsung pakai rumus panjang di bawahnya sekaligus. Itu rumus garis, diikuti gerakan yang sama tapi dengan {a("f")} wide.</p>
 <p>Ketiga rumus pakai ide yang sama: {a("F")}, satu gerakan pendek, lalu {a("F'")}. Kalau kamu sudah tahu {a("R U R' U'")}, kamu sudah hampir tahu semuanya.</p>
-{go_box(pg, 'Sudah dapat cross-nya?', 'Sekarang latih 7 case corner. cfop.io kasih scramble tanpa henti cuma dengan 7 case ini.', [('Latih 7 case wajib', pg.app('unl', ess=True)), ('Pelajari satu per satu', pg.app('learn'))])}
+{go_box(pg, 'Sudah dapat cross-nya?', 'Sekarang latih 7 case corner. cfop.io memberi scramble tanpa henti cuma dengan 7 case ini.', [('Latih 7 case wajib', pg.app('unl', ess=True)), ('Pelajari satu per satu', pg.app('learn'))])}
 
 <h2>Tahap 2: sisi kuning (7 case)</h2>
 <p>Kamu sudah punya cross kuning. Hitung berapa corner yang kuningnya menghadap ke atas: <b>nol</b>, <b>satu</b> atau <b>dua</b>. Itu yang menentukan kelompok mana yang kamu lihat.</p>
@@ -200,11 +210,11 @@ def g_oll(pg):
 def g_pll(pg):
     pic = lambda n: pll_svg(PLLC[n]['p'], PLLC[n]['name'])
     corners = (case_card(pic('T'), 'T perm', 'Headlights cuma di satu sisi. Taruh di <b>kiri</b>.', PLL['T']) +
-               case_card(pic('Y'), 'Y perm', 'Nggak ada headlights di sisi mana pun. Lakukan dari sisi mana saja.', PLL['Y']))
+               case_card(pic('Y'), 'Y perm', 'Tidak ada headlights di sisi mana pun. Lakukan dari sisi mana saja.', PLL['Y']))
     edges = (case_card(pic('Ua'), 'Ua perm', 'Ada satu sisi yang sudah jadi. Taruh di <b>belakang</b>.', PLL['Ua']) +
              case_card(pic('Ub'), 'Ub perm', 'Satu sisi sudah jadi, di belakang. Edge-nya berputar ke arah sebaliknya.', PLL['Ub']) +
-             case_card(pic('H'), 'H perm', 'Nggak ada sisi yang jadi. Tiap edge ada di seberang tempat aslinya.', PLL['H']) +
-             case_card(pic('Z'), 'Z perm', 'Nggak ada sisi yang jadi. Edge bertukar dengan tetangganya. Pegang seperti di gambar.', PLL['Z']))
+             case_card(pic('H'), 'H perm', 'Tidak ada sisi yang jadi. Tiap edge ada di seberang tempat aslinya.', PLL['H']) +
+             case_card(pic('Z'), 'Z perm', 'Tidak ada sisi yang jadi. Edge bertukar dengan tetangganya. Pegang seperti di gambar.', PLL['Z']))
     return f'''
 <p class="lede">PLL adalah tahap terakhir. Sisi atas sudah kuning, dan sekarang kamu memindahkan kepingan atas ke tempat yang benar. Full PLL punya 21 case. PLL 2-look membaginya jadi dua tahap dengan cuma 6 rumus.</p>
 <ol><li><b>Tahap 1:</b> atur corner (2 rumus).</li><li><b>Tahap 2:</b> atur edge (4 rumus).</li></ol>
@@ -215,7 +225,7 @@ def g_pll(pg):
 <ul>
 <li><b>Ada headlights di semua sisi:</b> corner sudah benar. Lanjut ke tahap 2.</li>
 <li><b>Ada headlights di satu sisi:</b> taruh di kiri dan lakukan T perm.</li>
-<li><b>Nggak ada headlights:</b> lakukan Y perm.</li>
+<li><b>Tidak ada headlights:</b> lakukan Y perm.</li>
 </ul>
 <div class="cases">{corners}</div>
 <p>Setelah tahap ini, mungkin kamu perlu memutar sisi atas pakai {a("U")} supaya corner cocok dengan sisi-sisinya.</p>
@@ -224,7 +234,7 @@ def g_pll(pg):
 <p>Sekarang semua sisi punya headlights. Cari sisi yang sudah <b>jadi</b> (tiga stikernya sama semua).</p>
 <ul>
 <li><b>Satu sisi jadi:</b> ini U perm. Taruh sisi yang jadi di belakang.</li>
-<li><b>Nggak ada sisi yang jadi:</b> H perm atau Z perm.</li>
+<li><b>Tidak ada sisi yang jadi:</b> H perm atau Z perm.</li>
 </ul>
 <div class="cases">{edges}</div>
 <p>Terakhir, putar sisi atas pakai {a("U")} kalau perlu, dan selesai.</p>
@@ -241,7 +251,7 @@ F2L_DESC = {1: 'Corner di atas, putihnya menghadap kanan.', 2: 'Corner di atas, 
             3: 'Corner di atas, putihnya menghadap depan.', 4: 'Corner di atas, putihnya menghadap kanan.'}
 
 
-@guide('guides/how-to-learn-f2l/', 'id/panduan/cara-belajar-f2l/', 'Cara belajar F2L rubik: 4 insert dasar dan cara bikin pair · cfop.io',
+@guide('guides/how-to-learn-f2l/', 'id/panduan/cara-belajar-f2l/', 'Cara belajar F2L rubik: 4 insert dasar dan cara membuat pair · cfop.io',
        'Panduan F2L rubik 3x3 untuk pemula: apa itu F2L, 4 insert dasar, cara menggabungkan corner dan edge, dan cara melatih 41 case dengan rumus F2L.',
        'Cara belajar F2L', '4 insert dasar, cara pair terbentuk, dan cara latihannya.')
 def g_f2l(pg):
@@ -261,17 +271,17 @@ def g_f2l(pg):
 <p>{a("y'")} di awal rumus artinya putar seluruh rubik dulu sebelum mulai, supaya slot lain pindah ke depan-kanan. Ada cuber yang pakai {a("F' U' F")} sebagai ganti {a("y' R' U' R")}. Dua-duanya bisa.</p>
 {go_box(pg, 'Latih 4 insert dasar', 'cfop.io menunjukkan pair-nya dan kamu yang memasukkannya ke slot. Scramble tanpa henti, di slot mana saja.', [('Latih insert', pg.app('f2l-unl', ess=True)), ('Belajar F2L', pg.app('f2l-learn'))])}
 
-<h2>Bikin pair sendiri</h2>
+<h2>Buat pair sendiri</h2>
 <p>Hampir semua case F2L bisa diselesaikan dengan berpikir, bukan menghafal. Beberapa tips:</p>
 <ul>
-<li><b>Jauhkan edge-nya.</b> Putar sisi atas supaya edge nggak berada tepat di atas slot yang mau kamu pakai.</li>
-<li><b>Pakai slot kosong.</b> Keluarkan pair pakai {a("R U R'")} atau {a("R U' R'")}, rapikan, lalu masukkan lagi.</li>
-<li><b>Bikin jadi insert dasar.</b> Tujuanmu selalu mengubah case jadi salah satu dari 4 di atas.</li>
+<li><b>Jauhkan edge-nya.</b> Putar sisi atas supaya edge tidak berada tepat di atas slot yang mau kamu pakai.</li>
+<li><b>Pakai slot kosong.</b> Angkat pair keluar dari slot pakai {a("R U R'")} atau {a("R U' R'")}, atur posisinya, lalu masukkan lagi.</li>
+<li><b>Ubah jadi insert dasar.</b> Tujuanmu selalu mengubah case jadi salah satu dari 4 di atas.</li>
 <li><b>Pelan-pelan saja.</b> Lambat tapi lancar lebih cepat daripada buru-buru tapi sering berhenti lama. Ini namanya look-ahead.</li>
 </ul>
 
 <h2>Kapan belajar rumus F2L</h2>
-<p>Ada 41 case F2L. Kamu nggak perlu menghafal semuanya. Kalau kamu sudah bisa bikin pair sendiri, cari case yang terasa lambat atau aneh, misalnya kalau kedua kepingan nyangkut di slot. Lihat <a href="{pg.link('id/rumus-f2l/')}">41 rumus F2L</a> dengan gambar.</p>
+<p>Ada 41 case F2L. Kamu tidak perlu menghafal semuanya. Kalau kamu sudah bisa membuat pair sendiri, cari case yang terasa lambat atau aneh, misalnya kalau kedua kepingan tersangkut di slot. Lihat <a href="{pg.link('id/rumus-f2l/')}">41 rumus F2L</a> dengan gambar.</p>
 {go_box(pg, 'Lihat 41 case', 'Masing-masing punya rumus sendiri, gambar, dan bisa dipakai di slot mana saja dari empat slot.', [('Buka koleksi F2L', pg.app('f2l-lib')), ('Belajar F2L', pg.app('f2l-learn'))])}
 '''
 
@@ -284,7 +294,7 @@ INDEX = ('id/panduan/', 'Panduan metode CFOP: notasi rubik, F2L, OLL dan PLL 2-l
 FAQ_PAGE = ('id/faq/', 'FAQ tentang metode CFOP dan rubik 3x3: rumus, OLL dan PLL 2-look, waktu, dan lainnya · cfop.io',
             'Jawaban singkat tentang metode CFOP: artinya apa, berapa rumusnya, OLL dan PLL 2-look, apa yang dipelajari duluan, dan cara kerja cfop.io.',
             'Pertanyaan yang sering diajukan', 'Jawaban singkat tentang CFOP dan situs ini. Untuk bantuan langkah demi langkah, lihat <a href="{guides}">panduan</a>.',
-            ('Siap latihan?', 'Pilih satu tahap dan mulai. Nggak perlu akun.'))
+            ('Siap latihan?', 'Pilih satu tahap dan mulai. Tidak perlu akun.'))
 
 
 def faq_items(pg):
@@ -293,23 +303,27 @@ def faq_items(pg):
         ('Apa arti CFOP?',
          f'<p>Cross, F2L (First Two Layers, dua layer pertama), OLL (Orient the Last Layer) dan PLL (Permute the Last Layer). Itu empat tahap metodenya, berurutan. <a href="{L("id/panduan/apa-itu-cfop/")}">Selengkapnya tentang CFOP</a>.</p>'),
         ('Apakah CFOP cocok untuk pemula?',
-         f'<p>Ya, asalkan kamu sudah bisa menyelesaikan rubik dengan metode pemula. Mulai dengan bikin cross di bawah, pelajari 4 insert dasar F2L, lalu <a href="{L("id/panduan/oll-2-look/")}">OLL 2-look</a> dan <a href="{L("id/panduan/pll-2-look/")}">PLL 2-look</a>. Cuma 16 rumus untuk mulai.</p>'),
+         f'<p>Ya, asalkan kamu sudah bisa menyelesaikan rubik dengan metode pemula. Mulai dengan membuat cross di bawah, pelajari 4 insert dasar F2L, lalu <a href="{L("id/panduan/oll-2-look/")}">OLL 2-look</a> dan <a href="{L("id/panduan/pll-2-look/")}">PLL 2-look</a>. Cuma 16 rumus untuk mulai.</p>'),
         ('Berapa jumlah rumus CFOP?',
          '<p>CFOP lengkap punya 57 case OLL dan 21 case PLL, jadi 78 rumus untuk last layer. F2L punya 41 case, tapi kebanyakan orang menyelesaikannya dengan memahami, bukan menghafal. Versi singkatnya, OLL dan PLL 2-look, cuma 16 rumus.</p>'),
         ('Apa itu OLL 2-look?',
-         f'<p>Cara mengerjakan OLL dalam dua tahap, bukan satu: bikin cross kuning dulu (3 rumus), lalu putar corner kuning (7 rumus). <a href="{L("id/panduan/oll-2-look/")}">Lihat 10 rumusnya dengan gambar</a>.</p>'),
+         f'<p>Cara mengerjakan OLL dalam dua tahap, bukan satu: membuat cross kuning dulu (3 rumus), lalu buat corner jadi kuning (7 rumus). <a href="{L("id/panduan/oll-2-look/")}">Lihat 10 rumusnya dengan gambar</a>.</p>'),
         ('Apa itu PLL 2-look?',
          f'<p>PLL dalam dua tahap: corner dulu (T perm atau Y perm), lalu edge (Ua, Ub, H atau Z perm). Total 6 rumus. <a href="{L("id/panduan/pll-2-look/")}">Lihat panduannya</a>.</p>'),
         ('Mana yang dipelajari duluan, full OLL atau full PLL?',
          '<p>Kebanyakan orang belajar full PLL dulu. Cuma 21 case, muncul di setiap solve, dan rumusnya gampang dikenali. Setelah itu, pelajari full OLL sedikit-sedikit.</p>'),
         ('Apa bedanya OLL dan PLL?',
-         '<p>OLL bikin seluruh sisi atas jadi satu warna (kuning). Setelah itu, PLL memindahkan kepingan kuning itu ke tempat yang benar, supaya sisi-sisi samping cocok dan rubik selesai.</p>'),
+         '<p>OLL membuat seluruh sisi atas jadi satu warna (kuning). Setelah itu, PLL memindahkan kepingan kuning itu ke tempat yang benar, supaya sisi-sisi samping cocok dan rubik selesai.</p>'),
         ('Berapa lama belajar CFOP?',
          '<p>Tergantung seberapa sering kamu latihan. Banyak orang bisa OLL dan PLL 2-look dalam satu atau dua minggu dengan latihan singkat tiap hari. Full OLL dan PLL biasanya butuh beberapa bulan. Belajar 2 atau 3 case baru tiap hari sambil mengulang yang lama lebih efektif daripada menghafal semuanya sekaligus.</p>'),
         ('Berapa waktu yang bagus pakai CFOP?',
          '<p>Sub-1 menit adalah target pertama yang bagus. Dengan last layer 4-look dan F2L yang rapi, banyak orang sampai sub-30 detik. Cuber terbaik dunia punya rata-rata sekitar 4 atau 5 detik.</p>'),
         ('Apakah aku butuh speedcube?',
-         '<p>Nggak wajib, tapi sangat membantu. Speedcube magnetik yang murah berputar jauh lebih lancar daripada rubik lama dari toko mainan, jadi rumus lebih gampang dilakukan.</p>'),
+         f'<p>Tidak wajib, tapi sangat membantu. Speedcube magnetik yang murah berputar jauh lebih lancar daripada rubik lama dari toko mainan, jadi rumus lebih gampang dilakukan. Lihat <a href="{L("resources/")}">tempat membelinya</a> (dalam bahasa Inggris).</p>'),
+        ('Bisakah aku belajar rumus cuma dengan menonton video?',
+         f'<p>Video bagus untuk mempelajari satu rumus, tapi cuma menonton jarang membuatnya melekat di ingatan. Kamu juga perlu mengingatnya tanpa melihat dan mengulanginya selama beberapa hari. <a href="{L("learn-algorithms/")}">Kenapa video saja tidak cukup</a> (dalam bahasa Inggris).</p>'),
+        ('Timer apa yang sebaiknya aku pakai?',
+         f'<p>csTimer adalah timer gratis yang dipakai kebanyakan cuber di komputer. cfop.io juga punya timer di setiap tahap. Timer lain dan situs bagus lainnya ada di <a href="{L("resources/")}">halaman sumber</a> kami (dalam bahasa Inggris).</p>'),
         ('Apa arti R, U dan R\'?',
          f'<p>Itu langkah putaran. R memutar sisi kanan dan U sisi atas. \' (aksen) artinya putar ke arah sebaliknya, dan 2 artinya putar dua kali. <a href="{L("id/panduan/notasi-rubik/")}">Panduan notasi lengkap</a>.</p>'),
         ('Bagaimana cara menyelesaikan rubik untuk pertama kali?',
@@ -321,7 +335,7 @@ def faq_items(pg):
         ('Apa arti "perm" di PLL?',
          '<p>"Perm" berasal dari permutation, artinya menukar posisi kepingan. Tiap case PLL punya nama dan rumus, seperti T perm atau Ua perm. Namanya berupa huruf yang kurang lebih mirip dengan cara kepingan bergerak.</p>'),
         ('Apa urutan terbaik untuk belajar CFOP?',
-         '<p>Metode pemula, lalu cross di bawah, lalu F2L dengan bikin pair, lalu OLL dan PLL 2-look, lalu full PLL dan terakhir full OLL. Setelah itu, latih look-ahead dan fingertrick (gerakan pakai jari).</p>'),
+         '<p>Metode pemula, lalu cross di bawah, lalu F2L dengan membuat pair, lalu OLL dan PLL 2-look, lalu full PLL dan terakhir full OLL. Setelah itu, latih look-ahead dan fingertrick (gerakan pakai jari).</p>'),
         ('Apa setelah CFOP?',
          '<p>Banyak cuber cepat menambah COLL atau ZBLL, yang menyelesaikan bagian last layer lebih banyak sekaligus. Set-nya besar, jadi pelajari hanya setelah kamu hafal full OLL dan PLL.</p>'),
         ('Apakah cfop.io gratis? Perlu akun?',
@@ -343,30 +357,30 @@ BEG_PARTS_ID = [
         ('Di bawah, putih menghadap bawah', 'Putar sisi atas supaya tempat tepat di atasnya kosong. Lalu putar sisi itu dua kali.'),
         ('Di bawah, putih menghadap samping', 'Putar sisi itu sekali untuk menaikkan edge ke layer tengah. Naikkan seperti edge di layer tengah. Lalu kembalikan sisi pertama tadi.'),
         ('Di atas, putih menghadap samping', 'Putar sisi itu sekali untuk menurunkan edge ke layer tengah. Putar sisi atas supaya ada tempat, lalu naikkan edge-nya.')]),
-    ('Cross putih', 'Turunkan tiap kelopak putih, satu per satu, untuk bikin cross putih di bawah.', [
+    ('Cross putih', 'Turunkan tiap kelopak putih, satu per satu, untuk membuat cross putih di bawah.', [
         ('Tiap kelopak', 'Pilih satu kelopak. Putar sisi atas sampai warna lainnya cocok dengan center di bawahnya. Lalu putar sisi itu dua kali dan kelopaknya turun. Lakukan untuk keempatnya.')]),
     ('Corner putih', "Masukkan keempat corner putih. Satu pola pendek, R U R' U', mengerjakan hampir semuanya. Kamu cuma mengulanginya.", [
         ('Corner di layer atas', 'Dua warna lainnya menunjukkan ke mana corner itu pergi: di antara dua center dengan warna yang sama. Putar sisi atas sampai corner berada tepat di atas tempat itu. Lalu putar seluruh rubik supaya tempat itu ada di depan-kanan. Ulangi sampai masuk: 1, 3 atau 5 kali.'),
         ('Sudah di tempatnya tapi terpelintir', 'Taruh corner di depan-kanan dan ulangi 4 langkah yang sama sampai putihnya di bawah. Itu 2 atau 4 kali.'),
         ('Di bawah tapi salah tempat', 'Taruh corner itu di depan-kanan dan lakukan 4 langkah itu sekali. Corner-nya naik. Sekarang dia jadi corner di atas.')]),
-    ('Layer tengah', 'Masukkan keempat edge layer tengah. Cari edge di atas yang nggak ada kuningnya, sejajarkan, lalu kirim ke kiri atau ke kanan.', [
+    ('Layer tengah', 'Masukkan keempat edge layer tengah. Cari edge di atas yang tidak ada kuningnya, sejajarkan, lalu kirim ke kiri atau ke kanan.', [
         ('Ke kanan', 'Warna atasnya cocok dengan sisi kanan. Lakukan 8 langkah ini.'),
         ('Ke kiri', 'Warna atasnya cocok dengan sisi kiri. 8 langkah ini adalah cerminan dari yang ke kanan.'),
-        ('Semua edge di atas ada kuningnya', 'Ada edge layer tengah yang nyangkut di tempat yang salah atau terbalik. Taruh di depan-kanan dan lakukan langkah "ke kanan". Edge-nya naik. Lalu lihat lagi.')]),
+        ('Semua edge di atas ada kuningnya', 'Ada edge layer tengah yang tersangkut di tempat yang salah atau terbalik. Taruh di depan-kanan dan lakukan langkah "ke kanan". Edge-nya naik. Lalu lihat lagi.')]),
     ('Cross kuning', 'Sekarang sisi atas. Lupakan corner dulu dan lihat edge kuning. Mereka membentuk titik, L, garis atau cross.', [
         ('Titik', 'Pegang rubik dengan posisi apa saja dan lakukan 6 langkah ini sekali. Lalu lihat lagi.'),
         ('Bentuk L', 'Putar sisi atas supaya L menunjuk ke belakang dan kiri, seperti di gambar. Lalu lakukan 6 langkah ini.'),
         ('Garis', 'Putar sisi atas supaya garisnya dari kiri ke kanan, seperti di gambar. Lalu lakukan 6 langkah ini.')]),
-    ('Sisi kuning', 'Bikin seluruh sisi atas jadi kuning. Satu pola dengan 7 langkah sudah cukup. Cara memegang rubik tergantung berapa corner yang kuningnya menghadap atas.', [
-        ('Nggak ada corner kuning menghadap atas', 'Putar sisi atas sampai kuning dari corner depan-kiri ada di sisi kirinya, seperti di gambar. Lakukan 7 langkah ini dan lihat lagi.'),
+    ('Sisi kuning', 'Buat seluruh sisi atas jadi kuning. Satu pola dengan 7 langkah sudah cukup. Cara memegang rubik tergantung berapa corner yang kuningnya menghadap atas.', [
+        ('Tidak ada corner kuning menghadap atas', 'Putar sisi atas sampai kuning dari corner depan-kiri ada di sisi kirinya, seperti di gambar. Lakukan 7 langkah ini dan lihat lagi.'),
         ('Satu corner kuning menghadap atas', 'Putar sisi atas sampai corner itu ada di depan-kiri, seperti di gambar. Lakukan 7 langkah ini. Mungkin perlu dua kali.'),
         ('Dua corner kuning menghadap atas', 'Putar sisi atas sampai kuning dari corner depan-kiri menghadap kamu, seperti di gambar. Lakukan 7 langkah ini dan lihat lagi.')]),
     ('Corner kuning', 'Pindahkan corner atas ke tempat yang benar. Cari dua corner yang sama di satu sisi.', [
         ('Ada satu sisi dengan pasangan yang sama', 'Putar seluruh rubik supaya pasangan itu di belakang. Lakukan 9 langkah ini. Lalu putar sisi atas sampai corner cocok dengan sisi-sisinya.'),
-        ('Nggak ada pasangan yang sama', 'Lakukan 9 langkah ini sekali, dari sisi mana saja. Setelah itu kamu akan lihat pasangan yang sama.')]),
+        ('Tidak ada pasangan yang sama', 'Lakukan 9 langkah ini sekali, dari sisi mana saja. Setelah itu kamu akan lihat pasangan yang sama.')]),
     ('Edge kuning', 'Tahap terakhir! Tukar-tukar edge atas sampai semua sisi jadi.', [
         ('Ada satu sisi yang sudah jadi', 'Putar seluruh rubik supaya sisi yang jadi ada di belakang. Lakukan 9 langkah ini. Kalau belum selesai, lakukan sekali lagi.'),
-        ('Nggak ada sisi yang jadi', 'Lakukan 9 langkah ini sekali, dari sisi mana saja. Setelah itu kamu punya satu sisi yang jadi.')]),
+        ('Tidak ada sisi yang jadi', 'Lakukan 9 langkah ini sekali, dari sisi mana saja. Setelah itu kamu punya satu sisi yang jadi.')]),
 ]
 assert [len(c) for _, _, c in BEG_PARTS_ID] == [len(c) for _, _, c in B.BEG_PARTS]
 
@@ -395,8 +409,8 @@ def g_beginner(pg):
 <div class="note"><p><b>Sudah selesai?</b> Selamat! Sekarang kamu siap jadi lebih cepat. Metode yang dipakai hampir semua cuber cepat namanya CFOP. Baca <a href="{pg.link('id/panduan/apa-itu-cfop/')}">apa itu CFOP</a> untuk lihat langkah berikutnya.</p></div>
 <h2>{COMMON_Q}</h2>
 <h3>Berapa lama belajarnya?</h3><p>Kebanyakan orang menyelesaikan solve pertama dalam 30 sampai 60 menit dengan panduan. Setelah seminggu latihan, banyak yang sudah bisa tanpa lihat panduan, dalam 2 atau 3 menit.</p>
-<h3>Apakah aku harus menghafal banyak langkah?</h3><p>Nggak. Metode pemula cuma pakai sekitar 6 pola pendek, dan kamu akan hafal sambil jalan. Sisanya cuma memutar rubik supaya sisi yang benar ada di depan.</p>
-<h3>Bagaimana kalau aku salah di tengah jalan?</h3><p>Kembali ke langkah pertama yang belum selesai dan lanjutkan dari situ. Hasil kerjamu nggak ada yang hilang untuk selamanya.</p>
+<h3>Apakah aku harus menghafal banyak langkah?</h3><p>Tidak. Metode pemula cuma pakai sekitar 6 pola pendek, dan kamu akan hafal sambil jalan. Sisanya cuma memutar rubik supaya sisi yang benar ada di depan.</p>
+<h3>Bagaimana kalau aku salah di tengah jalan?</h3><p>Kembali ke langkah pertama yang belum selesai dan lanjutkan dari situ. Hasil kerjamu tidak ada yang hilang untuk selamanya.</p>
 '''
     return o
 
@@ -415,15 +429,15 @@ def _alg_faq(items):
 def p_oll(pg):
     cs = [dict(c, _o=c['n']) for c in OLL.values()]
     order = ['Cross (OCLL)', 'Corners done', 'T', 'P', 'C', 'W', 'Square', 'Lightning', 'Fish', 'Knight move', 'Awkward', 'L', 'I', 'Dot']
-    names = {'Cross (OCLL)': 'Cross kuning sudah jadi (OCLL)', 'Corners done': 'Semua corner sudah ter-orientasi', 'T': 'Bentuk T', 'P': 'Bentuk P',
+    names = {'Cross (OCLL)': 'Cross kuning sudah jadi (OCLL)', 'Corners done': 'Semua corner sudah menghadap atas', 'T': 'Bentuk T', 'P': 'Bentuk P',
              'C': 'Bentuk C', 'W': 'Bentuk W', 'Square': 'Kotak (Square)', 'Lightning': 'Petir (Lightning)', 'Fish': 'Ikan (Fish)', 'Knight move': 'Langkah kuda (Knight move)',
              'Awkward': 'Bentuk aneh (Awkward)', 'L': 'Bentuk L', 'I': 'Bentuk I (garis)', 'Dot': 'Titik (tanpa edge kuning)'}
     ids = {g: 'g-' + g.split()[0].lower() for g in order}
     notes = {'Cross (OCLL)': 'Ini 7 case dari tahap 2 <a href="{0}">OLL 2-look</a>. Pelajari ini dulu.',
-             'Corners done': 'Tinggal edge yang perlu di-orientasi.',
+             'Corners done': 'Tinggal edge yang perlu dibalik.',
              'Dot': 'Belum ada edge kuning di atas. Biasanya rumusnya paling panjang, jadi kebanyakan orang mempelajarinya paling akhir.'}
     body = f'''
-<p class="lede">OLL (Orient the Last Layer) adalah tahap ketiga CFOP. OLL bikin seluruh sisi atas jadi kuning dengan satu rumus. Ada 57 case OLL, dan halaman ini punya satu rumus untuk masing-masing.</p>
+<p class="lede">OLL (Orient the Last Layer) adalah tahap ketiga CFOP. OLL membuat seluruh sisi atas jadi kuning dengan satu rumus. Ada 57 case OLL, dan halaman ini punya satu rumus untuk masing-masing.</p>
 <p>Baru mulai OLL? Jangan mulai dari sini. Pelajari dulu <a href="{pg.link('id/panduan/oll-2-look/')}">OLL 2-look</a>: cuma butuh 10 rumus dan bisa menangani case apa pun dalam dua tahap.</p>
 <div class="note"><p><b>Cara membaca gambarnya.</b> Kamu melihat sisi atas dari atas, dengan kuning di atas. Kotak kuning adalah stiker kuning. Garis kecil di sekelilingnya adalah stiker kuning di sisi samping layer atas. Putar sisi atas sampai rubik kamu mirip dengan gambar, lalu lakukan rumusnya. Belum tahu arti hurufnya? Lihat <a href="{pg.link('id/panduan/notasi-rubik/')}">cara membaca langkah rubik</a>.</p></div>
 <p>Kelompoknya dinamai sesuai bentuk yang dibuat stiker kuning di atas. Langsung ke: ''' + ', '.join(f'<a href="#{ids[n]}">{esc(names[n])}</a>' for n in order) + '.</p>'
@@ -434,8 +448,8 @@ def p_oll(pg):
         body += '<div class="cases">' + ''.join(case_card(oll_svg(c['p'], f'OLL {c["n"]} {c["name"]}'), f'OLL {c["n"]} · {c["name"]}', '', c['alg'], id=f'oll-{c["n"]}') for c in cases) + '</div>'
         if g == 'Cross (OCLL)':
             body += go_box(pg, 'Latih OLL, jangan cuma dibaca', 'Mode Belajar mengajarkan beberapa case tiap hari dan mengulang tiap case sebelum kamu lupa. Tanpa batas memberi scramble tanpa henti dari case yang kamu pilih.', [('Belajar OLL', pg.app('learn')), ('Scramble tanpa henti', pg.app('unl'))])
-    body += _alg_faq([('Berapa jumlah rumus OLL?', 'Ada 57 case OLL, jadi 57 rumus. Kalau sisi atas langsung kuning semua, namanya OLL skip dan kamu nggak butuh rumus.'),
-                      ('Apakah aku harus belajar 57-nya?', 'Nggak. OLL 2-look bisa menangani semua case dengan cuma 10 rumus. Banyak orang memakainya sampai sekitar sub-20 detik, lalu mempelajari full OLL sedikit-sedikit.'),
+    body += _alg_faq([('Berapa jumlah rumus OLL?', 'Ada 57 case OLL, jadi 57 rumus. Kalau sisi atas langsung kuning semua, namanya OLL skip dan kamu tidak butuh rumus.'),
+                      ('Apakah aku harus belajar 57-nya?', 'Tidak. OLL 2-look bisa menangani semua case dengan cuma 10 rumus. Banyak orang memakainya sampai sekitar sub-20 detik, lalu mempelajari full OLL sedikit-sedikit.'),
                       ('OLL mana yang dipelajari duluan?', 'Mulai dari 7 case yang cross kuningnya sudah jadi, karena kamu juga memakainya di OLL 2-look. Lalu pelajari case pendek seperti OLL 45 (T) dan OLL 44 (P), yang cuma 6 langkah.')])
     body += go_box(pg, 'Latih 57-nya', 'Pilih case apa saja di koleksi dan latih dengan scramble beneran. Gratis, tanpa akun.', [('Buka trainer OLL', pg.app('oll')), ('Koleksi', pg.app('library'))])
     return body
@@ -452,7 +466,7 @@ def p_pll(pg):
     notes = {'Edges only': 'Corner sudah di tempatnya: ada headlights (dua stiker corner yang sama) di semua sisi. Cuma edge yang bergerak.',
              'Corners only': 'Edge sudah di tempatnya. Cuma corner yang bergerak.',
              'Adjacent swap': 'Headlights cuma di satu sisi. Dua corner bertukar tempat, dan beberapa edge juga.',
-             'Diagonal swap': 'Nggak ada headlights di sisi mana pun. Dua corner yang berseberangan bertukar tempat, dan beberapa edge juga.',
+             'Diagonal swap': 'Tidak ada headlights di sisi mana pun. Dua corner yang berseberangan bertukar tempat, dan beberapa edge juga.',
              'G perms': 'Corner dan edge berputar keliling. Ini yang paling susah dikenali, jadi kebanyakan orang mempelajarinya paling akhir.'}
     body = f'''
 <p class="lede">PLL (Permute the Last Layer) adalah tahap terakhir CFOP. Sisi atas sudah kuning, dan PLL memindahkan kepingan atas ke tempat yang benar sampai rubik selesai. Ada 21 case PLL, masing-masing dinamai dengan huruf, seperti T perm atau Ua perm.</p>
@@ -484,16 +498,16 @@ def p_f2l(pg):
              'Edge and corner in place': 'Kedua kepingan sudah di slot, tapi posisinya salah. Ini yang paling layak untuk dihafal.'}
     body = f'''
 <p class="lede">F2L (First Two Layers, dua layer pertama) adalah tahap kedua CFOP, langsung setelah cross. Kamu menggabungkan satu corner dengan edge-nya lalu memasukkan pair itu ke slot-nya, empat kali. Ada 41 case F2L, dan halaman ini punya satu rumus untuk masing-masing.</p>
-<p>Kamu nggak perlu menghafal 41-nya. Kebanyakan cuber menyelesaikan F2L dengan memahami cara kepingan bergerak, dan cuma mencari rumus untuk case yang terasa lambat. <a href="{pg.link('id/panduan/cara-belajar-f2l/')}">Cara belajar F2L</a> menjelaskan caranya.</p>
+<p>Kamu tidak perlu menghafal 41-nya. Kebanyakan cuber menyelesaikan F2L dengan memahami cara kepingan bergerak, dan cuma mencari rumus untuk case yang terasa lambat. <a href="{pg.link('id/panduan/cara-belajar-f2l/')}">Cara belajar F2L</a> menjelaskan caranya.</p>
 <div class="note"><p><b>Cara membaca gambarnya.</b> Tiap case ada di slot depan-kanan, dengan cross di bawah. Lihat sisi atas dan corner depan-kanan rubik kamu. Kalau rumus diawali {a("y")} atau {a("y'")}, putar seluruh rubik dulu. Baris "Atau" adalah cara lain, sering tanpa memutar rubik.</p></div>'''
     for g, cases in B.groups(cs, 'g', order):
         body += f'<h2>{esc(names[g])}</h2>' + (f'<p>{notes[g]}</p>' if g in notes else '')
-        body += '<div class="cases">' + ''.join(case_card(f2l_svg(c['d'], c['name']), c['name'], '', c['alg'], iso=True, id=f'f2l-{c["n"]}', or_='Atau',
+        body += '<div class="cases">' + ''.join(case_card(f2l_svg(c['d'], c['name']), c['name'], esc(F2L_T.get(c['desc'], '')), c['alg'], iso=True, id=f'f2l-{c["n"]}', or_='Atau',
                                                           alt=(c['fo'] if c['fo'] != c['alg'] else (c['alts'][0] if c['alts'] else None))) for c in cases) + '</div>'
         if g == 'Basic inserts':
             body += go_box(pg, 'Latih F2L, jangan cuma dibaca', 'cfop.io menunjukkan satu case di slot mana saja dan kamu yang menyelesaikannya. Scramble tanpa henti dan beberapa case baru tiap hari.', [('Belajar F2L', pg.app('f2l-learn')), ('Scramble tanpa henti', pg.app('f2l-unl'))])
     body += _alg_faq([('Berapa jumlah case F2L?', 'Ada 41 case F2L untuk satu slot. Case yang sama muncul di keempat slot, cuma dari sisi yang berbeda.'),
-                      ('Apakah aku harus menghafal rumus F2L?', 'Di awal, nggak. Kebanyakan orang belajar F2L dengan memahami cara menggabungkan corner dan edge, yang disebut intuitive F2L. Pelajari rumus cuma untuk case yang terasa lambat, misalnya kalau kedua kepingan nyangkut di slot.'),
+                      ('Apakah aku harus menghafal rumus F2L?', 'Di awal, tidak. Kebanyakan orang belajar F2L dengan memahami cara menggabungkan corner dan edge, yang disebut intuitive F2L. Pelajari rumus cuma untuk case yang terasa lambat, misalnya kalau kedua kepingan tersangkut di slot.'),
                       ('Kenapa F2L-ku lambat?', 'Biasanya karena sering berhenti, bukan karena putarannya. Latihan dengan putaran lebih pelan, dan cari pair berikutnya sambil masih menyelesaikan yang sekarang. Ini namanya look-ahead.')])
     body += go_box(pg, 'Latih 41-nya', 'Tiap case bisa dipakai di keempat slot. Gratis, tanpa akun.', [('Buka trainer F2L', pg.app('f2l')), ('Koleksi', pg.app('f2l-lib'))])
     return body

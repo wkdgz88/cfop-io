@@ -244,8 +244,8 @@ Diagram.	Diagram.
 Wide moves.	Široké tahy.
 <b>Building blocks.</b> Sexy move R U R' U'. Sledgehammer R' F R F'. Sune R U R' U R U# R'. T alg F R U R' U' F'. Spot these inside long algs and you only remember the glue.	<b>Stavební kameny.</b> Sexy move R U R' U'. Sledgehammer R' F R F'. Sune R U R' U R U# R'. T alg F R U R' U' F'. Když je poznáš uvnitř dlouhých algů, stačí si pamatovat jen to, co je spojuje.
 Sexy move R U R' U'. Sledgehammer R' F R F'. Sune R U R' U R U# R'. T alg F R U R' U' F'. Spot these inside long algs and you only remember the glue.	Sexy move R U R' U'. Sledgehammer R' F R F'. Sune R U R' U R U# R'. T alg F R U R' U' F'. Když je poznáš uvnitř dlouhých algů, stačí si pamatovat jen to, co je spojuje.
-<b>Diagram.</b> The big squares are the top of the cube, yellow side up. The thin bars are the side stickers of the top layer. The bottom of the picture is the side facing you.	<b>Diagram.</b> Velké čtverce jsou horní strana kostky, žlutou nahoru. Tenké proužky jsou boční nálepky horní vrstvy. Spodní okraj obrázku je strana, která je k tobě.
-The big squares are the top of the cube, yellow side up. The thin bars are the side stickers of the top layer. The bottom of the picture is the side facing you.	Velké čtverce jsou horní strana kostky, žlutou nahoru. Tenké proužky jsou boční nálepky horní vrstvy. Spodní okraj obrázku je strana, která je k tobě.
+<b>Diagram.</b> The big squares are the top of the cube, yellow side up. The thin bars are the side stickers of the top layer. The bottom of the picture is the side facing you.	<b>Diagram.</b> Velké čtverce jsou horní strana kostky (žlutá je nahoře). Tenké proužky jsou boční nálepky horní vrstvy. Spodní okraj obrázku je strana, která je k tobě.
+The big squares are the top of the cube, yellow side up. The thin bars are the side stickers of the top layer. The bottom of the picture is the side facing you.	Velké čtverce jsou horní strana kostky (žlutá je nahoře). Tenké proužky jsou boční nálepky horní vrstvy. Spodní okraj obrázku je strana, která je k tobě.
 <b>Wide moves.</b> Lowercase letters turn two layers together: r is R plus the middle slice, l is L plus the middle slice, f is F plus the slice behind it. M is the middle slice, turning like L.	<b>Široké tahy.</b> Malá písmena otáčejí dvě vrstvy najednou: r je R plus prostřední vrstva, l je L plus prostřední vrstva, f je F plus vrstva za ní. M je prostřední vrstva a točí se stejně jako L.
 Lowercase letters turn two layers together: r is R plus the middle slice, l is L plus the middle slice, f is F plus the slice behind it. M is the middle slice, turning like L.	Malá písmena otáčejí dvě vrstvy najednou: r je R plus prostřední vrstva, l je L plus prostřední vrstva, f je F plus vrstva za ní. M je prostřední vrstva a točí se stejně jako L.
 The picture shows the top, front and right faces with the cross on the bottom. Coloured stickers are your first two layers. Grey is the top layer you don't care about yet. Every alg is written for the front-right slot.	Obrázek ukazuje horní, přední a pravou stěnu, kříž je dole. Barevné nálepky jsou tvoje první dvě vrstvy. Šedá je horní vrstva, o kterou se zatím nestaráš. Každý alg je napsaný pro slot vpředu vpravo.
@@ -531,7 +531,7 @@ Ready for the front-right slot.	Připravený pro slot vpředu vpravo.
 Turn the top to match if needed.	Když je potřeba, otoč horní stranu, ať to sedí.
 Every pro learned this once too.	Tohle se kdysi učil každý profík.
 Green! Your hands know this one.	Zelená! Tenhle už ruce znají.
-Got it! Under #s turns it green.	Máš to! Pod # s zezelená.
+Got it! Under #s turns it green.	Máš to! Pod # s to zezelená.
 All # cases with their algorithms	Všech # případů s algoritmy
 Above its spot, at the front right.	Nad svým místem, vpředu vpravo.
 Do R# one more time and it is back!	Udělej R# ještě jednou a je to zpátky!

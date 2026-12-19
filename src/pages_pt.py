@@ -86,7 +86,7 @@ def g_what(pg):
 <li><b>PLL completa e F2L melhor:</b> muitas vezes de 20 a 30 segundos.</li>
 <li><b>OLL completa e bom look-ahead:</b> menos de 20 segundos, e mais rápido com o tempo.</li>
 </ol>
-<p>A velocidade vem principalmente do F2L. Procurar o seu próximo par enquanto resolve o atual (look-ahead) economiza mais tempo do que aprender algs novos. Os melhores do mundo têm médias de uns 4 ou 5 segundos.</p>
+<p>A velocidade vem principalmente do F2L. Procurar o seu próximo par enquanto resolve o atual (look-ahead) economiza mais tempo do que aprender algs novos. Os melhores do mundo têm médias abaixo de 5 segundos.</p>
 
 <h2>Quem criou o CFOP?</h2>
 <p>O CFOP também é chamado de <b>método Fridrich</b>, por causa de Jessica Fridrich. Ela publicou a versão dela na internet em 1997 e ajudou a deixá-lo popular. Muitos cubistas contribuíram com as ideias das etapas.</p>
@@ -100,8 +100,8 @@ def g_what(pg):
 
 
 @guide('guides/cube-notation/', 'pt/guias/notacao-do-cubo/', 'Notação do cubo mágico: o que significam R, U, F, R\' e mais · cfop.io',
-       'Guia simples de notação: o que significam R, U, F, L, D e B, o que querem dizer \' e 2, e os movimentos duplos, a camada M e as rotações x, y, z.',
-       'Como ler os movimentos do cubo', 'O que significam R, U, F e R\', mais os movimentos duplos e as rotações.')
+       'Guia simples de notação: o que significam R, U, F, L, D e B, o que querem dizer \' e 2, os movimentos largos (wide), a camada M e as rotações x, y, z.',
+       'Como ler os movimentos do cubo', 'O que significam R, U, F e R\', mais os movimentos largos (wide) e as rotações.')
 def g_notation(pg):
     return f'''
 <p class="lede">Os algoritmos são escritos com letras. Cada letra é um giro de uma face do cubo. Com seis letras e dois símbolos você consegue ler quase qualquer alg.</p>
@@ -130,7 +130,7 @@ def g_notation(pg):
 <p>Então {a("R U R' U'")} é: direita para cima, cima para a esquerda, direita para baixo, cima para a direita. Os cubistas chamam isso de "sexy move", e ele aparece em um monte de algs.</p>
 {go_box(pg, 'Teste com um caso de verdade', 'Escolha qualquer caso no cfop.io, leia o alg e faça devagar no seu cubo.', [('Começar com OLL', pg.app('oll'))])}
 
-<h2>Movimentos duplos</h2>
+<h2>Movimentos largos (wide)</h2>
 <p>Uma letra minúscula significa girar duas camadas juntas: a face e a camada do meio que fica ao lado dela.</p>
 <ul>
 <li>{a("r")} é R mais a camada do meio. Alguns sites escrevem {a("Rw")}.</li>
@@ -170,9 +170,9 @@ def g_oll(pg):
 <div class="cases">
 {case_card(oll_svg(P_LINE, 'Linha amarela'), 'Linha', 'Deixe a linha da esquerda para a direita.', LINE)}
 {case_card(oll_svg(P_ELL, 'Forma de L amarela'), 'Forma de L', 'Coloque o L atrás à esquerda, como na imagem.', ELL)}
-{case_card(oll_svg(P_DOT, 'Ponto amarelo'), 'Ponto', 'Faça uma vez o alg da linha. Agora você tem um L ou uma linha, então faça esse.', DOT)}
+{case_card(oll_svg(P_DOT, 'Ponto amarelo'), 'Ponto', 'Faça uma vez o alg da linha. Agora você tem um L ou uma linha, então faça o alg dele.', DOT)}
 </div>
-<p>Para o ponto, você também pode fazer de uma vez o alg longo que está embaixo dele. É o alg da linha seguido da mesma coisa com um {a("f")} duplo.</p>
+<p>Para o ponto, você também pode fazer de uma vez o alg longo que está embaixo dele. É o alg da linha seguido da mesma coisa com um {a("f")} largo (wide).</p>
 <p>Os três algs usam a mesma ideia: {a("F")}, um movimento curto e depois {a("F'")}. Se você sabe {a("R U R' U'")}, já sabe quase tudo.</p>
 {go_box(pg, 'Já fez a cruz?', 'Agora treine os 7 casos de quinas. O cfop.io dá embaralhamentos sem fim só com esses 7.', [('Treinar os 7 essenciais', pg.app('unl', ess=True)), ('Aprender um por um', pg.app('learn'))])}
 
@@ -188,7 +188,7 @@ def g_oll(pg):
 <div class="note"><p><b>Travou?</b> Se for aprender um alg só, que seja o Sune. Você resolve qualquer um destes 7 casos fazendo o Sune, olhando de novo e repetindo. Só demora um pouco mais.</p></div>
 
 <h2>E depois?</h2>
-<p>Quando a OLL 2-look estiver fácil, aprenda a <a href="{pg.link('pt/guias/pll-2-look/')}">PLL 2-look</a>. Depois disso, quase todo mundo aprende a PLL completa antes da OLL completa, porque ela tem menos casos e cada alg economiza mais tempo.</p>
+<p>Quando a OLL 2-look estiver fácil, aprenda a <a href="{pg.link('pt/guias/pll-2-look/')}">PLL 2-look</a>. Depois disso, quase todo mundo aprende a <a href="{pg.link('pt/algoritmos-pll/')}">PLL completa</a> antes da <a href="{pg.link('pt/algoritmos-oll/')}">OLL completa</a>, porque ela tem menos casos e cada alg economiza mais tempo.</p>
 {go_box(pg, 'Treine a OLL 2-look', 'O modo Aprender começa justamente com esses 7 casos, alguns por dia, e revisa cada um antes que você esqueça.', [('Começar a aprender', pg.app('learn')), ('Ver as 57 OLL', pg.app('library'))])}
 '''
 
@@ -202,7 +202,7 @@ def g_pll(pg):
                case_card(pic('Y'), 'Y perm', 'Nenhum lado tem faróis. Faça de qualquer lado.', PLL['Y']))
     edges = (case_card(pic('Ua'), 'Ua perm', 'Um lado está resolvido. Coloque-o <b>atrás</b>.', PLL['Ua']) +
              case_card(pic('Ub'), 'Ub perm', 'Um lado resolvido, atrás. Os meios giram no outro sentido.', PLL['Ub']) +
-             case_card(pic('H'), 'H perm', 'Nenhum lado resolvido. Cada meio está do lado oposto ao seu lugar.', PLL['H']) +
+             case_card(pic('H'), 'H perm', 'Nenhum lado resolvido. Cada meio está no lado oposto ao lugar certo dele.', PLL['H']) +
              case_card(pic('Z'), 'Z perm', 'Nenhum lado resolvido. Os meios trocam com o vizinho. Segure como na imagem.', PLL['Z']))
     return f'''
 <p class="lede">A PLL é a última etapa. A face de cima já está amarela, e agora você leva as peças de cima para o lugar certo. A PLL completa tem 21 casos. A PLL 2-look (PLL em 2 etapas) faz isso em duas etapas com só 6 algs.</p>
@@ -231,7 +231,7 @@ def g_pll(pg):
 {go_box(pg, 'Treine a PLL 2-look', 'Treine só esses 6 casos com embaralhamentos sem fim, ou aprenda aos poucos.', [('Treinar as 6 essenciais', pg.app('pll-unl', ess=True)), ('Aprender uma por uma', pg.app('pll-learn'))])}
 
 <h2>E depois?</h2>
-<p>Aprenda o resto da PLL aos poucos. Boas próximas são Aa, Ab, Jb e Ja, porque são curtas e aparecem bastante. O modo Aprender do treinador segue uma ordem parecida.</p>
+<p>Aprenda o resto da <a href="{pg.link('pt/algoritmos-pll/')}">PLL</a> aos poucos. Boas próximas são Aa, Ab, Jb e Ja, porque são curtas e aparecem bastante. O modo Aprender do treinador segue uma ordem parecida.</p>
 {go_box(pg, 'As 21 PLL', 'Veja cada caso com o seu algoritmo e escolha os que quer treinar.', [('Abrir a biblioteca de PLL', pg.app('pll-lib'))])}
 '''
 
@@ -264,13 +264,13 @@ def g_f2l(pg):
 <p>Quase todos os casos de F2L podem ser resolvidos pensando em vez de decorando. Algumas dicas:</p>
 <ul>
 <li><b>Tire o meio do caminho.</b> Gire a face de cima para que o meio não fique em cima do slot que você quer usar.</li>
-<li><b>Use um slot vazio.</b> Tire uma peça com {a("R U R'")} ou {a("R U' R'")}, posicione e coloque de volta.</li>
-<li><b>Procure uma inserção básica.</b> Seu objetivo é sempre transformar o caso em um dos 4 lá de cima.</li>
+<li><b>Use um slot vazio.</b> Tire um par com {a("R U R'")} ou {a("R U' R'")}, posicione e coloque de volta.</li>
+<li><b>Monte uma inserção básica.</b> Seu objetivo é sempre transformar o caso em um dos 4 lá de cima.</li>
 <li><b>Vá devagar.</b> Devagar e sem pausas é mais rápido do que correndo com paradas longas. Isso se chama look-ahead.</li>
 </ul>
 
 <h2>Quando aprender algoritmos de F2L</h2>
-<p>Existem 41 casos de F2L. Você não precisa decorar todos. Quando já souber formar pares sozinho, procure os casos que parecem lentos ou estranhos, como quando as duas peças já estão presas num slot. A biblioteca do cfop.io tem os 41, cada um em todos os slots.</p>
+<p>Existem 41 casos de F2L. Você não precisa decorar todos. Quando já souber formar pares sozinho, procure os casos que parecem lentos ou estranhos, como quando as duas peças já estão presas num slot. Veja <a href="{pg.link('pt/algoritmos-f2l/')}">os 41 algoritmos de F2L</a> com imagens.</p>
 {go_box(pg, 'Veja os 41 casos', 'Cada um tem o seu alg, uma imagem e funciona em qualquer um dos quatro slots.', [('Abrir a biblioteca de F2L', pg.app('f2l-lib')), ('Aprender F2L', pg.app('f2l-learn'))])}
 '''
 
@@ -414,12 +414,12 @@ def _alg_faq(items):
 def p_oll(pg):
     cs = [dict(c, _o=c['n']) for c in OLL.values()]
     order = ['Cross (OCLL)', 'Corners done', 'T', 'P', 'C', 'W', 'Square', 'Lightning', 'Fish', 'Knight move', 'Awkward', 'L', 'I', 'Dot']
-    names = {'Cross (OCLL)': 'Cruz amarela já feita (OCLL)', 'Corners done': 'Todas as quinas já orientadas', 'T': 'Formas de T', 'P': 'Formas de P',
+    names = {'Cross (OCLL)': 'Cruz amarela já feita (OCLL)', 'Corners done': 'Todas as quinas já com o amarelo para cima', 'T': 'Formas de T', 'P': 'Formas de P',
              'C': 'Formas de C', 'W': 'Formas de W', 'Square': 'Quadrados', 'Lightning': 'Raios', 'Fish': 'Peixes', 'Knight move': 'Movimento do cavalo',
              'Awkward': 'Formas esquisitas', 'L': 'Formas de L', 'I': 'Formas de I (linhas)', 'Dot': 'Casos de ponto (sem meios amarelos)'}
     ids = {g: 'g-' + g.split()[0].lower() for g in order}
     notes = {'Cross (OCLL)': 'São os 7 casos da etapa 2 da <a href="{0}">OLL 2-look</a>. Aprenda esses primeiro.',
-             'Corners done': 'Só falta orientar os meios.',
+             'Corners done': 'Só falta virar os meios.',
              'Dot': 'Nenhum meio de cima está amarelo ainda. Costumam ser os algs mais longos, então quase todo mundo deixa para o final.'}
     body = f'''
 <p class="lede">A OLL (Orient the Last Layer, orientar a última camada) é a terceira etapa do CFOP. Ela deixa toda a face de cima amarela com um único algoritmo. Existem 57 casos de OLL, e esta página mostra um algoritmo para cada um.</p>
@@ -434,7 +434,7 @@ def p_oll(pg):
         if g == 'Cross (OCLL)':
             body += go_box(pg, 'Treine a OLL, não fique só lendo', 'O modo Aprender ensina alguns casos por dia e revisa cada um antes que você esqueça. Sem limite dá embaralhamentos sem fim dos casos que você escolher.', [('Aprender OLL', pg.app('learn')), ('Embaralhamentos sem fim', pg.app('unl'))])
     body += _alg_faq([('Quantos algoritmos OLL existem?', 'Existem 57 casos de OLL, então são 57 algoritmos. Quando a face de cima já sai toda amarela, isso se chama OLL skip e você não precisa de alg.'),
-                      ('Preciso aprender os 57?', 'Não. A OLL 2-look resolve todos os casos com só 10 algs. Muita gente usa ela até ficar abaixo de uns 20 segundos e depois aprende a OLL completa aos poucos.'),
+                      ('Preciso aprender os 57?', 'Não. A OLL 2-look resolve todos os casos com só 10 algs, em duas etapas. Muita gente usa ela até ficar abaixo de uns 20 segundos e depois aprende a OLL completa aos poucos.'),
                       ('Qual OLL aprender primeiro?', 'Comece pelos 7 casos com a cruz amarela já feita, porque você também usa eles na OLL 2-look. Depois aprenda casos curtos como a OLL 45 (T) e a OLL 44 (P), de só 6 movimentos.')])
     body += go_box(pg, 'Treine as 57', 'Escolha qualquer caso da biblioteca e treine com embaralhamentos de verdade. De graça e sem conta.', [('Abrir o treinador de OLL', pg.app('oll')), ('Biblioteca', pg.app('library'))])
     return body
@@ -480,7 +480,7 @@ def p_f2l(pg):
              'Both on top, white facing up': 'As duas peças em cima, branco para cima', 'Corner in place, edge in U face': 'Quina no slot, meio em cima',
              'Edge in place, corner in U face': 'Meio no slot, quina em cima', 'Edge and corner in place': 'As duas peças no slot'}
     notes = {'Basic inserts': 'O par já está formado, ou quase. Quase todos os outros casos terminam em uma destas, então aprenda essas primeiro.',
-             'Edge and corner in place': 'As duas peças estão no slot, mas no jeito errado. São as que mais vale a pena decorar.'}
+             'Edge and corner in place': 'As duas peças estão presas no slot, mas do jeito errado. São as que mais vale a pena decorar.'}
     body = f'''
 <p class="lede">F2L (First Two Layers, as duas primeiras camadas) é a segunda etapa do CFOP, logo depois da cruz. Você junta uma quina com o seu meio e coloca o par no slot dele, quatro vezes. Existem 41 casos de F2L, e esta página mostra um algoritmo para cada um.</p>
 <p>Você não precisa decorar os 41. Quase todos os cubistas resolvem o F2L entendendo como as peças se movem, e só procuram os casos que parecem lentos. <a href="{pg.link('pt/guias/como-aprender-f2l/')}">Como aprender F2L</a> explica como.</p>
