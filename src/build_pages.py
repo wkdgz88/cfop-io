@@ -1207,6 +1207,49 @@ TIMER = {
         good='es/guias/buen-tiempo-cubo-de-rubik/', cross='es/guias/como-planear-la-cruz/', faster='es/guias/como-ser-mas-rapido/'),
 }
 
+TIMER['hi'] = dict(
+    path='hi/timer/', title="Rubik's Cube timer (Hindi): फ्री टाइमर, स्क्रैम्बल, ao5 और ao12 के साथ · cfop.io",
+    desc="रूबिक क्यूब के लिए फ्री और आसान टाइमर। स्पेस (या फ़ोन पर टाइमर) दबाकर रखें, छोड़ते ही शुरू, और हर solve पर नया स्क्रैम्बल। आपका बेस्ट, ao5 और ao12 दिखाता है।",
+    h1='रूबिक क्यूब टाइमर', crumb=('गाइड', 'hi/guides/'),
+    js=dict(startHint='स्पेस दबाकर रखें, छोड़ें तो शुरू', touchHint='टाइमर दबाकर रखें, छोड़ें तो शुरू', stopHint='कोई भी की या टैप रोक देगा',
+            inspHint='इंस्पेक्शन। दबाकर रखें, छोड़ें तो शुरू', clear='टाइम मिटाएँ', sure='मिटाने के लिए फिर टैप करें'),
+    scr='स्क्रैम्बल', new='नया स्क्रैम्बल', best='बेस्ट', ao5='ao5', ao12='ao12', n='Solve', p2='+2', dnf='DNF', dl='हटाएँ',
+    insp='15 सेकंड इंस्पेक्शन', saved='सिर्फ़ इसी डिवाइस पर सेव होता है।',
+    text='''<h2>टाइमर कैसे इस्तेमाल करें</h2>
+<ol><li>ऊपर दिए मूव से क्यूब स्क्रैम्बल करें: सफ़ेद ऊपर, हरा सामने।</li>
+<li>स्पेस बार दबाकर रखें (फ़ोन पर टाइमर दबाकर रखें)। टाइम हरा हो जाए तो आप तैयार हैं।</li>
+<li>छोड़ें तो टाइमर शुरू। solve करें। रोकने के लिए कोई भी की दबाएँ या टैप करें।</li></ol>
+<p>आपके टाइम इसी डिवाइस पर रहते हैं। कुछ भी कहीं नहीं भेजा जाता, और अकाउंट की ज़रूरत नहीं।</p>
+<h2>ao5 और ao12 का मतलब क्या है?</h2>
+<p><b>ao5</b> आपके आखिरी 5 solve का औसत है, सबसे अच्छा और सबसे खराब हटाकर। <b>ao12</b> यही है, 12 solve पर। कॉम्पिटिशन में औसत इसलिए गिना जाता है ताकि एक लकी solve ज़्यादा न गिने। देखें <a href="{good}">अच्छा टाइम क्या है</a>।</p>
+<h2>इंस्पेक्शन क्या है?</h2>
+<p>कॉम्पिटिशन में शुरू करने से पहले क्यूब देखने के लिए 15 सेकंड मिलते हैं। 15 सेकंड के बाद शुरू करें तो 2 सेकंड जुड़ते हैं (+2), और 17 सेकंड के बाद solve नहीं गिना जाता (DNF)। कॉम्पिटिशन जैसी प्रैक्टिस के लिए ऊपर इंस्पेक्शन चालू करें, और उसमें <a href="{cross}">क्रॉस प्लान करें</a>।</p>
+<h2>स्क्रैम्बल के बारे में</h2>
+<p>हर स्क्रैम्बल 20 रैंडम मूव का है। कॉम्पिटिशन में कंप्यूटर रैंडम पोज़िशन चुनकर स्क्रैम्बल बनाता है, पर प्रैक्टिस के लिए 20 रैंडम मूव भी क्यूब को उतना ही अच्छे से मिक्स कर देते हैं।</p>''',
+    go=('किसी एक स्टेप में अटकते हैं?', 'टाइमर बताता है आप कितने तेज़ हैं। प्रैक्टिस आपको तेज़ बनाती है। F2L, OLL और PLL की अनगिनत स्क्रैम्बल से फ्री प्रैक्टिस करें।', 'F2L प्रैक्टिस', 'तेज़ कैसे बनें'),
+    good='hi/guides/achha-time-kya-hai/', cross='hi/guides/cross-kaise-banaye/', faster='hi/guides/tez-kaise-bane/')
+TIMER['fil'] = dict(
+    path='fil/timer/', title="Rubik's Cube timer: libre, may scramble, ao5 at ao12 · cfop.io",
+    desc="Libre at simpleng timer para sa Rubik's Cube. Pindutin nang matagal ang space (o ang timer sa phone), bitawan para magsimula, at may bagong scramble bawat solve. May best, ao5 at ao12.",
+    h1="Rubik's Cube timer", crumb=('Mga guide', 'fil/guides/'),
+    js=dict(startHint='Pindutin nang matagal ang space, bitawan para magsimula', touchHint='Pindutin nang matagal ang timer, bitawan para magsimula', stopHint='Kahit anong key o tap ay titigil',
+            inspHint='Inspection. Pindutin nang matagal, bitawan para magsimula', clear='Burahin ang oras', sure='I-tap ulit para burahin'),
+    scr='Scramble', new='Bagong scramble', best='Best', ao5='ao5', ao12='ao12', n='Solves', p2='+2', dnf='DNF', dl='Burahin',
+    insp='15s inspection', saved='Naka-save lang sa device na ito.',
+    text='''<h2>Paano gamitin ang timer</h2>
+<ol><li>I-scramble ang cube gamit ang moves sa itaas, puti sa itaas at berde sa harap.</li>
+<li>Pindutin nang matagal ang space bar (sa phone, pindutin ang timer). Kapag naging berde ang oras, handa ka na.</li>
+<li>Bitawan para magsimula. Mag-solve. Pindutin ang kahit anong key, o i-tap, para tumigil.</li></ol>
+<p>Nasa device na ito lang ang oras mo. Walang ipinapadala kahit saan, at walang account.</p>
+<h2>Ano ang ao5 at ao12?</h2>
+<p>Ang <b>ao5</b> ay average ng huling 5 solve mo, tinanggal ang pinakamabilis at pinakamabagal. Ang <b>ao12</b> ay pareho, sa 12 solve. Average ang ginagamit sa competition para hindi masyadong bumilang ang isang suwerteng solve. Tingnan kung <a href="{good}">ano ang magandang oras</a>.</p>
+<h2>Ano ang inspection?</h2>
+<p>Sa competition, may 15 segundo kang tingnan ang cube bago magsimula. Kapag nagsimula ka lagpas 15 segundo, may dagdag na 2 segundo (+2), at lagpas 17 segundo ay hindi bibilang ang solve (DNF). I-on ang inspection sa itaas para mag-practice na parang competition, at gamitin ito para <a href="{cross}">i-plano ang cross</a>.</p>
+<h2>Tungkol sa scrambles</h2>
+<p>Ang bawat scramble ay 20 random na moves. Sa competition, computer ang pumipili ng random na posisyon, pero para sa practice, kasing-gulo rin ng cube ang 20 random na moves.</p>''',
+    go=('Bumabagal sa isang step?', 'Sinasabi ng timer kung gaano ka kabilis. Ang drills ang nagpapabilis sa iyo. I-practice ang F2L, OLL at PLL nang walang katapusang scramble, libre.', 'I-drill ang F2L', 'Paano bumilis'),
+    good='fil/guides/magandang-oras/', cross='fil/guides/paano-mag-plano-ng-cross/', faster='fil/guides/paano-bumilis/')
+
 
 def timer_body(pg, T):
     js = json.dumps(T['js'], ensure_ascii=False)
@@ -1461,8 +1504,8 @@ def build():
             body = pll_case_body(pg, c, lang)
             pg.ld += faq_ld(pg, body)
             out[path] = render(pg, body)
-    # ---- cube timer, English and Spanish ----
-    for lang in ('en', 'es'):
+    # ---- cube timer, every language ----
+    for lang in TIMER:
         T = TIMER[lang]
         pg = Page(T['path'], T['title'], T['desc'], T['h1'], crumb=[T['crumb']], lang=lang,
                   alts={l: TIMER[l]['path'] for l in TIMER})
@@ -1499,7 +1542,10 @@ def build():
         items = ''.join(f'<li><a href="{pg.link(p)}"><b>{esc(h)}</b><span>{esc(b)}</span></a></li>' for e, p, t, d, h, b, f in ES.GUIDES)
         pg.ld = [{'@type': 'CollectionPage', 'name': ES.INDEX_NAME, 'url': pg.url(), 'description': pg.desc, 'inLanguage': L,
                   'hasPart': [{'@type': 'Article', 'headline': h, 'url': SITE + '/' + p} for e, p, t, d, h, b, f in ES.GUIDES]}]
-        tools = f'<h2>Herramientas</h2><ul class="list"><li><a href="{pg.link("es/cronometro/")}"><b>Cronómetro</b><span>Un cronómetro gratis con mezclas, ao5 y ao12.</span></a></li></ul>' if L == 'es' else ''
+        TOOLS = {'es': ('Herramientas', 'Cronómetro', 'Un cronómetro gratis con mezclas, ao5 y ao12.'),
+                 'hi': ('टूल', 'क्यूब टाइमर', 'स्क्रैम्बल, ao5 और ao12 वाला फ्री टाइमर।'),
+                 'fil': ('Mga tool', 'Cube timer', 'Libreng timer na may scramble, ao5 at ao12.')}
+        tools = (f'<h2>{TOOLS[L][0]}</h2><ul class="list"><li><a href="{pg.link(TIMER[L]["path"])}"><b>{TOOLS[L][1]}</b><span>{TOOLS[L][2]}</span></a></li></ul>') if L in TOOLS else ''
         out[ipath] = render(pg, f'<p class="lede">{esc(ilede)}</p><ul class="list">{items}</ul>{tools}<p>{imore.format(faq=pg.link(ES.FAQ_PAGE[0]))}</p>')
         fpath, ftitle, fdesc, fh1, flede, (gt, gx) = ES.FAQ_PAGE
         pg = Page(fpath, ftitle, fdesc, fh1, crumb=[], nav='faq', lang=L, alts=ALTS['faq/'])

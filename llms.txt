@@ -78,6 +78,9 @@
 - [2-look OLL](https://cfop.io/hi/guides/2-look-oll/): ऊपर का फ़ेस 10 alg से पीला बनाएँ। पूरे OLL से पहले यहीं से शुरू करें।
 - [2-look PLL](https://cfop.io/hi/guides/2-look-pll/): क्यूब 6 alg से पूरा करें: 2 कॉर्नर के लिए और 4 एज के लिए।
 - [F2L कैसे सीखें](https://cfop.io/hi/guides/f2l-kaise-seekhe/): 4 बेसिक इन्सर्ट, पेयर कैसे बनते हैं, और प्रैक्टिस कैसे करें।
+- [रूबिक क्यूब में तेज़ कैसे बनें](https://cfop.io/hi/guides/tez-kaise-bane/): आपका टाइम असल में कहाँ जाता है, और हर लेवल पर आगे क्या सीखें।
+- [क्रॉस कैसे प्लान करें](https://cfop.io/hi/guides/cross-kaise-banaye/): शुरू करने से पहले प्लान करें, नीचे बनाएँ, 8 मूव या कम में।
+- [रूबिक क्यूब का अच्छा टाइम क्या है?](https://cfop.io/hi/guides/achha-time-kya-hai/): हर लेवल का आम टाइम, और अगले लेवल के लिए क्या सीखें।
 - [OLL एल्गोरिदम](https://cfop.io/hi/oll-algorithms/): सभी 57 केस तस्वीरों के साथ, शेप के हिसाब से ग्रुप में।
 - [PLL एल्गोरिदम](https://cfop.io/hi/pll-algorithms/): सभी 21 केस तस्वीरों के साथ, दिखने के हिसाब से ग्रुप में।
 - [F2L एल्गोरिदम](https://cfop.io/hi/f2l-algorithms/): सभी 41 केस तस्वीरों के साथ, पीस कहाँ हैं उसके हिसाब से ग्रुप में।
@@ -92,6 +95,9 @@
 - [2-look OLL](https://cfop.io/fil/guides/2-look-oll/): Gawing dilaw ang mukha sa itaas gamit ang 10 alg. Dito magsimula bago ang full OLL.
 - [2-look PLL](https://cfop.io/fil/guides/2-look-pll/): Tapusin ang cube gamit ang 6 na alg: 2 para sa corners at 4 para sa edges.
 - [Paano matuto ng F2L](https://cfop.io/fil/guides/paano-matuto-ng-f2l/): Ang 4 na basic insert, paano nabubuo ang mga pair, at paano mag-practice.
+- [Paano bumilis sa Rubik's Cube](https://cfop.io/fil/guides/paano-bumilis/): Saan talaga napupunta ang oras mo, at ano ang susunod na aaralin sa bawat level.
+- [Paano mag-plano ng cross](https://cfop.io/fil/guides/paano-mag-plano-ng-cross/): I-plano bago magsimula, gawin sa ilalim, sa 8 moves o mas kaunti.
+- [Ano ang magandang oras sa Rubik's Cube?](https://cfop.io/fil/guides/magandang-oras/): Karaniwang oras sa bawat level, at ano ang aaralin para umabot sa susunod.
 - [OLL algorithms](https://cfop.io/fil/oll-algorithms/): Ang 57 case na may larawan, naka-grupo ayon sa hugis.
 - [PLL algorithms](https://cfop.io/fil/pll-algorithms/): Ang 21 case na may larawan, naka-grupo ayon sa itsura.
 - [F2L algorithms](https://cfop.io/fil/f2l-algorithms/): Ang 41 case na may larawan, naka-grupo ayon sa kung nasaan ang mga piraso.
