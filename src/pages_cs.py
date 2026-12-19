@@ -95,7 +95,7 @@ def g_what(pg):
 <li><b>Roux</b> postaví vlevo a vpravo dva bloky 1x2x3 a pak dokončí prostřední vrstvu a horní stranu. Potřebuje méně tahů a méně algoritmů, ale víc otáčení prostřední vrstvou (tahy M).</li>
 <li><b>ZZ</b> na začátku srovná orientaci všech hran, takže zbytek složíš jen tahy levé, pravé a horní strany.</li>
 </ul>
-<p>Se všemi třemi se dá dostat pod 10 sekund. Pro většinu lidí je CFOP nejlepší začátek, protože k němu je zdaleka nejvíc návodů, algoritmů a nástrojů na trénink.</p>
+<p>Se všemi třemi se dá dostat pod 10 sekund. Pro většinu lidí je CFOP nejlepší začátek, protože k němu je zdaleka nejvíc návodů, algoritmů a nástrojů na trénink. Co dál: <a href="{pg.link('cs/navody/jak-skladat-rychleji/')}">jak skládat rychleji</a> a <a href="{pg.link('cs/navody/jak-naplanovat-kriz/')}">jak naplánovat kříž</a>.</p>
 
 <h2>Kdo vymyslel CFOP?</h2>
 <p>CFOP se taky říká <b>Fridrichova metoda</b>, podle Jessiky Fridrich. Svou verzi zveřejnila na internetu v roce 1997 a pomohla ji proslavit. Nápady pro jednotlivé kroky přidalo mnoho skladačů.</p>
@@ -282,6 +282,110 @@ def g_f2l(pg):
 <p>F2L má 41 případů. Nemusíš je umět všechny nazpaměť. Až budeš umět stavět páry sám, najdi si případy, které ti připadají pomalé nebo divné, třeba když oba dílky uvíznou ve slotu. Podívej se na <a href="{pg.link('cs/algoritmy-f2l/')}">41 F2L algoritmů</a> s obrázky.</p>
 {go_box(pg, 'Prohlédni si 41 případů', 'Každý má svůj algoritmus, obrázek a funguje v kterémkoli ze čtyř slotů.', [('Otevřít knihovnu F2L', pg.app('f2l-lib')), ('Učit se F2L', pg.app('f2l-learn'))])}
 '''
+
+
+# ---------- být rychlejší (přímé odpovědi na to, co lidé hledají) ----------
+@guide('guides/how-to-get-faster/', 'cs/navody/jak-skladat-rychleji/', 'Jak skládat Rubikovu kostku rychleji: jednoduchý plán pro každou úroveň · cfop.io',
+       'Jak skládat Rubikovu kostku rychleji? Méně se zastavuj, plánuj kříž dopředu, nauč se nejdřív CFOP 2-look a pak celé, a trénuj algoritmy, dokud nejedou samy. Jasný plán pro každý čas.',
+       'Jak skládat Rubikovu kostku rychleji', 'Kam ti doopravdy mizí čas a co se naučit dál na každé úrovni.')
+def g_faster(pg):
+    L = pg.link
+    return f'''
+<p class="lede">Většina času se neztrácí pomalým otáčením, ale <b>pauzami</b>. Abys byl rychlejší, uč se CFOP krok po kroku, plánuj kříž ještě před začátkem, hledej další dílky, zatímco otáčíš, a trénuj algoritmy, dokud nad nimi nemusíš přemýšlet.</p>
+
+<h2>Kam ti mizí čas</h2>
+<p>Nahraj si jedno složení a pusť si ho. Uvidíš chvíle, kdy se ruce zastaví a oči hledají další dílek. Tyhle pauzy zaberou víc času než samotné otáčení. Nejsnazší cesta k rychlejším časům tedy není rychleji točit, ale méně se zastavovat.</p>
+
+<h2>Co se naučit dál podle tvého času</h2>
+<h3>Víc než 1 minuta</h3>
+<p>Dobře si osvoj <a href="{L('cs/navody/jak-slozit-rubikovu-kostku/')}">metodu pro začátečníky</a> a pak se na poslední vrstvu nauč <a href="{L('cs/navody/oll-2-look/')}">OLL 2-look</a> a <a href="{L('cs/navody/pll-2-look/')}">PLL 2-look</a>. Celkem 16 krátkých algoritmů, a to je ten největší skok.</p>
+<h3>Od 1 minuty do 40 sekund</h3>
+<p>Nauč se <a href="{L('cs/navody/jak-se-naucit-f2l/')}">F2L</a> na první dvě vrstvy: spoj roh s jeho hranou a vlož je do slotu najednou. Začni stavět kříž dole, ať vidíš další dílky.</p>
+<h3>Od 40 do 25 sekund</h3>
+<p>Nauč se <a href="{L('cs/algoritmy-pll/')}">celé PLL</a> (21 algoritmů). Objeví se v každém složení, takže se to rychle projeví. Trénuj, jak během inspekce <a href="{L('cs/navody/jak-naplanovat-kriz/')}">naplánovat celý kříž</a>.</p>
+<h3>Od 25 do 15 sekund</h3>
+<p>Uč se <a href="{L('cs/algoritmy-oll/')}">celé OLL</a> postupně, po pár případech, a v F2L trénuj look-ahead: toč tak pomalu, aby ses nikdy nemusel zastavit.</p>
+<h3>Pod 15 sekund</h3>
+<p>Teď rozhodují detaily: lepší algoritmy na těžké případy F2L, méně otáčení celou kostkou a skládání s jakoukoli barvou dole.</p>
+
+<h2>5 návyků, které pomůžou na každé úrovni</h2>
+<ol>
+<li><b>Zpomal, abys zrychlil.</b> Udělej pár složení napůl rychlosti, ale ani jednou se nezastav. Bude ti to připadat pomalé, ale časy půjdou dolů.</li>
+<li><b>Využij inspekci.</b> Na soutěži máš 15 sekund na prohlédnutí kostky, než začneš. Naplánuj si v nich kříž.</li>
+<li><b>Trénuj, nejen se dívej.</b> Když se jednou podíváš na video, algoritmus pochopíš. Když si ho znovu a znovu sám vybavíš, zapamatuješ si ho.</li>
+<li><b>Trénuj svůj nejpomalejší krok.</b> Měř si čas každého kroku. Jestli ti F2L zabere polovinu času, trénuj F2L.</li>
+<li><b>Pořiď si speedcube.</b> Magnetický speedcube se točí lehce a nezasekává se. Sám tě rychlým neudělá, ale stará tuhá kostka tě brzdí.</li>
+</ol>
+{go_box(pg, 'Trénuj krok, který tě brzdí', 'Režim Učit se tě každý den naučí pár případů a zopakuje je, než je zapomeneš. Zdarma, bez účtu.', [('Trénovat F2L', pg.app('f2l')), ('Trénovat OLL', pg.app('oll')), ('Trénovat PLL', pg.app('pll'))])}
+''' + _alg_faq([('Jak dlouho trvá dostat se pod 1 minutu?', 'S pár krátkými tréninky týdně se většina lidí dostane pod minutu během několika týdnů, jakmile se naučí OLL a PLL 2-look.'),
+                ('Musím se naučit všechny algoritmy, abych byl rychlý?', 'Ne. S OLL 2-look, celým PLL a intuitivním F2L se spousta lidí dostane pod 20 sekund. Celé OLL pomáhá nejvíc až potom.'),
+                ('Udělá mě lepší kostka rychlejším?', 'Trochu. Magnetický speedcube je plynulejší než kostka z obchodu a nezasekává se. Trénink je ale mnohem důležitější.')]) + \
+        f'<p>Chceš sledovat svoje časy? Použij <a href="{L("cs/stopky/")}">stopky na Rubikovu kostku</a> zdarma.</p>'
+
+
+@guide('guides/how-to-plan-the-cross/', 'cs/navody/jak-naplanovat-kriz/', 'Jak naplánovat kříž na Rubikově kostce (na 8 tahů nebo méně) · cfop.io',
+       'Jak rychle složit bílý kříž: naplánuj ho během inspekce, stav ho dole a zvládni ho na 8 tahů nebo méně. Jednoduché tipy a cvičení pro začátečníky.',
+       'Jak naplánovat kříž', 'Naplánuj ho před začátkem, stav ho dole, na 8 tahů nebo méně.')
+def g_cross(pg):
+    return f'''
+<p class="lede">Kříž je první krok CFOP: čtyři bílé hrany kolem bílého středu, každá sladěná se středem své strany. Každý kříž jde složit na <b>8 tahů nebo méně</b> a dobří skladači si celý kříž naplánují dřív, než udělají první tah.</p>
+
+<h2>Stav kříž dole</h2>
+<p>Hodně začátečníků staví kříž nahoře, aby na něj viděli. V CFOP se staví <b>dole</b>, protože další krok, F2L, se staví na něm. Když máš bílou pořád dole, nemusíš po kříži kostku otáčet. Pár dní ti to bude připadat divné, pak si zvykneš.</p>
+
+<h2>Jak ho naplánovat, krok za krokem</h2>
+<ol>
+<li><b>Najdi všechny čtyři bílé hrany.</b> Než cokoli otočíš, zjisti, kde je každá z nich.</li>
+<li><b>Naplánuj první dvě.</b> Vyber dvě hrany, které jdou snadno dolů, a v hlavě si projdi tahy.</li>
+<li><b>Sleduj zbylé dvě.</b> Všimni si, kam se poslední dvě hrany posunou po prvních tazích.</li>
+<li><b>Slož ho bez zastavení.</b> Postav celý kříž najednou a očima už hledej první pár F2L.</li>
+</ol>
+<p>Ze začátku se netrap plánováním všech čtyř. Naplánovat dvě je skvělý začátek. Na soutěži máš 15 sekund na prohlédnutí kostky, než začneš. Tomu se říká inspekce a právě v ní se plánuje kříž.</p>
+
+<h2>Tipy na kratší kříž</h2>
+<ul>
+<li><b>Řeš hrany vůči sobě.</b> Když jsou dvě bílé hrany už vedle sebe ve správném pořadí, můžeš je vložit najednou.</li>
+<li><b>Středy srovnej až nakonec.</b> Dej hrany do správného pořadí a na konci jedním otočením spodní vrstvy všechno sladíš.</li>
+<li><b>Počítej tahy.</b> Jestli ti kříž často zabere víc než 8 tahů, existovala kratší cesta. Zamíchej stejně znovu a najdi ji.</li>
+</ul>
+
+<h2>Jednoduché cvičení</h2>
+<p>Zamíchej kostku, 15 sekund se dívej, pak zavři oči a zkus postavit kříž naslepo. Otevři oči a zkontroluj to. Ze začátku se často spleteš, a o to právě jde: učí tě to plánovat dopředu.</p>
+{go_box(pg, 'Další krok: první dvě vrstvy', 'Po kříži přichází F2L, kde se ztrácí nejvíc času. Trénuj s nekonečným zamícháním.', [('Učit se F2L', pg.app('f2l-learn')), ('Návod na F2L', pg.link('cs/navody/jak-se-naucit-f2l/'))])}
+''' + _alg_faq([('Kolik tahů má mít kříž?', 'Každý kříž jde složit na 8 tahů nebo méně a nejkratší řešení bílého kříže má v průměru asi 6 tahů. Pokud ti často zabere 10 a víc, trénuj plánování.'),
+                ('Musím stavět kříž dole?', 'Pro CFOP ano. S křížem dole vidíš dílky pro F2L a po kříži nemusíš kostku otáčet.'),
+                ('Jakou barvou mám začínat?', 'Většina lidí začíná bílou a to je v pořádku. Někteří rychlí skladači začínají jakoukoli barvou, a tak často najdou snazší kříž. To se uč až později.')])
+
+
+@guide('guides/good-rubiks-cube-time/', 'cs/navody/dobry-cas-rubikova-kostka/', 'Jaký je dobrý čas na Rubikově kostce? Průměrné časy podle úrovně · cfop.io',
+       'Dobrý čas na Rubikově kostce: pro začátečníka je dobré pod 1 minutu, pod 30 sekund je rychlé a pod 20 sekund výborné. Časy pro každou úroveň a jak se na ně dostat.',
+       'Jaký je dobrý čas na Rubikově kostce?', 'Běžné časy pro každou úroveň a co se naučit, abys postoupil o úroveň výš.')
+def g_goodtime(pg):
+    rows = [('První složení', 'často 5 až 30 minut', 'Úplně normální. Postupuješ podle návodu poprvé.'),
+            ('Metoda pro začátečníky', '1 až 2 minuty', 'Složíš kostku bez návodu.'),
+            ('OLL a PLL 2-look', '40 sekund až 1 minuta', 'Používáš první kroky CFOP.'),
+            ('Celé PLL, trochu F2L', '25 až 40 sekund', 'Rychlejší než skoro všichni, koho znáš.'),
+            ('Celý CFOP', 'pod 20 sekund', 'Výborné. Spousta skladačů si dává za cíl „sub-20“.'),
+            ('Nejlepší závodníci', 'průměr pod 7 sekund', 'Roky každodenního tréninku.')]
+    tbl = ''.join(f'<tr><td>{esc(a_)}</td><td><b>{esc(b)}</b></td><td>{esc(c)}</td></tr>' for a_, b, c in rows)
+    L = pg.link
+    return f'''
+<p class="lede">Pro začátečníka je dobrý čas složit kostku <b>pod 1 minutu</b>. Pod 30 sekund je rychlé a pod 20 sekund výborné. Nejrychlejší skladači na světě ji složí i pod 3 sekundy, ale to trvá roky.</p>
+
+<h2>Časy podle úrovně</h2>
+<p>Jsou to přibližné, běžné časy. Každý se učí svým tempem.</p>
+<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Úroveň</th><th>Běžný čas</th><th>Co to znamená</th></tr></thead><tbody>{tbl}</tbody></table></div>
+
+<h2>Co znamená „sub-20“ a „ao5“</h2>
+<p><b>Sub-20</b> znamená „pod 20 sekund“. Skladači tak označují cíle: sub-1 (minuta), sub-30, sub-20, sub-10.</p>
+<p><b>ao5</b> znamená „průměr z 5“ (average of 5). Uděláš 5 složení, nejlepší a nejhorší vyškrtneš a zbylá 3 zprůměruješ. Takhle se počítá pořadí na soutěžích, aby jedno šťastné složení moc neznamenalo. <b>ao12</b> je totéž s 12 složeními.</p>
+
+<h2>Jak se dostat o úroveň výš</h2>
+<p>Cesta od začátečníka k rychlým časům je hlavně v tom, naučit se <a href="{L('cs/navody/co-je-cfop/')}">CFOP</a> krok po kroku a trénovat bez pauz. Plán pro každou úroveň najdeš v návodu <a href="{L('cs/navody/jak-skladat-rychleji/')}">jak skládat rychleji</a>.</p>
+{go_box(pg, 'Změř si svůj čas', 'Stopky na Rubikovu kostku zdarma, se zamícháním, ao5 a ao12. Tvoje časy zůstanou jen ve tvém zařízení.', [('Otevřít stopky', L('cs/stopky/')), ('Jak zrychlit', L('cs/navody/jak-skladat-rychleji/'))])}
+''' + _alg_faq([('Jaký je dobrý čas pro začátečníka?', 'Pro začátečníka je dobrý cíl pod 1 minutu. S metodou pro začátečníky je skvělé i pod 2 minuty.'),
+                ('Jaký je průměrný čas složení Rubikovy kostky?', 'Většina lidí, kteří se naučí metodu pro začátečníky, skládá za 1 až 2 minuty. Kdo se naučí CFOP, obvykle se dostane pod 30 sekund.'),
+                ('Je 30 sekund dobrý čas?', 'Ano. Složit kostku za 30 sekund je rychlejší než skoro každý, kdo ji umí složit. Dalším cílem je sub-20.')])
 
 
 INDEX = ('cs/navody/', 'CFOP návod: notace Rubikovy kostky, F2L, OLL a PLL 2-look · cfop.io',
@@ -519,3 +623,27 @@ LANG = 'cs'
 CRUMB = 'Návody'
 INDEX_NAME = 'Návody cfop.io'
 LLMS = ('Česky', 'cfop.io česky: stejný trenažér, v češtině', 'Časté otázky')
+
+TIMER = dict(
+    path='cs/stopky/', title='Stopky na Rubikovu kostku: zdarma, se zamícháním, ao5 a ao12 · cfop.io',
+    desc='Jednoduché stopky na Rubikovu kostku zdarma. Podrž mezerník (nebo stopky na mobilu), pusť a čas běží. Ke každému složení nové zamíchání. Ukazuje nejlepší čas, ao5 a ao12.',
+    h1='Stopky na Rubikovu kostku', crumb=('Návody', 'cs/navody/'),
+    js=dict(startHint='Podrž mezerník, pusť a čas běží', touchHint='Podrž stopky, pusť a čas běží', stopHint='Zastavíš libovolnou klávesou nebo klepnutím',
+            inspHint='Inspekce. Podrž a pusť, čas poběží', clear='Smazat časy', sure='Klepni znovu pro smazání'),
+    scr='Zamíchání', new='Nové zamíchání', best='Nejlepší', ao5='ao5', ao12='ao12', n='Složení', p2='+2', dnf='DNF', dl='Smazat',
+    insp='Inspekce 15 s', saved='Uloženo jen v tomto zařízení.',
+    text='''<h2>Jak stopky používat</h2>
+<ol><li>Zamíchej kostku podle tahů nahoře, s bílou nahoře a zelenou vepředu.</li>
+<li>Podrž mezerník (na mobilu podrž stopky). Až čas zezelená, jsi připravený.</li>
+<li>Pusť a čas běží. Slož kostku. Zastavíš libovolnou klávesou nebo klepnutím.</li></ol>
+<p>Tvoje časy zůstávají v tomto zařízení. Nic se nikam neposílá a nepotřebuješ účet.</p>
+<h2>Co znamená ao5 a ao12?</h2>
+<p><b>ao5</b> je tvůj průměr z 5: posledních 5 složení bez nejlepšího a nejhoršího, zprůměrovaných. <b>ao12</b> je totéž z 12 složení. Na soutěžích se počítají průměry, protože jedno šťastné složení pak moc neznamená. Podívej se, <a href="{good}">jaký je dobrý čas</a>.</p>
+<h2>Co je inspekce?</h2>
+<p>Na soutěži máš 15 sekund na prohlédnutí kostky, než začneš. Když začneš po 15 sekundách, přičtou se 2 sekundy (+2), a po 17 sekundách se složení nepočítá (DNF). Zapni si inspekci nahoře, ať trénuješ jako na soutěži, a využij ji k tomu, abys <a href="{cross}">naplánoval kříž</a>.</p>
+<h2>O zamíchání</h2>
+<p>Každé zamíchání má 20 náhodných tahů. Na soutěžích se používají zamíchání z počítače, která vyberou náhodnou pozici, ale na trénink zamíchá kostku 20 náhodných tahů stejně dobře.</p>''',
+    go=('Zasekáváš se v jednom kroku?', 'Stopky ti řeknou, jak jsi rychlý. Rychlejším tě udělá trénink. Trénuj F2L, OLL a PLL s nekonečným zamícháním, zdarma.', 'Trénovat F2L', 'Jak skládat rychleji'),
+    good='cs/navody/dobry-cas-rubikova-kostka/', cross='cs/navody/jak-naplanovat-kriz/', faster='cs/navody/jak-skladat-rychleji/')
+
+TOOLS = ('Nástroje', 'Stopky', 'Stopky na Rubikovu kostku zdarma, se zamícháním, ao5 a ao12.')

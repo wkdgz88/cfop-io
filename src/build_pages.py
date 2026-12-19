@@ -1421,6 +1421,9 @@ def build():
     ES.LANG, ES.CRUMB, ES.INDEX_NAME = 'es', 'Guías', 'Guías de cfop.io'
     ES.LLMS = ('En español', 'cfop.io en español: el mismo entrenador, en español', 'Preguntas frecuentes')
     MODS = [ES, pages_pt, pages_hi, pages_fil, pages_id, pages_cs]
+    for M in MODS:  # a language module may bring its own timer page
+        if hasattr(M, 'TIMER'):
+            TIMER[M.LANG] = M.TIMER
     # every page's language versions, for hreflang: {en path: {lang: path}}
     ALTS = {'': {'en': ''}, 'guides/': {'en': 'guides/'}, 'faq/': {'en': 'faq/'}}
     for M in MODS:
@@ -1545,6 +1548,8 @@ def build():
         TOOLS = {'es': ('Herramientas', 'Cronómetro', 'Un cronómetro gratis con mezclas, ao5 y ao12.'),
                  'hi': ('टूल', 'क्यूब टाइमर', 'स्क्रैम्बल, ao5 और ao12 वाला फ्री टाइमर।'),
                  'fil': ('Mga tool', 'Cube timer', 'Libreng timer na may scramble, ao5 at ao12.')}
+        if hasattr(ES, 'TOOLS'):
+            TOOLS[L] = ES.TOOLS
         tools = (f'<h2>{TOOLS[L][0]}</h2><ul class="list"><li><a href="{pg.link(TIMER[L]["path"])}"><b>{TOOLS[L][1]}</b><span>{TOOLS[L][2]}</span></a></li></ul>') if L in TOOLS else ''
         out[ipath] = render(pg, f'<p class="lede">{esc(ilede)}</p><ul class="list">{items}</ul>{tools}<p>{imore.format(faq=pg.link(ES.FAQ_PAGE[0]))}</p>')
         fpath, ftitle, fdesc, fh1, flede, (gt, gx) = ES.FAQ_PAGE

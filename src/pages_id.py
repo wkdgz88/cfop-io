@@ -97,7 +97,7 @@ def g_what(pg):
 <li><b>Roux</b> menyusun dua blok 1x2x3 di kiri dan kanan, lalu menyelesaikan layer tengah dan sisi atas. Gerakan dan rumusnya lebih sedikit, tapi lebih banyak memutar slice tengah (gerakan M).</li>
 <li><b>ZZ</b> dimulai dengan membetulkan orientasi semua edge, jadi sisanya bisa diselesaikan cuma dengan putaran kiri, kanan, dan atas.</li>
 </ul>
-<p>Ketiganya bisa membawa kamu ke bawah 10 detik. Untuk kebanyakan orang, CFOP adalah tempat mulai terbaik, karena tutorial, rumus, dan alat latihannya paling banyak.</p>
+<p>Ketiganya bisa membawa kamu ke bawah 10 detik. Untuk kebanyakan orang, CFOP adalah tempat mulai terbaik, karena tutorial, rumus, dan alat latihannya paling banyak. Rencana selanjutnya: <a href="{pg.link('id/panduan/cara-cepat-main-rubik/')}">cara jadi lebih cepat</a> dan <a href="{pg.link('id/panduan/cara-merencanakan-cross/')}">cara merencanakan cross</a>.</p>
 
 <h2>Siapa yang menciptakan CFOP?</h2>
 <p>CFOP juga disebut <b>metode Fridrich</b>, dari nama Jessica Fridrich. Dia memublikasikan versinya di internet tahun 1997 dan ikut membuatnya populer. Banyak cuber yang menyumbang ide untuk tahap-tahapnya.</p>
@@ -284,6 +284,110 @@ def g_f2l(pg):
 <p>Ada 41 case F2L. Kamu tidak perlu menghafal semuanya. Kalau kamu sudah bisa membuat pair sendiri, cari case yang terasa lambat atau aneh, misalnya kalau kedua kepingan tersangkut di slot. Lihat <a href="{pg.link('id/rumus-f2l/')}">41 rumus F2L</a> dengan gambar.</p>
 {go_box(pg, 'Lihat 41 case', 'Masing-masing punya rumus sendiri, gambar, dan bisa dipakai di slot mana saja dari empat slot.', [('Buka koleksi F2L', pg.app('f2l-lib')), ('Belajar F2L', pg.app('f2l-learn'))])}
 '''
+
+
+# ---------- jadi lebih cepat (jawaban langsung untuk yang sering dicari) ----------
+@guide('guides/how-to-get-faster/', 'id/panduan/cara-cepat-main-rubik/', 'Cara cepat main rubik 3x3: rencana simpel untuk tiap level · cfop.io',
+       'Cara cepat main rubik 3x3: kurangi berhenti, rencanakan cross dulu, pelajari 2-look lalu full CFOP, dan latih rumus sampai jalan sendiri. Rencana jelas untuk tiap waktu.',
+       'Cara jadi lebih cepat main rubik', 'Ke mana sebenarnya waktumu habis, dan apa yang dipelajari berikutnya di tiap level.')
+def g_faster(pg):
+    L = pg.link
+    return f'''
+<p class="lede">Kebanyakan waktu habis bukan karena memutar terlalu pelan, tapi karena <b>berhenti</b>. Supaya lebih cepat, pelajari CFOP satu tahap demi satu tahap, rencanakan cross sebelum mulai, cari kepingan berikutnya sambil memutar, dan latih rumus sampai kamu tidak perlu berpikir lagi.</p>
+
+<h2>Ke mana waktumu habis</h2>
+<p>Coba rekam satu solve kamu. Kamu akan lihat momen-momen saat tangan berhenti dan mata sibuk mencari kepingan berikutnya. Jeda-jeda ini makan waktu lebih banyak daripada memutar. Jadi cara paling gampang untuk jadi lebih cepat bukan memutar lebih cepat, tapi lebih jarang berhenti.</p>
+
+<h2>Apa yang dipelajari berikutnya, sesuai waktumu</h2>
+<h3>Lebih dari 1 menit</h3>
+<p>Kuasai dulu <a href="{L('id/panduan/cara-menyelesaikan-rubik/')}">metode pemula</a>, lalu pelajari <a href="{L('id/panduan/oll-2-look/')}">OLL 2-look</a> dan <a href="{L('id/panduan/pll-2-look/')}">PLL 2-look</a> untuk last layer. Total 16 rumus pendek, dan ini lompatan terbesar.</p>
+<h3>1 menit sampai 40 detik</h3>
+<p>Pelajari <a href="{L('id/panduan/cara-belajar-f2l/')}">F2L</a> untuk dua layer pertama: gabungkan corner dengan edge-nya dan masukkan berdua sekaligus. Mulai buat cross di bawah, supaya kepingan berikutnya tetap kelihatan.</p>
+<h3>40 sampai 25 detik</h3>
+<p>Pelajari <a href="{L('id/rumus-pll/')}">full PLL</a> (21 rumus). PLL muncul di setiap solve, jadi hasilnya cepat terasa. Latih <a href="{L('id/panduan/cara-merencanakan-cross/')}">merencanakan seluruh cross</a> saat inspeksi.</p>
+<h3>25 sampai 15 detik</h3>
+<p>Pelajari <a href="{L('id/rumus-oll/')}">full OLL</a> sedikit-sedikit, dan latih look-ahead di F2L: putar cukup pelan supaya kamu tidak pernah berhenti.</p>
+<h3>Di bawah 15 detik</h3>
+<p>Sekarang hal-hal kecil yang menentukan: rumus yang lebih bagus untuk case F2L yang susah, lebih jarang memutar seluruh rubik, dan bisa solve dengan warna apa saja di bawah.</p>
+
+<h2>5 kebiasaan yang membantu di semua level</h2>
+<ol>
+<li><b>Pelan-pelan supaya cepat.</b> Lakukan beberapa solve dengan setengah kecepatan, tanpa berhenti sekali pun. Rasanya lambat, tapi waktumu turun.</li>
+<li><b>Manfaatkan inspeksi.</b> Di kompetisi, kamu dapat 15 detik untuk mengamati rubik sebelum mulai. Pakai waktu itu untuk merencanakan cross.</li>
+<li><b>Latihan, jangan cuma nonton.</b> Nonton video sekali membuat kamu paham rumusnya. Mengingatnya sendiri berulang-ulang yang membuatnya nempel.</li>
+<li><b>Latih bagian yang paling lambat.</b> Lihat waktu tiap tahap. Kalau setengah waktumu habis di F2L, latih F2L.</li>
+<li><b>Pakai speedcube.</b> Speedcube magnetik berputar dengan lancar dan tidak nyangkut. Speedcube saja tidak membuatmu cepat, tapi rubik lama yang seret bisa menahanmu.</li>
+</ol>
+{go_box(pg, 'Latih tahap yang paling lambat', 'Mode Belajar mengajarkan beberapa case tiap hari dan mengulangnya sebelum kamu lupa. Gratis, tanpa akun.', [('Latih F2L', pg.app('f2l')), ('Latih OLL', pg.app('oll')), ('Latih PLL', pg.app('pll'))])}
+''' + _alg_faq([('Berapa lama sampai bisa di bawah 1 menit?', 'Dengan beberapa sesi latihan singkat tiap minggu, kebanyakan orang bisa di bawah 1 menit beberapa minggu setelah belajar OLL dan PLL 2-look.'),
+                ('Apakah harus hafal semua rumus supaya cepat?', 'Tidak. Dengan OLL 2-look, full PLL dan intuitive F2L, banyak orang bisa di bawah 20 detik. Setelah itu, full OLL yang paling membantu.'),
+                ('Apakah rubik yang bagus membuat kamu lebih cepat?', 'Sedikit. Speedcube magnetik lebih lancar daripada rubik dari toko mainan dan tidak nyangkut. Tapi latihan jauh lebih berpengaruh.')]) + \
+        f'<p>Mau mencatat waktumu? Pakai <a href="{L("id/timer/")}">timer rubik</a> gratis.</p>'
+
+
+@guide('guides/how-to-plan-the-cross/', 'id/panduan/cara-merencanakan-cross/', 'Cara membuat cross rubik dengan cepat: rencanakan dalam 8 langkah atau kurang · cfop.io',
+       'Cara membuat cross putih rubik 3x3 dengan cepat: rencanakan saat inspeksi, buat di bawah, dan selesaikan dalam 8 langkah atau kurang. Tips simpel dan latihan untuk pemula.',
+       'Cara merencanakan cross', 'Rencanakan sebelum mulai, buat di bawah, 8 langkah atau kurang.')
+def g_cross(pg):
+    return f'''
+<p class="lede">Cross adalah tahap pertama CFOP: empat edge putih di sekeliling center putih, masing-masing cocok dengan center di sampingnya. Setiap cross bisa diselesaikan dalam <b>8 langkah atau kurang</b>, dan cuber yang jago merencanakan seluruh cross sebelum memutar.</p>
+
+<h2>Buat cross di bawah</h2>
+<p>Waktu baru mulai, banyak orang membuat cross di atas supaya kelihatan. Di CFOP, cross dibuat di <b>bawah</b>, karena tahap berikutnya, F2L, dibangun di atasnya. Kalau putih selalu di bawah, kamu tidak perlu membalik rubik setelah cross. Beberapa hari pertama terasa aneh, lalu jadi biasa.</p>
+
+<h2>Cara merencanakannya, langkah demi langkah</h2>
+<ol>
+<li><b>Cari keempat edge putih.</b> Sebelum memutar apa pun, lihat di mana posisi tiap edge.</li>
+<li><b>Rencanakan dua yang pertama.</b> Pilih dua edge yang gampang diturunkan, dan pikirkan langkahnya di kepala.</li>
+<li><b>Perhatikan dua sisanya.</b> Lihat ke mana dua edge terakhir pindah setelah langkah pertama.</li>
+<li><b>Buat tanpa berhenti.</b> Selesaikan seluruh cross sekaligus, sambil mata mencari pair F2L pertama.</li>
+</ol>
+<p>Di awal, tidak usah khawatir harus merencanakan keempatnya. Bisa merencanakan dua saja sudah awal yang bagus. Di kompetisi, kamu dapat 15 detik untuk mengamati rubik sebelum mulai. Ini namanya inspeksi, dan di situlah cross direncanakan.</p>
+
+<h2>Tips supaya cross lebih pendek</h2>
+<ul>
+<li><b>Atur edge relatif satu sama lain.</b> Kalau dua edge putih sudah bersebelahan dengan urutan yang benar, kamu bisa memasukkan keduanya sekaligus.</li>
+<li><b>Cocokkan center di akhir.</b> Pasang edge dengan urutan yang benar, lalu putar layer bawah sekali di akhir supaya semuanya cocok.</li>
+<li><b>Hitung langkahmu.</b> Kalau cross kamu sering lebih dari 8 langkah, sebenarnya ada jalan yang lebih pendek. Ulangi scramble yang sama dan cari jalannya.</li>
+</ul>
+
+<h2>Satu latihan simpel</h2>
+<p>Acak rubiknya, amati selama 15 detik, lalu tutup mata dan coba buat cross tanpa melihat. Buka mata dan cek. Awalnya bakal sering salah, dan memang itu tujuannya: latihan ini mengajarkan kamu berpikir dulu sebelum memutar.</p>
+{go_box(pg, 'Berikutnya: dua layer pertama', 'Setelah cross ada F2L, tahap yang paling banyak makan waktu. Latih dengan scramble tanpa henti.', [('Belajar F2L', pg.app('f2l-learn')), ('Panduan F2L', pg.link('id/panduan/cara-belajar-f2l/'))])}
+''' + _alg_faq([('Cross harusnya berapa langkah?', 'Setiap cross bisa diselesaikan dalam 8 langkah atau kurang, dan jalan terpendek untuk cross putih rata-rata sekitar 6 langkah. Kalau punyamu sering 10 langkah atau lebih, latih cara merencanakannya.'),
+                ('Apakah cross harus dibuat di bawah?', 'Untuk CFOP, iya. Dengan cross di bawah, kepingan F2L tetap kelihatan, dan kamu tidak perlu membalik rubik setelah cross.'),
+                ('Mulai dari warna apa?', 'Kebanyakan orang mulai dari putih, dan itu tidak apa-apa. Beberapa cuber cepat bisa mulai dari warna apa saja, jadi sering dapat cross yang lebih gampang. Ini dipelajari nanti saja.')])
+
+
+@guide('guides/good-rubiks-cube-time/', 'id/panduan/waktu-rubik-yang-bagus/', 'Berapa waktu rubik yang bagus? Rata-rata waktu tiap level, sampai rekor rubik · cfop.io',
+       'Berapa waktu rubik 3x3 yang bagus? Untuk pemula, di bawah 1 menit itu bagus, di bawah 30 detik itu cepat, dan di bawah 20 detik keren banget. Waktu tiap level sampai rekor rubik, dan cara mencapainya.',
+       'Berapa waktu rubik yang bagus?', 'Waktu yang umum di tiap level, dan apa yang dipelajari untuk naik level.')
+def g_goodtime(pg):
+    rows = [('Solve pertama', 'Sering 5 sampai 30 menit', 'Normal banget. Kamu baru pertama kali mengikuti langkah-langkahnya.'),
+            ('Metode pemula', '1 sampai 2 menit', 'Kamu bisa solve tanpa melihat panduan.'),
+            ('OLL dan PLL 2-look', '40 detik sampai 1 menit', 'Kamu sudah pakai tahap-tahap pertama CFOP.'),
+            ('Full PLL, sedikit F2L', '25 sampai 40 detik', 'Lebih cepat dari kebanyakan orang yang kamu kenal.'),
+            ('Full CFOP', 'Di bawah 20 detik', 'Keren banget. Banyak cuber menargetkan "sub-20".'),
+            ('Kompetitor top', 'Rata-rata di bawah 7 detik', 'Latihan tiap hari selama bertahun-tahun.')]
+    tbl = ''.join(f'<tr><td>{esc(a_)}</td><td><b>{esc(b)}</b></td><td>{esc(c)}</td></tr>' for a_, b, c in rows)
+    L = pg.link
+    return f'''
+<p class="lede">Untuk pemula, menyelesaikan rubik <b>di bawah 1 menit</b> itu waktu yang bagus. Di bawah 30 detik itu cepat, dan di bawah 20 detik keren banget. Cuber tercepat di dunia bisa menyelesaikannya di bawah 3 detik, tapi itu butuh latihan bertahun-tahun.</p>
+
+<h2>Waktu di tiap level</h2>
+<p>Ini perkiraan waktu yang umum. Setiap orang belajar dengan kecepatannya sendiri.</p>
+<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Level</th><th>Waktu umum</th><th>Artinya</th></tr></thead><tbody>{tbl}</tbody></table></div>
+
+<h2>Arti "sub-20" dan "ao5"</h2>
+<p><b>Sub-20</b> artinya "di bawah 20 detik". Cuber memakainya untuk target: sub-1 (menit), sub-30, sub-20, sub-10.</p>
+<p><b>ao5</b> artinya "average of 5", rata-rata dari 5. Kamu melakukan 5 solve, buang yang terbaik dan terburuk, lalu rata-ratakan 3 sisanya. Begitulah peringkat di kompetisi dihitung, supaya satu solve yang hoki tidak terlalu berpengaruh. <b>ao12</b> sama saja, dengan 12 solve.</p>
+
+<h2>Cara naik ke level berikutnya</h2>
+<p>Jalan dari pemula ke cepat kebanyakan adalah belajar <a href="{L('id/panduan/apa-itu-cfop/')}">CFOP</a> satu tahap demi satu tahap dan latihan tanpa berhenti. Lihat rencana untuk tiap level: <a href="{L('id/panduan/cara-cepat-main-rubik/')}">cara jadi lebih cepat</a>.</p>
+{go_box(pg, 'Cek waktumu', 'Timer rubik gratis dengan scramble, ao5 dan ao12. Waktumu tetap tersimpan di perangkatmu.', [('Buka timer', L('id/timer/')), ('Jadi lebih cepat', L('id/panduan/cara-cepat-main-rubik/'))])}
+''' + _alg_faq([('Berapa waktu yang bagus untuk pemula?', 'Untuk pemula, di bawah 1 menit adalah target yang bagus. Di bawah 2 menit dengan metode pemula juga sudah keren.'),
+                ('Berapa rata-rata waktu menyelesaikan rubik?', 'Kebanyakan orang yang belajar metode pemula butuh 1 sampai 2 menit. Yang belajar CFOP biasanya bisa turun ke bawah 30 detik.'),
+                ('Apakah 30 detik itu waktu yang bagus?', 'Iya. Solve 30 detik lebih cepat dari hampir semua orang yang bisa menyelesaikan rubik. Target berikutnya sub-20.')])
 
 
 INDEX = ('id/panduan/', 'Panduan metode CFOP: notasi rubik, F2L, OLL dan PLL 2-look · cfop.io',
@@ -525,3 +629,26 @@ LANG = 'id'
 CRUMB = 'Panduan'
 INDEX_NAME = 'Panduan cfop.io'
 LLMS = ('Dalam bahasa Indonesia', 'cfop.io dalam bahasa Indonesia: trainer yang sama, dalam bahasa Indonesia', 'FAQ')
+
+TIMER = dict(
+    path='id/timer/', title='Timer rubik gratis: dengan scramble, ao5 dan ao12 · cfop.io',
+    desc='Timer rubik 3x3 yang gratis dan simpel. Tahan spasi (atau timer di HP), lepas untuk mulai, dan dapat scramble baru di setiap solve. Mencatat waktu terbaik, ao5 dan ao12.',
+    h1='Timer rubik', crumb=('Panduan', 'id/panduan/'),
+    js=dict(startHint='Tahan spasi, lepas untuk mulai', touchHint='Tahan timer, lepas untuk mulai', stopHint='Tekan tombol apa saja atau ketuk untuk berhenti',
+            inspHint='Inspeksi. Tahan, lalu lepas untuk mulai', clear='Hapus waktu', sure='Ketuk lagi untuk menghapus'),
+    scr='Scramble', new='Scramble baru', best='Terbaik', ao5='ao5', ao12='ao12', n='Solve', p2='+2', dnf='DNF', dl='Hapus',
+    insp='Inspeksi 15 detik', saved='Cuma tersimpan di perangkat ini.',
+    text='''<h2>Cara pakai timer</h2>
+<ol><li>Acak rubik kamu dengan langkah di atas, putih di atas dan hijau di depan.</li>
+<li>Tahan tombol spasi (di HP, tahan timer-nya). Kalau waktunya jadi hijau, kamu siap.</li>
+<li>Lepas untuk mulai. Selesaikan rubiknya. Tekan tombol apa saja, atau ketuk, untuk berhenti.</li></ol>
+<p>Waktumu tetap di perangkat ini. Tidak ada yang dikirim ke mana pun, dan tidak perlu akun.</p>
+<h2>Apa arti ao5 dan ao12?</h2>
+<p><b>ao5</b> adalah rata-rata 5 solve terakhir kamu, setelah yang terbaik dan terburuk dibuang. <b>ao12</b> sama saja, untuk 12 solve. Kompetisi pakai rata-rata supaya satu solve yang hoki tidak terlalu berpengaruh. Lihat <a href="{good}">berapa waktu rubik yang bagus</a>.</p>
+<h2>Apa itu inspeksi?</h2>
+<p>Di kompetisi, kamu dapat 15 detik untuk mengamati rubik sebelum mulai. Kalau mulai lewat dari 15 detik, waktumu ditambah 2 detik (+2), dan lewat dari 17 detik solve-nya tidak dihitung (DNF). Nyalakan inspeksi di atas untuk latihan seperti di kompetisi, dan pakai waktunya untuk <a href="{cross}">merencanakan cross</a>.</p>
+<h2>Tentang scramble</h2>
+<p>Setiap scramble terdiri dari 20 langkah acak. Kompetisi pakai scramble buatan komputer yang memilih posisi acak, tapi untuk latihan, 20 langkah acak sudah mengacak rubik sama baiknya.</p>''',
+    go=('Lambat di satu tahap?', 'Timer memberi tahu seberapa cepat kamu. Latihan yang membuatmu lebih cepat. Latih F2L, OLL dan PLL dengan scramble tanpa henti, gratis.', 'Latih F2L', 'Cara jadi lebih cepat'),
+    good='id/panduan/waktu-rubik-yang-bagus/', cross='id/panduan/cara-merencanakan-cross/', faster='id/panduan/cara-cepat-main-rubik/')
+TOOLS = ('Alat', 'Timer rubik', 'Timer gratis dengan scramble, ao5 dan ao12.')

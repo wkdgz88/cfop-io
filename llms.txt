@@ -64,6 +64,9 @@
 - [OLL 2-look](https://cfop.io/pt/guias/oll-2-look/): Deixe a face de cima amarela com 10 algs. Comece por aqui antes da OLL completa.
 - [PLL 2-look](https://cfop.io/pt/guias/pll-2-look/): Termine o cubo com 6 algs: 2 para as quinas e 4 para os meios.
 - [Como aprender F2L](https://cfop.io/pt/guias/como-aprender-f2l/): As 4 inserções básicas, como os pares se formam e como treinar.
+- [Como ficar mais rápido no cubo mágico](https://cfop.io/pt/guias/como-ficar-mais-rapido/): Para onde o seu tempo realmente vai e o que aprender a seguir em cada nível.
+- [Como planejar a cruz](https://cfop.io/pt/guias/como-planejar-a-cruz/): Planeje antes de começar, faça embaixo, em 8 movimentos ou menos.
+- [Qual é um bom tempo no cubo mágico?](https://cfop.io/pt/guias/tempo-bom-no-cubo-magico/): Tempos típicos por nível e o que aprender para chegar no próximo.
 - [Algoritmos OLL](https://cfop.io/pt/algoritmos-oll/): Os 57 casos com imagens, agrupados por forma.
 - [Algoritmos PLL](https://cfop.io/pt/algoritmos-pll/): Os 21 casos com imagens, agrupados pela aparência.
 - [Algoritmos F2L](https://cfop.io/pt/algoritmos-f2l/): Os 41 casos com imagens, agrupados por onde as peças estão.
@@ -112,6 +115,9 @@
 - [OLL 2-look](https://cfop.io/id/panduan/oll-2-look/): Buat sisi atas jadi kuning dengan 10 rumus. Mulai dari sini sebelum full OLL.
 - [PLL 2-look](https://cfop.io/id/panduan/pll-2-look/): Selesaikan rubik dengan 6 rumus: 2 untuk corner dan 4 untuk edge.
 - [Cara belajar F2L](https://cfop.io/id/panduan/cara-belajar-f2l/): 4 insert dasar, cara pair terbentuk, dan cara latihannya.
+- [Cara jadi lebih cepat main rubik](https://cfop.io/id/panduan/cara-cepat-main-rubik/): Ke mana sebenarnya waktumu habis, dan apa yang dipelajari berikutnya di tiap level.
+- [Cara merencanakan cross](https://cfop.io/id/panduan/cara-merencanakan-cross/): Rencanakan sebelum mulai, buat di bawah, 8 langkah atau kurang.
+- [Berapa waktu rubik yang bagus?](https://cfop.io/id/panduan/waktu-rubik-yang-bagus/): Waktu yang umum di tiap level, dan apa yang dipelajari untuk naik level.
 - [Rumus OLL](https://cfop.io/id/rumus-oll/): 57 case dengan gambar, dikelompokkan menurut bentuk.
 - [Rumus PLL](https://cfop.io/id/rumus-pll/): 21 case dengan gambar, dikelompokkan menurut tampilannya.
 - [Rumus F2L](https://cfop.io/id/rumus-f2l/): 41 case dengan gambar, dikelompokkan menurut posisi kepingannya.
@@ -126,6 +132,9 @@
 - [OLL 2-look](https://cfop.io/cs/navody/oll-2-look/): Udělej horní stranu žlutou s 10 algoritmy. Začni tady, než se pustíš do celého OLL.
 - [PLL 2-look](https://cfop.io/cs/navody/pll-2-look/): Dokonči kostku 6 algoritmy: 2 na rohy a 4 na hrany.
 - [Jak se naučit F2L](https://cfop.io/cs/navody/jak-se-naucit-f2l/): 4 základní vložení, jak vzniká pár a jak to trénovat.
+- [Jak skládat Rubikovu kostku rychleji](https://cfop.io/cs/navody/jak-skladat-rychleji/): Kam ti doopravdy mizí čas a co se naučit dál na každé úrovni.
+- [Jak naplánovat kříž](https://cfop.io/cs/navody/jak-naplanovat-kriz/): Naplánuj ho před začátkem, stav ho dole, na 8 tahů nebo méně.
+- [Jaký je dobrý čas na Rubikově kostce?](https://cfop.io/cs/navody/dobry-cas-rubikova-kostka/): Běžné časy pro každou úroveň a co se naučit, abys postoupil o úroveň výš.
 - [OLL algoritmy](https://cfop.io/cs/algoritmy-oll/): Všech 57 případů s obrázky, seřazené podle tvaru.
 - [PLL algoritmy](https://cfop.io/cs/algoritmy-pll/): Všech 21 případů s obrázky, seřazené podle toho, jak vypadají.
 - [F2L algoritmy](https://cfop.io/cs/algoritmy-f2l/): Všech 41 případů s obrázky, seřazené podle toho, kde jsou dílky.
