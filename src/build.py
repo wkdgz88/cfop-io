@@ -28,8 +28,8 @@ print('index.html', len(html))
 # Head tags (lang, title, description, canonical, og) come from the "meta" part
 # of the dictionary; hreflang tags link every language version together.
 import re
-LANGS = ['es', 'pt', 'hi', 'fil', 'id', 'cs']
-NAMES = {'en': 'English', 'es': 'Español', 'pt': 'Português', 'hi': 'हिन्दी', 'fil': 'Filipino', 'id': 'Indonesia', 'cs': 'Čeština'}
+LANGS = ['es', 'fr', 'pt', 'hi', 'fil', 'id', 'cs']
+NAMES = {'en': 'English', 'es': 'Español', 'fr': 'Français', 'pt': 'Português', 'hi': 'हिन्दी', 'fil': 'Filipino', 'id': 'Indonesia', 'cs': 'Čeština'}
 HL = {'fil': 'tl'}  # hreflang wants ISO 639-1: Filipino is listed as Tagalog (tl)
 HOME_ALT = ''.join(f'<link rel="alternate" hreflang="{HL.get(l, l)}" href="https://cfop.io/{l}/">' for l in LANGS)
 HOME_ALT = '<link rel="alternate" hreflang="en" href="https://cfop.io/">' + HOME_ALT + '<link rel="alternate" hreflang="x-default" href="https://cfop.io/">'

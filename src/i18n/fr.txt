@@ -1,0 +1,748 @@
+// French text for the app (fr/index.html). One line per string: English<TAB>French.
+// Keys are exactly what src/i18n.js looks up: tags kept without attributes, numbers as #.
+// The French must keep the same tags in the same order. Lines starting with // are notes.
+// Not translated on purpose: algs, case names (Sune, T perm, Squeegee...), OLL/PLL/F2L, key names.
+// Words: Learn = Apprendre, Unlimited = Illimité, Time = Chrono, Library = Bibliothèque,
+// Daily drill = Défi du jour, Essentials = Essentiels, slot = slot, edge = arête, corner = coin, centre = centre.
+
+// ---- header, nav, footer ----
+Beginner	Débutant
+Steps	Étapes
+Guides	Guides
+FAQ	FAQ
+About	À propos
+Privacy	Confidentialité
+Feedback	Avis
+Settings	Réglages
+Language	Langue
+How it works	Comment ça marche
+How cfop.io works	Comment marche cfop.io
+How cfop.io works (H)	Comment marche cfop.io (H)
+cfop.io home	Accueil de cfop.io
+Home	Accueil
+Back	Retour
+© # cfop.io	© # cfop.io
+
+// ---- home ----
+Learn to solve the cube. Then get fast.	Apprends à résoudre le cube. Ensuite, deviens rapide.
+cfop.io teaches CFOP, the method most speedcubers use. New to the cube? Start with the beginner method. Already solving? Learn F#L, OLL and PLL a few cases a day. Free, no account needed.	cfop.io t’apprend la méthode CFOP, celle qu’utilisent presque tous les speedcubers. Nouveau sur le cube ? Commence par la méthode débutant. Tu sais déjà le résoudre ? Apprends F#L, OLL et PLL, quelques cas par jour. Gratuit, sans compte.
+Welcome back.	Content de te revoir.
+Pick up where you left off, or try something new.	Reprends là où tu t’étais arrêté, ou essaie autre chose.
+Tap for another one	Touche pour en voir une autre
+New to the cube?	Nouveau sur le cube ?
+Solve it for real with your own cube, one step at a time.	Résous-le pour de vrai avec ton propre cube, étape par étape.
+Start here →	Commence ici →
+Keep going →	Continue →
+Pair a corner with its edge and insert them into a slot.	Associe un coin à son arête et insère-les dans un slot.
+Orient the last layer so the whole top is yellow.	Oriente la dernière couche pour que tout le dessus soit jaune.
+Permute the last layer to finish the cube.	Permute la dernière couche pour finir le cube.
+Looking for COLL?	Tu cherches COLL ?
+See what’s next →	Voir la suite →
+Daily drill	Défi du jour
+Daily drill №#	Défi du jour №#
+Daily drill №#<span>*	Défi du jour №#<span>*
+Five cases. Same for everyone.	Cinq cas. Les mêmes pour tout le monde.
+About # minutes	Environ # minutes
+day streak	jours d’affilée
+Cube buddy: tap a side to turn it, drag to spin	Copain cube : touche une face pour la tourner, fais glisser pour le faire pivoter
+Tap to turn · Drag to spin	Touche pour tourner · Glisse pour pivoter
+Tap my sides!	Touche mes faces !
+Hey!	Hé !
+Hehe.	Hihi.
+Boop.	Bip.
+That tickles!	Ça chatouille !
+I see you.	Je te vois.
+Again?	Encore ?
+Weee!	Youpi !
+
+// ---- jokes ----
+I’m not slow. I’m doing a very long AUF.	Je ne suis pas lent. Je fais juste un très long AUF.
+Sune walked so Antisune could walk backwards.	Sune a marché pour qu’Antisune puisse marcher à reculons.
+My cross is on the bottom. My hopes are on top.	Ma croix est en bas. Mes espoirs sont en haut.
+What’s a cuber’s favourite workout? Finger tricks.	Le sport préféré d’un cubeur ? Les finger tricks.
+Inspection time: fifteen seconds of pretending I have a plan.	Inspection : quinze secondes à faire semblant d’avoir un plan.
+I asked my cube how it was doing. It said it was a bit mixed up.	J’ai demandé à mon cube comment il allait. Il m’a dit qu’il était un peu mélangé.
+Some people count sheep. I count OLL cases. There are #, by the way.	Certains comptent les moutons. Moi, je compte les cas d’OLL. Il y en a #, au passage.
+Still building this one. Shh.	Encore en construction. Chut.
+
+// ---- how it works sheet ----
+It's a gym for your cube. Four moves, on repeat.	C’est une salle de sport pour ton cube. Quatre étapes, en boucle.
+Learn it	Apprends-le
+See a new pattern and learn its moves, one turn at a time.	Regarde un nouveau motif et apprends ses mouvements, un tour à la fois.
+Do reps	Fais des répétitions
+Repeat it on fresh scrambles until your hands just know.	Refais-le sur de nouveaux mélanges jusqu’à ce que tes mains le sachent toutes seules.
+Beat the clock	Bats le chrono
+Solve it from memory with a timer. Watch your times drop.	Résous-le de mémoire avec le chrono. Regarde tes temps baisser.
+Come back	Reviens
+Each pattern returns right before you would forget it.	Chaque motif revient juste avant que tu l’oublies.
+Learn mode shows one turn at a time, on a real cube picture.	Le mode Apprendre montre un tour à la fois, sur l’image d’un vrai cube.
+Press <kbd>H</kbd> or tap ? at the top to see this again.	Appuie sur <kbd>H</kbd> ou touche ? en haut pour revoir ceci.
+or tap ? at the top to see this again.	ou touche ? en haut pour revoir ceci.
+Press	Appuie sur
+Got it, let's train	Compris, on s’entraîne !
+Close	Fermer
+Close<kbd>Esc</kbd>	Fermer<kbd>Échap</kbd>
+
+// ---- step pages ----
+Learn	Apprendre
+Unlimited	Illimité
+Time	Chrono
+Library	Bibliothèque
+Learn it now	Apprendre maintenant
+Drill it	S’entraîner
+Time it	Chronométrer
+Endless scrambles	Mélanges sans fin
+Timed solves	Résolutions chronométrées
+Get faster with F#L	Deviens plus rapide avec F#L
+Done the basics?	Tu maîtrises les bases ?
+Can solve it already?	Tu sais déjà le résoudre ?
+You are here	Tu es ici
+Not started	Pas commencé
+Started	Commencé
+Learning	En cours
+Learned	Appris
+# of # learned	# sur # appris
+All #	Tous (#)
+All # cases	Les # cas
+# cases	# cas
+F#L library	Bibliothèque F#L
+F#L library<span># cases</span>	Bibliothèque F#L<span># cas</span>
+Ready for your first OLL case?	Prêt pour ton premier cas d’OLL ?
+Ready for your first F#L case?	Prêt pour ton premier cas de F#L ?
+Ready for your first PLL case?	Prêt pour ton premier cas de PLL ?
+Keep practising the basics	Continue à t’entraîner sur les bases
+About # min · next in	Environ # min · prochain dans
+About # min · next in <b>#h #m</b>	Environ # min · prochain dans <b>#h #min</b>
+Your cube is waiting where you left it.	Ton cube t’attend là où tu l’as laissé.
+Take breaks whenever you like. It saves your place.	Fais des pauses quand tu veux. Ta progression est gardée.
+PLL · Stage # of #	PLL · Niveau # sur #
+OLL · Stage # of #	OLL · Niveau # sur #
+F#L · Stage # of #	F#L · Niveau # sur #
+Stage # of # · Edges only	Niveau # sur # · Arêtes seules
+Stage # of # · Cross cases	Niveau # sur # · Cas croix
+Stage # of # · Basic inserts	Niveau # sur # · Insertions de base
+<i>Stage # of # · Basic inserts</i>Next: F#L #, F#L # and F#L #	<i>Niveau # sur # · Insertions de base</i>Ensuite : F#L #, F#L # et F#L #
+<i>Stage # of # · Edges only</i>Next: Ua perm, Ub perm and H perm	<i>Niveau # sur # · Arêtes seules</i>Ensuite : Ua perm, Ub perm et H perm
+<i>Stage # of # · Cross cases</i>Next: Sune, Antisune and Double Headlights	<i>Niveau # sur # · Cas croix</i>Ensuite : Sune, Antisune et Double Headlights
+Next: F#L #, F#L # and F#L #	Ensuite : F#L #, F#L # et F#L #
+Next: Ua perm, Ub perm and H perm	Ensuite : Ua perm, Ub perm et H perm
+Next: Sune, Antisune and Double Headlights	Ensuite : Sune, Antisune et Double Headlights
+Stage #: Dot cases	Niveau # : cas point
+Stage #: Dot cases <span># of # learned</span>	Niveau # : cas point <span># sur # appris</span>
+Stage #: W, L and I shapes	Niveau # : formes W, L et I
+Stage #: W, L and I shapes <span># of # learned</span>	Niveau # : formes W, L et I <span># sur # appris</span>
+Stage #: Fish and knight moves	Niveau # : poissons et cavaliers (knight moves)
+Stage #: Fish and knight moves <span># of # learned</span>	Niveau # : poissons et cavaliers (knight moves) <span># sur # appris</span>
+Stage #: Awkward and edges-only	Niveau # : bizarres (Awkward) et arêtes seules
+Stage #: Awkward and edges-only <span># of # learned</span>	Niveau # : bizarres (Awkward) et arêtes seules <span># sur # appris</span>
+Stage #: Squares and lightning bolts	Niveau # : carrés et éclairs
+Stage #: Squares and lightning bolts <span># of # learned</span>	Niveau # : carrés et éclairs <span># sur # appris</span>
+Stage #: T, P and C: short and friendly	Niveau # : T, P et C, courts et sympas
+Stage #: T, P and C: short and friendly <span># of # learned</span>	Niveau # : T, P et C, courts et sympas <span># sur # appris</span>
+Stage #: Cross cases (the #-look corner algs)	Niveau # : cas croix (les algs de coins de l’OLL en # étapes)
+Stage #: Cross cases (the #-look corner algs) <span># of # learned</span><span>You are here</span>	Niveau # : cas croix (les algs de coins de l’OLL en # étapes) <span># sur # appris</span><span>Tu es ici</span>
+Stage #: Cross cases (the #-look corner algs) <span># of # learned</span>	Niveau # : cas croix (les algs de coins de l’OLL en # étapes) <span># sur # appris</span>
+Your top already has a yellow cross. These seven turn the corners yellow. They are half of #-look OLL.	Ton dessus a déjà une croix jaune. Ces sept-là rendent les coins jaunes. C’est la moitié de l’OLL en # étapes.
+The corners are already right. Only the edges move, so these are the easiest to see.	Les coins sont déjà bons. Seules les arêtes bougent, donc ce sont les plus faciles à voir.
+The pair is ready or one move away. Most other cases end with one of these.	La paire est prête ou à un mouvement près. La plupart des autres cas finissent par l’un de ceux-là.
+
+// ---- modes, toolbars ----
+Next	Suivant
+Done	Fini
+Start	Démarrer
+Solve	Résoudre
+Space	Espace
+Next<kbd>Space</kbd>	Suivant<kbd>Espace</kbd>
+Done<kbd>Space</kbd>	Fini<kbd>Espace</kbd>
+Start<kbd>Space</kbd>	Démarrer<kbd>Espace</kbd>
+Moves	Mouvements
+How to read moves	Lire les mouvements
+How to read the moves	Comment lire les mouvements
+Notation guide	Guide de notation
+Next move	Mouvement suivant
+Show solution	Voir la solution
+Hide solution	Cacher la solution
+Show solution<kbd>S</kbd>	Voir la solution<kbd>S</kbd>
+Hide solution<kbd>S</kbd>	Cacher la solution<kbd>S</kbd>
+Show solution first	Voir d’abord la solution
+Show solution for this scramble	Voir la solution de ce mélange
+Show solution for this scramble<kbd>S</kbd>	Voir la solution de ce mélange<kbd>S</kbd>
+Show me again	Remontre-moi
+Show me again<kbd>S</kbd>	Remontre-moi<kbd>S</kbd>
+Don't know this one? Show me	Tu ne le connais pas ? Montre-moi
+I already know it	Je le connais déjà
+I already know it<kbd>T</kbd>	Je le connais déjà<kbd>T</kbd>
+It looks like the picture	Ça ressemble à l’image
+It looks like the picture<kbd>Space</kbd>	Ça ressemble à l’image<kbd>Espace</kbd>
+Scrambled? Start the clock	Mélangé ? Lance le chrono
+Scrambled? Start the clock<kbd>Space</kbd>	Mélangé ? Lance le chrono<kbd>Espace</kbd>
+New case	Nouveau cas
+Case # of #	Cas # sur #
+Round # of #	Manche # sur #
+Case set	Groupe de cas
+Which cases	Quels cas
+Choose cases	Choisir les cas
+Choose cases<kbd>C</kbd>	Choisir les cas<kbd>C</kbd>
+My picks	Mes choix
+My picks (#)	Mes choix (#)
+Essentials	Essentiels
+Essential #	Essentiels #
+Essential #<kbd>E</kbd>	Essentiels #<kbd>E</kbd>
+Essentials: #-look PLL (#)	Essentiels : PLL en # étapes (#)
+Essentials: #-look PLL (#)<kbd>E</kbd>	Essentiels : PLL en # étapes (#)<kbd>E</kbd>
+Essentials: basic inserts (#)	Essentiels : insertions de base (#)
+Essentials: basic inserts (#)<kbd>E</kbd>	Essentiels : insertions de base (#)<kbd>E</kbd>
+Library<kbd>L</kbd>	Bibliothèque<kbd>L</kbd>
+Drill this next	S’entraîner sur celui-ci
+← All cases	← Tous les cas
+← All cases<kbd>Backspace</kbd>	← Tous les cas<kbd>Retour arrière</kbd>
+No cases match.	Aucun cas ne correspond.
+Filter	Filtrer
+Any	Peu importe
+All	Tous
+None	Aucun
+New	Nouveau
+One	Un
+Two	Deux
+Top	Dessus
+Slot	Slot
+Any slot	N’importe quel slot
+FR	FR
+Each case once	Chaque cas une fois
+Corners only	Coins seuls
+Edges only	Arêtes seules
+This stage	Ce niveau
+Cross cases	Cas croix
+Basic inserts	Insertions de base
+Adjacent swap	Échange adjacent
+Diagonal swap	Échange diagonal
+H (edges only)	H (arêtes seules)
+G perms	G perms
+Last:	Dernier :
+Last: <b>*	Dernier : <b>*
+Timer. Hold, then release to start	Chrono. Maintiens, puis relâche pour démarrer
+Press and hold the timer until it turns green, let go to start, tap to stop	Maintiens le chrono jusqu’à ce qu’il devienne vert, relâche pour démarrer, touche pour arrêter
+Hold Space until the timer turns green, let go to start, press Space to stop	Maintiens Espace jusqu’à ce que le chrono devienne vert, relâche pour démarrer, appuie sur Espace pour arrêter
+Scramble · yellow top, green front	Mélange · jaune en haut, vert devant
+Scramble · white bottom, green front · back-left slot	Mélange · blanc en bas, vert devant · slot arrière gauche
+Scramble · white bottom, green front · front-left slot	Mélange · blanc en bas, vert devant · slot avant gauche
+Scramble · white bottom, green front · front-right slot	Mélange · blanc en bas, vert devant · slot avant droit
+Cross on the bottom · pair goes in the back-left slot	Croix en bas · la paire va dans le slot arrière gauche
+Cross on the bottom · pair goes in the front-left slot	Croix en bas · la paire va dans le slot avant gauche
+Cross on the bottom · pair goes in the back-right slot	Croix en bas · la paire va dans le slot arrière droit
+Cross on the bottom · pair goes in the front-right slot	Croix en bas · la paire va dans le slot avant droit
+# of # · F#L · White bottom, green front	# sur # · F#L · Blanc en bas, vert devant
+Hold it with yellow on top, then do these moves:	Tiens-le avec le jaune en haut, puis fais ces mouvements :
+Hold it with yellow on top and green in front, then do these moves:	Tiens-le avec le jaune en haut et le vert devant, puis fais ces mouvements :
+Hold it with white on the bottom and green in front, then do these moves:	Tiens-le avec le blanc en bas et le vert devant, puis fais ces mouvements :
+New to this? Try it with your cube	C’est nouveau pour toi ? Essaie avec ton cube
+Set it up from solved: *	Prépare-le depuis un cube résolu : *
+No rotations: *	Sans rotation : *
+Alternatives: *	Alternatives : *
+Building blocks.	Briques de base.
+Diagram.	Schéma.
+Wide moves.	Mouvements larges.
+<b>Building blocks.</b> Sexy move R U R' U'. Sledgehammer R' F R F'. Sune R U R' U R U# R'. T alg F R U R' U' F'. Spot these inside long algs and you only remember the glue.	<b>Briques de base.</b> Sexy move R U R' U'. Sledgehammer R' F R F'. Sune R U R' U R U# R'. Alg T F R U R' U' F'. Repère-les dans les longs algs : tu n’as plus qu’à retenir ce qui les relie.
+Sexy move R U R' U'. Sledgehammer R' F R F'. Sune R U R' U R U# R'. T alg F R U R' U' F'. Spot these inside long algs and you only remember the glue.	Sexy move R U R' U'. Sledgehammer R' F R F'. Sune R U R' U R U# R'. Alg T F R U R' U' F'. Repère-les dans les longs algs : tu n’as plus qu’à retenir ce qui les relie.
+<b>Diagram.</b> The big squares are the top of the cube, yellow side up. The thin bars are the side stickers of the top layer. The bottom of the picture is the side facing you.	<b>Schéma.</b> Les grands carrés sont le dessus du cube, jaune en haut. Les fines barres sont les stickers des côtés de la couche du haut. Le bas de l’image, c’est la face tournée vers toi.
+The big squares are the top of the cube, yellow side up. The thin bars are the side stickers of the top layer. The bottom of the picture is the side facing you.	Les grands carrés sont le dessus du cube, jaune en haut. Les fines barres sont les stickers des côtés de la couche du haut. Le bas de l’image, c’est la face tournée vers toi.
+<b>Wide moves.</b> Lowercase letters turn two layers together: r is R plus the middle slice, l is L plus the middle slice, f is F plus the slice behind it. M is the middle slice, turning like L.	<b>Mouvements larges.</b> Les minuscules tournent deux couches ensemble : r, c’est R plus la tranche du milieu, l, c’est L plus la tranche du milieu, f, c’est F plus la tranche juste derrière. M, c’est la tranche du milieu, qui tourne comme L.
+Lowercase letters turn two layers together: r is R plus the middle slice, l is L plus the middle slice, f is F plus the slice behind it. M is the middle slice, turning like L.	Les minuscules tournent deux couches ensemble : r, c’est R plus la tranche du milieu, l, c’est L plus la tranche du milieu, f, c’est F plus la tranche juste derrière. M, c’est la tranche du milieu, qui tourne comme L.
+The picture shows the top, front and right faces with the cross on the bottom. Coloured stickers are your first two layers. Grey is the top layer you don't care about yet. Every alg is written for the front-right slot.	L’image montre le dessus, l’avant et la droite, avec la croix en bas. Les stickers en couleur sont tes deux premières couches. Le gris, c’est la couche du haut, dont tu ne t’occupes pas encore. Chaque alg est écrit pour le slot avant droit.
+Every alg here was checked on a cube simulator against the speedcube.quest list. If you already use a different alg for a case, keep yours.	Chaque alg ici a été vérifié sur un simulateur de cube avec la liste de speedcube.quest. Si tu utilises déjà un autre alg pour un cas, garde le tien.
+Algs come from your CubeSkills sheets. Where the front-right text couldn't be read cleanly, the alg is the sheet's other-slot version rewritten for front-right. Case # is the shortest solution found by computer search. Every alg was checked on a cube simulator.	Les algs viennent de tes fiches CubeSkills. Quand le texte du slot avant droit n’était pas lisible, l’alg est la version d’un autre slot de la fiche, réécrite pour l’avant droit. Le cas # est la solution la plus courte trouvée par ordinateur. Chaque alg a été vérifié sur un simulateur de cube.
+How to read these	Comment lire ceci
+How to read the diagrams and the notation	Comment lire les schémas et la notation
+Pictures, not jargon	Des images, pas du jargon
+Boxes with a name under them, like	Les petites cases avec un nom en dessous, comme
+Boxes with a name under them, like <b>insert</b> or <b>sledgehammer</b>, are little patterns that show up a lot. Learn one and you'll spot it everywhere.	Les petites cases avec un nom en dessous, comme <b>insert</b> ou <b>sledgehammer</b>, sont de petits motifs qui reviennent souvent. Apprends-en un et tu le repéreras partout.
+, are little patterns that show up a lot. Learn one and you'll spot it everywhere.	, sont de petits motifs qui reviennent souvent. Apprends-en un et tu le repéreras partout.
+or	ou
+and	et
+insert	insert
+sledgehammer	sledgehammer
+
+// ---- OLL case notes ----
+Sune backwards.	Sune à l’envers.
+Three r# in a row.	Trois r# d’affilée.
+F, sexy move, F'.	F, sexy move, F'.
+Opposite rhythm of #.	Rythme inverse du #.
+A wide Antisune shape.	Une forme d’Antisune en mouvements larges.
+Like # but with the sledgehammer twice.	Comme le #, mais avec le sledgehammer deux fois.
+Sune, then the T alg (F R U R' U' F').	Sune, puis l’alg T (F R U R' U' F').
+R U# R', then U' R U R', then U' R U' R'.	R U# R', puis U' R U R', puis U' R U' R'.
+Three triggers: r' U' r, then R' U' R U, then r' U r.	Trois triggers : r' U' r, puis R' U' R U, puis r' U r.
+Mirror of Squeegee: r U r', then R U R' U', then r U' r'.	Miroir du Squeegee : r U r', puis R U R' U', puis r U' r'.
+Same as Anti-Mouse, but U instead of U' in the middle.	Comme Anti-Mouse, mais avec U au lieu de U' au milieu.
+M', an Antisune-style middle (R' U' R U' R' U# R), then U' M.	M', un milieu façon Antisune (R' U' R U' R' U# R), puis U' M.
+
+// ---- F2L case descriptions ----
+Corner on top, white facing up. Edge on top.	Coin en haut, blanc vers le haut. Arête en haut.
+Corner on top, white facing right. Edge on top.	Coin en haut, blanc vers la droite. Arête en haut.
+Corner on top, white facing front. Edge on top.	Coin en haut, blanc vers l’avant. Arête en haut.
+Corner on top, white facing back. Edge in the slot, flipped.	Coin en haut, blanc vers l’arrière. Arête dans le slot, retournée.
+Corner on top, white facing right. Edge in the slot, flipped.	Coin en haut, blanc vers la droite. Arête dans le slot, retournée.
+Corner in the slot, white facing front. Edge on top.	Coin dans le slot, blanc vers l’avant. Arête en haut.
+Corner in the slot, white facing down. Edge in the slot, flipped.	Coin dans le slot, blanc vers le bas. Arête dans le slot, retournée.
+Corner in the slot, white facing right. Edge in the slot, flipped.	Coin dans le slot, blanc vers la droite. Arête dans le slot, retournée.
+Corner in the slot, white facing right. Edge in the slot, correct.	Coin dans le slot, blanc vers la droite. Arête dans le slot, bien placée.
+Corner in place, edge in U face	Coin en place, arête sur la face U
+Edge in place, corner in U face	Arête en place, coin sur la face U
+F#L # · Basic inserts	F#L # · Insertions de base
+F#L # · Edge in place, corner in U face	F#L # · Arête en place, coin sur la face U
+No matching pair	Pas de paire
+
+// ---- notation sheet ----
+Hold the cube with <b>yellow on top</b>. The side facing you is the <b>Front</b>. Each letter means one side: <b>R</b> right, <b>L</b> left, <b>U</b> top (up), <b>D</b> bottom (down), <b>F</b> front, <b>B</b> back. Do the moves in order, left to right.	Tiens le cube avec <b>le jaune en haut</b>. La face tournée vers toi, c’est la face <b>Avant</b>. Chaque lettre désigne une face : <b>R</b> droite, <b>L</b> gauche, <b>U</b> haut (up), <b>D</b> bas (down), <b>F</b> avant (front), <b>B</b> arrière. Fais les mouvements dans l’ordre, de gauche à droite.
+Hold the cube with	Tiens le cube avec
+yellow on top	le jaune en haut
+. The side facing you is the	. La face tournée vers toi, c’est la face
+Front	Avant
+. Each letter means one side:	. Chaque lettre désigne une face :
+right,	droite,
+left,	gauche,
+top (up),	haut (up),
+bottom (down),	bas (down),
+front,	avant (front),
+back. Do the moves in order, left to right.	arrière. Fais les mouvements dans l’ordre, de gauche à droite.
+A little mark <em>'</em> means <b>turn the other way</b>. A <em>#</em> means <b>turn it two times</b>. This works for every letter.	Une petite marque <em>'</em> veut dire <b>tourne dans l’autre sens</b>. Un <em>#</em> veut dire <b>tourne deux fois</b>. Ça marche pour toutes les lettres.
+A little mark	Une petite marque
+means	veut dire
+turn the other way	tourne dans l’autre sens
+turn it two times	tourne deux fois
+. This works for every letter.	. Ça marche pour toutes les lettres.
+front of the cube	avant du cube
+Turn the front like a clock.	Tourne l’avant comme les aiguilles d’une montre.
+Turn the front the other way, like a clock going backwards.	Tourne l’avant dans l’autre sens, comme une montre qui recule.
+Turn the right side up, away from you.	Tourne la face droite vers le haut, en l’éloignant de toi.
+Turn the right side down, toward you.	Tourne la face droite vers le bas, vers toi.
+Turn the left side down, toward you.	Tourne la face gauche vers le bas, vers toi.
+Turn the left side up, away from you.	Tourne la face gauche vers le haut, en l’éloignant de toi.
+Turn the top to the left.	Tourne le dessus vers la gauche.
+Turn the top to the right.	Tourne le dessus vers la droite.
+Turn the top two times.	Tourne le dessus deux fois.
+Turn the right side two times.	Tourne la face droite deux fois.
+Turn the bottom to the right.	Tourne le dessous vers la droite.
+Turn the back. Shown here from behind the cube, it turns like a clock.	Tourne l’arrière. Vu ici depuis l’arrière du cube, il tourne comme les aiguilles d’une montre.
+Small letter: turn two layers together, the right side and the middle.	Lettre minuscule : tourne deux couches ensemble, la face droite et la couche du milieu.
+Turn the middle layer (between left and right) down, like L.	Tourne la couche du milieu (entre gauche et droite) vers le bas, comme L.
+Roll the whole cube up, like R. The stickers don't change, the cube just faces a new way.	Bascule tout le cube vers le haut, comme R. Les stickers ne changent pas, le cube regarde juste dans une autre direction.
+Spin the whole cube to the left, like U.	Fais pivoter tout le cube vers la gauche, comme U.
+Play #	Jouer #
+Play R	Jouer R
+Play L	Jouer L
+Play U	Jouer U
+Play D	Jouer D
+Play F	Jouer F
+Play B	Jouer B
+Play r	Jouer r
+Play M	Jouer M
+Play x	Jouer x
+Play y	Jouer y
+Play R'	Jouer R'
+Play R#	Jouer R#
+Play L'	Jouer L'
+Play U'	Jouer U'
+Play U#	Jouer U#
+Play F'	Jouer F'
+New to R, U and the little ' mark? Learn to read moves first	Tu découvres R, U et la petite marque ' ? Apprends d’abord à lire les mouvements
+
+// ---- beginner method ----
+Beginner method	Méthode débutant
+‹ Beginner method	‹ Méthode débutant
+‹ Guide	‹ Guide
+The beginner method, step by step	La méthode débutant, étape par étape
+You can solve a Rubik’s cube.	Tu peux résoudre un Rubik’s Cube.
+Really. Wanting to learn is the hardest part, and you’ve already done it. The beginner method builds the cube one layer at a time, like a house from the floor up. No long lists to memorise. Just a few short moves, and I help with every one.	Vraiment. Avoir envie d’apprendre, c’est le plus dur, et c’est déjà fait. La méthode débutant construit le cube couche par couche, comme une maison qu’on monte depuis le sol. Pas de longues listes à apprendre par cœur. Juste quelques mouvements courts, et je t’aide pour chacun.
+Do your first assisted solve	Fais ta première résolution guidée
+Do your first assisted solve<span>→</span>	Fais ta première résolution guidée<span>→</span>
+Read the guide	Lire le guide
+Read the guide<span>↓</span>	Lire le guide<span>↓</span>
+A # minute walk-through. Watch a move, then copy it.	Un tutoriel de # minutes. Regarde un mouvement, puis copie-le.
+Keep going: White cross	Continue : croix blanche
+Keep going: White cross<span>→</span>	Continue : croix blanche<span>→</span>
+Start a new solve from the beginning	Recommencer une résolution depuis le début
+Your own cube	Ton propre cube
+Any #×#, mixed up. You solve it for real.	N’importe quel #×#, mélangé. Tu le résous pour de vrai.
+Grab your mixed-up cube	Prends ton cube mélangé
+Hold your cube like this	Tiens ton cube comme ça
+Yellow on top and green facing you. Any cube works, solved or mixed up.	Jaune en haut et vert face à toi. N’importe quel cube convient, résolu ou mélangé.
+Hold your cube with <b>yellow on top</b> and <b>white on the bottom</b> the whole time. Each part has a picture of what you might see and the moves that fix it. Stuck on one? Tap “Practise this part”.	Tiens ton cube avec <b>le jaune en haut</b> et <b>le blanc en bas</b> tout le temps. Chaque partie a une image de ce que tu peux voir et les mouvements qui règlent ça. Bloqué sur une partie ? Touche « Entraîne-toi sur cette partie ».
+Hold your cube with	Tiens ton cube avec
+white on the bottom	le blanc en bas
+the whole time. Each part has a picture of what you might see and the moves that fix it. Stuck on one? Tap “Practise this part”.	tout le temps. Chaque partie a une image de ce que tu peux voir et les mouvements qui règlent ça. Bloqué sur une partie ? Touche « Entraîne-toi sur cette partie ».
+Practise this part with your cube →	Entraîne-toi sur cette partie avec ton cube →
+Part # of #	Partie # sur #
+Part # of # · The daisy	Partie # sur # · La marguerite
+Part # of # · White cross	Partie # sur # · Croix blanche
+The daisy	La marguerite
+White cross	Croix blanche
+White corners	Coins blancs
+Middle layer	Couche du milieu
+Yellow cross	Croix jaune
+Yellow face	Face jaune
+Yellow corners	Coins jaunes
+Yellow edges	Arêtes jaunes
+#. Bottom layer	#. Couche du bas
+#. Middle layer	#. Couche du milieu
+#. Top layer	#. Couche du haut
+Daisy to white cross	De la marguerite à la croix blanche
+Next step →	Étape suivante →
+Hold it with the yellow centre on top. Keep yellow on top the whole time. First we make a daisy: a yellow centre with four white petals around it.	Tiens-le avec le centre jaune en haut. Garde le jaune en haut tout le temps. D’abord, on fait une marguerite : un centre jaune avec quatre pétales blancs autour.
+Hold the cube with yellow on top. Bring the four white edges up around the yellow centre, white facing up. It looks like a flower.	Tiens le cube avec le jaune en haut. Monte les quatre arêtes blanches autour du centre jaune, blanc vers le haut. On dirait une fleur.
+An edge has two colours, and one of them is white. Find one that is not next to the yellow centre yet. Where is it?	Une arête a deux couleurs, et l’une d’elles est le blanc. Trouves-en une qui n’est pas encore à côté du centre jaune. Où est-elle ?
+Find a white edge	Trouve une arête blanche
+On top, white facing out	En haut, blanc vers l’extérieur
+In the middle layer	Dans la couche du milieu
+On the bottom, white facing out	En bas, blanc vers l’extérieur
+On the bottom, white facing down	En bas, blanc vers le bas
+Turn the side that lifts it straight up to the top, with white facing up. If a petal is already in that spot, turn the top first to make room.	Tourne la face qui la monte directement en haut, blanc vers le haut. S’il y a déjà un pétale à cet endroit, tourne d’abord le dessus pour faire de la place.
+Turn that side once to push it into the middle layer. Turn the top to make room, then lift it up.	Tourne cette face une fois pour l’amener dans la couche du milieu. Tourne le dessus pour faire de la place, puis monte-la.
+Turn that side once to bring it into the middle layer. Lift it up like a middle edge. Then turn the first side back.	Tourne cette face une fois pour l’amener dans la couche du milieu. Monte-la comme une arête du milieu. Puis remets la première face en place.
+Turn the top so the spot above it is empty. Then turn that side twice.	Tourne le dessus pour que la place au-dessus d’elle soit libre. Puis tourne cette face deux fois.
+All # petals are on top	Les # pétales sont en haut
+Pick a petal. Turn the top until its other colour matches the centre below it. Then turn that side twice, and the petal drops to the bottom. Do this for all four petals.	Choisis un pétale. Tourne le dessus jusqu’à ce que son autre couleur corresponde au centre en dessous. Puis tourne cette face deux fois, et le pétale descend en bas. Fais pareil pour les quatre pétales.
+Turn each white petal down to the bottom, one at a time, to make a white cross.	Descends chaque pétale blanc en bas, un par un, pour faire une croix blanche.
+Fill in the four white corners. One short pattern, R U R’ U’, does almost all the work. You just repeat it.	Place les quatre coins blancs. Un petit motif, R U R’ U’, fait presque tout le travail. Tu n’as qu’à le répéter.
+Its other two colours tell you where it goes: between the two centres with those colours. Turn the top until the corner sits right above that spot. Then turn the whole cube so that spot is at the front right.	Ses deux autres couleurs te disent où il va : entre les deux centres de ces couleurs. Tourne le dessus jusqu’à ce que le coin soit juste au-dessus de cet endroit. Puis tourne tout le cube pour que cet endroit soit à l’avant droite.
+Its other two colours tell you where it goes: between the two centres with those colours. Turn the top until the corner sits right above that spot. Then turn the whole cube so that spot is at the front right. <em>Repeat until it drops in: #, # or # times.</em>	Ses deux autres couleurs te disent où il va : entre les deux centres de ces couleurs. Tourne le dessus jusqu’à ce que le coin soit juste au-dessus de cet endroit. Puis tourne tout le cube pour que cet endroit soit à l’avant droite. <em>Répète jusqu’à ce qu’il rentre : #, # ou # fois.</em>
+Repeat until it drops in: #, # or # times.	Répète jusqu’à ce qu’il rentre : #, # ou # fois.
+On the top layer	Sur la couche du haut
+In its spot, but twisted	À sa place, mais tourné
+On the bottom, in the wrong spot	En bas, au mauvais endroit
+Edge and corner in place	Arête et coin en place
+Hold it at the front right and repeat the same # moves until white is on the bottom. It takes # or # times.	Mets-le à l’avant droite et répète les mêmes # mouvements jusqu’à ce que le blanc soit en bas. Il faut # ou # fois.
+Hold that corner at the front right and do the # moves once. It pops up to the top. Now it is a top corner.	Mets ce coin à l’avant droite et fais les # mouvements une fois. Il remonte en haut. C’est maintenant un coin du haut.
+Put in the four edges of the middle layer. Find an edge on top with no yellow, line it up, and send it left or right.	Place les quatre arêtes de la couche du milieu. Trouve en haut une arête sans jaune, aligne-la et envoie-la à gauche ou à droite.
+It goes to the left	Elle va à gauche
+It goes to the right	Elle va à droite
+Its top colour matches the right side. Do these # moves.	Sa couleur du dessus correspond au côté droit. Fais ces # mouvements.
+Its top colour matches the left side. These # moves are the mirror of the right ones.	Sa couleur du dessus correspond au côté gauche. Ces # mouvements sont le miroir de ceux de droite.
+A middle edge is stuck in the wrong spot, or flipped. Hold it at the front right and do the “goes right” moves. It pops up to the top. Then look again.	Une arête du milieu est coincée au mauvais endroit, ou retournée. Mets-la à l’avant droite et fais les mouvements « elle va à droite ». Elle remonte en haut. Puis regarde à nouveau.
+Now the top. Ignore the corners and look at the yellow edges. They make a dot, an L, a line or a cross.	Maintenant, le dessus. Ignore les coins et regarde les arêtes jaunes. Elles forment un point, un L, une ligne ou une croix.
+Dot	Point
+L shape	Forme de L
+Line	Ligne
+Every top edge has yellow	Toutes les arêtes du haut ont du jaune
+Hold the cube any way and do these # moves once. Then look again.	Tiens le cube comme tu veux et fais ces # mouvements une fois. Puis regarde à nouveau.
+Turn the top so the L points to the back and to the left, like here. Then do these # moves.	Tourne le dessus pour que le L pointe vers l’arrière et vers la gauche, comme ici. Puis fais ces # mouvements.
+Turn the top so the line goes from left to right, like here. Then do these # moves.	Tourne le dessus pour que la ligne aille de gauche à droite, comme ici. Puis fais ces # mouvements.
+Make the whole top yellow. One #-move pattern does it. Where you hold the cube depends on how many corners already show yellow on top.	Rends tout le dessus jaune. Un seul motif de # mouvements suffit. La façon de tenir le cube dépend du nombre de coins qui montrent déjà du jaune en haut.
+Turn the top until the yellow-up corner is at the front left, like here. Then do these # moves. You may need to do them twice.	Tourne le dessus jusqu’à ce que le coin avec le jaune en haut soit à l’avant gauche, comme ici. Puis fais ces # mouvements. Il faudra peut-être les faire deux fois.
+Turn the top until the front-left corner has yellow facing you, like here. Then do these # moves and look again.	Tourne le dessus jusqu’à ce que le coin avant gauche ait le jaune face à toi, comme ici. Puis fais ces # mouvements et regarde à nouveau.
+Turn the top until the front-left corner has yellow on its left side, like here. Then do these # moves and look again.	Tourne le dessus jusqu’à ce que le coin avant gauche ait le jaune sur son côté gauche, comme ici. Puis fais ces # mouvements et regarde à nouveau.
+Move the top corners to their spots. Look for two corners on one side that match.	Mets les coins du haut à leur place. Cherche deux coins d’un même côté qui vont ensemble.
+Turn the whole cube so the matching pair is at the back. Do these # moves. Then turn the top until the corners match their sides.	Tourne tout le cube pour que la paire assortie soit à l’arrière. Fais ces # mouvements. Puis tourne le dessus jusqu’à ce que les coins correspondent à leurs côtés.
+Do these # moves once from anywhere. Then you will find a matching pair.	Fais ces # mouvements une fois, n’importe où. Ensuite, tu trouveras une paire assortie.
+Last part! Swap the top edges around until every side is done.	Dernière partie ! Échange les arêtes du haut jusqu’à ce que chaque côté soit fini.
+Yes, one side matches	Oui, un côté correspond
+Turn the whole cube so the finished side is at the back. Do these # moves. If it is not solved yet, do them once more.	Tourne tout le cube pour que le côté fini soit à l’arrière. Fais ces # mouvements. Si ce n’est pas encore résolu, refais-les une fois.
+Do these # moves once from anywhere. Then one side will be done.	Fais ces # mouvements une fois, n’importe où. Ensuite, un côté sera fini.
+One side	Un côté
+Tap what you see, and get just the moves you need.	Touche ce que tu vois, et je te donne juste les mouvements qu’il te faut.
+
+// ---- COLL teaser ----
+COLL is coming	COLL arrive bientôt
+COLL solves the last-layer corners in one alg when your top edges are already oriented. That leaves only a quick edge PLL (Ua, Ub, H or Z), so it's a natural next step once F#L, OLL and PLL feel solid.	COLL résout les coins de la dernière couche en un seul alg quand tes arêtes du haut sont déjà orientées. Il ne reste alors qu’une PLL rapide d’arêtes (Ua, Ub, H ou Z), donc c’est l’étape suivante logique une fois que F#L, OLL et PLL sont solides.
+It's about # cases, and it will work just like the rest of the site: Learn a few a day, drill them, time them.	C’est environ # cas, et ça marchera comme le reste du site : apprends-en quelques-uns par jour, entraîne-toi, chronomètre-toi.
+
+// ---- found by scanning the source ----
+Bottom layer	Couche du bas
+No side done	Aucun côté fini
+Kick one out	Sors-en une
+Good as new.	Comme neuf.
+One corner up	Un coin en haut
+One side done	Un côté fini
+No corners up	Aucun coin en haut
+Done for today	Fini pour aujourd’hui
+Diagonal swaps	Échanges en diagonale
+Two corners up	Deux coins en haut
+All sides match	Tous les côtés correspondent
+Finish the cube	Finis le cube
+More side swaps	Plus d’échanges sur les côtés
+See your result	Voir ton résultat
+Your #-look set	Ton groupe en # étapes
+Look at the top	Regarde le dessus
+New one learned!	Un nouveau d’appris !
+Finish the edges	Finis les arêtes
+Check underneath	Regarde en dessous
+One side matches	Un côté correspond
+In the wrong spot	Au mauvais endroit
+Any (web browser)	N’importe lequel (navigateur web)
+White facing down	Blanc vers le bas
+Match the corners	Assortis les coins
+Your first pattern	Ton premier motif
+Find a middle edge	Trouve une arête du milieu
+How did that feel?	C’était comment ?
+All done for today	Tout est fini pour aujourd’hui
+Solved! Nice hands.	Résolu ! Joli doigté.
+Line left to right.	Ligne de gauche à droite.
+L at the back left.	L à l’arrière gauche.
+You can read moves!	Tu sais lire les mouvements !
+Find a white corner	Trouve un coin blanc
+All # cases by type	Les # cas par type
+Tap or press any key	Touche ou appuie sur une touche
+Put it above its spot	Mets-le au-dessus de sa place
+Look at the top again	Regarde à nouveau le dessus
+Nothing due right now	Rien à revoir pour l’instant
+Now you know it. Nice.	Maintenant tu le connais. Bien joué.
+Now do it # more times	Maintenant fais-le encore # fois
+Any way, # moves once.	Comme tu veux, # mouvements une fois.
+Waiting for the camera	En attente de la caméra
+Essentials: #-look PLL	Essentiels : PLL en # étapes
+Today's drill is ready!	Le défi du jour est prêt !
+Copy them on your cube.	Copie-les sur ton cube.
+Yellow top, green front	Jaune en haut, vert devant
+Make the top all yellow	Rends tout le dessus jaune
+Tap a sticker to fix it	Touche un sticker pour le corriger
+Look at the edges again	Regarde à nouveau les arêtes
+Repeat until it drops in	Répète jusqu’à ce qu’il rentre
+Find the next white edge	Trouve l’arête blanche suivante
+Find the next middle edge	Trouve l’arête du milieu suivante
+A white cross underneath.	Une croix blanche en dessous.
+White bottom, green front	Blanc en bas, vert devant
+Look at the corners again	Regarde à nouveau les coins
+The whole bottom is white	Tout le dessous est blanc
+Make the whole top yellow	Rends tout le dessus jaune
+Solved! Faster next time.	Résolu ! Plus vite la prochaine fois.
+All # middle edges are in	Les # arêtes du milieu sont en place
+Finish the cube. # cases.	Finis le cube. # cas.
+Find the next white corner	Trouve le coin blanc suivant
+Speedy! That one is green.	Rapide ! Celui-là est vert.
+Matching pair at the back.	Paire assortie à l’arrière.
+The whole top turns yellow.	Tout le dessus devient jaune.
+Turn the bottom to the left.	Tourne le dessous vers la gauche.
+· practised today	· travaillé aujourd’hui
+· practise today to keep it	· entraîne-toi aujourd’hui pour la garder
+to review today	à revoir aujourd’hui
+practise again	entraîne-toi encore
+Both on top, white facing up	Les deux en haut, blanc vers le haut
+Both on top, white to the side	Les deux en haut, blanc sur le côté
+Point your camera at the top	Pointe ta caméra vers le dessus
+You learned them all. Legend.	Tu les as tous appris. Légende.
+yellow on top, green in front	jaune en haut, vert devant
+white on the bottom, green in front	blanc en bas, vert devant
+PLL skip? Never heard of her.	Un PLL skip ? Jamais entendu parler.
+Nice. Keep drilling this one.	Bien. Continue à t’entraîner sur celui-ci.
+How many sides are fully done?	Combien de côtés sont complètement finis ?
+Make the top yellow. # cases.	Rends le dessus jaune. # cas.
+Progress saves in this browser.	Ta progression est enregistrée dans ce navigateur.
+Ready for the front-right slot.	Prête pour le slot avant droit.
+Turn the top to match if needed.	Tourne le dessus pour assortir si besoin.
+Every pro learned this once too.	Tous les pros ont appris ça un jour, eux aussi.
+Green! Your hands know this one.	Vert ! Tes mains connaissent celui-ci.
+Got it! Under #s turns it green.	Bien ! Sous les # s, il devient vert.
+All # cases with their algorithms	Les # cas avec leurs algorithmes
+Above its spot, at the front right.	Au-dessus de sa place, à l’avant droite.
+Do R# one more time and it is back!	Fais R# encore une fois et il est revenu !
+All done today. Come back tomorrow!	Tout est fini pour aujourd’hui. Reviens demain !
+Yellow-up corner at the front left.	Coin avec le jaune en haut à l’avant gauche.
+Push it down, make room, lift it up.	Descends-la, fais de la place, monte-la.
+Put the pair in the front-right slot	Mets la paire dans le slot avant droit
+What shape do the yellow edges make?	Quelle forme font les arêtes jaunes ?
+Lift it straight up. Make room first.	Monte-la directement. Fais de la place d’abord.
+Yellow centre on top, the whole time.	Centre jaune en haut, tout le temps.
+Front-left corner: yellow facing you.	Coin avant gauche : jaune face à toi.
+Front-left corner: yellow on its left side.	Coin avant gauche : jaune sur son côté gauche.
+Turn the top to the right. Back again!	Tourne le dessus vers la droite. Revenu !
+Into the middle, lift it up, turn back.	Dans le milieu, monte-la, remets la face en place.
+How many corners have yellow facing up?	Combien de coins ont le jaune vers le haut ?
+cfop.io · Free F#L, OLL and PLL trainer	cfop.io · Entraîneur F#L, OLL et PLL gratuit
+Start with a solved cube, yellow on top.	Commence avec un cube résolu, jaune en haut.
+Front is the bottom edge of the picture.	L’avant, c’est le bord du bas de l’image.
+Watch a move, then copy it on your cube.	Regarde un mouvement, puis copie-le sur ton cube.
+Pair and insert. # cases in every slot.	Associer et insérer. # cas dans chaque slot.
+All # cases by stage, with algs and tips	Les # cas par niveau, avec algs et astuces
+Finished side at the back. Once or twice.	Côté fini à l’arrière. Une ou deux fois.
+Is there a side where both corners match?	Y a-t-il un côté où les deux coins correspondent ?
+The pair drops into the front-right slot.	La paire tombe dans le slot avant droit.
+Front right, the # moves once to pop it up.	Avant droite, les # mouvements une fois pour le faire remonter.
+Where is a white corner that is not in yet?	Où y a-t-il un coin blanc qui n’est pas encore en place ?
+Cubers never argue. They just agree to rotate.	Les cubeurs ne se disputent jamais. Ils finissent toujours par tourner la page.
+Make room above it, then turn that side twice.	Fais de la place au-dessus, puis tourne cette face deux fois.
+Front right, repeat the # moves: # or # times.	Avant droite, répète les # mouvements : # ou # fois.
+Where is a white edge that is not a petal yet?	Où y a-t-il une arête blanche qui n’est pas encore un pétale ?
+The cube is solved, maybe after one last U turn.	Le cube est résolu, peut-être après un dernier tour de U.
+Stuck edge at the front right, “goes right” moves.	Arête coincée à l’avant droite, mouvements « elle va à droite ».
+No problem. Practise it a little more and try again.	Pas de souci. Entraîne-toi encore un peu et réessaie.
+Timed solves, with the solution shown after each one	Résolutions chronométrées, avec la solution après chacune
+Match the colour, then turn that side twice. All four.	Assortis la couleur, puis tourne cette face deux fois. Les quatre.
+Endless scrambles. Essentials (#-look PLL) or your picks	Mélanges sans fin. Essentiels (PLL en # étapes) ou tes choix
+Endless scrambles. Essential # (#-look OLL) or your own picks	Mélanges sans fin. Essentiels # (OLL en # étapes) ou tes propres choix
+Endless scrambles. Essentials (basic inserts) or your picks, any slot	Mélanges sans fin. Essentiels (insertions de base) ou tes choix, dans n’importe quel slot
+Start with a solved cube, yellow on top, green in front.	Commence avec un cube résolu, jaune en haut, vert devant.
+Start with a solved cube, white on the bottom, green in front.	Commence avec un cube résolu, blanc en bas, vert devant.
+Edge with no yellow, lined up and facing you. Which way?	Arête sans jaune, alignée et face à toi. Elle va où ?
+Why did the cube go to school? To work on its algorithms.	Pourquoi le cube est allé à l’école ? Pour réviser ses algorithmes.
+Like T, each swaps two neighbouring corners and two edges.	Comme la T, chacune échange deux coins voisins et deux arêtes.
+Two cases where only the edges flip, and a few odd ones out.	Deux cas où seules les arêtes se retournent, et quelques cas à part.
+The # means two turns. Turn the right side up, then up again.	Le # veut dire deux tours. Tourne la face droite vers le haut, puis encore vers le haut.
+Turn the front to the left, like a steering wheel turning left.	Tourne l’avant vers la gauche, comme un volant qui tourne à gauche.
+Turn the front to the right, like turning a steering wheel right.	Tourne l’avant vers la droite, comme un volant qu’on tourne à droite.
+Now look at the corners on top. How many have yellow facing up?	Maintenant regarde les coins du haut. Combien ont le jaune vers le haut ?
+R U R' U'. R U R' U'. Sorry, my hands do this on their own now.	R U R' U'. R U R' U'. Pardon, mes mains font ça toutes seules maintenant.
+The T-perm is the only alg I can do in my sleep. I have checked.	La T-perm est le seul alg que je peux faire en dormant. J’ai vérifié.
+Progress saves to your account and follows you to other devices.	Ta progression est enregistrée sur ton compte et te suit sur tes autres appareils.
+Why was the cube so calm? It had already been through every twist.	Pourquoi le cube était-il si zen ? Il en avait déjà vu de toutes les couleurs.
+Corners swap across the top. Save these for when the others feel easy.	Les coins s’échangent en diagonale sur le dessus. Garde-les pour quand les autres te semblent faciles.
+Corner and edge are both on top. Join them into a pair, then drop it in.	Le coin et l’arête sont tous les deux en haut. Assemble-les en paire, puis insère-la.
+Each solve, the help gets a little lighter. Soon you won’t need it at all.	À chaque résolution, l’aide diminue un peu. Bientôt, tu n’en auras plus besoin du tout.
+The edge is already in its slot. Same idea: lift it out, pair, put it back.	L’arête est déjà dans son slot. Même idée : sors-la, forme la paire, remets-la.
+Four moves in a row. Watch a move, do it on your cube, then press Next move.	Quatre mouvements d’affilée. Regarde un mouvement, fais-le sur ton cube, puis appuie sur Mouvement suivant.
+Turn the top so the corners match their sides. How many sides are fully done?	Tourne le dessus pour que les coins correspondent à leurs côtés. Combien de côtés sont complètement finis ?
+No yellow edges on top at all. These have the longest algs, so they come last.	Aucune arête jaune en haut. Ce sont les algs les plus longs, donc ils viennent en dernier.
+Fish and knight-move shapes. Mirror pairs again, so the second one comes easy.	Formes de poisson et de cavalier. Encore des paires miroir, donc le deuxième vient tout seul.
+Both pieces are in the slot, but stuck the wrong way. Rare, so they come last.	Les deux pièces sont dans le slot, mais mal placées. C’est rare, donc ils viennent en dernier.
+Only look at the edges on top, not the corners. What shape does the yellow make?	Regarde seulement les arêtes du haut, pas les coins. Quelle forme fait le jaune ?
+White points at the ceiling, so you turn it to the side first. A little trickier.	Le blanc pointe vers le plafond, donc tu le tournes d’abord sur le côté. Un peu plus dur.
+Three corners and three edges all move. The trickiest to spot, so they come last.	Trois coins et trois arêtes bougent. Les plus durs à repérer, donc ils viennent en dernier.
+The corner is already in its slot. Lift it out, pair it with the edge, put it back.	Le coin est déjà dans son slot. Sors-le, associe-le à l’arête, remets-le.
+My cube has # quintillion ways to be wrong and only one way to be right. Relatable.	Mon cube a # trillions de façons d’être faux et une seule d’être juste. Je me reconnais.
+Look under your cube: a white cross. Each white edge matches the centre next to it. Nice!	Regarde sous ton cube : une croix blanche. Chaque arête blanche correspond au centre à côté. Bien joué !
+Short algs made from moves you already know. T and P are also the edge algs in #-look OLL.	Des algs courts faits de mouvements que tu connais déjà. T et P sont aussi les algs d’arêtes de l’OLL en # étapes.
+Lines and L shapes on top. The biggest group, but mirror pairs make it lighter than it looks.	Des lignes et des L sur le dessus. Le plus gros groupe, mais les paires miroir le rendent plus léger qu’il n’y paraît.
+Lost my cube for an hour. Turns out it was just going through a phase. Four phases, actually.	J’ai perdu mon cube pendant une heure. En fait, il traversait juste une phase. Quatre phases, même.
+Little squares and zig-zag bolts of yellow. They come in mirror pairs, so you learn two at once.	Des petits carrés et des éclairs en zigzag jaunes. Ils vont par paires miroir, donc tu en apprends deux d’un coup.
+The little mark means the other way. Turn the right side down. Your cube is back to how it started!	La petite marque veut dire dans l’autre sens. Tourne la face droite vers le bas. Ton cube est revenu comme au départ !
+T swaps two side corners and Y swaps two across. With the edge cases you can finish any cube in two looks.	La T échange deux coins d’un côté et la Y deux coins en diagonale. Avec les cas d’arêtes, tu peux finir n’importe quel cube en deux étapes.
+The camera is not available. Allow camera access for this site in your browser settings, or take a photo instead.	La caméra n’est pas disponible. Autorise l’accès à la caméra pour ce site dans les réglages de ton navigateur, ou prends une photo à la place.
+Keep doing the # moves until the corner is in with white on the bottom. It takes #, # or # times. That is normal!	Continue à faire les # mouvements jusqu’à ce que le coin soit en place avec le blanc en bas. Il faut #, # ou # fois. C’est normal !
+A corner has three colours, and one of them is white. Find one that is not in its place on the bottom yet. Where is it?	Un coin a trois couleurs, et l’une d’elles est le blanc. Trouves-en un qui n’est pas encore à sa place en bas. Où est-il ?
+You did it with your own cube. Next time the help gets a little lighter, until you can do it on your own. Then F#L is the way to get really fast.	Tu l’as fait avec ton propre cube. La prochaine fois, l’aide sera un peu plus légère, jusqu’à ce que tu y arrives seul. Ensuite, F#L, c’est la voie pour devenir vraiment rapide.
+Follow along. After # times in a row your cube is back to how it started. A list of moves like this is called an algorithm. It is like a recipe: same moves, same result.	Suis le mouvement. Après # fois d’affilée, ton cube revient comme au départ. Une suite de mouvements comme celle-ci s’appelle un algorithme. C’est comme une recette : mêmes mouvements, même résultat.
+Look at the edges on top and find one with no yellow on it. Turn the top until its side colour matches the centre below it, then turn the whole cube so it faces you. Which way does it go?	Regarde les arêtes du haut et trouve-en une sans jaune. Tourne le dessus jusqu’à ce que sa couleur de côté corresponde au centre en dessous, puis tourne tout le cube pour qu’elle soit face à toi. Elle va de quel côté ?
+Look at the sides of the top layer, only at the corners. Turn the top and look for two corners on one side with the same colour. Do you see a matching pair, like the front of this first picture?	Regarde les côtés de la couche du haut, seulement les coins. Tourne le dessus et cherche deux coins d’un même côté de la même couleur. Tu vois une paire assortie, comme à l’avant de cette première image ?
+
+// ---- OLL groups and tips (src/oll.json) ----
+Square	Carré
+Awkward	Bizarre (Awkward)
+Fish	Poisson
+Lightning	Éclair (Lightning)
+Knight move	Cavalier (Knight move)
+Cross (OCLL)	Croix (OCLL)
+Corners done	Coins faits
+Dot cases	Cas point
+W, L and I shapes	Formes W, L et I
+Fish and knight moves	Poissons et cavaliers (knight moves)
+Awkward and edges-only	Bizarres (Awkward) et arêtes seules
+Squares and lightning bolts	Carrés et éclairs
+T, P and C: short and friendly	T, P et C : courts et sympas
+Cross cases (the #-look corner algs)	Cas croix (les algs de coins de l’OLL en # étapes)
+The classic.	Le classique.
+F, sexy move twice, F'.	F, sexy move deux fois, F'.
+Feels like P backwards.	Comme un P à l’envers.
+Done with your left hand.	Fait de la main gauche.
+F R' F' R, then U R U' R'.	F R' F' R, puis U R U' R'.
+Righty Square's mirror feel.	Le miroir de Righty Square.
+Sexy move, then sledgehammer.	Sexy move, puis sledgehammer.
+Couch done with the left hand.	Couch fait de la main gauche.
+Mario done with the left hand.	Mario fait de la main gauche.
+R' F R U R' F' R, then F U' F'.	R' F R U R' F' R, puis F U' F'.
+r U' r' U' r U r', then F' U F.	r U' r' U' r U r', puis F' U F.
+Wide sexy, r', then R U R U' R'.	Wide sexy, r', puis R U R U' R'.
+F, then U R U' R' twice, then F'.	F, puis U R U' R' deux fois, puis F'.
+r' R U R U R' U', then r R# F R F'.	r' R U R U R' U', puis r R# F R F'.
+R U# R# U' R U' R' U#, then F R F'.	R U# R# U' R U' R' U#, puis F R F'.
+R' U' R U' R' U# R, then the T alg.	R' U' R U' R' U# R, puis l’alg T.
+R U# R#, then F R F', then R U# R'.	R U# R#, puis F R F', puis R U# R'.
+Wide sexy (r U R' U'), then r' F R F'.	Wide sexy (r U R' U'), puis r' F R F'.
+R U R' U' R U' R', then F' U' F R U R'.	R U R' U' R U' R', puis F' U' F R U R'.
+Do D and D' with your left ring finger.	Fais D et D' avec l’annulaire gauche.
+Sune with a wide r at the start and end.	Sune avec un r large au début et à la fin.
+Wide f sexy f', then U', then the T alg.	Wide f sexy f', puis U', puis l’alg T.
+R U# R#, then F R F', U#, then R' F R F'.	R U# R#, puis F R F', U#, puis R' F R F'.
+R' U', sledgehammer (R' F R F'), then U R.	R' U', sledgehammer (R' F R F'), puis U R.
+r U r', then U R U' R' twice, then r U' r'.	r U r', puis U R U' R' deux fois, puis r U' r'.
+R U# R#, then R# again twice with U' between.	R U# R#, puis encore R# deux fois avec U' entre les deux.
+r U R' U', M#, U R U' R', U' M'. Learn it last.	r U R' U', M#, U R U' R', U' M'. Apprends-le en dernier.
+Sexy move (R U R' U'), then R' F R# U R' U' F'.	Sexy move (R U R' U'), puis R' F R# U R' U' F'.
+T alg with the sexy move swapped for U R U' R'.	L’alg T, avec le sexy move remplacé par U R U' R'.
+F', then the Hammerhead shape: r U R' U' r' F R.	F', puis la forme Hammerhead : r U R' U' r' F R.
+R U R' U R U' R' U', then sledgehammer R' F R F'.	R U R' U R U' R' U', puis sledgehammer R' F R F'.
+T alg (F R U R' U' F'), then the same with wide f.	Alg T (F R U R' U' F'), puis la même chose avec un f large.
+Sexy move, M', U R U' r'. Close cousin of Checkers.	Sexy move, M', U R U' r'. Proche cousin de Checkers.
+Anti-Kite with wide r at the very start and very end.	Anti-Kite avec un r large tout au début et tout à la fin.
+Anti-Kite opening (R U R' U R' F R F'), U#, then R' F R F'.	Début d’Anti-Kite (R U R' U R' F R F'), U#, puis R' F R F'.
+Left-hand fat Sune. Same rhythm as Sune, all with the left hand.	Fat Sune main gauche. Même rythme que Sune, tout à la main gauche.
+Start like Sune (R U R' U), sledgehammer (R' F R F'), finish R U# R'.	Commence comme Sune (R U R' U), sledgehammer (R' F R F'), finis par R U# R'.
+Fat Sune straight into a backwards fat Sune. The two r' merge into r#.	Fat Sune enchaîné avec un fat Sune à l’envers. Les deux r' fusionnent en r#.
+
+// ---- F2L descriptions (src/f2l.json) ----
+Corner on top, white facing up. Edge in the slot, correct.	Coin en haut, blanc vers le haut. Arête dans le slot, bien placée.
+Corner on top, white facing up. Edge in the slot, flipped.	Coin en haut, blanc vers le haut. Arête dans le slot, retournée.
+Corner on top, white facing front. Edge in the slot, flipped.	Coin en haut, blanc vers l’avant. Arête dans le slot, retournée.
+Corner on top, white facing front. Edge in the slot, correct.	Coin en haut, blanc vers l’avant. Arête dans le slot, bien placée.
+Corner in the slot, white facing down. Edge on top.	Coin dans le slot, blanc vers le bas. Arête en haut.
+Corner in the slot, white facing right. Edge on top.	Coin dans le slot, blanc vers la droite. Arête en haut.
+Corner in the slot, white facing front. Edge in the slot, correct.	Coin dans le slot, blanc vers l’avant. Arête dans le slot, bien placée.
+Corner in the slot, white facing front. Edge in the slot, flipped.	Coin dans le slot, blanc vers l’avant. Arête dans le slot, retournée.
+Or turn the cube y so the slot is front-right, then: *	Ou tourne le cube avec y pour que le slot soit à l’avant droite, puis : *
+F#L # · Both on top, white facing up	F#L # · Les deux en haut, blanc vers le haut
+F#L # · Both on top, white to the side	F#L # · Les deux en haut, blanc sur le côté
+Choose F#L cases	Choisir les cas F#L
+Choose F#L cases <span># selected</span>	Choisir les cas F#L <span># choisis</span>
+# selected	# choisis
+
+// ---- more from clicking through ----
+Cross	Croix
+Right	Droite
+Ready	Prêt
+Ready<kbd>Space</kbd>	Prêt<kbd>Espace</kbd>
+Reset	Réinitialiser
+Set up	Prépare
+Wheee!	Youhou !
+Continue	Continuer
+All four	Les quatre
+So fast!	Trop rapide !
+I did it	J’ai réussi
+Next case	Cas suivant
+Next case<kbd>Space</kbd>	Cas suivant<kbd>Espace</kbd>
+Your time	Ton temps
+Step # of #	Étape # sur #
+# of # done	# sur # faits
+Ahh, much better.	Ahh, bien mieux.
+You solved the cube!	Tu as résolu le cube !
+Pick up where you left off	Reprends là où tu t’étais arrêté
+Tap or press any key to stop	Touche ou appuie sur une touche pour arrêter
+T perm <span>Adjacent swap</span>	T perm <span>Échange adjacent</span>
+Y perm <span>Diagonal swap</span>	Y perm <span>Échange diagonal</span>
+All # petals are on top<kbd>#</kbd>	Les # pétales sont en haut<kbd>#</kbd>
+All # middle edges are in<kbd>#</kbd>	Les # arêtes du milieu sont en place<kbd>#</kbd>
+Unlimited · as many reps as you like	Illimité · autant de répétitions que tu veux
+Scramble · white bottom, green front · back-right slot	Mélange · blanc en bas, vert devant · slot arrière droit
+A new scramble every time, so you learn the pattern, not the scramble.	Un nouveau mélange à chaque fois, pour que tu apprennes le motif, pas le mélange.
+Easy ones come back in a week. Tricky ones come back tomorrow. You just open Today on the home page.	Les cas faciles reviennent dans une semaine. Les difficiles reviennent demain. Tu n’as qu’à ouvrir Aujourd’hui sur la page d’accueil.
+Keep going: The daisy	Continue : la marguerite
+Keep going: White corners	Continue : coins blancs
+Keep going: Middle layer	Continue : couche du milieu
+Keep going: Yellow cross	Continue : croix jaune
+Keep going: Yellow face	Continue : face jaune
+Keep going: Yellow corners	Continue : coins jaunes
+Keep going: Yellow edges	Continue : arêtes jaunes
+Keep going: The daisy<span>→</span>	Continue : la marguerite<span>→</span>
+Keep going: White corners<span>→</span>	Continue : coins blancs<span>→</span>
+Keep going: Middle layer<span>→</span>	Continue : couche du milieu<span>→</span>
+Keep going: Yellow cross<span>→</span>	Continue : croix jaune<span>→</span>
+Keep going: Yellow face<span>→</span>	Continue : face jaune<span>→</span>
+Keep going: Yellow corners<span>→</span>	Continue : coins jaunes<span>→</span>
+Keep going: Yellow edges<span>→</span>	Continue : arêtes jaunes<span>→</span>
+Part # of # · White corners	Partie # sur # · Coins blancs
+Part # of # · Middle layer	Partie # sur # · Couche du milieu
+Part # of # · Yellow cross	Partie # sur # · Croix jaune
+Part # of # · Yellow face	Partie # sur # · Face jaune
+Part # of # · Yellow corners	Partie # sur # · Coins jaunes
+Part # of # · Yellow edges	Partie # sur # · Arêtes jaunes
+Got it	Compris
+Round I go!	C’est parti pour un tour !
+The whole bottom is white<kbd>#</kbd>	Tout le dessous est blanc<kbd>#</kbd>
+# of # · PLL · Yellow top, green front	# sur # · PLL · Jaune en haut, vert devant
+# of # · OLL · Yellow top, green front	# sur # · OLL · Jaune en haut, vert devant
+Or turn the cube y' so the slot is front-right, then: *	Ou tourne le cube avec y' pour que le slot soit à l’avant droite, puis : *
+Or turn the cube y# so the slot is front-right, then: *	Ou tourne le cube avec y# pour que le slot soit à l’avant droite, puis : *
+The bright part of each cube is the part that turns. The arrow shows which way.	La partie claire de chaque cube est celle qui tourne. La flèche montre dans quel sens.
+Scramble from solved · yellow top, green front	Mélange depuis un cube résolu · jaune en haut, vert devant
+Scramble from solved · white bottom, green front	Mélange depuis un cube résolu · blanc en bas, vert devant
+Pair goes in the front-right slot	La paire va dans le slot avant droit
+Pair goes in the front-left slot	La paire va dans le slot avant gauche
+Pair goes in the back-right slot	La paire va dans le slot arrière droit
+Pair goes in the back-left slot	La paire va dans le slot arrière gauche

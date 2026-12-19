@@ -140,3 +140,20 @@
 - [F2L algoritmy](https://cfop.io/cs/algoritmy-f2l/): Všech 41 případů s obrázky, seřazené podle toho, kde jsou dílky.
 - [Časté otázky](https://cfop.io/cs/caste-dotazy/)
 
+## En français
+
+- [cfop.io en français : le même entraîneur, en français](https://cfop.io/fr/)
+- [Comment résoudre un Rubik’s Cube](https://cfop.io/fr/guides/comment-resoudre-un-rubiks-cube/): La méthode débutant en 8 étapes avec images. Commence ici si tu n’as jamais résolu le cube.
+- [C’est quoi, CFOP ?](https://cfop.io/fr/guides/quest-ce-que-cfop/): Les quatre étapes expliquées simplement, combien d’algorithmes il te faut vraiment et par où commencer.
+- [Comment lire les mouvements du cube](https://cfop.io/fr/guides/notation-du-cube/): Ce que veulent dire R, U, F et R', plus les mouvements larges et les rotations.
+- [OLL 2-look](https://cfop.io/fr/guides/oll-2-look/): Rends la face du haut jaune avec 10 algorithmes. Commence ici avant l’OLL complète.
+- [PLL 2-look](https://cfop.io/fr/guides/pll-2-look/): Finis le cube avec 6 algorithmes : 2 pour les coins et 4 pour les arêtes.
+- [Comment apprendre le F2L](https://cfop.io/fr/guides/apprendre-f2l/): Les 4 insertions de base, comment se forme une paire et comment s’entraîner.
+- [Comment être plus rapide au Rubik’s Cube](https://cfop.io/fr/guides/etre-plus-rapide/): Où part vraiment ton temps et quoi apprendre ensuite à chaque niveau.
+- [Comment planifier la croix](https://cfop.io/fr/guides/planifier-la-croix/): Planifie-la avant de commencer, fais-la en bas, en 8 mouvements ou moins.
+- [C’est quoi un bon temps au Rubik’s Cube ?](https://cfop.io/fr/guides/bon-temps-rubiks-cube/): Les temps habituels à chaque niveau et quoi apprendre pour passer au niveau suivant.
+- [Algorithmes OLL](https://cfop.io/fr/algorithmes-oll/): Les 57 cas avec images, classés par forme.
+- [Algorithmes PLL](https://cfop.io/fr/algorithmes-pll/): Les 21 cas avec images, classés selon leur apparence.
+- [Algorithmes F2L](https://cfop.io/fr/algorithmes-f2l/): Les 41 cas avec images, classés selon l’endroit où sont les pièces.
+- [Questions fréquentes](https://cfop.io/fr/faq/)
+
