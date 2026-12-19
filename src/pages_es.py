@@ -46,6 +46,7 @@ def g_what(pg):
 <li>Una buena cruz lleva 8 movimientos o menos. Si la tuya lleva 15, ve más despacio y planifica.</li>
 <li>Al principio cuesta porque no ves la cara de abajo. Se pasa en unos días.</li>
 </ul>
+<p>Más en <a href="{pg.link('es/guias/como-planear-la-cruz/')}">cómo planear la cruz</a>.</p>
 
 <h2>Paso 2: F2L (las dos primeras capas)</h2>
 <div class="cases one">{case_card(f2l_svg(F2L[1]['d'], 'Inserción básica de F2L'), 'Una pareja lista', 'Esquina y arista juntas arriba. Métela:', F2L[1]['alg'], iso=True)}</div>
@@ -85,7 +86,15 @@ def g_what(pg):
 <li><b>PLL completa y mejor F2L:</b> a menudo de 20 a 30 segundos.</li>
 <li><b>OLL completa y buen look-ahead:</b> menos de 20 segundos, y más rápido con el tiempo.</li>
 </ol>
-<p>La velocidad sale sobre todo del F2L. Buscar tu siguiente pareja mientras resuelves la actual (look-ahead) ahorra más tiempo que aprender algs nuevos. Los mejores del mundo tienen medias de unos 4 o 5 segundos.</p>
+<p>La velocidad sale sobre todo del F2L. Buscar tu siguiente pareja mientras resuelves la actual (look-ahead) ahorra más tiempo que aprender algs nuevos. Los mejores del mundo tienen medias de menos de 5 segundos. Para un plan en cada nivel, mira <a href="{pg.link('es/guias/como-ser-mas-rapido/')}">cómo ser más rápido</a>, y apunta tus tiempos con el <a href="{pg.link('es/cronometro/')}">cronómetro gratis</a>.</p>
+
+<h2>CFOP, Roux y ZZ</h2>
+<p>CFOP no es el único método de speedcubing. Los otros dos grandes son:</p>
+<ul>
+<li><b>Roux</b> construye dos bloques de 1x2x3 a izquierda y derecha y luego termina la capa del medio y la de arriba. Usa menos movimientos y menos algoritmos, pero más giros de la capa del medio (movimientos M).</li>
+<li><b>ZZ</b> empieza orientando todas las aristas, así que puedes resolver el resto solo con giros de la izquierda, la derecha y arriba.</li>
+</ul>
+<p>Con los tres se puede bajar de 10 segundos. Para casi todo el mundo, CFOP es el mejor para empezar, porque tiene muchísimos más tutoriales, algoritmos y herramientas de práctica.</p>
 
 <h2>¿Quién creó CFOP?</h2>
 <p>A CFOP también se le llama <b>método Fridrich</b>, por Jessica Fridrich. Publicó su versión en internet en 1997 y ayudó a hacerlo popular. Muchos cuberos aportaron las ideas de sus pasos.</p>
@@ -158,7 +167,7 @@ def g_notation(pg):
 def g_oll(pg):
     ess = [27, 26, 21, 22, 23, 24, 25]
     nick = {27: 'Sune', 26: 'Antisune', 21: 'H', 22: 'Pi', 23: 'U', 24: 'T', 25: 'L'}
-    cards = ''.join(case_card(oll_svg(OLL[n]['p'], f'OLL {n} {OLL[n]["name"]}'), f'{nick[n]} (OLL {n})', '', OLL[n]['alg']) for n in ess)
+    cards = ''.join(case_card(oll_svg(OLL[n]['p'], f'OLL {n} {OLL[n]["name"]}'), f'{nick[n]} (OLL {n})', f'<a href="{pg.link(B.oll_slug(n, "es"))}">Más sobre este caso →</a>', OLL[n]['alg']) for n in ess)
     return f'''
 <p class="lede">La OLL es el paso en el que pones toda la cara de arriba amarilla. La OLL completa tiene 57 casos. La OLL en 2 pasos (en inglés, 2-look OLL) lo hace en dos pasos más pequeños con solo 10 algoritmos.</p>
 <ol><li><b>Paso 1:</b> haz una cruz amarilla (3 algs).</li><li><b>Paso 2:</b> pon las esquinas amarillas hacia arriba (7 algs).</li></ol>
@@ -203,6 +212,7 @@ def g_pll(pg):
              case_card(pic('Ub'), 'Ub perm', 'Un lado resuelto, atrás. Las aristas giran en el otro sentido.', PLL['Ub']) +
              case_card(pic('H'), 'H perm', 'Ningún lado resuelto. Cada arista está enfrente de su sitio.', PLL['H']) +
              case_card(pic('Z'), 'Z perm', 'Ningún lado resuelto. Las aristas se cambian con su vecina. Ponlo como en la imagen.', PLL['Z']))
+    pages = '<p>Cada uno tiene su propia página con trucos para reconocerlo: ' + ', '.join(f'<a href="{pg.link(B.pll_slug(k, "es"))}">{k} perm</a>' for k in ('T', 'Y', 'Ua', 'Ub', 'H', 'Z')) + '.</p>'
     return f'''
 <p class="lede">La PLL es el último paso. La cara de arriba ya está amarilla, y ahora llevas las piezas de arriba a su sitio. La PLL completa tiene 21 casos. La PLL en 2 pasos (2-look PLL) lo hace en dos pasos con solo 6 algs.</p>
 <ol><li><b>Paso 1:</b> coloca las esquinas (2 algs).</li><li><b>Paso 2:</b> coloca las aristas (4 algs).</li></ol>
@@ -225,6 +235,7 @@ def g_pll(pg):
 <li><b>Ningún lado completo:</b> H perm o Z perm.</li>
 </ul>
 <div class="cases">{edges}</div>
+{pages}
 <p>Al final, gira la cara de arriba con {a("U")} si hace falta, y listo.</p>
 <div class="note"><p><b>¿No distingues Ua de Ub?</b> Haz la Ua. Si el cubo no queda resuelto, haz la Ua otra vez. Dos Ua equivalen a una Ub.</p></div>
 {go_box(pg, 'Practica la PLL en 2 pasos', 'Entrena solo estos 6 casos con mezclas sin fin, o apréndelos de pocos en pocos.', [('Practicar los 6 esenciales', pg.app('pll-unl', ess=True)), ('Aprenderlos uno a uno', pg.app('pll-learn'))])}
