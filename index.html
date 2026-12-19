@@ -629,28 +629,26 @@ body.running .bar{visibility:hidden}
 @media(prefers-reduced-motion:reduce){.lmenu,.lsug{animation:none}}
 @media(max-width:480px){.nfaq{display:none}}@media(max-width:400px){.bar .nav button{padding:0 5px;font-size:14px}.bar>div{gap:4px}.bar .logo{flex:none;margin-right:4px}}@media(max-width:430px){html:not([lang=en]) .bar .logo span{display:none}}
 
-/* home v3: path instead of three feature cards */
+/* home v3: four colour blocks in path order, left-aligned */
 .home2 .hhead{justify-content:flex-start;text-align:left;margin-bottom:20px}.home2 .hhead>div:first-child{flex:1 1 420px}.home2 .hhead h1{margin:0 0 12px;font-size:clamp(30px,4.6vw,46px);letter-spacing:-.025em;max-width:none}.home2 .hhead .lead{margin:0;max-width:600px}
-.path{margin-top:clamp(36px,5vw,56px)}
-.phd{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:0;border-bottom:1px solid var(--line)}.phd h2{margin:0;font-size:15px;font-weight:600;letter-spacing:0}.phd span{color:var(--mute);font-size:15px}
-.prow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.prow li{position:relative;border-right:1px solid var(--line)}.prow li:last-child{border-right:0}
-.pst{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;height:100%;padding:22px 22px 24px;transition:background .2s}
-.pst:focus-visible{outline:2px solid var(--ink);outline-offset:-2px;border-radius:4px}
-@media(hover:hover){.pst:hover{background:color-mix(in srgb,var(--card) 70%,transparent)}.pst:hover .hart{transform:rotate(-4deg) scale(1.04)}.pst:hover .pm{color:var(--ink)}}
-.pno{font-size:13px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:8px}.pno::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--c)}
-.pst .hart{width:64px;height:64px;padding:8px;border-radius:13px;margin:0 0 10px;transition:transform .5s cubic-bezier(.3,.7,.4,1)}
+.path{margin-top:clamp(36px,5vw,52px)}
+.phd{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}.phd h2{margin:0;font-size:15px;font-weight:600}.phd span{color:var(--mute);font-size:15px}
+.prow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.pst{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;width:100%;height:100%;background:var(--card);border-radius:14px;overflow:hidden;box-shadow:var(--sh);transition:transform .35s cubic-bezier(.3,.7,.4,1),box-shadow .35s ease}
+.pst:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.pband{position:relative;height:96px;background:var(--c)}
+.pst .hart{position:absolute;left:20px;bottom:-30px;width:68px;height:68px;padding:8px;border-radius:15px;margin:0;box-shadow:0 0 0 4px var(--card),0 8px 18px -8px rgb(0 0 0/.5);transition:transform .5s cubic-bezier(.3,.7,.4,1)}
+.pbody{display:flex;flex-direction:column;gap:6px;padding:44px 20px 20px;flex:1}
 .pst b{font-size:22px;font-weight:700;letter-spacing:-.01em}
 .pst p{margin:0;color:var(--mute);font-size:15px;line-height:1.45;flex:1}
-.pm{margin-top:12px;display:flex;align-items:center;gap:10px;width:100%;font-size:13px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums;transition:color .2s}
-.pbar{flex:1;height:4px;border-radius:99px;background:var(--line);overflow:hidden}.pbar i{display:block;height:100%;min-width:0;background:var(--c);border-radius:99px}
-.path .tease{display:inline-flex;margin:18px 0 0;padding:0;background:none;box-shadow:none;border-radius:0;font-size:14px}.path .tease:hover{box-shadow:none}.path .tease i{background:none;padding:0;color:var(--ink);font-size:14px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}.path .tease:hover i{text-decoration-color:var(--ink)}
-.path{border-bottom:0}
-@media(max-width:900px){.prow{grid-template-columns:repeat(2,minmax(0,1fr))}.prow li:nth-child(2){border-right:0}.prow li:nth-child(-n+2){border-bottom:1px solid var(--line)}}
-@media(max-width:640px){.prow{grid-template-columns:1fr}.prow li{border-right:0;border-bottom:1px solid var(--line)}.prow li:last-child{border-bottom:0}
- .pst{display:grid;grid-template-columns:56px 1fr;grid-template-areas:"art t" "art p" "art m";column-gap:16px;row-gap:2px;padding:18px 2px}
- .pst .hart{grid-area:art;width:56px;height:56px;padding:7px;margin:0;align-self:start}.pno{grid-area:no}.pst b{grid-area:t;font-size:19px}.pst p{grid-area:p;font-size:14px}.pm{grid-area:m;margin-top:8px}}
-@media(prefers-reduced-motion:reduce){.pst:hover .hart{transform:none}}
+.pm{margin-top:14px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
+.pbar{flex:1;height:4px;border-radius:99px;background:var(--soft);overflow:hidden}.pbar i{display:block;height:100%;background:var(--c);border-radius:99px}
+.pst.beg .pm{color:var(--ink)}
+@media(hover:hover){.pst:hover{transform:translateY(-3px);box-shadow:var(--sh2)}.pst:hover .hart{transform:rotate(-4deg) scale(1.05)}}
+.path .tease{display:inline-flex;margin:20px 0 0;padding:0;background:none;box-shadow:none;border-radius:0;font-size:14px}.path .tease:hover{box-shadow:none}.path .tease i{background:none;padding:0;color:var(--ink);font-size:14px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}.path .tease:hover i{text-decoration-color:var(--ink)}
+@media(max-width:960px){.prow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.prow{grid-template-columns:1fr;gap:12px}.pst{flex-direction:row}.pband{width:76px;height:auto;flex:none}.pst .hart{left:10px;top:16px;bottom:auto;width:56px;height:56px;padding:6px;border-radius:12px;box-shadow:0 8px 18px -8px rgb(0 0 0/.5)}.pbody{padding:14px 16px 14px;gap:3px}.pst b{font-size:19px}.pst p{font-size:14px}.pm{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.pst:hover{transform:none}.pst:hover .hart{transform:none}}
 @media(max-width:480px){.bar .nav button{flex:none;white-space:nowrap;padding:0 4px;font-size:14px}.bar .nav{gap:0;min-width:0}.bar>div{gap:4px}.bar .lpill,.bar .langb{padding-left:8px;padding-right:8px}}
 @media(max-width:420px){.bar .lang summary{border-color:transparent;padding:0 3px}.bar .gear{width:30px}.bar .helpb{padding:0 2px}}
 </style></head><body>
@@ -1234,9 +1232,9 @@ function homeView(){
  return `<div class="home2"><div class="hhead"><div>${S.days&&S.days.length?`<h1>Welcome back.</h1><p class="lead">Pick up where you left off, or try something new.</p>`:`<h1>Learn to solve the cube. Then get fast.</h1><p class="lead">cfop.io teaches CFOP, the method most speedcubers use. New to the cube? Start with the beginner method. Already solving? Learn F2L, OLL and PLL a few cases a day. Free, no account needed.</p>`}</div></div>
  ${ddCard().replace('<div class="ddtx">',`<div class="ddtx"><button class="hjoke" id="hjoke" title="Tap for another one">${JOKES[JOKE]}</button>`)}
  <section class="path"><div class="phd"><h2>The path</h2><span>Beginner to fast, one step at a time.</span></div>
- <ol class="prow"><li><button class="pst" data-go="beginner" style="--c:var(--ink)"><span class="hart">${BEGART}</span><b>Beginner</b><p>Solve it for real with your own cube, one step at a time.</p><span class="pm">${S.gs&&S.gs.at?'Keep going':'Start here'} →</span></button></li>
+ <ol class="prow"><li><button class="pst beg" data-go="beginner" style="--c:#2a2d35"><span class="pband"><span class="hart">${BEGART}</span></span><span class="pbody"><b>Beginner</b><p>Solve it for real with your own cube, one step at a time.</p><span class="pm">${S.gs&&S.gs.at?'Keep going':'Start here'} →</span></span></button></li>
  ${['f2l','oll','pll'].map((k,i)=>{const s=SECT[k],l=nlearned(k),t=TOTAL[k];
-  return `<li><button class="pst" data-go="${k}" style="--c:${s.c}"><span class="hart">${s.art()}</span><b>${s.t}</b><p>${STEPT[k]}</p><span class="pm"><span class="pbar"><i style="width:${Math.round(100*l/t)}%"></i></span><span>${l} / ${t}</span></span></button></li>`}).join('')}</ol>
+  return `<li><button class="pst" data-go="${k}" style="--c:${s.c}"><span class="pband"><span class="hart">${s.art()}</span></span><span class="pbody"><b>${s.t}</b><p>${STEPT[k]}</p><span class="pm"><span class="pbar"><i style="width:${Math.round(100*l/t)}%"></i></span><span>${l} / ${t}</span></span></span></button></li>`}).join('')}</ol>
  <button class="tease" data-go="coll"><span>Done the basics?</span> <b>Looking for COLL?</b> <i>See what’s next →</i></button></section>
 </div>${footer()}`}
 function homeBind(){ddHomeBind();const j=$('hjoke');if(j)j.onclick=()=>{JOKE=(JOKE+1)%JOKES.length;j.classList.remove('jin');void j.offsetWidth;j.textContent=JOKES[JOKE];j.classList.add('jin')}}
