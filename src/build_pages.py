@@ -1508,7 +1508,7 @@ def build():
     open(os.path.join(R, 'sitemap.xml'), 'w').write(sm)
     open(os.path.join(R, 'robots.txt'), 'w').write(
         '# Everyone, including search engines and AI assistants, may read the whole site.\n'
-        'User-agent: *\nAllow: /\n\nSitemap: ' + SITE + '/sitemap.xml\n')
+        'User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\n\nSitemap: ' + SITE + '/sitemap.xml\n')
     llms = ('# cfop.io\n\n> Free, no-account trainer for the CFOP method on the 3x3 Rubik\'s Cube. '
             'Beginner lessons, then F2L (41 cases), OLL (57) and PLL (21) with spaced-repetition Learn mode, '
             'endless scrambles (Unlimited), a timer (Time) and a full case library. Every alg and scramble is checked with a cube simulator.\n\n'
