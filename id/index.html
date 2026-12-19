@@ -1614,7 +1614,7 @@ if(S.f2lslot)G.f2l.slot=S.f2lslot;
 /* Links from the guides: ?set=ess#unl (or #f2l-unl, #pll-unl, #f2l-time, #pll-time) opens that mode on the essential cases */
 try{const q=new URLSearchParams(location.search);if(q.get('set')==='ess'){const h=location.hash.slice(1),k=h.split('-')[0];if(h==='unl')S.useEss=true;else if(/^(f2l|pll)-unl$/.test(h))S['ess_'+k]=true;else if(/^(f2l|pll)-time$/.test(h))TS[k].pool='ess';try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}history.replaceState(null,'',location.pathname+location.hash)}}catch(e){}
 build();prog();go(location.hash.slice(1)||'home','init');
-if(mode==='home'&&!S.how&&!(S.days&&S.days.length)&&!Object.keys(S.cards).length)setTimeout(()=>{if(mode==='home'&&!$('sheet').classList.contains('on'))openHow()},600);
+if(mode==='home'&&!S.how&&!(S.days&&S.days.length)&&!Object.keys(S.cards).length&&!matchMedia('(max-width:700px)').matches)setTimeout(()=>{if(mode==='home'&&!$('sheet').classList.contains('on'))openHow()},600);
 (async()=>{try{if(!window.claude)return;const db=await claude.use('db');const user=await claude.use('user');if(!db||!user)return;const id=await user.id();if(!id)return;
  docRef=db.collection('data/users/'+id).doc('progress');const snap=await docRef.get();
  if(snap.exists){const r=snap.data();if(r&&r.cards&&(r.u||0)>(S.u||0)){S=Object.assign({},S,JSON.parse(JSON.stringify(r)));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}build();prog();if(mode!=='scan')render()}else if(snap.metadata&&snap.metadata.fromCache===false&&Object.keys(S.cards).length)push()}
