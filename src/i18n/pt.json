@@ -1,0 +1,20 @@
+{
+"meta": {
+"title": "cfop.io · Treinador de CFOP para F2L, OLL e PLL",
+"ogtitle": "cfop.io · Treinador grátis de F2L, OLL e PLL",
+"desc": "Aprenda e treine F2L, OLL e PLL do método CFOP para montar o cubo mágico 3x3 mais rápido. Modo Aprender com repetição espaçada, embaralhamentos sem fim, cronômetro e biblioteca completa de casos. Grátis e sem conta.",
+"locale": "pt_BR",
+"links": {
+"guides/": "guias/",
+"faq/": "perguntas-frequentes/",
+"oll-algorithms/": "algoritmos-oll/",
+"pll-algorithms/": "algoritmos-pll/",
+"f2l-algorithms/": "algoritmos-f2l/",
+"guides/how-to-solve-a-rubiks-cube/": "guias/como-montar-o-cubo-magico/"
+},
+"os": "Qualquer um (navegador web)",
+"lddesc": "Treinador grátis do método CFOP para o cubo mágico 3x3: aprenda e treine F2L, OLL e PLL com repetição espaçada, embaralhamentos sem fim e cronômetro.",
+"pre": "<div class=\"home2 pre\"><h1>Aprenda a montar o cubo mágico. Depois, fique rápido.</h1><p class=\"lead\">O cfop.io é um treinador grátis de CFOP, o método que quase todos os speedcubers usam para montar o cubo mágico 3x3. Nunca montou o cubo? Comece pelo método para iniciantes. Já sabe montar? Aprenda F2L, OLL e PLL com poucos casos por dia. Grátis e sem conta.</p><p class=\"hnote\">CFOP significa Cruz, F2L (as duas primeiras camadas), OLL (orientar a última camada) e PLL (permutar a última camada). A cruz é com você; o cfop.io treina as três etapas seguintes. Cada etapa tem um modo Aprender que ensina alguns casos por dia e revisa cada um logo antes de você esquecer, embaralhamentos sem fim, um cronômetro e uma biblioteca com todos os casos.</p><p class=\"hnote\">Para começar: <a href=\"guias/como-montar-o-cubo-magico/\">Como montar o cubo mágico</a> · <a href=\"guias/o-que-e-cfop/\">O que é CFOP?</a> · <a href=\"guias/notacao-do-cubo/\">Como ler os movimentos</a> · <a href=\"guias/oll-2-look/\">OLL 2-look</a> · <a href=\"guias/pll-2-look/\">PLL 2-look</a> · <a href=\"guias/como-aprender-f2l/\">Como aprender F2L</a> · <a href=\"algoritmos-oll/\">Os 57 algoritmos OLL</a> · <a href=\"algoritmos-pll/\">Os 21 algoritmos PLL</a> · <a href=\"algoritmos-f2l/\">Os 41 algoritmos F2L</a> · <a href=\"perguntas-frequentes/\">Perguntas frequentes</a></p></div>"
+},
+"t": {}
+}

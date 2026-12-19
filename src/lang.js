@@ -19,7 +19,7 @@
   // Browser in a language we have, on an English page: offer that page once, quietly.
   // Never redirect (search engines and people sharing links both need the URL to mean one language).
   if (L !== 'en' || pref) return;
-  const SAY = { es: 'Ver cfop.io en español', hi: 'cfop.io हिन्दी में देखें', fil: 'Tingnan ang cfop.io sa Filipino' };
+  const SAY = { es: 'Ver cfop.io en español', hi: 'cfop.io हिन्दी में देखें', fil: 'Tingnan ang cfop.io sa Filipino', pt: 'Ver o cfop.io em português', id: 'Lihat cfop.io dalam bahasa Indonesia', cs: 'Zobrazit cfop.io česky' };
   const code = x => (/^(fil|tl)\b/i.test(x) ? 'fil' : x.slice(0, 2).toLowerCase());
   const want = (navigator.languages || [navigator.language || '']).map(code).find(c => c === 'en' || SAY[c]);
   if (!want || want === 'en') return;

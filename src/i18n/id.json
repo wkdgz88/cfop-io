@@ -1,0 +1,20 @@
+{
+"meta": {
+"title": "cfop.io · Metode CFOP: latihan rumus F2L, OLL dan PLL rubik 3x3",
+"ogtitle": "cfop.io · Latihan rumus F2L, OLL dan PLL gratis",
+"desc": "Cara menyelesaikan rubik 3x3 dengan metode CFOP. Pelajari dan latih rumus F2L, rumus OLL dan rumus PLL: mode Belajar dengan pengulangan berjarak, acakan tanpa henti, timer, dan koleksi lengkap semua kasus. Gratis, tanpa akun.",
+"locale": "id_ID",
+"links": {
+"guides/": "panduan/",
+"faq/": "faq/",
+"oll-algorithms/": "rumus-oll/",
+"pll-algorithms/": "rumus-pll/",
+"f2l-algorithms/": "rumus-f2l/",
+"guides/how-to-solve-a-rubiks-cube/": "panduan/cara-menyelesaikan-rubik/"
+},
+"os": "Apa saja (browser web)",
+"lddesc": "Latihan metode CFOP gratis untuk rubik 3x3: pelajari dan latih rumus F2L, OLL dan PLL dengan pengulangan berjarak, acakan tanpa henti, dan timer.",
+"pre": "<div class=\"home2 pre\"><h1>Belajar menyelesaikan rubik. Lalu jadi cepat.</h1><p class=\"lead\">cfop.io adalah tempat latihan CFOP gratis. CFOP adalah metode yang dipakai hampir semua speedcuber untuk menyelesaikan rubik 3x3. Baru mulai? Cari tahu cara menyelesaikan rubik 3x3 dengan metode pemula. Sudah bisa? Pelajari rumus F2L, OLL dan PLL, beberapa kasus sehari. Gratis, tanpa akun.</p><p class=\"hnote\">CFOP artinya Cross, F2L (dua layer pertama), OLL (orientasi layer terakhir) dan PLL (permutasi layer terakhir). Cross kamu buat sendiri; cfop.io melatih tiga langkah berikutnya. Setiap langkah punya mode Belajar yang mengajarkan beberapa kasus sehari dan mengulangnya tepat sebelum kamu lupa, plus acakan tanpa henti, timer, dan koleksi semua kasus.</p><p class=\"hnote\">Untuk mulai: <a href=\"panduan/cara-menyelesaikan-rubik/\">Cara menyelesaikan rubik</a> · <a href=\"panduan/apa-itu-cfop/\">Apa itu CFOP?</a> · <a href=\"panduan/notasi-rubik/\">Cara membaca gerakan</a> · <a href=\"panduan/oll-2-look/\">OLL 2-look</a> · <a href=\"panduan/pll-2-look/\">PLL 2-look</a> · <a href=\"panduan/cara-belajar-f2l/\">Cara belajar F2L</a> · <a href=\"rumus-oll/\">Semua 57 rumus OLL</a> · <a href=\"rumus-pll/\">Semua 21 rumus PLL</a> · <a href=\"rumus-f2l/\">Semua 41 rumus F2L</a> · <a href=\"faq/\">FAQ</a></p></div>"
+},
+"t": {}
+}

@@ -1,0 +1,20 @@
+{
+"meta": {
+"title": "cfop.io · Metoda CFOP: algoritmy F2L, OLL a PLL pro Rubikovu kostku",
+"ogtitle": "cfop.io · Trenažér F2L, OLL a PLL zdarma",
+"desc": "Jak složit Rubikovu kostku 3x3 metodou CFOP. Nauč se a procvičuj algoritmy F2L, OLL a PLL: režim Učit se s opakováním v pravou chvíli, nekonečné zamíchání, stopky a knihovna všech případů. Zdarma a bez účtu.",
+"locale": "cs_CZ",
+"links": {
+"guides/": "navody/",
+"faq/": "caste-dotazy/",
+"oll-algorithms/": "algoritmy-oll/",
+"pll-algorithms/": "algoritmy-pll/",
+"f2l-algorithms/": "algoritmy-f2l/",
+"guides/how-to-solve-a-rubiks-cube/": "navody/jak-slozit-rubikovu-kostku/"
+},
+"os": "Jakýkoli (webový prohlížeč)",
+"lddesc": "Trenažér metody CFOP zdarma pro Rubikovu kostku 3x3: nauč se a procvičuj algoritmy F2L, OLL a PLL s opakováním v pravou chvíli, nekonečným zamícháním a stopkami.",
+"pre": "<div class=\"home2 pre\"><h1>Nauč se složit Rubikovu kostku. Pak zrychli.</h1><p class=\"lead\">cfop.io je trenažér CFOP zdarma. CFOP je metoda, kterou skládá Rubikovu kostku 3x3 skoro každý speedcuber. Začínáš? Podívej se, jak složit Rubikovu kostku metodou pro začátečníky. Už ji složíš? Nauč se algoritmy F2L, OLL a PLL, pár případů denně. Zdarma a bez účtu.</p><p class=\"hnote\">CFOP znamená Cross (kříž), F2L (první dvě vrstvy), OLL (orientace poslední vrstvy) a PLL (permutace poslední vrstvy). Kříž skládáš ty, cfop.io trénuje další tři kroky. Každý krok má režim Učit se, který tě naučí pár případů denně a zopakuje je těsně předtím, než je zapomeneš. K tomu nekonečné zamíchání, stopky a knihovna všech případů.</p><p class=\"hnote\">Na začátek: <a href=\"navody/jak-slozit-rubikovu-kostku/\">Jak složit Rubikovu kostku</a> · <a href=\"navody/co-je-cfop/\">Co je CFOP?</a> · <a href=\"navody/notace-kostky/\">Jak číst tahy</a> · <a href=\"navody/oll-2-look/\">2-look OLL</a> · <a href=\"navody/pll-2-look/\">2-look PLL</a> · <a href=\"navody/jak-se-naucit-f2l/\">Jak se naučit F2L</a> · <a href=\"algoritmy-oll/\">Všech 57 OLL algoritmů</a> · <a href=\"algoritmy-pll/\">Všech 21 PLL algoritmů</a> · <a href=\"algoritmy-f2l/\">Všech 41 F2L algoritmů</a> · <a href=\"caste-dotazy/\">Časté otázky</a></p></div>"
+},
+"t": {}
+}
