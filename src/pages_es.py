@@ -274,6 +274,110 @@ def g_f2l(pg):
 '''
 
 
+# ---------- ser más rápido (respuestas a búsquedas exactas) ----------
+@guide('guides/how-to-get-faster/', 'es/guias/como-ser-mas-rapido/', 'Cómo ser más rápido con el cubo de Rubik: un plan sencillo para cada nivel · cfop.io',
+       'Cómo ser más rápido con el cubo de Rubik: menos pausas, planea la cruz, aprende CFOP en 2 pasos y luego completo, y practica los algs hasta que salgan solos. Un plan para cada tiempo.',
+       'Cómo ser más rápido con el cubo de Rubik', 'Dónde se va de verdad tu tiempo y qué aprender después en cada nivel.')
+def g_faster(pg):
+    L = pg.link
+    return f'''
+<p class="lede">Casi todo el tiempo se pierde en <b>pausas</b>, no en girar lento. Para ser más rápido, aprende CFOP paso a paso, planea la cruz antes de empezar, busca la siguiente pieza mientras giras y practica los algoritmos hasta que no tengas que pensarlos.</p>
+
+<h2>Dónde se va tu tiempo</h2>
+<p>Grábate resolviendo y mira el vídeo. Verás momentos en los que tus manos se paran mientras los ojos buscan la siguiente pieza. Esas paradas suman más tiempo que los giros. Así que la forma más rápida de mejorar no es girar más rápido. Es pararte menos.</p>
+
+<h2>Qué aprender después, según tu tiempo</h2>
+<h3>Más de 1 minuto</h3>
+<p>Coge soltura con el <a href="{L('es/guias/como-resolver-el-cubo-de-rubik/')}">método para principiantes</a> y después cambia la última capa por la <a href="{L('es/guias/oll-2-look/')}">OLL en 2 pasos</a> y la <a href="{L('es/guias/pll-2-look/')}">PLL en 2 pasos</a>. Son 16 algs cortos y es el mayor salto que vas a dar.</p>
+<h3>De 1 minuto a 40 segundos</h3>
+<p>Cambia las primeras capas del método para principiantes por <a href="{L('es/guias/como-aprender-f2l/')}">F2L</a>: junta una esquina con su arista y mételas juntas. Empieza a hacer la cruz abajo para ver las piezas que necesitas después.</p>
+<h3>De 40 a 25 segundos</h3>
+<p>Aprende la <a href="{L('es/algoritmos-pll/')}">PLL completa</a> (21 algs). Sale en cada resolución, así que se nota rápido. Practica <a href="{L('es/guias/como-planear-la-cruz/')}">planear la cruz entera</a> en la inspección.</p>
+<h3>De 25 a 15 segundos</h3>
+<p>Aprende la <a href="{L('es/algoritmos-oll/')}">OLL completa</a> poco a poco y practica el look-ahead en F2L: gira lo bastante despacio para no pararte nunca.</p>
+<h3>Menos de 15 segundos</h3>
+<p>Ahora cuentan los detalles: mejores algs de F2L para los casos incómodos, menos giros de cubo y resolver con cualquier color abajo.</p>
+
+<h2>Cinco hábitos que te hacen más rápido en cualquier nivel</h2>
+<ol>
+<li><b>Ve despacio para ir rápido.</b> Haz unas resoluciones a media velocidad sin ninguna pausa. Parece lento, pero tus tiempos bajan.</li>
+<li><b>Usa la inspección.</b> En competición tienes 15 segundos para mirar antes de empezar. Úsalos para planear la cruz.</li>
+<li><b>Practica, no solo mires.</b> Ver un alg una vez te lo enseña. Recordarlo una y otra vez es lo que hace que se quede. Mira <a href="{L('es/aprender-algoritmos/')}">por qué los vídeos no bastan</a>.</li>
+<li><b>Practica la parte lenta.</b> Cronometra cada paso. Si F2L se lleva la mitad de tu tiempo, practica F2L.</li>
+<li><b>Consigue un speedcube.</b> Un speedcube magnético gira suave y no se traba. No te hará rápido por sí solo, pero un cubo viejo y duro te frena.</li>
+</ol>
+{go_box(pg, 'Practica el paso que te frena', 'El modo Aprender te enseña unos pocos casos al día y te los repasa antes de que los olvides. Gratis y sin cuenta.', [('Practicar F2L', pg.app('f2l')), ('Practicar OLL', pg.app('oll')), ('Practicar PLL', pg.app('pll'))])}
+''' + _alg_faq([('¿Cuánto se tarda en bajar de 1 minuto?', 'Con unas pocas sesiones cortas a la semana, casi todo el mundo pasa de su primera resolución a menos de un minuto en unas semanas, cuando aprende la OLL y la PLL en 2 pasos.'),
+                ('¿Tengo que aprender todos los algoritmos para ser rápido?', 'No. Con la OLL en 2 pasos, la PLL completa y F2L intuitivo, mucha gente baja de 20 segundos. La OLL completa ayuda sobre todo a partir de ahí.'),
+                ('¿Un cubo mejor te hace más rápido?', 'Un poco. Un speedcube magnético es más suave y estable que un cubo de tienda, y te ayuda a girar sin trabarte. Practicar importa mucho más.')]) + \
+        f'<p>¿Quieres seguir tu progreso? Usa el <a href="{L("es/cronometro/")}">cronómetro gratis</a>.</p>'
+
+
+@guide('guides/how-to-plan-the-cross/', 'es/guias/como-planear-la-cruz/', 'Cómo planear la cruz del cubo de Rubik (en 8 movimientos o menos) · cfop.io',
+       'Cómo planear y hacer la cruz blanca más rápido: planéala en la inspección, hazla abajo y en 8 movimientos o menos. Consejos y ejercicios sencillos para principiantes.',
+       'Cómo planear la cruz', 'Planéala antes de empezar, hazla abajo, en 8 movimientos o menos.')
+def g_cross(pg):
+    return f'''
+<p class="lede">La cruz es el primer paso de CFOP: las cuatro aristas blancas alrededor del centro blanco, cada una a juego con el centro de su lado. Cualquier cruz se puede hacer en <b>8 movimientos o menos</b>, y los buenos cuberos la planean entera antes de empezar a girar.</p>
+
+<h2>Hazla abajo</h2>
+<p>Al empezar, mucha gente hace la cruz arriba para verla. En CFOP se hace <b>abajo</b>, porque el siguiente paso, F2L, se construye encima. Si siempre pones el blanco abajo, nunca tienes que darle la vuelta al cubo después de la cruz. Cuesta unos días y luego es lo normal.</p>
+
+<h2>Cómo planearla, paso a paso</h2>
+<ol>
+<li><b>Encuentra las cuatro aristas blancas.</b> Antes de girar nada, localiza dónde está cada una.</li>
+<li><b>Planea las dos primeras.</b> Elige dos aristas fáciles de bajar y piensa los movimientos.</li>
+<li><b>Sigue a las otras.</b> Fíjate dónde acaban las dos últimas después de tus primeros movimientos.</li>
+<li><b>Hazla sin parar.</b> Haz la cruz entera de una vez, con los ojos ya buscando la primera pareja de F2L.</li>
+</ol>
+<p>Al principio no te preocupes por planear las cuatro. Planear dos ya es un gran comienzo. En competición tienes 15 segundos para mirar el cubo antes de empezar. Eso se llama inspección, y es cuando planeas la cruz.</p>
+
+<h2>Trucos para una cruz más corta</h2>
+<ul>
+<li><b>Coloca las aristas unas respecto a otras.</b> Si dos aristas blancas están juntas y en el orden correcto, puedes ponerlas a la vez.</li>
+<li><b>Ajusta los centros al final.</b> Puedes montar la cruz con las aristas en el orden correcto y girar la capa de abajo una vez al final para alinearlas.</li>
+<li><b>Cuenta tus movimientos.</b> Si tu cruz suele pasar de 8 movimientos, había un camino más corto. Repite la misma mezcla y búscalo.</li>
+</ul>
+
+<h2>Un ejercicio sencillo</h2>
+<p>Mezcla, mira 15 segundos, cierra los ojos e intenta hacer la cruz sin mirar. Abre los ojos y comprueba. Al principio fallarás mucho, y de eso se trata: te entrena a planear en vez de reaccionar.</p>
+{go_box(pg, 'Siguiente: las dos primeras capas', 'Después de la cruz viene F2L, donde se va casi todo tu tiempo. Practícalo con mezclas sin fin.', [('Aprender F2L', pg.app('f2l-learn')), ('Guía de F2L', pg.link('es/guias/como-aprender-f2l/'))])}
+''' + _alg_faq([('¿Cuántos movimientos debe tener la cruz?', 'Cualquier cruz se puede hacer en 8 movimientos o menos, y la cruz blanca más corta lleva unos 6 movimientos de media. Si las tuyas suelen llevar 10 o más, practica planearla.'),
+                ('¿Tengo que hacer la cruz abajo?', 'Sí, para CFOP. Con la cruz abajo ves las piezas que necesitas para F2L y no tienes que darle la vuelta al cubo después.'),
+                ('¿Con qué color empiezo?', 'Casi todo el mundo empieza con el blanco, y está bien. Algunos cuberos rápidos pueden empezar con cualquier color, lo que les da una cruz más fácil más a menudo. Eso, más adelante.')])
+
+
+@guide('guides/good-rubiks-cube-time/', 'es/guias/buen-tiempo-cubo-de-rubik/', '¿Cuál es un buen tiempo en el cubo de Rubik? Tiempos medios por nivel · cfop.io',
+       '¿Qué es un buen tiempo resolviendo el cubo de Rubik? Menos de 1 minuto es bueno para un principiante, menos de 30 segundos es rápido y menos de 20 es muy bueno. Tiempos por nivel.',
+       '¿Cuál es un buen tiempo en el cubo de Rubik?', 'Tiempos típicos por nivel y qué aprender para llegar al siguiente.')
+def g_goodtime(pg):
+    rows = [('Primera resolución', 'a menudo de 5 a 30 minutos', 'Totalmente normal. Sigues los pasos por primera vez.'),
+            ('Método para principiantes', 'de 1 a 2 minutos', 'Lo resuelves sin mirar nada.'),
+            ('OLL y PLL en 2 pasos', 'de 40 segundos a 1 minuto', 'Ya usas los primeros pasos de CFOP.'),
+            ('PLL completa, algo de F2L', 'de 25 a 40 segundos', 'Rápido para casi cualquiera que conozcas.'),
+            ('CFOP completo', 'menos de 20 segundos', 'Muy bueno. Muchos cuberos aficionados buscan el "sub-20".'),
+            ('Mejores competidores', 'menos de 7 segundos de media', 'Años de práctica diaria.')]
+    tbl = ''.join(f'<tr><td>{esc(a_)}</td><td><b>{esc(b)}</b></td><td>{esc(c)}</td></tr>' for a_, b, c in rows)
+    L = pg.link
+    return f'''
+<p class="lede">Para un principiante, resolver el cubo en <b>menos de 1 minuto</b> es un buen tiempo. Menos de 30 segundos es rápido y menos de 20 es muy bueno. Los mejores del mundo pueden resolverlo en menos de 3 segundos, pero eso lleva años.</p>
+
+<h2>Tiempos por nivel</h2>
+<p>Son tiempos típicos y aproximados. Cada uno aprende a su ritmo.</p>
+<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Nivel</th><th>Tiempo típico</th><th>Qué significa</th></tr></thead><tbody>{tbl}</tbody></table></div>
+
+<h2>Qué significan "sub-20" y "ao5"</h2>
+<p><b>Sub-20</b> significa "menos de 20 segundos". Los cuberos lo usan para sus metas: sub-1 (minuto), sub-30, sub-20, sub-10.</p>
+<p><b>ao5</b> significa "media de 5" (average of 5). Haces 5 resoluciones, quitas la mejor y la peor y haces la media de las 3 del medio. Así se clasifica en competición, porque una resolución con suerte no cuenta mucho. <b>ao12</b> es lo mismo con 12.</p>
+
+<h2>Cómo llegar al siguiente nivel</h2>
+<p>El salto de principiante a rápido consiste sobre todo en aprender <a href="{L('es/guias/que-es-cfop/')}">CFOP</a> paso a paso y practicar sin pausas. Mira <a href="{L('es/guias/como-ser-mas-rapido/')}">cómo ser más rápido</a> para un plan en cada nivel.</p>
+{go_box(pg, 'Descubre tu tiempo', 'Un cronómetro gratis con mezclas, ao5 y ao12. Tus tiempos se quedan en tu dispositivo.', [('Abrir el cronómetro', L('es/cronometro/')), ('Ser más rápido', L('es/guias/como-ser-mas-rapido/'))])}
+''' + _alg_faq([('¿Cuál es un buen tiempo para un principiante?', 'Menos de 1 minuto es una buena meta para un principiante. Menos de 2 minutos con el método para principiantes ya está muy bien.'),
+                ('¿Cuál es el tiempo medio en resolver el cubo de Rubik?', 'Casi todo el mundo que aprende con el método para principiantes tarda de 1 a 2 minutos. Quien aprende CFOP suele bajar de 30 segundos.'),
+                ('¿30 segundos es un buen tiempo?', 'Sí. Resolverlo en 30 segundos es más rápido que casi cualquiera que sepa resolver el cubo. La siguiente meta es el sub-20.')])
+
+
 INDEX = ('es/guias/', 'Guías de CFOP: notación, F2L, OLL y PLL en 2 pasos · cfop.io',
          'Guías cortas y sencillas del método CFOP para el cubo de Rubik: qué es CFOP, cómo leer los movimientos, F2L, OLL en 2 pasos y PLL en 2 pasos.',
          'Guías', 'Guías cortas del método CFOP, escritas para que cualquiera pueda seguirlas. Cada una termina con un botón que te lleva directo a practicar.',
@@ -431,7 +535,7 @@ def p_oll(pg):
         body += f'<h2 id="{ids[g]}">{esc(names[g])}</h2>'
         if g in notes:
             body += '<p>' + notes[g].format(pg.link('es/guias/oll-2-look/')) + '</p>'
-        body += '<div class="cases">' + ''.join(case_card(oll_svg(c['p'], f'OLL {c["n"]} {c["name"]}'), f'OLL {c["n"]} · {c["name"]}', '', c['alg'], id=f'oll-{c["n"]}') for c in cases) + '</div>'
+        body += '<div class="cases">' + ''.join(case_card(oll_svg(c['p'], f'OLL {c["n"]} {c["name"]}'), f'OLL {c["n"]} · {c["name"]}', f'<a href="{pg.link(B.oll_slug(c["n"], "es"))}">Cómo reconocerla →</a>', c['alg'], id=f'oll-{c["n"]}') for c in cases) + '</div>'
         if g == 'Cross (OCLL)':
             body += go_box(pg, 'Practica la OLL, no solo la leas', 'El modo Aprender te enseña unos pocos casos al día y te los repasa antes de que los olvides. Sin límite te da mezclas sin fin de los casos que elijas.', [('Aprender OLL', pg.app('learn')), ('Mezclas sin fin', pg.app('unl'))])
     body += _alg_faq([('¿Cuántos algoritmos OLL hay?', 'Hay 57 casos de OLL, así que 57 algoritmos. Cuando la cara de arriba ya sale toda amarilla se llama OLL skip y no necesitas alg.'),

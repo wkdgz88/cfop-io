@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OLL 51 (Bottlecap): algorithm and how to recognise it · cfop.io</title>
+<meta name="description" content="The OLL 51 algorithm (Bottlecap) for the Rubik&#x27;s Cube: F U R U&#x27; R&#x27; U R U&#x27; R&#x27; F&#x27;. With a picture, how to recognise it, a memory tip and a free trainer to drill it.">
+<link rel="canonical" href="https://cfop.io/oll/51/"><link rel="alternate" hreflang="en" href="https://cfop.io/oll/51/"><link rel="alternate" hreflang="es" href="https://cfop.io/es/oll/51/"><link rel="alternate" hreflang="x-default" href="https://cfop.io/oll/51/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3593326267271250" crossorigin="anonymous"></script>
+<meta property="og:type" content="article"><meta property="og:site_name" content="cfop.io"><meta property="og:url" content="https://cfop.io/oll/51/"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="OLL 51 (Bottlecap): algorithm and how to recognise it · cfop.io"><meta property="og:description" content="The OLL 51 algorithm (Bottlecap) for the Rubik&#x27;s Cube: F U R U&#x27; R&#x27; U R U&#x27; R&#x27; F&#x27;. With a picture, how to recognise it, a memory tip and a free trainer to drill it.">
+<meta property="og:image" content="https://cfop.io/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="icon" href="../../favicon-192.png" sizes="192x192" type="image/png"><link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--bg:light-dark(#f3f1eb,#111216);--ink:light-dark(#16171b,#ecebe6);--mute:light-dark(#6a6c73,#9a9ca5);--line:light-dark(#e0ddd4,#272930);--card:light-dark(#fff,#1a1c21);--soft:light-dark(#ebe8e0,#22242b);--body:light-dark(#33353b,#c9cad0);--pl:#1c1e24;--y:#ffd21f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Rubik,system-ui,sans-serif}
+a{color:inherit}:focus-visible{outline:3px solid #e23b2e;outline-offset:2px}
+.bar{border-bottom:1px solid var(--line)}.bar>div{max-width:1080px;margin:0 auto;padding:12px max(3vw,16px);display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;text-decoration:none}.logo svg{width:22px;height:22px}
+nav{display:flex;gap:2px;flex-wrap:wrap}nav a{color:var(--mute);text-decoration:none;padding:6px 10px;border-radius:8px;font-size:15px}nav a:hover,nav a[aria-current]{color:var(--ink)}nav a[aria-current]{background:var(--soft)}
+main{max-width:1080px;margin:0 auto;padding:clamp(20px,4vw,48px) max(3vw,16px) 40px}
+article{max-width:680px}article.wide{max-width:none}.wide>p,.wide>ul,.wide>ol,.wide>.note,.wide>.go,.wide>h2{max-width:680px}
+.case[id]{scroll-margin-top:16px}.cases.one{grid-template-columns:minmax(150px,200px)}.bigalg .alg{white-space:normal;font-size:20px;line-height:1.7;padding:4px 10px}.case small{color:var(--mute);font-size:13px;line-height:1.4}.case .alt{font-size:13px;color:var(--mute);margin:0}
+.crumbs{font-size:14px;color:var(--mute);margin:0 0 14px}.crumbs a{text-decoration:none}.crumbs a:hover{color:var(--ink)}
+h1{font-size:clamp(30px,4.4vw,42px);line-height:1.12;margin:0 0 14px;letter-spacing:-.015em}
+.lede{font-size:clamp(18px,2vw,20px);color:var(--body);margin:0 0 8px}
+h2{font-size:22px;line-height:1.25;margin:44px 0 8px;letter-spacing:-.005em}h3{font-size:18px;margin:26px 0 4px}
+p,li{color:var(--body)}li{margin:4px 0}
+.alg{font-weight:500;word-spacing:.2em;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:2px 8px;white-space:nowrap;font-size:.95em}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:18px 0 8px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 2px #0000000a,0 8px 24px -18px #0003}
+.case .pic{background:var(--pl);border-radius:12px;padding:14px;width:112px;align-self:center}.case .pic.iso{background:none;padding:0;width:120px}
+.case .pic svg,.case .pic img{display:block;width:100%;height:auto}
+.case b{font-size:16px}.case p{margin:0;font-size:15px}.case .alg{white-space:normal;display:block;font-size:15px;padding:6px 10px}
+.go{margin:30px 0;background:var(--pl);color:#f0efe9;border-radius:20px;padding:22px 24px;display:flex;gap:16px 24px;align-items:center;flex-wrap:wrap;box-shadow:0 18px 40px -28px #000c}
+.go div{flex:1 1 260px}.go strong{display:block;font-size:19px;margin-bottom:2px}.go p{margin:0;color:#b9bbc3;font-size:15px}
+.go .btns{display:flex;gap:8px;flex-wrap:wrap;flex:0 1 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:12px;text-decoration:none;font-weight:700;background:var(--y);color:#16171b;white-space:nowrap}
+.btn:hover{filter:brightness(1.05)}.btn.alt{background:#2b2e36;color:#f0efe9;font-weight:500}.btn.alt:hover{background:#353944}
+.note{background:var(--soft);border-radius:14px;padding:14px 18px;margin:20px 0;font-size:16px}.note p{margin:0}
+.list{list-style:none;padding:0;display:grid;gap:12px;margin:24px 0}.list a{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;text-decoration:none;box-shadow:0 1px 2px #0000000a}
+.list a:hover{border-color:var(--mute)}.list b{display:block;font-size:18px}.list span{color:var(--mute);font-size:15px}
+details{border-bottom:1px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:500;font-size:18px;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--mute);font-weight:400}details[open] summary:after{content:"\2212"}
+details div{padding:0 0 12px}details div p{margin:0 0 10px}
+.next{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:16px}
+.foot{margin-top:64px;padding:20px 0 8px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;font-size:13px;color:var(--mute)}.foot .fl{display:flex;flex-wrap:wrap;gap:6px 20px}.foot a{text-decoration:none}.foot a:hover{color:var(--ink)}
+.grow{flex:1}.lang{position:relative;margin-left:auto}.lang summary{list-style:none;cursor:pointer;width:38px;height:38px;display:grid;place-items:center;border-radius:10px;color:var(--mute)}.lang summary::-webkit-details-marker{display:none}
+.lang summary:hover,.lang[open] summary{color:var(--ink);background:var(--soft)}
+.lmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:20;min-width:150px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 1px 2px #0000000d,0 14px 34px -14px #0000004d;animation:lmin .16s ease-out}
+.lmenu a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 12px;border-radius:9px;text-decoration:none;font-size:15px}.lmenu a:hover{background:var(--soft)}
+.lmenu a[aria-current]::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--ink)}
+@keyframes lmin{from{opacity:0;transform:translateY(-4px)}}
+.lsug{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:4px;background:#1c1e24;color:#f0efe9;border-radius:999px;padding:5px 5px 5px 16px;box-shadow:0 14px 34px -12px #000a;font-size:15px;white-space:nowrap;animation:lsin .5s .6s both cubic-bezier(.2,.8,.2,1)}
+.lsug a{color:inherit;text-decoration:none;font-weight:500;padding:6px 4px}.lsug a:hover{text-decoration:underline}
+.lsug button{all:unset;cursor:pointer;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;color:#9a9ca5;font-size:18px}.lsug button:hover{background:#2b2e36;color:#fff}
+@keyframes lsin{from{opacity:0;transform:translate(-50%,10px)}}
+.lang summary{width:auto!important;height:auto;min-height:36px;padding:0 10px 0 9px;gap:6px;display:flex!important;align-items:center;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:500;letter-spacing:.02em;color:var(--ink)}.lang summary::after{content:none!important}.lang summary .lchev{opacity:.55;transition:transform .2s}.lang[open] summary .lchev{transform:rotate(180deg)}@media(max-width:480px){.lang summary{padding:0 7px;gap:4px}.lang summary .lchev{display:none}}
+.tbl{border-collapse:collapse;width:100%;margin:16px 0;font-size:15px}.tbl th,.tbl td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}.tbl th{font-size:13px;color:var(--mute);font-weight:500}.tbl td{color:var(--body)}
+@media(prefers-reduced-motion:reduce){.lmenu,.lsug{animation:none}}
+@media(max-width:560px){.go{padding:18px}.go .btns,.go .btn{width:100%}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"OLL 51: Bottlecap","description":"The OLL 51 algorithm (Bottlecap) for the Rubik's Cube: F U R U' R' U R U' R' F'. With a picture, how to recognise it, a memory tip and a free trainer to drill it.","url":"https://cfop.io/oll/51/","image":"https://cfop.io/og.png","inLanguage":"en","dateModified":"2026-12-19","author":{"@type":"Organization","name":"cfop.io","url":"https://cfop.io/"},"publisher":{"@type":"Organization","name":"cfop.io","url":"https://cfop.io/","logo":"https://cfop.io/favicon.svg"}},{"@type":"FAQPage","url":"https://cfop.io/oll/51/","mainEntity":[{"@type":"Question","name":"What is the algorithm for OLL 51?","acceptedAnswer":{"@type":"Answer","text":"F U R U' R' U R U' R' F'"}},{"@type":"Question","name":"How do I recognise OLL 51?","acceptedAnswer":{"@type":"Answer","text":"Two edges and the centre make a yellow line. None of the 4 corners show yellow on top."}},{"@type":"Question","name":"How often does OLL 51 come up?","acceptedAnswer":{"@type":"Answer","text":"About 1 in 54 solves."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cfop.io/"},{"@type":"ListItem","position":2,"name":"OLL algorithms","item":"https://cfop.io/oll-algorithms/"},{"@type":"ListItem","position":3,"name":"OLL 51: Bottlecap","item":"https://cfop.io/oll/51/"}]}]}</script>
+</head><body>
+<header class="bar"><div><a class="logo" href="../../" aria-label="cfop.io home"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#1c1e24"/><g fill="#ffd21f"><rect x="4" y="4" width="5" height="5" rx="1"/><rect x="10.5" y="4" width="5" height="5" rx="1" fill="#464953"/><rect x="17" y="4" width="5" height="5" rx="1"/><rect x="4" y="10.5" width="5" height="5" rx="1" fill="#464953"/><rect x="10.5" y="10.5" width="5" height="5" rx="1"/><rect x="17" y="10.5" width="5" height="5" rx="1" fill="#464953"/><rect x="4" y="17" width="5" height="5" rx="1"/><rect x="10.5" y="17" width="5" height="5" rx="1" fill="#464953"/><rect x="17" y="17" width="5" height="5" rx="1"/></g></svg><span>cfop.io</span></a><nav aria-label="Site"><a href="../../#beginner">Beginner</a><a href="../../#f2l">F2L</a><a href="../../#oll">OLL</a><a href="../../#pll">PLL</a><a href="../../guides/">Guides</a><a href="../../faq/">FAQ</a></nav><span class="grow"></span><details class="lang"><summary aria-label="Language" title="Language"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.3"/><path d="M2.9 12h18.2M12 2.7c2.5 2.6 3.7 5.7 3.7 9.3s-1.2 6.7-3.7 9.3c-2.5-2.6-3.7-5.7-3.7-9.3s1.2-6.7 3.7-9.3z"/></svg><span class="lcode">EN</span><svg class="lchev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="lmenu"><a href="../../oll/51/" hreflang="en" lang="en">English</a><a href="../../es/oll/51/" hreflang="es" lang="es">Español</a><a href="../../hi/" hreflang="hi" lang="hi">हिन्दी</a><a href="../../fil/" hreflang="fil" lang="fil">Filipino</a></div></details></div></header>
+<main><article>
+<p class="crumbs"><a href="../../">Home</a> › <a href="../../oll-algorithms/">OLL algorithms</a></p><h1>OLL 51: Bottlecap</h1>
+<p class="lede">OLL 51, often called <b>Bottlecap</b>, is one of the 57 OLL cases. OLL is the third step of CFOP: one algorithm that makes the whole top yellow.</p>
+<div class="cases one"><div class="case"><div class="pic"><svg viewBox="-3 -3 92 92" role="img" aria-label="OLL 51 Bottlecap"><rect x="11.5" y="1.5" width="20" height="7" rx="3" fill="#ffd21f"/><rect x="34.5" y="1.5" width="20" height="7" rx="3" fill="#ffd21f"/><rect x="57.5" y="1.5" width="20" height="7" rx="3" fill="#464953"/><rect x="1.5" y="11.5" width="7" height="20" rx="3" fill="#464953"/><rect x="11.5" y="11.5" width="20" height="20" rx="3" fill="#464953"/><rect x="34.5" y="11.5" width="20" height="20" rx="3" fill="#464953"/><rect x="57.5" y="11.5" width="20" height="20" rx="3" fill="#464953"/><rect x="80.5" y="11.5" width="7" height="20" rx="3" fill="#ffd21f"/><rect x="1.5" y="34.5" width="7" height="20" rx="3" fill="#464953"/><rect x="11.5" y="34.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="34.5" y="34.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="57.5" y="34.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="80.5" y="34.5" width="7" height="20" rx="3" fill="#464953"/><rect x="1.5" y="57.5" width="7" height="20" rx="3" fill="#464953"/><rect x="11.5" y="57.5" width="20" height="20" rx="3" fill="#464953"/><rect x="34.5" y="57.5" width="20" height="20" rx="3" fill="#464953"/><rect x="57.5" y="57.5" width="20" height="20" rx="3" fill="#464953"/><rect x="80.5" y="57.5" width="7" height="20" rx="3" fill="#ffd21f"/><rect x="11.5" y="80.5" width="20" height="7" rx="3" fill="#ffd21f"/><rect x="34.5" y="80.5" width="20" height="7" rx="3" fill="#ffd21f"/><rect x="57.5" y="80.5" width="20" height="7" rx="3" fill="#464953"/></svg></div><b>OLL 51</b></div></div>
+<h2>The algorithm</h2><p>Turn the top until your cube looks like the picture (yellow on top), then do:</p><p class="bigalg"><span class="alg">F U R U&#x27; R&#x27; U R U&#x27; R&#x27; F&#x27;</span></p>
+<p><b>Memory tip:</b> F, then U R U&#x27; R&#x27; twice, then F&#x27;.</p>
+<p>Want to try it on a solved cube? Do this first to set it up: <span class="alg">F R U R&#x27; U&#x27; R U R&#x27; U&#x27; F&#x27;</span></p>
+<h2>How to recognise it</h2><ul><li>Two edges and the centre make a yellow <b>line</b>.</li><li>None of the 4 corners show yellow on top.</li><li>It's in the <a href="../../oll-algorithms/#i">I shape group</a>, named after the shape the yellow makes.</li></ul>
+<h2>How often it comes up</h2><p>About <b>1 in 54</b> solves.</p>
+<h2>Is it in 2-look OLL?</h2><p>No, it's a full-OLL case. Before you learn it, make sure you know <a href="../../guides/2-look-oll/">2-look OLL</a> (10 algs).</p>
+<aside class="go"><div><strong>Practice OLL 51</strong><p>Drill it with real scrambles until your hands know it. Free, no account.</p></div><div class="btns"><a class="btn" href="../../#unl">Practice OLL</a><a class="btn alt" href="../../oll-algorithms/">All 57 OLLs</a></div></aside>
+<p class="next">Previous: <a href="../../oll/50/">OLL 50</a> · Next: <a href="../../oll/52/">OLL 52</a> · <a href="../../oll-algorithms/">See all 57 OLLs</a></p>
+<h2>Common questions</h2>
+<h3>What is the algorithm for OLL 51?</h3><p>F U R U&#x27; R&#x27; U R U&#x27; R&#x27; F&#x27;</p>
+<h3>How do I recognise OLL 51?</h3><p>Two edges and the centre make a yellow line. None of the 4 corners show yellow on top.</p>
+<h3>How often does OLL 51 come up?</h3><p>About 1 in 54 solves.</p>
+
+
+</article>
+<footer class="foot"><span>© 2026 cfop.io</span><span class="fl"><a href="../../guides/">Guides</a><a href="../../faq/">FAQ</a><a href="../../about.html">About</a><a href="../../privacy.html">Privacy</a></span></footer>
+</main><script>(() => {
+  const L = (document.documentElement.lang || 'en').slice(0, 2);
+  const menu = document.querySelector('.lang');
+  if (!menu) return;
+  let pref = null;
+  try { pref = localStorage.getItem('cfop-lang'); } catch (e) {}
+  const remember = l => { try { localStorage.setItem('cfop-lang', l); } catch (e) {} };
+  menu.querySelectorAll('a[hreflang]').forEach(a => {
+    if (a.hreflang === L) a.setAttribute('aria-current', 'true');
+    // keep the same screen of the app (#oll, #pll-learn...) when switching
+    a.addEventListener('click', () => {
+      remember(a.hreflang);
+      if (a.dataset.app != null && location.hash) a.href = a.getAttribute('href').split('#')[0] + location.hash;
+    });
+  });
+  document.addEventListener('click', e => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { menu.open = false; e.stopImmediatePropagation(); } }, true);
+
+  // Browser in a language we have, on an English page: offer that page once, quietly.
+  // Never redirect (search engines and people sharing links both need the URL to mean one language).
+  if (L !== 'en' || pref) return;
+  const SAY = { es: 'Ver cfop.io en español', hi: 'cfop.io हिन्दी में देखें', fil: 'Tingnan ang cfop.io sa Filipino' };
+  const code = x => (/^(fil|tl)\b/i.test(x) ? 'fil' : x.slice(0, 2).toLowerCase());
+  const want = (navigator.languages || [navigator.language || '']).map(code).find(c => c === 'en' || SAY[c]);
+  if (!want || want === 'en') return;
+  const es = menu.querySelector(`a[hreflang="${want}"]`);
+  const calm = () => !location.hash || /^#(home|oll|f2l|pll|beginner)?$/.test(location.hash);
+  if (!es || !calm()) return;
+  const bar = document.createElement('div');
+  bar.className = 'lsug';
+  bar.setAttribute('lang', want);
+  bar.setAttribute('data-noi18n', '');
+  bar.innerHTML = '<a></a><button type="button" aria-label="×">×</button>';
+  bar.querySelector('a').textContent = SAY[want];
+  const go = bar.querySelector('a');
+  go.href = es.getAttribute('href') + (es.dataset.app != null ? location.hash : '');
+  go.addEventListener('click', () => remember(want));
+  const close = () => { bar.remove(); window.removeEventListener('hashchange', hc); };
+  const hc = () => { if (!calm()) close(); };
+  bar.querySelector('button').addEventListener('click', () => { remember('en'); close(); });
+  window.addEventListener('hashchange', hc);
+  document.body.appendChild(bar);
+})();
+</script></body></html>
