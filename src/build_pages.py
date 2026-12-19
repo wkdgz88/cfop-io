@@ -256,7 +256,7 @@ def render(pg, body, nxt=''):
 <meta property="og:image" content="{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{pg.link('favicon.svg')}" type="image/svg+xml"><link rel="icon" href="{pg.link('favicon-192.png')}" sizes="192x192" type="image/png"><link rel="icon" href="{pg.link('favicon-32.png')}" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="{pg.link('apple-touch-icon.png')}">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/rubik-latin.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{{font-family:Rubik;font-style:normal;font-weight:300 900;font-display:swap;src:url(/fonts/rubik-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}}@font-face{{font-family:Rubik;font-style:normal;font-weight:300 900;font-display:swap;src:url(/fonts/rubik-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}}</style>
 <style>{CSS.strip()}</style>
 {f'<script type="application/ld+json">{ldjson}</script>' if ldjson else ''}
 </head><body>
@@ -386,6 +386,7 @@ def g_what(pg):
 <li>A good cross takes 8 moves or fewer. If yours takes 15, slow down and plan.</li>
 <li>It feels strange at first because you can't see the bottom. That passes after a few days.</li>
 </ul>
+<p>More in <a href="{pg.link('guides/how-to-plan-the-cross/')}">how to plan the cross</a>.</p>
 
 <h2>Step 2: F2L (First Two Layers)</h2>
 <div class="cases one">{case_card(f2l_svg(F2L[1]['d'], 'F2L basic insert'), 'A ready pair', 'Corner and edge joined on top. Drop it in:', F2L[1]['alg'], iso=True)}</div>
@@ -425,7 +426,15 @@ def g_what(pg):
 <li><b>Full PLL and better F2L:</b> often 20 to 30 seconds.</li>
 <li><b>Full OLL and good look-ahead:</b> under 20 seconds, and faster with time.</li>
 </ol>
-<p>Speed mostly comes from F2L. Looking for your next pair while you solve the current one (look-ahead) saves more time than learning new algs. The best solvers in the world average around 4 to 5 seconds.</p>
+<p>Speed mostly comes from F2L. Looking for your next pair while you solve the current one (look-ahead) saves more time than learning new algs. The best solvers in the world average under 5 seconds. For a plan at every level, see <a href="{pg.link('guides/how-to-get-faster/')}">how to get faster</a>, and track your times with the free <a href="{pg.link('timer/')}">cube timer</a>.</p>
+
+<h2>CFOP vs Roux and ZZ</h2>
+<p>CFOP isn't the only speed method. The other two big ones are:</p>
+<ul>
+<li><b>Roux</b> builds two 1x2x3 blocks on the left and right, then finishes with the middle layer and top. It uses fewer moves and fewer algorithms, but more turns of the middle slice (M moves).</li>
+<li><b>ZZ</b> starts by fixing all the edges' orientation, so you can solve the rest with only left, right and top turns.</li>
+</ul>
+<p>All three can get you under 10 seconds. CFOP is the best place to start for most people, because it has by far the most tutorials, algorithms and practice tools.</p>
 
 <h2>Who made CFOP?</h2>
 <p>CFOP is often called the <b>Fridrich method</b>, after Jessica Fridrich. She published her version online in 1997 and helped make it popular. Many cubers came up with the ideas behind its steps.</p>
@@ -497,7 +506,7 @@ def g_notation(pg):
 def g_oll(pg):
     ess = [27, 26, 21, 22, 23, 24, 25]
     nick = {27: 'Sune', 26: 'Antisune', 21: 'H', 22: 'Pi', 23: 'U', 24: 'T', 25: 'L'}
-    cards = ''.join(case_card(oll_svg(OLL[n]['p'], f'OLL {n} {OLL[n]["name"]}'), f'{nick[n]} (OLL {n})', '', OLL[n]['alg']) for n in ess)
+    cards = ''.join(case_card(oll_svg(OLL[n]['p'], f'OLL {n} {OLL[n]["name"]}'), f'{nick[n]} (OLL {n})', f'<a href="{pg.link(oll_slug(n))}">More about it →</a>', OLL[n]['alg']) for n in ess)
     return f'''
 <p class="lede">OLL is the step where you make the whole top yellow. Full OLL has 57 cases. 2-look OLL does it in two smaller steps with only 10 algorithms.</p>
 <ol><li><b>Step 1:</b> make a yellow cross (3 algs).</li><li><b>Step 2:</b> make the yellow corners face up (7 algs).</li></ol>
@@ -542,6 +551,7 @@ def g_pll(pg):
              case_card(pic('Ub'), 'Ub perm', 'One side solved, at the back. The edges go round the other way.', PLL['Ub']) +
              case_card(pic('H'), 'H perm', 'No side solved. Each edge is across from where it belongs.', PLL['H']) +
              case_card(pic('Z'), 'Z perm', 'No side solved. Edges swap with their neighbours. Hold it like the picture.', PLL['Z']))
+    pages = '<p>Each one has its own page with recognition tips: ' + ', '.join(f'<a href="{pg.link(pll_slug(k))}">{k} perm</a>' for k in ('T', 'Y', 'Ua', 'Ub', 'H', 'Z')) + '.</p>'
     return f'''
 <p class="lede">PLL is the last step. The top is already yellow, and now you move the top pieces into the right places. Full PLL has 21 cases. 2-look PLL does it in two steps with just 6 algs.</p>
 <ol><li><b>Step 1:</b> put the corners in place (2 algs).</li><li><b>Step 2:</b> put the edges in place (4 algs).</li></ol>
@@ -564,6 +574,7 @@ def g_pll(pg):
 <li><b>No solved side:</b> H perm or Z perm.</li>
 </ul>
 <div class="cases">{edges}</div>
+{pages}
 <p>At the end, turn the top with {a("U")} if it needs it, and you're done.</p>
 <div class="note"><p><b>Can't tell Ua from Ub?</b> Just do Ua. If the cube isn't solved, do Ua one more time. Two Ua perms make a Ub perm.</p></div>
 {go_box(pg, 'Practice 2-look PLL', 'Drill just these 6 cases with endless scrambles, or learn them a few at a time.', [('Drill the 6 essentials', pg.app('pll-unl', ess=True)), ('Learn them one by one', pg.app('pll-learn'))])}
