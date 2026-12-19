@@ -198,6 +198,8 @@ class Page:
         """Link from this page to another page path ('' = home, 'faq/' ...)."""
         if PREVIEW and (path == '' or path.endswith('/')):
             path += 'index.html'
+        if not PREVIEW and path in ('about.html', 'privacy.html'):
+            path = path[:-5]        # Cloudflare serves /about and redirects /about.html there
         return (self.root + path) or './'
 
     def app(self, hash_, ess=False):
@@ -1498,7 +1500,7 @@ def build():
         open(os.path.join(d, 'index.html'), 'w').write(doc)
         print(path + 'index.html', len(doc))
 
-    urls = ['', 'guides/'] + [g[0] for g in GUIDES] + [g[0] for g in ALGPAGES] + ['faq/', 'resources/', 'about.html', 'privacy.html']
+    urls = ['', 'guides/'] + [g[0] for g in GUIDES] + [g[0] for g in ALGPAGES] + ['faq/', 'resources/', 'about', 'privacy']
     urls.append(ARTICLE['en'][0])
     ALTS[ARTICLE['en'][0]] = {l: ARTICLE[l][0] for l in ARTICLE}
     for c in PLLC.values():
