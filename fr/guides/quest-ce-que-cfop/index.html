@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Méthode CFOP : c’est quoi ? Résoudre le Rubik’s Cube rapidement, étape par étape · cfop.io</title>
+<meta name="description" content="La méthode CFOP est la façon la plus populaire de résoudre le Rubik’s Cube rapidement. Les quatre étapes (Cross, F2L, OLL et PLL) expliquées simplement, combien d’algorithmes il te faut, quoi apprendre en premier et un entraînement gratuit pour chaque étape.">
+<link rel="canonical" href="https://cfop.io/fr/guides/quest-ce-que-cfop/"><link rel="alternate" hreflang="en" href="https://cfop.io/guides/what-is-cfop/"><link rel="alternate" hreflang="es" href="https://cfop.io/es/guias/que-es-cfop/"><link rel="alternate" hreflang="pt" href="https://cfop.io/pt/guias/o-que-e-cfop/"><link rel="alternate" hreflang="hi" href="https://cfop.io/hi/guides/cfop-kya-hai/"><link rel="alternate" hreflang="tl" href="https://cfop.io/fil/guides/ano-ang-cfop/"><link rel="alternate" hreflang="id" href="https://cfop.io/id/panduan/apa-itu-cfop/"><link rel="alternate" hreflang="cs" href="https://cfop.io/cs/navody/co-je-cfop/"><link rel="alternate" hreflang="fr" href="https://cfop.io/fr/guides/quest-ce-que-cfop/"><link rel="alternate" hreflang="x-default" href="https://cfop.io/guides/what-is-cfop/">
+<meta name="google-adsense-account" content="ca-pub-3593326267271250"><script>addEventListener("load",()=>setTimeout(()=>{const s=document.createElement("script");s.async=true;s.crossOrigin="anonymous";s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3593326267271250";document.head.appendChild(s)},3500))</script>
+<meta property="og:type" content="article"><meta property="og:site_name" content="cfop.io"><meta property="og:url" content="https://cfop.io/fr/guides/quest-ce-que-cfop/"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Méthode CFOP : c’est quoi ? Résoudre le Rubik’s Cube rapidement, étape par étape · cfop.io"><meta property="og:description" content="La méthode CFOP est la façon la plus populaire de résoudre le Rubik’s Cube rapidement. Les quatre étapes (Cross, F2L, OLL et PLL) expliquées simplement, combien d’algorithmes il te faut, quoi apprendre en premier et un entraînement gratuit pour chaque étape.">
+<meta property="og:image" content="https://cfop.io/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml"><link rel="icon" href="../../../favicon-192.png" sizes="192x192" type="image/png"><link rel="icon" href="../../../favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="preload" href="/fonts/rubik-latin.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:Rubik;font-style:normal;font-weight:300 900;font-display:swap;src:url(/fonts/rubik-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Rubik;font-style:normal;font-weight:300 900;font-display:swap;src:url(/fonts/rubik-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}</style>
+<style>:root{color-scheme:light dark;--bg:light-dark(#f3f1eb,#111216);--ink:light-dark(#16171b,#ecebe6);--mute:light-dark(#6a6c73,#9a9ca5);--line:light-dark(#e0ddd4,#272930);--card:light-dark(#fff,#1a1c21);--soft:light-dark(#ebe8e0,#22242b);--body:light-dark(#33353b,#c9cad0);--pl:#1c1e24;--y:#ffd21f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Rubik,system-ui,sans-serif}
+a{color:inherit}:focus-visible{outline:3px solid #e23b2e;outline-offset:2px}
+.bar{border-bottom:1px solid var(--line)}.bar>div{max-width:1080px;margin:0 auto;padding:12px max(3vw,16px);display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;text-decoration:none}.logo svg{width:22px;height:22px}
+nav{display:flex;gap:2px;flex-wrap:wrap}nav a{color:var(--mute);text-decoration:none;padding:6px 10px;border-radius:8px;font-size:15px}nav a:hover,nav a[aria-current]{color:var(--ink)}nav a[aria-current]{background:var(--soft)}
+main{max-width:1080px;margin:0 auto;padding:clamp(20px,4vw,48px) max(3vw,16px) 40px}
+article{max-width:680px}article.wide{max-width:none}.wide>p,.wide>ul,.wide>ol,.wide>.note,.wide>.go,.wide>h2{max-width:680px}
+.case[id]{scroll-margin-top:16px}.cases.one{grid-template-columns:minmax(150px,200px)}.bigalg .alg{white-space:normal;font-size:20px;line-height:1.7;padding:4px 10px}.case small{color:var(--mute);font-size:13px;line-height:1.4}.case .alt{font-size:13px;color:var(--mute);margin:0}
+.crumbs{font-size:14px;color:var(--mute);margin:0 0 14px}.crumbs a{text-decoration:none}.crumbs a:hover{color:var(--ink)}
+h1{font-size:clamp(30px,4.4vw,42px);line-height:1.12;margin:0 0 14px;letter-spacing:-.015em}
+.lede{font-size:clamp(18px,2vw,20px);color:var(--body);margin:0 0 8px}
+h2{font-size:22px;line-height:1.25;margin:44px 0 8px;letter-spacing:-.005em}h3{font-size:18px;margin:26px 0 4px}
+p,li{color:var(--body)}li{margin:4px 0}
+.alg{font-weight:500;word-spacing:.2em;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:2px 8px;white-space:nowrap;font-size:.95em}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:18px 0 8px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 2px #0000000a,0 8px 24px -18px #0003}
+.case .pic{background:var(--pl);border-radius:12px;padding:14px;width:112px;align-self:center}.case .pic.iso{background:none;padding:0;width:120px}
+.case .pic svg,.case .pic img{display:block;width:100%;height:auto}
+.case b{font-size:16px}.case p{margin:0;font-size:15px}.case .alg{white-space:normal;display:block;font-size:15px;padding:6px 10px}
+.go{margin:30px 0;background:var(--pl);color:#f0efe9;border-radius:20px;padding:22px 24px;display:flex;gap:16px 24px;align-items:center;flex-wrap:wrap;box-shadow:0 18px 40px -28px #000c}
+.go div{flex:1 1 260px}.go strong{display:block;font-size:19px;margin-bottom:2px}.go p{margin:0;color:#b9bbc3;font-size:15px}
+.go .btns{display:flex;gap:8px;flex-wrap:wrap;flex:0 1 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:12px;text-decoration:none;font-weight:700;background:var(--y);color:#16171b;white-space:nowrap}
+.btn:hover{filter:brightness(1.05)}.btn.alt{background:#2b2e36;color:#f0efe9;font-weight:500}.btn.alt:hover{background:#353944}
+.note{background:var(--soft);border-radius:14px;padding:14px 18px;margin:20px 0;font-size:16px}.note p{margin:0}
+.list{list-style:none;padding:0;display:grid;gap:12px;margin:24px 0}.list a{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;text-decoration:none;box-shadow:0 1px 2px #0000000a}
+.list a:hover{border-color:var(--mute)}.list b{display:block;font-size:18px}.list span{color:var(--mute);font-size:15px}
+details{border-bottom:1px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:500;font-size:18px;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--mute);font-weight:400}details[open] summary:after{content:"\2212"}
+details div{padding:0 0 12px}details div p{margin:0 0 10px}
+.next{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:16px}
+.foot{margin-top:64px;padding:20px 0 8px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;font-size:13px;color:var(--mute)}.foot .fl{display:flex;flex-wrap:wrap;gap:6px 20px}.foot a{text-decoration:none}.foot a:hover{color:var(--ink)}
+.grow{flex:1}.lang{position:relative;margin-left:auto}.lang summary{list-style:none;cursor:pointer;width:38px;height:38px;display:grid;place-items:center;border-radius:10px;color:var(--mute)}.lang summary::-webkit-details-marker{display:none}
+.lang summary:hover,.lang[open] summary{color:var(--ink);background:var(--soft)}
+.lmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:20;min-width:150px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 1px 2px #0000000d,0 14px 34px -14px #0000004d;animation:lmin .16s ease-out}
+.lmenu a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 12px;border-radius:9px;text-decoration:none;font-size:15px}.lmenu a:hover{background:var(--soft)}
+.lmenu a[aria-current]::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--ink)}
+@keyframes lmin{from{opacity:0;transform:translateY(-4px)}}
+.lsug{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:4px;background:#1c1e24;color:#f0efe9;border-radius:999px;padding:5px 5px 5px 16px;box-shadow:0 14px 34px -12px #000a;font-size:15px;white-space:nowrap;animation:lsin .5s .6s both cubic-bezier(.2,.8,.2,1)}
+.lsug a{color:inherit;text-decoration:none;font-weight:500;padding:6px 4px}.lsug a:hover{text-decoration:underline}
+.lsug button{all:unset;cursor:pointer;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;color:#9a9ca5;font-size:18px}.lsug button:hover{background:#2b2e36;color:#fff}
+@keyframes lsin{from{opacity:0;transform:translate(-50%,10px)}}
+.lang summary{width:auto!important;height:auto;min-height:36px;padding:0 10px 0 9px;gap:6px;display:flex!important;align-items:center;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:500;letter-spacing:.02em;color:var(--ink)}.lang summary::after{content:none!important}.lang summary .lchev{opacity:.55;transition:transform .2s}.lang[open] summary .lchev{transform:rotate(180deg)}@media(max-width:480px){.lang summary{padding:0 7px;gap:4px}.lang summary .lchev{display:none}}
+.tbl{border-collapse:collapse;width:100%;margin:16px 0;font-size:15px}.tbl th,.tbl td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}.tbl th{font-size:13px;color:var(--mute);font-weight:500}.tbl td{color:var(--body)}
+@media(prefers-reduced-motion:reduce){.lmenu,.lsug{animation:none}}
+@media(max-width:560px){.go{padding:18px}.go .btns,.go .btn{width:100%}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"C’est quoi, CFOP ?","description":"La méthode CFOP est la façon la plus populaire de résoudre le Rubik’s Cube rapidement. Les quatre étapes (Cross, F2L, OLL et PLL) expliquées simplement, combien d’algorithmes il te faut, quoi apprendre en premier et un entraînement gratuit pour chaque étape.","url":"https://cfop.io/fr/guides/quest-ce-que-cfop/","image":"https://cfop.io/og.png","inLanguage":"fr","dateModified":"2026-12-19","author":{"@type":"Organization","name":"cfop.io","url":"https://cfop.io/"},"publisher":{"@type":"Organization","name":"cfop.io","url":"https://cfop.io/","logo":"https://cfop.io/favicon.svg"}},{"@type":"FAQPage","url":"https://cfop.io/fr/guides/quest-ce-que-cfop/","mainEntity":[{"@type":"Question","name":"CFOP est-elle la méthode la plus rapide ?","acceptedAnswer":{"@type":"Answer","text":"CFOP est la méthode la plus populaire chez les cubeurs les plus rapides, et beaucoup de records du monde ont été battus avec elle. D’autres méthodes sont rapides aussi, comme Roux et ZZ. Pour la plupart des gens, CFOP a le plus de guides et d’aide, donc c’est la plus facile à apprendre."}},{"@type":"Question","name":"CFOP est-elle difficile à apprendre ?","acceptedAnswer":{"@type":"Answer","text":"Pas plus difficile que la méthode débutant, juste plus longue. Commence avec 16 algorithmes et le F2L intuitif. Apprends le reste petit à petit, quelques cas par jour."}},{"@type":"Question","name":"Les enfants peuvent-ils apprendre CFOP ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Beaucoup des cubeurs les plus rapides ont commencé enfants. Si tu sais résoudre le cube avec la méthode débutant, tu es prêt."}},{"@type":"Question","name":"Quoi apprendre après CFOP ?","acceptedAnswer":{"@type":"Answer","text":"Beaucoup de cubeurs rapides ajoutent COLL ou ZBLL, qui résolvent une plus grande partie de la dernière couche d’un coup. Ce sont de gros ensembles, alors lance-toi seulement quand tu connais l’OLL et la PLL complètes."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://cfop.io/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://cfop.io/fr/guides/"},{"@type":"ListItem","position":3,"name":"C’est quoi, CFOP ?","item":"https://cfop.io/fr/guides/quest-ce-que-cfop/"}]}]}</script>
+</head><body>
+<header class="bar"><div><a class="logo" href="../../../fr/" aria-label="Accueil cfop.io"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#1c1e24"/><g fill="#ffd21f"><rect x="4" y="4" width="5" height="5" rx="1"/><rect x="10.5" y="4" width="5" height="5" rx="1" fill="#464953"/><rect x="17" y="4" width="5" height="5" rx="1"/><rect x="4" y="10.5" width="5" height="5" rx="1" fill="#464953"/><rect x="10.5" y="10.5" width="5" height="5" rx="1"/><rect x="17" y="10.5" width="5" height="5" rx="1" fill="#464953"/><rect x="4" y="17" width="5" height="5" rx="1"/><rect x="10.5" y="17" width="5" height="5" rx="1" fill="#464953"/><rect x="17" y="17" width="5" height="5" rx="1"/></g></svg><span>cfop.io</span></a><nav aria-label="Site"><a href="../../../fr/#beginner">Débutant</a><a href="../../../fr/#f2l">F2L</a><a href="../../../fr/#oll">OLL</a><a href="../../../fr/#pll">PLL</a><a href="../../../fr/guides/" aria-current="page">Guides</a><a href="../../../fr/faq/">FAQ</a></nav><span class="grow"></span><details class="lang"><summary aria-label="Langue" title="Langue"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.3"/><path d="M2.9 12h18.2M12 2.7c2.5 2.6 3.7 5.7 3.7 9.3s-1.2 6.7-3.7 9.3c-2.5-2.6-3.7-5.7-3.7-9.3s1.2-6.7 3.7-9.3z"/></svg><span class="lcode">FR</span><svg class="lchev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="lmenu"><a href="../../../guides/what-is-cfop/" hreflang="en" lang="en">English</a><a href="../../../es/guias/que-es-cfop/" hreflang="es" lang="es">Español</a><a href="../../../fr/guides/quest-ce-que-cfop/" hreflang="fr" lang="fr">Français</a><a href="../../../pt/guias/o-que-e-cfop/" hreflang="pt" lang="pt">Português</a><a href="../../../hi/guides/cfop-kya-hai/" hreflang="hi" lang="hi">हिन्दी</a><a href="../../../fil/guides/ano-ang-cfop/" hreflang="fil" lang="fil">Filipino</a><a href="../../../id/panduan/apa-itu-cfop/" hreflang="id" lang="id">Indonesia</a><a href="../../../cs/navody/co-je-cfop/" hreflang="cs" lang="cs">Čeština</a></div></details></div></header>
+<main><article>
+<p class="crumbs"><a href="../../../fr/">Accueil</a> › <a href="../../../fr/guides/">Guides</a></p><h1>C’est quoi, CFOP ?</h1>
+
+<p class="lede">CFOP est la façon la plus populaire de résoudre le Rubik’s Cube rapidement. Tu résous le cube en quatre étapes : <b>Cross, F2L, OLL et PLL</b>. Le nom, ce sont simplement les premières lettres de ces étapes.</p>
+<p>La plupart des cubeurs les plus rapides du monde l’utilisent. C’est aussi la suite logique quand tu sais déjà résoudre le cube avec la méthode débutant. Tu ne sais pas encore ? Lis <a href="../../../fr/guides/comment-resoudre-un-rubiks-cube/">comment résoudre un Rubik’s Cube</a>, ou essaie la <a href="../../../fr/#beginner">résolution guidée</a> avec ton propre cube.</p>
+
+<h2>Les quatre étapes en bref</h2>
+<ol>
+<li><b>Cross (la croix).</b> Fais une croix blanche en bas, avec chaque arête alignée sur le centre à côté d’elle. Pas d’algorithmes : tu réfléchis toi-même.</li>
+<li><b>F2L (First Two Layers, les deux premières couches).</b> En haut, associe un coin avec son arête, puis insère cette paire dans son slot. Quatre paires, et les deux couches du bas sont finies.</li>
+<li><b>OLL (Orient the Last Layer).</b> Rends toute la face du haut jaune. Les côtés peuvent encore être mélangés.</li>
+<li><b>PLL (Permute the Last Layer).</b> Remets les pièces du haut à leur place. Et voilà, le cube est résolu !</li>
+</ol>
+<div class="note"><p>Les cubeurs tiennent le cube avec la croix blanche <b>en bas</b> et le jaune <b>en haut</b>. Tous les guides de ce site le tiennent de la même façon.</p></div>
+
+<h2>Étape 1 : Cross (la croix)</h2>
+<p><b>Objectif :</b> les quatre arêtes blanches en bas, chacune alignée sur le centre à côté d’elle.</p>
+<p><b>Pourquoi directement en bas ?</b> Dans la méthode débutant, tu fais d’abord une marguerite en haut, puis tu tournes chaque pétale vers le bas. En CFOP, tu sautes la marguerite et tu fais la croix directement en bas. Ça fait moins de mouvements, et tu gardes le haut sous les yeux pour chercher les pièces du F2L.</p>
+<p><b>Comment progresser :</b></p>
+<ul>
+<li>Avant de tourner quoi que ce soit, repère les quatre arêtes blanches. En compétition, tu as 15 secondes pour inspecter le cube.</li>
+<li>Si deux arêtes sont déjà côte à côte, résous-les ensemble.</li>
+<li>Une bonne croix se fait en 8 mouvements ou moins. Si la tienne en prend 15, ralentis et planifie-la.</li>
+<li>Au début, c’est dur parce que tu ne vois pas le bas. Cette sensation disparaît en quelques jours.</li>
+</ul>
+<p>Plus de détails dans <a href="../../../fr/guides/planifier-la-croix/">comment planifier la croix</a>.</p>
+
+<h2>Étape 2 : F2L (les deux premières couches)</h2>
+<div class="cases one"><div class="case"><div class="pic iso"><svg viewBox="-30 -32 60 63" role="img" aria-label="Basic F2L insert"><polygon points="0.00,-30.00 8.66,-25.00 0.00,-20.00 -8.66,-25.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="8.66,-25.00 17.32,-20.00 8.66,-15.00 0.00,-20.00" fill="#2f9e5b" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="17.32,-20.00 25.98,-15.00 17.32,-10.00 8.66,-15.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="-8.66,-25.00 0.00,-20.00 -8.66,-15.00 -17.32,-20.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="0.00,-20.00 8.66,-15.00 0.00,-10.00 -8.66,-15.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="8.66,-15.00 17.32,-10.00 8.66,-5.00 0.00,-10.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="-17.32,-20.00 -8.66,-15.00 -17.32,-10.00 -25.98,-15.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="-8.66,-15.00 0.00,-10.00 -8.66,-5.00 -17.32,-10.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="0.00,-10.00 8.66,-5.00 0.00,0.00 -8.66,-5.00" fill="#e23b2e" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="-25.98,-15.00 -17.32,-10.00 -17.32,0.00 -25.98,-5.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="-17.32,-10.00 -8.66,-5.00 -8.66,5.00 -17.32,0.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="-8.66,-5.00 0.00,0.00 0.00,10.00 -8.66,5.00" fill="#2f9e5b" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="-25.98,-5.00 -17.32,0.00 -17.32,10.00 -25.98,5.00" fill="#2f9e5b" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="-17.32,0.00 -8.66,5.00 -8.66,15.00 -17.32,10.00" fill="#2f9e5b" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="-8.66,5.00 0.00,10.00 0.00,20.00 -8.66,15.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="-25.98,5.00 -17.32,10.00 -17.32,20.00 -25.98,15.00" fill="#2f9e5b" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="-17.32,10.00 -8.66,15.00 -8.66,25.00 -17.32,20.00" fill="#2f9e5b" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="-8.66,15.00 0.00,20.00 0.00,30.00 -8.66,25.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="0.00,0.00 8.66,-5.00 8.66,5.00 0.00,10.00" fill="#f4f4f0" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="8.66,-5.00 17.32,-10.00 17.32,0.00 8.66,5.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="17.32,-10.00 25.98,-15.00 25.98,-5.00 17.32,0.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="0.00,10.00 8.66,5.00 8.66,15.00 0.00,20.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="8.66,5.00 17.32,0.00 17.32,10.00 8.66,15.00" fill="#e23b2e" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="17.32,0.00 25.98,-5.00 25.98,5.00 17.32,10.00" fill="#e23b2e" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="0.00,20.00 8.66,15.00 8.66,25.00 0.00,30.00" fill="#4a4d57" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="8.66,15.00 17.32,10.00 17.32,20.00 8.66,25.00" fill="#e23b2e" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/><polygon points="17.32,10.00 25.98,5.00 25.98,15.00 17.32,20.00" fill="#e23b2e" stroke="#16171b" stroke-width=".9" stroke-linejoin="round"/></svg></div><b>Paire prête</b><p>Le coin et l’arête sont déjà associés en haut. Insère-les dans le slot :</p><span class="alg">R U R&#x27;</span></div></div>
+<p><b>Objectif :</b> résoudre les deux couches du bas en même temps, un coin et une arête à la fois.</p>
+<p><b>Pourquoi c’est plus rapide :</b> dans la méthode débutant, tu places d’abord quatre coins puis quatre arêtes : huit tâches. En F2L, tu associes d’abord chaque coin avec son arête, donc il n’y a que quatre tâches et moins de mouvements.</p>
+<p><b>Comment l’apprendre :</b> commence par les 4 insertions de base, puis apprends à former les paires en comprenant ce que tu fais, pas par cœur. C’est comme ça que presque tout le monde fait le F2L ; on appelle ça le F2L intuitif. Tout est expliqué dans le guide <a href="../../../fr/guides/apprendre-f2l/">apprendre le F2L</a>, et tu as aussi les <a href="../../../fr/algorithmes-f2l/">41 cas de F2L</a> quand tu en auras besoin.</p>
+<p><b>Essaie tout de suite :</b> <a href="../../../fr/?set=ess#f2l-unl">entraîne-toi sur les 4 insertions de base</a> avec des mélanges illimités.</p>
+
+<h2>Étape 3 : OLL (Orient the Last Layer)</h2>
+<div class="cases one"><div class="case"><div class="pic"><svg viewBox="-3 -3 92 92" role="img" aria-label="OLL 27 Sune"><rect x="11.5" y="1.5" width="20" height="7" rx="3" fill="#ffd21f"/><rect x="34.5" y="1.5" width="20" height="7" rx="3" fill="#464953"/><rect x="57.5" y="1.5" width="20" height="7" rx="3" fill="#464953"/><rect x="1.5" y="11.5" width="7" height="20" rx="3" fill="#464953"/><rect x="11.5" y="11.5" width="20" height="20" rx="3" fill="#464953"/><rect x="34.5" y="11.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="57.5" y="11.5" width="20" height="20" rx="3" fill="#464953"/><rect x="80.5" y="11.5" width="7" height="20" rx="3" fill="#ffd21f"/><rect x="1.5" y="34.5" width="7" height="20" rx="3" fill="#464953"/><rect x="11.5" y="34.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="34.5" y="34.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="57.5" y="34.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="80.5" y="34.5" width="7" height="20" rx="3" fill="#464953"/><rect x="1.5" y="57.5" width="7" height="20" rx="3" fill="#464953"/><rect x="11.5" y="57.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="34.5" y="57.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="57.5" y="57.5" width="20" height="20" rx="3" fill="#464953"/><rect x="80.5" y="57.5" width="7" height="20" rx="3" fill="#464953"/><rect x="11.5" y="80.5" width="20" height="7" rx="3" fill="#464953"/><rect x="34.5" y="80.5" width="20" height="7" rx="3" fill="#464953"/><rect x="57.5" y="80.5" width="20" height="7" rx="3" fill="#ffd21f"/></svg></div><b>Sune (OLL 27)</b><p>Le premier algorithme OLL que presque tout le monde apprend :</p><span class="alg">R U R&#x27; U R U2 R&#x27;</span></div></div>
+<p><b>Objectif :</b> rendre toute la face du haut jaune avec un seul algorithme.</p>
+<p><b>Comment l’apprendre :</b> l’OLL a 57 cas, mais tu commences par l’<a href="../../../fr/guides/oll-2-look/">OLL 2-look</a> : 3 algorithmes pour la croix jaune et 7 pour finir la face. Seulement 10 algorithmes, et tu résous n’importe quel cas. Plus tard, remplace-le petit à petit par l’<a href="../../../fr/algorithmes-oll/">OLL complet</a>, quelques cas à la fois.</p>
+<p><b>Essaie tout de suite :</b> <a href="../../../fr/?set=ess#unl">entraîne-toi sur les 7 cas de coins</a>, ou laisse le <a href="../../../fr/#learn">mode Apprendre</a> t’apprendre quelques cas chaque jour.</p>
+
+<h2>Étape 4 : PLL (Permute the Last Layer)</h2>
+<div class="cases one"><div class="case"><div class="pic"><svg viewBox="-3 -3 92 92" role="img" aria-label="T perm"><rect x="11.5" y="1.5" width="20" height="7" rx="3" fill="#2f6fd6"/><rect x="34.5" y="1.5" width="20" height="7" rx="3" fill="#2f6fd6"/><rect x="57.5" y="1.5" width="20" height="7" rx="3" fill="#e23b2e"/><rect x="1.5" y="11.5" width="7" height="20" rx="3" fill="#f08a24"/><rect x="11.5" y="11.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="34.5" y="11.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="57.5" y="11.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="80.5" y="11.5" width="7" height="20" rx="3" fill="#2f9e5b"/><rect x="1.5" y="34.5" width="7" height="20" rx="3" fill="#e23b2e"/><rect x="11.5" y="34.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="34.5" y="34.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="57.5" y="34.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="80.5" y="34.5" width="7" height="20" rx="3" fill="#f08a24"/><rect x="1.5" y="57.5" width="7" height="20" rx="3" fill="#f08a24"/><rect x="11.5" y="57.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="34.5" y="57.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="57.5" y="57.5" width="20" height="20" rx="3" fill="#ffd21f"/><rect x="80.5" y="57.5" width="7" height="20" rx="3" fill="#2f6fd6"/><rect x="11.5" y="80.5" width="20" height="7" rx="3" fill="#2f9e5b"/><rect x="34.5" y="80.5" width="20" height="7" rx="3" fill="#2f9e5b"/><rect x="57.5" y="80.5" width="20" height="7" rx="3" fill="#e23b2e"/></svg></div><b>T perm</b><p>L’algorithme PLL le plus connu :</p><span class="alg">R U R&#x27; U&#x27; R&#x27; F R2 U&#x27; R&#x27; U&#x27; R U R&#x27; F&#x27;</span></div></div>
+<p><b>Objectif :</b> déplacer les pièces jaunes à leur place pour que tous les côtés correspondent.</p>
+<p><b>Comment l’apprendre :</b> commence par la <a href="../../../fr/guides/pll-2-look/">PLL 2-look</a> : 2 algorithmes pour les coins et 4 pour les arêtes. Ensuite, apprends <a href="../../../fr/algorithmes-pll/">les 21 PLL</a>. La plupart des gens apprennent la PLL complète avant l’OLL complète : elle a moins de cas et tu t’en sers dans presque chaque résolution.</p>
+<p><b>Essaie tout de suite :</b> <a href="../../../fr/?set=ess#pll-unl">entraîne-toi sur les 6 PLL de base</a>.</p>
+
+<aside class="go"><div><strong>Entraîne-toi à chaque étape</strong><p>cfop.io t’apprend quelques cas chaque jour et te fait réviser chacun avant que tu l’oublies. Gratuit, sans compte.</p></div><div class="btns"><a class="btn" href="../../../fr/#f2l">S’entraîner au F2L</a><a class="btn alt" href="../../../fr/#oll">OLL</a><a class="btn alt" href="../../../fr/#pll">PLL</a></div></aside>
+
+<h2>Combien d’algorithmes faut-il ?</h2>
+<p>Un algorithme (un « alg ») est une courte suite de mouvements, comme <span class="alg">R U R&#x27; U&#x27;</span>, qui fait une chose précise. CFOP complet a 57 algorithmes OLL et 21 algorithmes PLL. Pour commencer, tu n’as pas besoin de tous.</p>
+<ul>
+<li><b>Pour commencer :</b> OLL 2-look (10) et PLL 2-look (6). 16 algorithmes en tout, et certains sont très courts.</li>
+<li><b>Ensuite :</b> la PLL complète, 21 algorithmes.</li>
+<li><b>Enfin :</b> l’OLL complète, 57 algorithmes.</li>
+<li><b>F2L :</b> 41 cas, mais tu en résous la plupart en comprenant ce que tu fais, pas en les apprenant par cœur.</li>
+</ul>
+
+<h2>Ton parcours et des temps indicatifs</h2>
+<p>Chacun progresse à son rythme. Voici les temps que les gens atteignent souvent à chaque étape quand ils s’entraînent régulièrement.</p>
+<ol>
+<li><b>Méthode débutant :</b> la première résolution prend quelques minutes. Avec de l’entraînement, 1 à 2 minutes.</li>
+<li><b>Croix en bas, F2L intuitif, OLL et PLL 2-look :</b> moins d’une minute, puis plus près de 30 secondes.</li>
+<li><b>PLL complète et meilleur F2L :</b> souvent 20 à 30 secondes.</li>
+<li><b>OLL complète et bon look-ahead :</b> moins de 20 secondes, et encore plus vite avec le temps.</li>
+</ol>
+<p>La vitesse vient surtout du F2L. Chercher la paire suivante pendant que tu résous celle en cours (le look-ahead) fait gagner plus de temps qu’apprendre de nouveaux algorithmes. Les meilleurs cubeurs du monde ont une moyenne sous les 5 secondes. Pour un plan à chaque niveau, lis <a href="../../../fr/guides/etre-plus-rapide/">comment être plus rapide</a>, et suis tes temps avec le <a href="../../../fr/chrono/">chrono</a> gratuit.</p>
+
+<h2>CFOP, Roux et ZZ</h2>
+<p>CFOP n’est pas la seule méthode rapide. Les deux autres grandes sont :</p>
+<ul>
+<li><b>Roux</b> construit deux blocs 1x2x3 à gauche et à droite, puis finit la couche du milieu et la face du haut. Elle demande moins de mouvements et moins d’algorithmes, mais plus de rotations de la couche du milieu (mouvements M).</li>
+<li><b>ZZ</b> oriente d’abord toutes les arêtes au début, donc tu résous le reste uniquement avec les faces gauche, droite et du haut.</li>
+</ul>
+<p>Avec les trois, on peut descendre sous les 10 secondes. Pour la plupart des gens, CFOP est le meilleur point de départ, parce que c’est de loin celle qui a le plus de guides, d’algorithmes et d’outils d’entraînement.</p>
+
+<h2>Qui a inventé CFOP ?</h2>
+<p>On appelle aussi CFOP la <b>méthode Fridrich</b>, d’après Jessica Fridrich. Elle a publié sa version sur Internet en 1997 et a contribué à la rendre célèbre. Beaucoup de cubeurs ont apporté des idées pour les différentes étapes.</p>
+
+<h2>Questions fréquentes</h2>
+<h3>CFOP est-elle la méthode la plus rapide ?</h3><p>CFOP est la méthode la plus populaire chez les cubeurs les plus rapides, et beaucoup de records du monde ont été battus avec elle. D’autres méthodes sont rapides aussi, comme Roux et ZZ. Pour la plupart des gens, CFOP a le plus de guides et d’aide, donc c’est la plus facile à apprendre.</p>
+<h3>CFOP est-elle difficile à apprendre ?</h3><p>Pas plus difficile que la méthode débutant, juste plus longue. Commence avec 16 algorithmes et le F2L intuitif. Apprends le reste petit à petit, quelques cas par jour.</p>
+<h3>Les enfants peuvent-ils apprendre CFOP ?</h3><p>Oui. Beaucoup des cubeurs les plus rapides ont commencé enfants. Si tu sais résoudre le cube avec la méthode débutant, tu es prêt.</p>
+<h3>Quoi apprendre après CFOP ?</h3><p>Beaucoup de cubeurs rapides ajoutent COLL ou ZBLL, qui résolvent une plus grande partie de la dernière couche d’un coup. Ce sont de gros ensembles, alors lance-toi seulement quand tu connais l’OLL et la PLL complètes.</p>
+
+<p class="next">Suivant: <a href="../../../fr/guides/notation-du-cube/">Comment lire les mouvements du cube</a></p>
+</article>
+<footer class="foot"><span>© 2026 cfop.io</span><span class="fl"><a href="../../../fr/guides/">Guides</a><a href="../../../fr/faq/">FAQ</a><a href="../../../about">À propos</a><a href="../../../privacy">Confidentialité</a></span></footer>
+</main><script>(() => {
+  const L = (document.documentElement.lang || 'en').slice(0, 2);
+  const menu = document.querySelector('.lang');
+  if (!menu) return;
+  let pref = null;
+  try { pref = localStorage.getItem('cfop-lang'); } catch (e) {}
+  const remember = l => { try { localStorage.setItem('cfop-lang', l); } catch (e) {} };
+  menu.querySelectorAll('a[hreflang]').forEach(a => {
+    if (a.hreflang === L) a.setAttribute('aria-current', 'true');
+    // keep the same screen of the app (#oll, #pll-learn...) when switching
+    a.addEventListener('click', () => {
+      remember(a.hreflang);
+      if (a.dataset.app != null && location.hash) a.href = a.getAttribute('href').split('#')[0] + location.hash;
+    });
+  });
+  document.addEventListener('click', e => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { menu.open = false; e.stopImmediatePropagation(); } }, true);
+
+  // Browser in a language we have, on an English page: offer that page once, quietly.
+  // Never redirect (search engines and people sharing links both need the URL to mean one language).
+  if (L !== 'en' || pref) return;
+  const SAY = { es: 'Ver cfop.io en español', hi: 'cfop.io हिन्दी में देखें', fil: 'Tingnan ang cfop.io sa Filipino', pt: 'Ver o cfop.io em português', id: 'Lihat cfop.io dalam bahasa Indonesia', cs: 'Zobrazit cfop.io česky', fr: 'Voir cfop.io en français' };
+  const code = x => (/^(fil|tl)\b/i.test(x) ? 'fil' : x.slice(0, 2).toLowerCase());
+  const want = (navigator.languages || [navigator.language || '']).map(code).find(c => c === 'en' || SAY[c]);
+  if (!want || want === 'en') return;
+  const es = menu.querySelector(`a[hreflang="${want}"]`);
+  const calm = () => !location.hash || /^#(home|oll|f2l|pll|beginner)?$/.test(location.hash);
+  if (!es || !calm()) return;
+  const bar = document.createElement('div');
+  bar.className = 'lsug';
+  bar.setAttribute('lang', want);
+  bar.setAttribute('data-noi18n', '');
+  bar.innerHTML = '<a></a><button type="button" aria-label="×">×</button>';
+  bar.querySelector('a').textContent = SAY[want];
+  const go = bar.querySelector('a');
+  go.href = es.getAttribute('href') + (es.dataset.app != null ? location.hash : '');
+  go.addEventListener('click', () => remember(want));
+  const close = () => { bar.remove(); window.removeEventListener('hashchange', hc); };
+  const hc = () => { if (!calm()) close(); };
+  bar.querySelector('button').addEventListener('click', () => { remember('en'); close(); });
+  window.addEventListener('hashchange', hc);
+  document.body.appendChild(bar);
+})();
+</script></body></html>

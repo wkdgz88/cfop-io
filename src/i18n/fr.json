@@ -1,0 +1,20 @@
+{
+"meta": {
+"title": "cfop.io · Méthode CFOP : algorithmes F2L, OLL et PLL pour le Rubik’s Cube",
+"ogtitle": "cfop.io · Entraîneur F2L, OLL et PLL gratuit",
+"desc": "Comment résoudre un Rubik’s Cube 3x3 avec la méthode CFOP. Apprends et entraîne-toi sur les algorithmes F2L, OLL et PLL : mode Apprendre avec révisions espacées, mélanges sans fin, chrono et bibliothèque de tous les cas. Gratuit et sans compte.",
+"locale": "fr_FR",
+"links": {
+"guides/": "guides/",
+"faq/": "faq/",
+"oll-algorithms/": "algorithmes-oll/",
+"pll-algorithms/": "algorithmes-pll/",
+"f2l-algorithms/": "algorithmes-f2l/",
+"guides/how-to-solve-a-rubiks-cube/": "guides/comment-resoudre-un-rubiks-cube/"
+},
+"os": "N’importe lequel (navigateur web)",
+"lddesc": "Entraîneur gratuit de la méthode CFOP pour le Rubik’s Cube 3x3 : apprends et entraîne-toi sur les algorithmes F2L, OLL et PLL avec révisions espacées, mélanges sans fin et chrono.",
+"pre": "<div class=\"home2 pre\"><h1>Apprends à résoudre le Rubik’s Cube. Ensuite, deviens rapide.</h1><p class=\"lead\">cfop.io est un entraîneur gratuit pour la méthode CFOP, celle qu’utilisent presque tous les speedcubers pour résoudre le Rubik’s Cube 3x3. Tu débutes ? Découvre comment résoudre un Rubik’s Cube avec la méthode débutant. Tu sais déjà le résoudre ? Apprends les algorithmes F2L, OLL et PLL, quelques cas par jour. Gratuit, sans compte.</p><p class=\"hnote\">CFOP veut dire Croix, F2L (les deux premières couches), OLL (orienter la dernière couche) et PLL (permuter la dernière couche). La croix, c’est toi qui la fais ; cfop.io entraîne les trois étapes suivantes. Chaque étape a un mode Apprendre qui t’enseigne quelques cas par jour et te les fait réviser juste avant que tu les oublies, des mélanges sans fin, un chrono et une bibliothèque avec tous les cas.</p><p class=\"hnote\">Pour commencer : <a href=\"guides/comment-resoudre-un-rubiks-cube/\">Comment résoudre un Rubik’s Cube</a> · <a href=\"guides/quest-ce-que-cfop/\">Qu’est-ce que CFOP ?</a> · <a href=\"guides/notation-du-cube/\">Lire les mouvements</a> · <a href=\"guides/oll-2-look/\">OLL en 2 étapes</a> · <a href=\"guides/pll-2-look/\">PLL en 2 étapes</a> · <a href=\"guides/apprendre-f2l/\">Apprendre F2L</a> · <a href=\"algorithmes-oll/\">Les 57 algorithmes OLL</a> · <a href=\"algorithmes-pll/\">Les 21 algorithmes PLL</a> · <a href=\"algorithmes-f2l/\">Les 41 algorithmes F2L</a> · <a href=\"guides/etre-plus-rapide/\">Être plus rapide</a> · <a href=\"chrono/\">Chrono</a> · <a href=\"faq/\">Questions fréquentes</a></p></div>"
+},
+"t": {}
+}

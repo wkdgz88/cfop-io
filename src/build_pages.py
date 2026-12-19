@@ -175,7 +175,9 @@ UI['id'] = {'home_path': 'id/', 'Home': 'Beranda', 'Beginner': 'Pemula', 'Guides
             'Feedback': 'Masukan', 'Next': 'Berikutnya', 'locale': 'id_ID', 'guides': 'id/panduan/', 'faq': 'id/faq/', 'Language': 'Bahasa', 'site': 'Beranda cfop.io'}
 UI['cs'] = {'home_path': 'cs/', 'Home': 'Domů', 'Beginner': 'Začátečník', 'Guides': 'Návody', 'FAQ': 'Otázky', 'About': 'O webu', 'Privacy': 'Soukromí',
             'Feedback': 'Zpětná vazba', 'Next': 'Další', 'locale': 'cs_CZ', 'guides': 'cs/navody/', 'faq': 'cs/caste-dotazy/', 'Language': 'Jazyk', 'site': 'cfop.io domů'}
-LANG_NAMES = {'en': 'English', 'es': 'Español', 'pt': 'Português', 'hi': 'हिन्दी', 'fil': 'Filipino', 'id': 'Indonesia', 'cs': 'Čeština'}
+UI['fr'] = {'home_path': 'fr/', 'Home': 'Accueil', 'Beginner': 'Débutant', 'Guides': 'Guides', 'FAQ': 'FAQ', 'About': 'À propos', 'Privacy': 'Confidentialité',
+            'Feedback': 'Avis', 'Next': 'Suivant', 'locale': 'fr_FR', 'guides': 'fr/guides/', 'faq': 'fr/faq/', 'Language': 'Langue', 'site': 'Accueil cfop.io'}
+LANG_NAMES = {'en': 'English', 'es': 'Español', 'fr': 'Français', 'pt': 'Português', 'hi': 'हिन्दी', 'fil': 'Filipino', 'id': 'Indonesia', 'cs': 'Čeština'}
 HL = {'fil': 'tl'}  # hreflang wants ISO 639-1: Filipino is listed as Tagalog (tl)
 GLOBE = ('<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">'
          '<circle cx="12" cy="12" r="9.3"/><path d="M2.9 12h18.2M12 2.7c2.5 2.6 3.7 5.7 3.7 9.3s-1.2 6.7-3.7 9.3c-2.5-2.6-3.7-5.7-3.7-9.3s1.2-6.7 3.7-9.3z"/></svg>')
@@ -1395,7 +1397,7 @@ def strip_tags(s):
 def faq_ld(pg, body):
     """FAQPage data for a page's visible "Common questions" section (h3 question + p answer)."""
     import re
-    i = max(body.find(f'<h2>{h}</h2>') for h in ('Common questions', 'Preguntas comunes', 'आम सवाल', 'Mga karaniwang tanong', 'Perguntas comuns', 'Pertanyaan umum', 'Časté otázky'))
+    i = max(body.find(f'<h2>{h}</h2>') for h in ('Common questions', 'Preguntas comunes', 'आम सवाल', 'Mga karaniwang tanong', 'Perguntas comuns', 'Pertanyaan umum', 'Časté otázky', 'Questions fréquentes'))
     if i < 0:
         return []
     qa = re.findall(r'<h3>(.*?)</h3>\s*<p>(.*?)</p>', body[i:], re.S)
@@ -1417,10 +1419,10 @@ def howto_ld(pg, fn):
 
 def build():
     check_pages()
-    import pages_es as ES, pages_hi, pages_fil, pages_pt, pages_id, pages_cs
+    import pages_es as ES, pages_hi, pages_fil, pages_pt, pages_id, pages_cs, pages_fr
     ES.LANG, ES.CRUMB, ES.INDEX_NAME = 'es', 'Guías', 'Guías de cfop.io'
     ES.LLMS = ('En español', 'cfop.io en español: el mismo entrenador, en español', 'Preguntas frecuentes')
-    MODS = [ES, pages_pt, pages_hi, pages_fil, pages_id, pages_cs]
+    MODS = [ES, pages_pt, pages_hi, pages_fil, pages_id, pages_cs, pages_fr]
     for M in MODS:  # a language module may bring its own timer page
         if hasattr(M, 'TIMER'):
             TIMER[M.LANG] = M.TIMER
