@@ -169,7 +169,13 @@ UI['hi'] = {'home_path': 'hi/', 'Home': 'होम', 'Beginner': 'शुरु�
             'Feedback': 'Feedback', 'Next': 'आगे', 'locale': 'hi_IN', 'guides': 'hi/guides/', 'faq': 'hi/faq/', 'Language': 'भाषा', 'site': 'cfop.io होम'}
 UI['fil'] = {'home_path': 'fil/', 'Home': 'Home', 'Beginner': 'Baguhan', 'Guides': 'Mga guide', 'FAQ': 'FAQ', 'About': 'About', 'Privacy': 'Privacy',
              'Feedback': 'Feedback', 'Next': 'Susunod', 'locale': 'fil_PH', 'guides': 'fil/guides/', 'faq': 'fil/faq/', 'Language': 'Wika', 'site': 'cfop.io home'}
-LANG_NAMES = {'en': 'English', 'es': 'Español', 'hi': 'हिन्दी', 'fil': 'Filipino'}
+UI['pt'] = {'home_path': 'pt/', 'Home': 'Início', 'Beginner': 'Iniciante', 'Guides': 'Guias', 'FAQ': 'Dúvidas', 'About': 'Sobre', 'Privacy': 'Privacidade',
+            'Feedback': 'Sugestões', 'Next': 'Próximo', 'locale': 'pt_BR', 'guides': 'pt/guias/', 'faq': 'pt/perguntas-frequentes/', 'Language': 'Idioma', 'site': 'Início do cfop.io'}
+UI['id'] = {'home_path': 'id/', 'Home': 'Beranda', 'Beginner': 'Pemula', 'Guides': 'Panduan', 'FAQ': 'FAQ', 'About': 'Tentang', 'Privacy': 'Privasi',
+            'Feedback': 'Masukan', 'Next': 'Berikutnya', 'locale': 'id_ID', 'guides': 'id/panduan/', 'faq': 'id/faq/', 'Language': 'Bahasa', 'site': 'Beranda cfop.io'}
+UI['cs'] = {'home_path': 'cs/', 'Home': 'Domů', 'Beginner': 'Začátečník', 'Guides': 'Návody', 'FAQ': 'Otázky', 'About': 'O webu', 'Privacy': 'Soukromí',
+            'Feedback': 'Zpětná vazba', 'Next': 'Další', 'locale': 'cs_CZ', 'guides': 'cs/navody/', 'faq': 'cs/caste-dotazy/', 'Language': 'Jazyk', 'site': 'cfop.io domů'}
+LANG_NAMES = {'en': 'English', 'es': 'Español', 'pt': 'Português', 'hi': 'हिन्दी', 'fil': 'Filipino', 'id': 'Indonesia', 'cs': 'Čeština'}
 HL = {'fil': 'tl'}  # hreflang wants ISO 639-1: Filipino is listed as Tagalog (tl)
 GLOBE = ('<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">'
          '<circle cx="12" cy="12" r="9.3"/><path d="M2.9 12h18.2M12 2.7c2.5 2.6 3.7 5.7 3.7 9.3s-1.2 6.7-3.7 9.3c-2.5-2.6-3.7-5.7-3.7-9.3s1.2-6.7 3.7-9.3z"/></svg>')
@@ -250,7 +256,7 @@ def render(pg, body, nxt=''):
 <title>{esc(pg.title)}</title>
 <meta name="description" content="{esc(pg.desc)}">
 <link rel="canonical" href="{pg.url()}">{alts}
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3593326267271250" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-3593326267271250"><script>addEventListener("load",()=>setTimeout(()=>{{const s=document.createElement("script");s.async=true;s.crossOrigin="anonymous";s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3593326267271250";document.head.appendChild(s)}},3500))</script>
 <meta property="og:type" content="article"><meta property="og:site_name" content="cfop.io"><meta property="og:url" content="{pg.url()}"><meta property="og:locale" content="{pg.ui['locale']}">
 <meta property="og:title" content="{esc(pg.title)}"><meta property="og:description" content="{esc(pg.desc)}">
 <meta property="og:image" content="{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -1346,7 +1352,7 @@ def strip_tags(s):
 def faq_ld(pg, body):
     """FAQPage data for a page's visible "Common questions" section (h3 question + p answer)."""
     import re
-    i = max(body.find(f'<h2>{h}</h2>') for h in ('Common questions', 'Preguntas comunes', 'आम सवाल', 'Mga karaniwang tanong', 'Perguntas comuns'))
+    i = max(body.find(f'<h2>{h}</h2>') for h in ('Common questions', 'Preguntas comunes', 'आम सवाल', 'Mga karaniwang tanong', 'Perguntas comuns', 'Pertanyaan umum', 'Časté otázky'))
     if i < 0:
         return []
     qa = re.findall(r'<h3>(.*?)</h3>\s*<p>(.*?)</p>', body[i:], re.S)
@@ -1368,10 +1374,10 @@ def howto_ld(pg, fn):
 
 def build():
     check_pages()
-    import pages_es as ES, pages_hi, pages_fil
+    import pages_es as ES, pages_hi, pages_fil, pages_pt, pages_id, pages_cs
     ES.LANG, ES.CRUMB, ES.INDEX_NAME = 'es', 'Guías', 'Guías de cfop.io'
     ES.LLMS = ('En español', 'cfop.io en español: el mismo entrenador, en español', 'Preguntas frecuentes')
-    MODS = [ES, pages_hi, pages_fil]
+    MODS = [ES, pages_pt, pages_hi, pages_fil, pages_id, pages_cs]
     # every page's language versions, for hreflang: {en path: {lang: path}}
     ALTS = {'': {'en': ''}, 'guides/': {'en': 'guides/'}, 'faq/': {'en': 'faq/'}}
     for M in MODS:

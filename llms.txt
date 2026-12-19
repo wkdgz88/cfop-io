@@ -55,6 +55,20 @@
 - [Algoritmos F2L](https://cfop.io/es/algoritmos-f2l/): Los 41 casos con imágenes, agrupados por dónde están las piezas.
 - [Preguntas frecuentes](https://cfop.io/es/preguntas-frecuentes/)
 
+## Em português
+
+- [cfop.io em português: o mesmo treinador, em português](https://cfop.io/pt/)
+- [Como montar o cubo mágico](https://cfop.io/pt/guias/como-montar-o-cubo-magico/): O método para iniciantes em 8 passos com imagens. Comece aqui se você nunca montou o cubo.
+- [O que é CFOP?](https://cfop.io/pt/guias/o-que-e-cfop/): As quatro etapas explicadas de um jeito fácil, quantos algoritmos você realmente precisa e por onde começar.
+- [Como ler os movimentos do cubo](https://cfop.io/pt/guias/notacao-do-cubo/): O que significam R, U, F e R', mais os movimentos duplos e as rotações.
+- [OLL 2-look](https://cfop.io/pt/guias/oll-2-look/): Deixe a face de cima amarela com 10 algs. Comece por aqui antes da OLL completa.
+- [PLL 2-look](https://cfop.io/pt/guias/pll-2-look/): Termine o cubo com 6 algs: 2 para as quinas e 4 para os meios.
+- [Como aprender F2L](https://cfop.io/pt/guias/como-aprender-f2l/): As 4 inserções básicas, como os pares se formam e como treinar.
+- [Algoritmos OLL](https://cfop.io/pt/algoritmos-oll/): Os 57 casos com imagens, agrupados por forma.
+- [Algoritmos PLL](https://cfop.io/pt/algoritmos-pll/): Os 21 casos com imagens, agrupados pela aparência.
+- [Algoritmos F2L](https://cfop.io/pt/algoritmos-f2l/): Os 41 casos com imagens, agrupados por onde as peças estão.
+- [Perguntas frequentes](https://cfop.io/pt/perguntas-frequentes/)
+
 ## हिंदी में
 
 - [cfop.io हिंदी में: वही ट्रेनर, हिंदी में](https://cfop.io/hi/)
@@ -82,4 +96,32 @@
 - [PLL algorithms](https://cfop.io/fil/pll-algorithms/): Ang 21 case na may larawan, naka-grupo ayon sa itsura.
 - [F2L algorithms](https://cfop.io/fil/f2l-algorithms/): Ang 41 case na may larawan, naka-grupo ayon sa kung nasaan ang mga piraso.
 - [FAQ](https://cfop.io/fil/faq/)
+
+## Dalam bahasa Indonesia
+
+- [cfop.io dalam bahasa Indonesia: trainer yang sama, dalam bahasa Indonesia](https://cfop.io/id/)
+- [Cara menyelesaikan rubik](https://cfop.io/id/panduan/cara-menyelesaikan-rubik/): Metode pemula dalam 8 langkah dengan gambar. Mulai dari sini kalau kamu belum pernah menyelesaikan rubik.
+- [Apa itu CFOP?](https://cfop.io/id/panduan/apa-itu-cfop/): Empat tahap yang dijelaskan dengan mudah, berapa rumus yang benar-benar kamu butuhkan, dan mulai dari mana.
+- [Cara membaca langkah rubik](https://cfop.io/id/panduan/notasi-rubik/): Arti R, U, F dan R', plus wide move dan rotasi.
+- [OLL 2-look](https://cfop.io/id/panduan/oll-2-look/): Bikin sisi atas jadi kuning dengan 10 rumus. Mulai dari sini sebelum full OLL.
+- [PLL 2-look](https://cfop.io/id/panduan/pll-2-look/): Selesaikan rubik dengan 6 rumus: 2 untuk corner dan 4 untuk edge.
+- [Cara belajar F2L](https://cfop.io/id/panduan/cara-belajar-f2l/): 4 insert dasar, cara pair terbentuk, dan cara latihannya.
+- [Rumus OLL](https://cfop.io/id/rumus-oll/): 57 case dengan gambar, dikelompokkan menurut bentuk.
+- [Rumus PLL](https://cfop.io/id/rumus-pll/): 21 case dengan gambar, dikelompokkan menurut tampilannya.
+- [Rumus F2L](https://cfop.io/id/rumus-f2l/): 41 case dengan gambar, dikelompokkan menurut posisi kepingannya.
+- [FAQ](https://cfop.io/id/faq/)
+
+## Česky
+
+- [cfop.io česky: stejný trenažér, v češtině](https://cfop.io/cs/)
+- [Jak složit Rubikovu kostku](https://cfop.io/cs/navody/jak-slozit-rubikovu-kostku/): Metoda pro začátečníky v 8 krocích s obrázky. Začni tady, pokud jsi kostku ještě nikdy nesložil.
+- [Co je CFOP?](https://cfop.io/cs/navody/co-je-cfop/): Čtyři kroky jednoduše vysvětlené, kolik algoritmů opravdu potřebuješ a kde začít.
+- [Jak číst tahy na kostce](https://cfop.io/cs/navody/notace-kostky/): Co znamenají R, U, F a R', plus široké tahy a rotace.
+- [OLL 2-look](https://cfop.io/cs/navody/oll-2-look/): Udělej horní stranu žlutou s 10 algoritmy. Začni tady, než se pustíš do celého OLL.
+- [PLL 2-look](https://cfop.io/cs/navody/pll-2-look/): Dokonči kostku 6 algoritmy: 2 na rohy a 4 na hrany.
+- [Jak se naučit F2L](https://cfop.io/cs/navody/jak-se-naucit-f2l/): 4 základní vložení, jak vzniká pár a jak to trénovat.
+- [OLL algoritmy](https://cfop.io/cs/algoritmy-oll/): Všech 57 případů s obrázky, seřazené podle tvaru.
+- [PLL algoritmy](https://cfop.io/cs/algoritmy-pll/): Všech 21 případů s obrázky, seřazené podle toho, jak vypadají.
+- [F2L algoritmy](https://cfop.io/cs/algoritmy-f2l/): Všech 41 případů s obrázky, seřazené podle toho, kde jsou dílky.
+- [Časté otázky](https://cfop.io/cs/caste-dotazy/)
 

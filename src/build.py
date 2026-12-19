@@ -28,8 +28,8 @@ print('index.html', len(html))
 # Head tags (lang, title, description, canonical, og) come from the "meta" part
 # of the dictionary; hreflang tags link every language version together.
 import re
-LANGS = ['es', 'hi', 'fil']
-NAMES = {'en': 'English', 'es': 'Español', 'hi': 'हिन्दी', 'fil': 'Filipino'}
+LANGS = ['es', 'pt', 'hi', 'fil', 'id', 'cs']
+NAMES = {'en': 'English', 'es': 'Español', 'pt': 'Português', 'hi': 'हिन्दी', 'fil': 'Filipino', 'id': 'Indonesia', 'cs': 'Čeština'}
 HL = {'fil': 'tl'}  # hreflang wants ISO 639-1: Filipino is listed as Tagalog (tl)
 HOME_ALT = ''.join(f'<link rel="alternate" hreflang="{HL.get(l, l)}" href="https://cfop.io/{l}/">' for l in LANGS)
 HOME_ALT = '<link rel="alternate" hreflang="en" href="https://cfop.io/">' + HOME_ALT + '<link rel="alternate" hreflang="x-default" href="https://cfop.io/">'
@@ -80,6 +80,22 @@ for lang in LANGS:
             h = h.replace(f'href="{f}"', f'href="../{f}"')
     for f in ('favicon.svg', 'favicon-192.png', 'favicon-32.png', 'apple-touch-icon.png', 'about.html', 'privacy.html'):
         h = h.replace(f'href="{f}"', f'href="../{f}"')
+    # crawlers that don't run JS should still see this language: translate plain one-text elements
+    # (nav, buttons, headings) at build time. Scripts and styles are left alone; i18n.js does the rest live.
+    def pretr(mm):
+        t = mm.group(3)
+        k = ' '.join(t.split())
+        v = d['t'].get(k)
+        if not k or '&' in k or v is None or '#' in k or '<' in v:
+            return mm.group(0)
+        return mm.group(1) + t[:len(t) - len(t.lstrip())] + v + t[len(t.rstrip()):] + mm.group(4)
+    segs = re.split(r'(<script\b.*?</script>|<style\b.*?</style>|<head>.*?</head>)', h, flags=re.S)
+    h = ''.join(x if i % 2 else re.sub(r'(<(\w+)\b[^>]*>)([^<>]+)(</\2>)', pretr, x) for i, x in enumerate(segs))
+    def preattr(mm):
+        v = d['t'].get(mm.group(2))
+        return mm.group(0) if v is None or '#' in mm.group(2) or '<' in v or '"' in v else f'{mm.group(1)}="{v}"'
+    segs = re.split(r'(<script\b.*?</script>|<style\b.*?</style>|<head>.*?</head>)', h, flags=re.S)
+    h = ''.join(x if i % 2 else re.sub(r'\b(aria-label|title|placeholder)="([^"<>&]+)"', preattr, x) for i, x in enumerate(segs))
     dj = json.dumps({'t': d['t']}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     h = h.replace('</head>', f'<script>window.I18N={dj};\n{JS}</script></head>', 1)
     os.makedirs(os.path.join(R, lang), exist_ok=True)
