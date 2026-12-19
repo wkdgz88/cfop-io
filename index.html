@@ -628,6 +628,31 @@ body.running .bar{visibility:hidden}
 .lang summary{width:auto!important;height:auto;min-height:36px;padding:0 10px 0 9px;gap:6px;display:flex!important;align-items:center;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:500;letter-spacing:.02em;color:var(--ink)}.lang summary::after{content:none!important}.lang summary .lchev{opacity:.55;transition:transform .2s}.lang[open] summary .lchev{transform:rotate(180deg)}@media(max-width:480px){.lang summary{padding:0 7px;gap:4px}.lang summary .lchev{display:none}}
 @media(prefers-reduced-motion:reduce){.lmenu,.lsug{animation:none}}
 @media(max-width:480px){.nfaq{display:none}}@media(max-width:400px){.bar .nav button{padding:0 5px;font-size:14px}.bar>div{gap:4px}.bar .logo{flex:none;margin-right:4px}}@media(max-width:430px){html:not([lang=en]) .bar .logo span{display:none}}
+
+/* home v3: path instead of three feature cards */
+.home2 .hhead{justify-content:flex-start;text-align:left;margin-bottom:20px}.home2 .hhead>div:first-child{flex:1 1 420px}.home2 .hhead h1{margin:0 0 12px;font-size:clamp(30px,4.6vw,46px);letter-spacing:-.025em;max-width:none}.home2 .hhead .lead{margin:0;max-width:600px}
+.path{margin-top:clamp(36px,5vw,56px)}
+.phd{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:0;border-bottom:1px solid var(--line)}.phd h2{margin:0;font-size:15px;font-weight:600;letter-spacing:0}.phd span{color:var(--mute);font-size:15px}
+.prow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.prow li{position:relative;border-right:1px solid var(--line)}.prow li:last-child{border-right:0}
+.pst{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;height:100%;padding:22px 22px 24px;transition:background .2s}
+.pst:focus-visible{outline:2px solid var(--ink);outline-offset:-2px;border-radius:4px}
+@media(hover:hover){.pst:hover{background:color-mix(in srgb,var(--card) 70%,transparent)}.pst:hover .hart{transform:rotate(-4deg) scale(1.04)}.pst:hover .pm{color:var(--ink)}}
+.pno{font-size:13px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:8px}.pno::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--c)}
+.pst .hart{width:64px;height:64px;padding:8px;border-radius:13px;margin:0 0 10px;transition:transform .5s cubic-bezier(.3,.7,.4,1)}
+.pst b{font-size:22px;font-weight:700;letter-spacing:-.01em}
+.pst p{margin:0;color:var(--mute);font-size:15px;line-height:1.45;flex:1}
+.pm{margin-top:12px;display:flex;align-items:center;gap:10px;width:100%;font-size:13px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums;transition:color .2s}
+.pbar{flex:1;height:4px;border-radius:99px;background:var(--line);overflow:hidden}.pbar i{display:block;height:100%;min-width:0;background:var(--c);border-radius:99px}
+.path .tease{display:inline-flex;margin:18px 0 0;padding:0;background:none;box-shadow:none;border-radius:0;font-size:14px}.path .tease:hover{box-shadow:none}.path .tease i{background:none;padding:0;color:var(--ink);font-size:14px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}.path .tease:hover i{text-decoration-color:var(--ink)}
+.path{border-bottom:0}
+@media(max-width:900px){.prow{grid-template-columns:repeat(2,minmax(0,1fr))}.prow li:nth-child(2){border-right:0}.prow li:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(max-width:640px){.prow{grid-template-columns:1fr}.prow li{border-right:0;border-bottom:1px solid var(--line)}.prow li:last-child{border-bottom:0}
+ .pst{display:grid;grid-template-columns:56px 1fr;grid-template-areas:"art t" "art p" "art m";column-gap:16px;row-gap:2px;padding:18px 2px}
+ .pst .hart{grid-area:art;width:56px;height:56px;padding:7px;margin:0;align-self:start}.pno{grid-area:no}.pst b{grid-area:t;font-size:19px}.pst p{grid-area:p;font-size:14px}.pm{grid-area:m;margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.pst:hover .hart{transform:none}}
+@media(max-width:480px){.bar .nav button{flex:none;white-space:nowrap;padding:0 4px;font-size:14px}.bar .nav{gap:0;min-width:0}.bar>div{gap:4px}.bar .lpill,.bar .langb{padding-left:8px;padding-right:8px}}
+@media(max-width:420px){.bar .lang summary{border-color:transparent;padding:0 3px}.bar .gear{width:30px}.bar .helpb{padding:0 2px}}
 </style></head><body>
 <header class="bar"><div>
  <a class="logo" href="#home" data-go="home" aria-label="cfop.io home"><svg viewBox="0 0 26 26"><rect width="26" height="26" rx="6" fill="#1c1e24"/><g fill="#ffd21f"><rect x="4" y="4" width="5" height="5" rx="1"/><rect x="10.5" y="4" width="5" height="5" rx="1" fill="#464953"/><rect x="17" y="4" width="5" height="5" rx="1"/><rect x="4" y="10.5" width="5" height="5" rx="1" fill="#464953"/><rect x="10.5" y="10.5" width="5" height="5" rx="1"/><rect x="17" y="10.5" width="5" height="5" rx="1" fill="#464953"/><rect x="4" y="17" width="5" height="5" rx="1"/><rect x="10.5" y="17" width="5" height="5" rx="1" fill="#464953"/><rect x="17" y="17" width="5" height="5" rx="1"/></g></svg><span>cfop.io</span></a>
@@ -1154,7 +1179,7 @@ let AC=null;function sfx(k){if(S.sfx===false||matchMedia('(prefers-reduced-motio
  else if(k==='click'){tone(360,230,.08,.07,'triangle',0);noise(.025,1300,0,.05,1.5)}
  else if(k==='solve'){tone(523,0,.5,.05,'sine',0);tone(784,0,.7,.04,'sine',.12)}}
 /* soft UI sounds on the big cards: low tick on hover (mouse only, after the first tap), soft thock on press */
-const SFXSEL='.hstep,.mi,.ctile,.ddgo';let SFXH=null,SFXT=0;
+const SFXSEL='.pst,.hstep,.mi,.ctile,.ddgo';let SFXH=null,SFXT=0;
 document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||!AC)return;const el=e.target.closest&&e.target.closest(SFXSEL);if(!el||el===SFXH)return;SFXH=el;const n=performance.now();if(n-SFXT<70)return;SFXT=n;sfx('hover')},{passive:true});
 document.addEventListener('pointerout',e=>{if(SFXH&&!SFXH.contains(e.relatedTarget))SFXH=null},{passive:true});
 document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest(SFXSEL))sfx('click');else if(!AC&&S.sfx!==false){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(_){}}},{passive:true});
@@ -1208,11 +1233,11 @@ function ddKey(e){if(DD.st==='run'){e.preventDefault();ddStop();return}if(e.key=
 function homeView(){
  return `<div class="home2"><div class="hhead"><div>${S.days&&S.days.length?`<h1>Welcome back.</h1><p class="lead">Pick up where you left off, or try something new.</p>`:`<h1>Learn to solve the cube. Then get fast.</h1><p class="lead">cfop.io teaches CFOP, the method most speedcubers use. New to the cube? Start with the beginner method. Already solving? Learn F2L, OLL and PLL a few cases a day. Free, no account needed.</p>`}</div></div>
  ${ddCard().replace('<div class="ddtx">',`<div class="ddtx"><button class="hjoke" id="hjoke" title="Tap for another one">${JOKES[JOKE]}</button>`)}
- <div class="hsteps">${['f2l','oll','pll'].map(k=>{const s=SECT[k],l=nlearned(k),t=TOTAL[k];
-  return `<button class="hstep" data-go="${k}"><span class="hband" style="background:${s.c}"><span class="hart">${s.art()}</span></span><div class="hbody"><h2>${s.t}</h2><p>${STEPT[k]}</p>
-  </div></button>`}).join('')}</div>
- <button class="hbeg" data-go="beginner"><span class="hart">${BEGART}</span><span class="hbt"><b>New to the cube?</b><span>Solve it for real with your own cube, one step at a time.</span></span><em>${S.gs&&S.gs.at?'Keep going':'Start here'} →</em></button>
- <button class="tease" data-go="coll"><span>Done the basics?</span> <b>Looking for COLL?</b> <i>See what’s next →</i></button>
+ <section class="path"><div class="phd"><h2>The path</h2><span>Beginner to fast, one step at a time.</span></div>
+ <ol class="prow"><li><button class="pst" data-go="beginner" style="--c:var(--ink)"><span class="hart">${BEGART}</span><b>Beginner</b><p>Solve it for real with your own cube, one step at a time.</p><span class="pm">${S.gs&&S.gs.at?'Keep going':'Start here'} →</span></button></li>
+ ${['f2l','oll','pll'].map((k,i)=>{const s=SECT[k],l=nlearned(k),t=TOTAL[k];
+  return `<li><button class="pst" data-go="${k}" style="--c:${s.c}"><span class="hart">${s.art()}</span><b>${s.t}</b><p>${STEPT[k]}</p><span class="pm"><span class="pbar"><i style="width:${Math.round(100*l/t)}%"></i></span><span>${l} / ${t}</span></span></button></li>`}).join('')}</ol>
+ <button class="tease" data-go="coll"><span>Done the basics?</span> <b>Looking for COLL?</b> <i>See what’s next →</i></button></section>
 </div>${footer()}`}
 function homeBind(){ddHomeBind();const j=$('hjoke');if(j)j.onclick=()=>{JOKE=(JOKE+1)%JOKES.length;j.classList.remove('jin');void j.offsetWidth;j.textContent=JOKES[JOKE];j.classList.add('jin')}}
 function collView(){return `<div class="sect soon">${bline('s','Still building this one. Shh.')}<h1>COLL is coming</h1>
