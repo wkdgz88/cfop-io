@@ -57,6 +57,8 @@ for lang in LANGS:
     m = d['meta']
     h = html.replace('__LCODE__', lang.upper()).replace('__LANGMENU__', langmenu(lang)).replace('<link rel="canonical" href="https://cfop.io/">', '<link rel="canonical" href="https://cfop.io/">' + HOME_ALT)
     h = h.replace('<html lang="en">', f'<html lang="{lang}">', 1)
+    # AdSense code stays on the English home only (Google: no ad code on translated/templated copies)
+    h = re.sub(r'<script async src="https://pagead2\.googlesyndication\.com/[^"]*" crossorigin="anonymous"></script>', '', h, count=1)
     h = re.sub(r'<title>[^<]*</title>', f'<title>{m["title"]}</title>', h, count=1)
     h = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{m["desc"]}">', h, count=1)
     h = h.replace('<link rel="canonical" href="https://cfop.io/">', f'<link rel="canonical" href="https://cfop.io/{lang}/">', 1)
@@ -78,7 +80,7 @@ for lang in LANGS:
     for f in ('oll-algorithms/', 'pll-algorithms/', 'f2l-algorithms/', 'guides/how-to-solve-a-rubiks-cube/', 'resources/'):
         if f not in m['links']:  # translated pages may keep the English slug under their own folder
             h = h.replace(f'href="{f}"', f'href="../{f}"')
-    for f in ('favicon.svg', 'favicon-192.png', 'favicon-32.png', 'apple-touch-icon.png', 'about.html', 'privacy.html'):
+    for f in ('favicon.svg', 'favicon-192.png', 'favicon-32.png', 'apple-touch-icon.png', 'about.html', 'privacy.html', 'contact.html'):
         h = h.replace(f'href="{f}"', f'href="../{f}"')
     # crawlers that don't run JS should still see this language: translate plain one-text elements
     # (nav, buttons, headings) at build time. Scripts and styles are left alone; i18n.js does the rest live.

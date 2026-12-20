@@ -11,6 +11,7 @@ Steps	Kroky
 Guides	Návody
 FAQ	Otázky
 About	O webu
+Contact	Kontakt
 Privacy	Soukromí
 Feedback	Zpětná vazba
 Settings	Nastavení

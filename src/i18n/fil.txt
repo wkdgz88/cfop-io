@@ -11,6 +11,7 @@ Steps	Mga step
 Guides	Mga guide
 FAQ	FAQ
 About	Tungkol
+Contact	Contact
 Privacy	Privacy
 Feedback	Feedback
 Settings	Settings

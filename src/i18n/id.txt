@@ -11,6 +11,7 @@ Steps	Langkah
 Guides	Panduan
 FAQ	FAQ
 About	Tentang
+Contact	Kontak
 Privacy	Privasi
 Feedback	Masukan
 Settings	Pengaturan

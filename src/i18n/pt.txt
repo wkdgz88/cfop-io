@@ -11,6 +11,7 @@ Steps	Etapas
 Guides	Guias
 FAQ	Dúvidas
 About	Sobre
+Contact	Contato
 Privacy	Privacidade
 Feedback	Sugestões
 Settings	Configurações
