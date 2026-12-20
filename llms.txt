@@ -13,6 +13,11 @@
 - [How to get faster at the Rubik's Cube](https://cfop.io/guides/how-to-get-faster/): Where your time really goes, and what to learn next at every level.
 - [How to plan the cross](https://cfop.io/guides/how-to-plan-the-cross/): Plan it before you start, solve it on the bottom, in 8 moves or less.
 - [What is a good Rubik's Cube time?](https://cfop.io/guides/good-rubiks-cube-time/): Average solve times by level, and what to learn to reach the next one.
+- [Finger tricks for beginners](https://cfop.io/guides/finger-tricks/): How to hold the cube and turn R, U, F and D with your fingers instead of your whole hand.
+- [How to look ahead in F2L](https://cfop.io/guides/f2l-look-ahead/): Find the next pair while you insert this one, so your hands never stop.
+- [A 20-minute practice routine](https://cfop.io/guides/cubing-practice-routine/): Warm up, drill, slow solves, then timed solves. What to do each day and why.
+- [How to choose a speedcube](https://cfop.io/guides/how-to-choose-a-speedcube/): Magnets, size and tension in plain words, and why the most expensive cube isn't the one you need.
+- [When to learn full OLL and PLL](https://cfop.io/guides/when-to-learn-full-oll-and-pll/): Why full PLL usually comes first, what each one saves, and how to learn them without burning out.
 - [FAQ](https://cfop.io/faq/): quick answers about CFOP and the site
 - [Resources](https://cfop.io/resources/): the best free cube timers, speedcube shops and places to learn
 

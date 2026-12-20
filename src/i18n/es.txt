@@ -11,6 +11,7 @@ Steps	Pasos
 Guides	Guías
 FAQ	Preguntas
 About	Acerca de
+Contact	Contacto
 Privacy	Privacidad
 Feedback	Comentarios
 Settings	Ajustes

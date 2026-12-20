@@ -206,7 +206,7 @@ class Page:
         """Link from this page to another page path ('' = home, 'faq/' ...)."""
         if PREVIEW and (path == '' or path.endswith('/')):
             path += 'index.html'
-        if not PREVIEW and path in ('about.html', 'privacy.html'):
+        if not PREVIEW and path in ('about.html', 'privacy.html', 'contact.html'):
             path = path[:-5]        # Cloudflare serves /about and redirects /about.html there
         return (self.root + path) or './'
 
@@ -229,6 +229,17 @@ def case_card(pic, name, text, alg, iso=False, id=None, alt=None, or_='Or'):
 
 def a(s):
     return f'<span class="alg">{esc(s)}</span>'
+
+
+CONTACT_L = {'es': 'Contacto', 'pt': 'Contato', 'fr': 'Contact', 'hi': 'संपर्क', 'fil': 'Contact', 'id': 'Kontak', 'cs': 'Kontakt'}
+ADS = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3593326267271250" crossorigin="anonymous"></script>'
+
+
+def ads_ok(pg):
+    """AdSense code only on hand-written English articles (Google: no ad code on
+    auto-generated or templated pages). Every page keeps the account meta tag."""
+    return pg.lang == 'en' and (pg.path in ('faq/', 'learn-algorithms/') or
+                                (pg.path.startswith('guides/') and pg.path != 'guides/'))
 
 
 def render(pg, body, nxt=''):
@@ -258,7 +269,7 @@ def render(pg, body, nxt=''):
 <title>{esc(pg.title)}</title>
 <meta name="description" content="{esc(pg.desc)}">
 <link rel="canonical" href="{pg.url()}">{alts}
-<meta name="google-adsense-account" content="ca-pub-3593326267271250"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3593326267271250" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-3593326267271250">{ADS if ads_ok(pg) else ""}
 <meta property="og:type" content="article"><meta property="og:site_name" content="cfop.io"><meta property="og:url" content="{pg.url()}"><meta property="og:locale" content="{pg.ui['locale']}">
 <meta property="og:title" content="{esc(pg.title)}"><meta property="og:description" content="{esc(pg.desc)}">
 <meta property="og:image" content="{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -274,7 +285,7 @@ def render(pg, body, nxt=''):
 {body}
 {nxt}
 </article>
-<footer class="foot"><span>© 2026 cfop.io</span><span class="fl"><a href="{pg.link(u['guides'])}">{u['Guides']}</a><a href="{pg.link(u['faq'])}">{u['FAQ']}</a><a href="{pg.link('about.html')}">{u['About']}</a><a href="{pg.link('privacy.html')}">{u['Privacy']}</a></span></footer>
+<footer class="foot"><span>© 2026 cfop.io</span><span class="fl"><a href="{pg.link(u['guides'])}">{u['Guides']}</a><a href="{pg.link(u['faq'])}">{u['FAQ']}</a><a href="{pg.link('about.html')}">{u['About']}</a><a href="{pg.link('contact.html')}">{CONTACT_L.get(pg.lang, 'Contact')}</a><a href="{pg.link('privacy.html')}">{u['Privacy']}</a></span></footer>
 </main><script>{LANG_JS}</script></body></html>
 '''
 
@@ -737,6 +748,225 @@ def g_goodtime(pg):
 <h3>What is a good Rubik's Cube time for a beginner?</h3><p>Under 1 minute is a good goal for a beginner. Under 2 minutes with the beginner method is already solid.</p>
 <h3>What is the average Rubik's Cube solve time?</h3><p>Most people who learn to solve the cube with the beginner method take 1 to 2 minutes. Cubers who learn CFOP usually get under 30 seconds.</p>
 <h3>Is 30 seconds good for a Rubik's Cube?</h3><p>Yes. Solving in 30 seconds is faster than almost everyone who can solve a cube. The next goal is sub-20.</p>
+'''
+
+
+@guide('guides/finger-tricks/', 'Rubik\'s Cube finger tricks for beginners: turn faster without regrips · cfop.io',
+       'Simple finger tricks for the Rubik\'s Cube: how to hold the cube, how to do R, U, U\', F and D with your fingers, and drills to make R U R\' U\' fast and smooth.',
+       'Finger tricks for beginners', 'How to hold the cube and turn R, U, F and D with your fingers instead of your whole hand.')
+def g_fingers(pg):
+    return f'''
+<p class="lede">Finger tricks are ways to turn the cube with <b>one flick of a finger</b> instead of grabbing a face with your whole hand. They matter because every time you let go of the cube to grab it again (a <b>regrip</b>), you lose time. Learn the five moves below and most algorithms become one smooth motion.</p>
+
+<h2>How to hold the cube</h2>
+<p>Hold the cube with both hands, <b>thumbs on the front</b> and your other fingers on the back. Your hands should touch the left and right faces lightly, not squeeze them. This is called the <b>home grip</b>. Almost every finger trick starts here, and after each algorithm your hands should end up back here.</p>
+<p>Keep your wrists loose. If your hands get tired after a few solves, you are holding too hard.</p>
+
+<h2>The five moves to learn first</h2>
+<h3>R and R'</h3>
+<p>Turn your <b>right wrist</b>, not your fingers. For {a("R")}, roll your wrist so the right face turns away from you. For {a("R'")}, roll it back toward you. Your thumb stays on the front the whole time.</p>
+<h3>U</h3>
+<p>Flick the back right corner of the top layer to the left with your <b>right index finger</b>. It is a short push, like flicking a crumb off a table. Your other fingers keep holding the cube.</p>
+<h3>U'</h3>
+<p>The same flick on the other side: your <b>left index finger</b> pushes the back left corner of the top layer to the right.</p>
+<h3>F</h3>
+<p>There are a few ways. A simple one: from the home grip, your right index finger pushes the front face clockwise from the top. Many cubers also choose algorithms that avoid F, because R and U are easier to do fast.</p>
+<h3>D and D'</h3>
+<p>The bottom layer is turned with your <b>ring fingers</b>. For {a("D")}, your left ring finger pulls the bottom layer to the right. For {a("D'")}, your right ring finger pulls it to the left.</p>
+
+<h2>Put it together: R U R' U'</h2>
+<p>{a("R U R' U'")} is the most common pattern in CFOP. Cubers call it the "sexy move". With finger tricks it goes like this:</p>
+<ol>
+<li>{a("R")}: right wrist turns away.</li>
+<li>{a("U")}: right index finger flicks.</li>
+<li>{a("R'")}: right wrist turns back.</li>
+<li>{a("U'")}: left index finger flicks.</li>
+</ol>
+<p>Your hands never let go. Do it 6 times in a row and the cube is back where it started, which makes it a perfect drill.</p>
+
+<h2>Drills</h2>
+<ul>
+<li><b>Six in a row.</b> Do {a("R U R' U'")} six times without stopping. Count how long it takes. Try to make it smooth, not fast. Speed comes by itself.</li>
+<li><b>One algorithm, ten times.</b> Pick one algorithm you use every solve, like your favourite PLL. Do it ten times slowly with the finger tricks above, then ten times at normal speed.</li>
+<li><b>No regrips.</b> During a slow solve, notice every time you let go of the cube. Each one is a spot where a finger trick would help.</li>
+</ul>
+{go_box(pg, 'Drill algorithms with your new finger tricks', 'Endless scrambles for the cases you pick, so you can repeat the same algorithm until it is smooth.', [('Drill PLL', pg.app('pll-unl')), ('Drill F2L', pg.app('f2l-unl'))])}
+
+<h2>Common questions</h2>
+<h3>Do finger tricks really make you faster?</h3><p>Yes. Most of the speed in an algorithm comes from not stopping between moves. Finger tricks let you go from one move to the next without letting go of the cube.</p>
+<h3>Should I learn finger tricks before CFOP?</h3><p>Learn them at the same time. Use them for {a("R U R' U'")} while you learn the beginner method, then for every new algorithm you learn.</p>
+<h3>My cube catches when I flick. Why?</h3><p>Usually the layer below is not lined up. Finish each turn fully before the next one. A smooth speedcube also helps. See <a href="{pg.link('guides/how-to-choose-a-speedcube/')}">how to choose a speedcube</a>.</p>
+'''
+
+
+@guide('guides/f2l-look-ahead/', 'F2L look-ahead: how to stop pausing between pairs · cfop.io',
+       'What look-ahead is and how to practise it: find your next F2L pair while you insert the current one, turn slower to stop pausing, and use simple drills that work.',
+       'How to look ahead in F2L', 'Find the next pair while you insert this one, so your hands never stop.')
+def g_lookahead(pg):
+    return f'''
+<p class="lede"><b>Look-ahead</b> means finding your next F2L pair while your hands are still solving the current one. It is the main skill that separates a 40-second solver from a 20-second one, and you don't need to learn a single new algorithm for it.</p>
+
+<h2>Why you pause</h2>
+<p>Watch a beginner solve F2L. They insert a pair, stop, look around the cube for the next pair, then start again. Those stops are often a whole second each, four times per solve. The fix is not to turn faster. It is to <b>look while you turn</b>, so that when one pair goes in, you already know where the next one is.</p>
+
+<h2>How to start</h2>
+<ol>
+<li><b>Turn slowly.</b> Slower than feels natural. Your eyes need time to search while your hands work. If your hands are faster than your eyes, you will always stop.</li>
+<li><b>Look away from the pair you are solving.</b> Once you know the moves for the current pair, your hands can finish without your eyes. Move your eyes to the rest of the top layer.</li>
+<li><b>Track only one piece at first.</b> You don't need the whole next pair. Spot one piece, the corner or the edge, and remember where it goes after the current insert.</li>
+<li><b>Keep the cross on the bottom.</b> With the cross on the bottom you can see the whole top layer, which is where most of the F2L pieces are. See <a href="{pg.link('guides/how-to-plan-the-cross/')}">how to plan the cross</a>.</li>
+</ol>
+
+<h2>Three drills that work</h2>
+<h3>The no-pause solve</h3>
+<p>Do a full solve at a speed where you <b>never stop</b>, not even for a moment. It will feel very slow. Do five of these, then do five normal solves. Most people are faster on the normal ones.</p>
+<h3>Pair, then predict</h3>
+<p>Before you insert a pair, say out loud where the next piece is and where it will be after the insert. Then insert and check. It feels silly, but it trains your eyes to search early.</p>
+<h3>Time the gaps, not the solve</h3>
+<p>Film a solve on your phone and count the pauses in F2L. Try to get one fewer each day. The time goes down by itself.</p>
+
+<h2>Things that make look-ahead easier</h2>
+<ul>
+<li><b>Fewer cube rotations.</b> Every time you turn the whole cube, the pieces you were tracking move. Learn to insert pairs in the back slots too.</li>
+<li><b>Short, known inserts.</b> If you already know the best way to solve a case, your eyes are free. Drill the cases that slow you down.</li>
+<li><b>A smooth cube.</b> If you have to watch your hands to stop the cube from catching, you can't look ahead.</li>
+</ul>
+{go_box(pg, 'Make the inserts automatic', 'When your hands know every F2L case, your eyes are free to look ahead. Drill the cases with endless scrambles.', [('Drill F2L', pg.app('f2l-unl')), ('F2L guide', pg.link('guides/how-to-learn-f2l/'))])}
+
+<h2>Common questions</h2>
+<h3>When should I start working on look-ahead?</h3><p>As soon as you use F2L, even a slow one. It is easier to build the habit early than to fix pausing later.</p>
+<h3>Is look-ahead more important than learning algorithms?</h3><p>Around 30 to 20 seconds, usually yes. Full OLL helps, but most people lose more time pausing in F2L than they save with extra algorithms.</p>
+<h3>Why am I slower when I try to look ahead?</h3><p>Because you are turning slower on purpose. That is normal for a week or two. Once the habit sticks, you can turn faster again without the pauses coming back.</p>
+'''
+
+
+@guide('guides/cubing-practice-routine/', 'A 20-minute Rubik\'s Cube practice routine that actually works · cfop.io',
+       'A simple daily cubing routine: warm up, drill a few algorithms, do slow solves, then time yourself. How to split 20 minutes, and how to change it as you get faster.',
+       'A 20-minute practice routine', 'Warm up, drill, slow solves, then timed solves. What to do each day and why.')
+def g_routine(pg):
+    rows = [('Warm up', '2 min', 'A few relaxed solves or six R U R\' U\' in a row. Just get your hands moving.'),
+            ('Drill', '6 min', 'Practise a few algorithms you are learning, from scrambles, until each one is smooth.'),
+            ('Slow solves', '5 min', 'Full solves at a speed where you never pause. This builds look-ahead.'),
+            ('Timed solves', '7 min', 'Normal solves with a timer. Write down your average of 12.')]
+    tbl = ''.join(f'<tr><td><b>{esc(a_)}</b></td><td>{esc(b)}</td><td>{esc(c)}</td></tr>' for a_, b, c in rows)
+    return f'''
+<p class="lede">Twenty focused minutes a day beats two hours once a week. The routine below works at almost any level: <b>warm up, drill a few algorithms, do slow solves, then time yourself</b>. Each part trains something different.</p>
+
+<h2>The routine</h2>
+<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Part</th><th>Time</th><th>What to do</th></tr></thead><tbody>{tbl}</tbody></table></div>
+
+<h2>Why each part matters</h2>
+<h3>Drill before you solve</h3>
+<p>Your memory is freshest at the start. Use it on the hard part: new algorithms. Practise them from a scramble, not just by repeating the moves on a solved cube. Being able to <b>recognise</b> a case is half of knowing it. See <a href="{pg.link('learn-algorithms/')}">why drilling beats watching videos</a>.</p>
+<h3>Slow solves are not wasted time</h3>
+<p>Slow solves feel like you're not improving. But they are where look-ahead grows. If you only ever solve fast, you practise pausing. See <a href="{pg.link('guides/f2l-look-ahead/')}">how to look ahead in F2L</a>.</p>
+<h3>Time yourself last</h3>
+<p>Timed solves show you if the work is paying off. Use an <b>average of 12</b>, not your best single solve, because one lucky solve tells you very little. See <a href="{pg.link('guides/good-rubiks-cube-time/')}">what a good time is</a>.</p>
+
+<h2>Change the drill part as you improve</h2>
+<ul>
+<li><b>Learning the cube:</b> drill the steps of the <a href="{pg.link('guides/how-to-solve-a-rubiks-cube/')}">beginner method</a> you keep forgetting.</li>
+<li><b>Around 1 minute:</b> drill <a href="{pg.link('guides/2-look-oll/')}">2-look OLL</a> and <a href="{pg.link('guides/2-look-pll/')}">2-look PLL</a>.</li>
+<li><b>40 to 25 seconds:</b> drill F2L cases and full PLL, two or three new cases at a time.</li>
+<li><b>Under 25 seconds:</b> drill full OLL and your slowest F2L cases.</li>
+</ul>
+<p>Learn only <b>2 or 3 new algorithms a day</b>, and review the old ones. Learning 10 at once feels productive, but most of them are gone a week later.</p>
+
+<h2>Tips that keep you going</h2>
+<ul>
+<li><b>Practise at the same time every day,</b> for example after school or after dinner. A habit is easier than willpower.</li>
+<li><b>Stop before you get bored.</b> It is better to want to come back tomorrow.</li>
+<li><b>Track one number.</b> Your average of 12, once a week. Small changes are easier to see over weeks than days.</li>
+</ul>
+{go_box(pg, 'Your daily drill, ready to go', 'Learn mode picks a few new cases a day and brings old ones back right before you forget them. Free, no account.', [('Drill OLL', pg.app('learn')), ('Drill PLL', pg.app('pll-learn')), ('Open the timer', pg.link('timer/'))])}
+
+<h2>Common questions</h2>
+<h3>How long should I practise the Rubik's Cube each day?</h3><p>15 to 30 minutes is plenty for most people. Practising a little every day helps more than one long session a week.</p>
+<h3>Should I do lots of fast solves to get faster?</h3><p>Not only fast solves. Mix in drills and slow solves. Fast solves alone mostly train the habits you already have, including the pauses.</p>
+<h3>How many algorithms should I learn per day?</h3><p>Two or three new ones, plus reviewing the ones you learned before. That way they stick.</p>
+'''
+
+
+@guide('guides/how-to-choose-a-speedcube/', 'How to choose a speedcube: what actually matters for beginners · cfop.io',
+       'What to look for in your first speedcube: magnets, size, weight, and tension. Why you don\'t need the most expensive cube, and how to set up a new one.',
+       'How to choose a speedcube', 'Magnets, size and tension in plain words, and why the most expensive cube isn\'t the one you need.')
+def g_cube(pg):
+    return f'''
+<p class="lede">A <b>speedcube</b> is a Rubik's-style cube built to turn fast and smoothly. For a beginner, the most important thing is simple: get a <b>magnetic 3x3 speedcube</b> from a known cubing brand. You don't need the most expensive model. A mid-range cube is enough to go well under 20 seconds.</p>
+
+<h2>Why a speedcube helps</h2>
+<p>A regular toy-store cube is stiff, and its layers catch on each other if they are not lined up perfectly. That makes finger tricks hard and can even pop pieces out. A speedcube turns with a light touch and <b>cuts corners</b>, which means it still turns when a layer is slightly off. It won't make you fast by itself, but it stops the cube from holding you back.</p>
+
+<h2>What to look for</h2>
+<h3>Magnets</h3>
+<p>Small magnets inside the pieces help each layer click into place when it lines up. This makes turning more stable and stops overshooting. Almost every good speedcube today has them, and they are worth it.</p>
+<h3>Size</h3>
+<p>Most 3x3 speedcubes are about 55 to 57 millimetres wide. If you have small hands, look for a slightly smaller cube. Many brands sell a "mini" or "M" version.</p>
+<h3>Weight and feel</h3>
+<p>Some cubes feel light and fast, others heavier and more controlled. Neither is better. It's personal. If you can, try a friend's cube before you buy.</p>
+<h3>Adjustable settings</h3>
+<p>Many speedcubes let you change the <b>tension</b> (how tight or loose the layers are) and sometimes the <b>magnet strength</b>. As a beginner, leave the factory settings alone until you've used the cube for a week or two.</p>
+
+<h2>What you can skip</h2>
+<ul>
+<li><b>The flagship model.</b> Top-of-the-range cubes have extras like magnetic cores or maglev (magnets instead of springs). They're nice, but the difference is small compared with practice.</li>
+<li><b>Extra lube right away.</b> New speedcubes come lubricated. Only add lube once the cube starts to feel dry or scratchy.</li>
+<li><b>Lots of cubes.</b> One good 3x3 that you know well is better than five you switch between.</li>
+</ul>
+
+<h2>Setting up a new cube</h2>
+<ol>
+<li><b>Break it in.</b> Do a few dozen solves. Most cubes get smoother after a day of use.</li>
+<li><b>Check the tension.</b> If the layers wobble or pieces pop, tighten it a little. If turning feels heavy, loosen it a little. Follow the maker's instructions.</li>
+<li><b>Keep it clean.</b> Wash your hands before long sessions, and keep the cube away from sand and crumbs.</li>
+</ol>
+<p>Not sure where to buy? Our <a href="{pg.link('resources/')}">resources page</a> lists well-known cube shops.</p>
+{go_box(pg, 'Got your cube? Learn to turn it fast', 'Finger tricks let you use a speedcube properly. Then drill algorithms with endless scrambles.', [('Finger tricks', pg.link('guides/finger-tricks/')), ('Drill F2L', pg.app('f2l-unl'))])}
+
+<h2>Common questions</h2>
+<h3>Is a magnetic cube better for beginners?</h3><p>Yes. Magnets make the cube more stable and easier to control, which helps you learn finger tricks without the cube catching.</p>
+<h3>Does an expensive cube make you faster?</h3><p>Only a little. Going from a toy-store cube to any good speedcube is a big jump. Going from a good speedcube to the most expensive one is a small one.</p>
+<h3>How often should I lube my cube?</h3><p>Only when it starts to feel dry, scratchy or noisy. For many cubers that is every few months.</p>
+'''
+
+
+@guide('guides/when-to-learn-full-oll-and-pll/', 'Full OLL and PLL: when to learn them, and in what order · cfop.io',
+       'When should you learn full OLL and full PLL? Why most cubers learn full PLL first, how many algorithms each has, how often you skip them, and a simple learning order.',
+       'When to learn full OLL and PLL', 'Why full PLL usually comes first, what each one saves, and how to learn them without burning out.')
+def g_fullll(pg):
+    return f'''
+<p class="lede">Most cubers learn <b>full PLL first</b> (21 algorithms), usually somewhere around 30 to 40 seconds, and <b>full OLL later</b> (57 algorithms), usually once they are under 25 seconds. With 2-look OLL and PLL you need two algorithms for each step. With the full sets you need one.</p>
+
+<h2>What "2-look" and "full" mean</h2>
+<p>The last layer has two steps: <b>OLL</b> makes the top face one colour, and <b>PLL</b> moves the top pieces to their right places. With <a href="{pg.link('guides/2-look-oll/')}">2-look OLL</a> (10 algorithms) and <a href="{pg.link('guides/2-look-pll/')}">2-look PLL</a> (6 algorithms), you do each step in two parts. With full OLL and full PLL, you recognise the exact case and solve it with one algorithm. That saves a look and an algorithm each time.</p>
+
+<h2>Why full PLL usually comes first</h2>
+<ul>
+<li><b>Fewer algorithms.</b> 21 instead of 57.</li>
+<li><b>You already know some.</b> 2-look PLL teaches 6 of the 21.</li>
+<li><b>Many are short and fun to do.</b> Cases like the T-perm and U-perms are fast once you know the finger tricks.</li>
+<li><b>Recognition is learnable in a few weeks.</b> You look at two sides of the cube and spot patterns like headlights.</li>
+</ul>
+
+<h2>When to start full OLL</h2>
+<p>Full OLL saves time too, but it's a big set. Most people get more from fixing <a href="{pg.link('guides/f2l-look-ahead/')}">F2L pauses</a> first. A good rule: start full OLL when your F2L is smooth and your times have stopped dropping. Learn it in small groups, by shape, two or three cases a day.</p>
+
+<h2>A simple learning order</h2>
+<ol>
+<li><b>2-look OLL and 2-look PLL.</b> 16 algorithms. The biggest single jump.</li>
+<li><b>The rest of PLL.</b> Start with the ones that come up most and feel easiest, like the T-perm and the J-perms.</li>
+<li><b>OLL cases you already half-know.</b> The 7 cases where the yellow cross is already done are in 2-look OLL. They're also part of full OLL.</li>
+<li><b>The rest of OLL, by shape.</b> Groups like the "L shapes" or "lines" are easier to learn together.</li>
+</ol>
+
+<h2>How often you skip a step</h2>
+<p>Sometimes the cube is already in the right state after F2L, and you skip a step for free. A PLL skip happens about 1 time in 72 solves. An OLL skip is rarer, about 1 in 216. Fun when it happens, but not something to plan around.</p>
+{go_box(pg, 'Learn them a few at a time', 'Learn mode adds a few new cases a day and reviews the old ones before you forget them.', [('Learn PLL', pg.app('pll-learn')), ('All PLL algs', pg.link('pll-algorithms/')), ('All OLL algs', pg.link('oll-algorithms/'))])}
+
+<h2>Common questions</h2>
+<h3>How long does it take to learn full PLL?</h3><p>Learning 2 or 3 cases a day, most people know all 21 in two to four weeks. Recognising them quickly takes a bit longer.</p>
+<h3>Do I need full OLL to get sub-20?</h3><p>No. Many cubers get under 20 seconds with 2-look OLL, full PLL and good F2L.</p>
+<h3>Should I learn COLL or ZBLL instead?</h3><p>Not yet. Those are advanced sets that come after full OLL and PLL. Get the basics automatic first.</p>
 '''
 
 
@@ -1570,7 +1800,7 @@ def build():
         open(os.path.join(d, 'index.html'), 'w').write(doc)
         print(path + 'index.html', len(doc))
 
-    urls = ['', 'guides/'] + [g[0] for g in GUIDES] + [g[0] for g in ALGPAGES] + ['faq/', 'resources/', 'about', 'privacy']
+    urls = ['', 'guides/'] + [g[0] for g in GUIDES] + [g[0] for g in ALGPAGES] + ['faq/', 'resources/', 'about', 'contact', 'privacy']
     urls.append(ARTICLE['en'][0])
     ALTS[ARTICLE['en'][0]] = {l: ARTICLE[l][0] for l in ARTICLE}
     for c in PLLC.values():

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Full OLL and PLL: when to learn them, and in what order · cfop.io</title>
+<meta name="description" content="When should you learn full OLL and full PLL? Why most cubers learn full PLL first, how many algorithms each has, how often you skip them, and a simple learning order.">
+<link rel="canonical" href="https://cfop.io/guides/when-to-learn-full-oll-and-pll/"><link rel="alternate" hreflang="en" href="https://cfop.io/guides/when-to-learn-full-oll-and-pll/">
+<meta name="google-adsense-account" content="ca-pub-3593326267271250"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3593326267271250" crossorigin="anonymous"></script>
+<meta property="og:type" content="article"><meta property="og:site_name" content="cfop.io"><meta property="og:url" content="https://cfop.io/guides/when-to-learn-full-oll-and-pll/"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="Full OLL and PLL: when to learn them, and in what order · cfop.io"><meta property="og:description" content="When should you learn full OLL and full PLL? Why most cubers learn full PLL first, how many algorithms each has, how often you skip them, and a simple learning order.">
+<meta property="og:image" content="https://cfop.io/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="icon" href="../../favicon-192.png" sizes="192x192" type="image/png"><link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="/fonts/rubik-latin.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:Rubik;font-style:normal;font-weight:300 900;font-display:swap;src:url(/fonts/rubik-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Rubik;font-style:normal;font-weight:300 900;font-display:swap;src:url(/fonts/rubik-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}</style>
+<style>:root{color-scheme:light dark;--bg:light-dark(#f3f1eb,#111216);--ink:light-dark(#16171b,#ecebe6);--mute:light-dark(#6a6c73,#9a9ca5);--line:light-dark(#e0ddd4,#272930);--card:light-dark(#fff,#1a1c21);--soft:light-dark(#ebe8e0,#22242b);--body:light-dark(#33353b,#c9cad0);--pl:#1c1e24;--y:#ffd21f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Rubik,system-ui,sans-serif}
+a{color:inherit}:focus-visible{outline:3px solid #e23b2e;outline-offset:2px}
+.bar{border-bottom:1px solid var(--line)}.bar>div{max-width:1080px;margin:0 auto;padding:12px max(3vw,16px);display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;text-decoration:none}.logo svg{width:22px;height:22px}
+nav{display:flex;gap:2px;flex-wrap:wrap}nav a{color:var(--mute);text-decoration:none;padding:6px 10px;border-radius:8px;font-size:15px}nav a:hover,nav a[aria-current]{color:var(--ink)}nav a[aria-current]{background:var(--soft)}
+main{max-width:1080px;margin:0 auto;padding:clamp(20px,4vw,48px) max(3vw,16px) 40px}
+article{max-width:680px}article.wide{max-width:none}.wide>p,.wide>ul,.wide>ol,.wide>.note,.wide>.go,.wide>h2{max-width:680px}
+.case[id]{scroll-margin-top:16px}.cases.one{grid-template-columns:minmax(150px,200px)}.bigalg .alg{white-space:normal;font-size:20px;line-height:1.7;padding:4px 10px}.case small{color:var(--mute);font-size:13px;line-height:1.4}.case .alt{font-size:13px;color:var(--mute);margin:0}
+.crumbs{font-size:14px;color:var(--mute);margin:0 0 14px}.crumbs a{text-decoration:none}.crumbs a:hover{color:var(--ink)}
+h1{font-size:clamp(30px,4.4vw,42px);line-height:1.12;margin:0 0 14px;letter-spacing:-.015em}
+.lede{font-size:clamp(18px,2vw,20px);color:var(--body);margin:0 0 8px}
+h2{font-size:22px;line-height:1.25;margin:44px 0 8px;letter-spacing:-.005em}h3{font-size:18px;margin:26px 0 4px}
+p,li{color:var(--body)}li{margin:4px 0}
+.alg{font-weight:500;word-spacing:.2em;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:2px 8px;white-space:nowrap;font-size:.95em}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:18px 0 8px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 2px #0000000a,0 8px 24px -18px #0003}
+.case .pic{background:var(--pl);border-radius:12px;padding:14px;width:112px;align-self:center}.case .pic.iso{background:none;padding:0;width:120px}
+.case .pic svg,.case .pic img{display:block;width:100%;height:auto}
+.case b{font-size:16px}.case p{margin:0;font-size:15px}.case .alg{white-space:normal;display:block;font-size:15px;padding:6px 10px}
+.go{margin:30px 0;background:var(--pl);color:#f0efe9;border-radius:20px;padding:22px 24px;display:flex;gap:16px 24px;align-items:center;flex-wrap:wrap;box-shadow:0 18px 40px -28px #000c}
+.go div{flex:1 1 260px}.go strong{display:block;font-size:19px;margin-bottom:2px}.go p{margin:0;color:#b9bbc3;font-size:15px}
+.go .btns{display:flex;gap:8px;flex-wrap:wrap;flex:0 1 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:12px;text-decoration:none;font-weight:700;background:var(--y);color:#16171b;white-space:nowrap}
+.btn:hover{filter:brightness(1.05)}.btn.alt{background:#2b2e36;color:#f0efe9;font-weight:500}.btn.alt:hover{background:#353944}
+.note{background:var(--soft);border-radius:14px;padding:14px 18px;margin:20px 0;font-size:16px}.note p{margin:0}
+.list{list-style:none;padding:0;display:grid;gap:12px;margin:24px 0}.list a{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;text-decoration:none;box-shadow:0 1px 2px #0000000a}
+.list a:hover{border-color:var(--mute)}.list b{display:block;font-size:18px}.list span{color:var(--mute);font-size:15px}
+details{border-bottom:1px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:500;font-size:18px;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--mute);font-weight:400}details[open] summary:after{content:"\2212"}
+details div{padding:0 0 12px}details div p{margin:0 0 10px}
+.next{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:16px}
+.foot{margin-top:64px;padding:20px 0 8px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;font-size:13px;color:var(--mute)}.foot .fl{display:flex;flex-wrap:wrap;gap:6px 20px}.foot a{text-decoration:none}.foot a:hover{color:var(--ink)}
+.grow{flex:1}.lang{position:relative;margin-left:auto}.lang summary{list-style:none;cursor:pointer;width:38px;height:38px;display:grid;place-items:center;border-radius:10px;color:var(--mute)}.lang summary::-webkit-details-marker{display:none}
+.lang summary:hover,.lang[open] summary{color:var(--ink);background:var(--soft)}
+.lmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:20;min-width:150px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 1px 2px #0000000d,0 14px 34px -14px #0000004d;animation:lmin .16s ease-out}
+.lmenu a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 12px;border-radius:9px;text-decoration:none;font-size:15px}.lmenu a:hover{background:var(--soft)}
+.lmenu a[aria-current]::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--ink)}
+@keyframes lmin{from{opacity:0;transform:translateY(-4px)}}
+.lsug{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:4px;background:#1c1e24;color:#f0efe9;border-radius:999px;padding:5px 5px 5px 16px;box-shadow:0 14px 34px -12px #000a;font-size:15px;white-space:nowrap;animation:lsin .5s .6s both cubic-bezier(.2,.8,.2,1)}
+.lsug a{color:inherit;text-decoration:none;font-weight:500;padding:6px 4px}.lsug a:hover{text-decoration:underline}
+.lsug button{all:unset;cursor:pointer;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;color:#9a9ca5;font-size:18px}.lsug button:hover{background:#2b2e36;color:#fff}
+@keyframes lsin{from{opacity:0;transform:translate(-50%,10px)}}
+.lang summary{width:auto!important;height:auto;min-height:36px;padding:0 10px 0 9px;gap:6px;display:flex!important;align-items:center;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:500;letter-spacing:.02em;color:var(--ink)}.lang summary::after{content:none!important}.lang summary .lchev{opacity:.55;transition:transform .2s}.lang[open] summary .lchev{transform:rotate(180deg)}@media(max-width:480px){.lang summary{padding:0 7px;gap:4px}.lang summary .lchev{display:none}}
+.tbl{border-collapse:collapse;width:100%;margin:16px 0;font-size:15px}.tbl th,.tbl td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}.tbl th{font-size:13px;color:var(--mute);font-weight:500}.tbl td{color:var(--body)}
+@media(prefers-reduced-motion:reduce){.lmenu,.lsug{animation:none}}
+@media(max-width:560px){.go{padding:18px}.go .btns,.go .btn{width:100%}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"When to learn full OLL and PLL","description":"When should you learn full OLL and full PLL? Why most cubers learn full PLL first, how many algorithms each has, how often you skip them, and a simple learning order.","url":"https://cfop.io/guides/when-to-learn-full-oll-and-pll/","image":"https://cfop.io/og.png","inLanguage":"en","dateModified":"2026-12-20","author":{"@type":"Organization","name":"cfop.io","url":"https://cfop.io/"},"publisher":{"@type":"Organization","name":"cfop.io","url":"https://cfop.io/","logo":"https://cfop.io/favicon.svg"}},{"@type":"FAQPage","url":"https://cfop.io/guides/when-to-learn-full-oll-and-pll/","mainEntity":[{"@type":"Question","name":"How long does it take to learn full PLL?","acceptedAnswer":{"@type":"Answer","text":"Learning 2 or 3 cases a day, most people know all 21 in two to four weeks. Recognising them quickly takes a bit longer."}},{"@type":"Question","name":"Do I need full OLL to get sub-20?","acceptedAnswer":{"@type":"Answer","text":"No. Many cubers get under 20 seconds with 2-look OLL, full PLL and good F2L."}},{"@type":"Question","name":"Should I learn COLL or ZBLL instead?","acceptedAnswer":{"@type":"Answer","text":"Not yet. Those are advanced sets that come after full OLL and PLL. Get the basics automatic first."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cfop.io/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://cfop.io/guides/"},{"@type":"ListItem","position":3,"name":"When to learn full OLL and PLL","item":"https://cfop.io/guides/when-to-learn-full-oll-and-pll/"}]}]}</script>
+</head><body>
+<header class="bar"><div><a class="logo" href="../../" aria-label="cfop.io home"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#1c1e24"/><g fill="#ffd21f"><rect x="4" y="4" width="5" height="5" rx="1"/><rect x="10.5" y="4" width="5" height="5" rx="1" fill="#464953"/><rect x="17" y="4" width="5" height="5" rx="1"/><rect x="4" y="10.5" width="5" height="5" rx="1" fill="#464953"/><rect x="10.5" y="10.5" width="5" height="5" rx="1"/><rect x="17" y="10.5" width="5" height="5" rx="1" fill="#464953"/><rect x="4" y="17" width="5" height="5" rx="1"/><rect x="10.5" y="17" width="5" height="5" rx="1" fill="#464953"/><rect x="17" y="17" width="5" height="5" rx="1"/></g></svg><span>cfop.io</span></a><nav aria-label="Site"><a href="../../#beginner">Beginner</a><a href="../../#f2l">F2L</a><a href="../../#oll">OLL</a><a href="../../#pll">PLL</a><a href="../../guides/" aria-current="page">Guides</a><a href="../../faq/">FAQ</a></nav><span class="grow"></span><details class="lang"><summary aria-label="Language" title="Language"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.3"/><path d="M2.9 12h18.2M12 2.7c2.5 2.6 3.7 5.7 3.7 9.3s-1.2 6.7-3.7 9.3c-2.5-2.6-3.7-5.7-3.7-9.3s1.2-6.7 3.7-9.3z"/></svg><span class="lcode">EN</span><svg class="lchev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="lmenu"><a href="../../guides/when-to-learn-full-oll-and-pll/" hreflang="en" lang="en">English</a><a href="../../es/" hreflang="es" lang="es">Español</a><a href="../../fr/" hreflang="fr" lang="fr">Français</a><a href="../../pt/" hreflang="pt" lang="pt">Português</a><a href="../../hi/" hreflang="hi" lang="hi">हिन्दी</a><a href="../../fil/" hreflang="fil" lang="fil">Filipino</a><a href="../../id/" hreflang="id" lang="id">Indonesia</a><a href="../../cs/" hreflang="cs" lang="cs">Čeština</a></div></details></div></header>
+<main><article>
+<p class="crumbs"><a href="../../">Home</a> › <a href="../../guides/">Guides</a></p><h1>When to learn full OLL and PLL</h1>
+
+<p class="lede">Most cubers learn <b>full PLL first</b> (21 algorithms), usually somewhere around 30 to 40 seconds, and <b>full OLL later</b> (57 algorithms), usually once they are under 25 seconds. With 2-look OLL and PLL you need two algorithms for each step. With the full sets you need one.</p>
+
+<h2>What "2-look" and "full" mean</h2>
+<p>The last layer has two steps: <b>OLL</b> makes the top face one colour, and <b>PLL</b> moves the top pieces to their right places. With <a href="../../guides/2-look-oll/">2-look OLL</a> (10 algorithms) and <a href="../../guides/2-look-pll/">2-look PLL</a> (6 algorithms), you do each step in two parts. With full OLL and full PLL, you recognise the exact case and solve it with one algorithm. That saves a look and an algorithm each time.</p>
+
+<h2>Why full PLL usually comes first</h2>
+<ul>
+<li><b>Fewer algorithms.</b> 21 instead of 57.</li>
+<li><b>You already know some.</b> 2-look PLL teaches 6 of the 21.</li>
+<li><b>Many are short and fun to do.</b> Cases like the T-perm and U-perms are fast once you know the finger tricks.</li>
+<li><b>Recognition is learnable in a few weeks.</b> You look at two sides of the cube and spot patterns like headlights.</li>
+</ul>
+
+<h2>When to start full OLL</h2>
+<p>Full OLL saves time too, but it's a big set. Most people get more from fixing <a href="../../guides/f2l-look-ahead/">F2L pauses</a> first. A good rule: start full OLL when your F2L is smooth and your times have stopped dropping. Learn it in small groups, by shape, two or three cases a day.</p>
+
+<h2>A simple learning order</h2>
+<ol>
+<li><b>2-look OLL and 2-look PLL.</b> 16 algorithms. The biggest single jump.</li>
+<li><b>The rest of PLL.</b> Start with the ones that come up most and feel easiest, like the T-perm and the J-perms.</li>
+<li><b>OLL cases you already half-know.</b> The 7 cases where the yellow cross is already done are in 2-look OLL. They're also part of full OLL.</li>
+<li><b>The rest of OLL, by shape.</b> Groups like the "L shapes" or "lines" are easier to learn together.</li>
+</ol>
+
+<h2>How often you skip a step</h2>
+<p>Sometimes the cube is already in the right state after F2L, and you skip a step for free. A PLL skip happens about 1 time in 72 solves. An OLL skip is rarer, about 1 in 216. Fun when it happens, but not something to plan around.</p>
+<aside class="go"><div><strong>Learn them a few at a time</strong><p>Learn mode adds a few new cases a day and reviews the old ones before you forget them.</p></div><div class="btns"><a class="btn" href="../../#pll-learn">Learn PLL</a><a class="btn alt" href="../../pll-algorithms/">All PLL algs</a><a class="btn alt" href="../../oll-algorithms/">All OLL algs</a></div></aside>
+
+<h2>Common questions</h2>
+<h3>How long does it take to learn full PLL?</h3><p>Learning 2 or 3 cases a day, most people know all 21 in two to four weeks. Recognising them quickly takes a bit longer.</p>
+<h3>Do I need full OLL to get sub-20?</h3><p>No. Many cubers get under 20 seconds with 2-look OLL, full PLL and good F2L.</p>
+<h3>Should I learn COLL or ZBLL instead?</h3><p>Not yet. Those are advanced sets that come after full OLL and PLL. Get the basics automatic first.</p>
+
+<p class="next">Next: <a href="../../guides/how-to-solve-a-rubiks-cube/">How to solve a Rubik&#x27;s Cube</a></p>
+</article>
+<footer class="foot"><span>© 2026 cfop.io</span><span class="fl"><a href="../../guides/">Guides</a><a href="../../faq/">FAQ</a><a href="../../about">About</a><a href="../../contact">Contact</a><a href="../../privacy">Privacy</a></span></footer>
+</main><script>(() => {
+  const L = (document.documentElement.lang || 'en').slice(0, 2);
+  const menu = document.querySelector('.lang');
+  if (!menu) return;
+  let pref = null;
+  try { pref = localStorage.getItem('cfop-lang'); } catch (e) {}
+  const remember = l => { try { localStorage.setItem('cfop-lang', l); } catch (e) {} };
+  menu.querySelectorAll('a[hreflang]').forEach(a => {
+    if (a.hreflang === L) a.setAttribute('aria-current', 'true');
+    // keep the same screen of the app (#oll, #pll-learn...) when switching
+    a.addEventListener('click', () => {
+      remember(a.hreflang);
+      if (a.dataset.app != null && location.hash) a.href = a.getAttribute('href').split('#')[0] + location.hash;
+    });
+  });
+  document.addEventListener('click', e => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { menu.open = false; e.stopImmediatePropagation(); } }, true);
+
+  // Browser in a language we have, on an English page: offer that page once, quietly.
+  // Never redirect (search engines and people sharing links both need the URL to mean one language).
+  if (L !== 'en' || pref) return;
+  const SAY = { es: 'Ver cfop.io en español', hi: 'cfop.io हिन्दी में देखें', fil: 'Tingnan ang cfop.io sa Filipino', pt: 'Ver o cfop.io em português', id: 'Lihat cfop.io dalam bahasa Indonesia', cs: 'Zobrazit cfop.io česky', fr: 'Voir cfop.io en français' };
+  const code = x => (/^(fil|tl)\b/i.test(x) ? 'fil' : x.slice(0, 2).toLowerCase());
+  const want = (navigator.languages || [navigator.language || '']).map(code).find(c => c === 'en' || SAY[c]);
+  if (!want || want === 'en') return;
+  const es = menu.querySelector(`a[hreflang="${want}"]`);
+  const calm = () => !location.hash || /^#(home|oll|f2l|pll|beginner)?$/.test(location.hash);
+  if (!es || !calm()) return;
+  const bar = document.createElement('div');
+  bar.className = 'lsug';
+  bar.setAttribute('lang', want);
+  bar.setAttribute('data-noi18n', '');
+  bar.innerHTML = '<a></a><button type="button" aria-label="×">×</button>';
+  bar.querySelector('a').textContent = SAY[want];
+  const go = bar.querySelector('a');
+  go.href = es.getAttribute('href') + (es.dataset.app != null ? location.hash : '');
+  go.addEventListener('click', () => remember(want));
+  const close = () => { bar.remove(); window.removeEventListener('hashchange', hc); };
+  const hc = () => { if (!calm()) close(); };
+  bar.querySelector('button').addEventListener('click', () => { remember('en'); close(); });
+  window.addEventListener('hashchange', hc);
+  document.body.appendChild(bar);
+})();
+</script></body></html>
