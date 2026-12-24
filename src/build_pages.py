@@ -1006,6 +1006,7 @@ def p_oll(pg):
     body = f'''
 <p class="lede">OLL (Orient the Last Layer) is the third step of CFOP. It makes the whole top of the cube yellow in one algorithm. There are 57 OLL cases, and this page shows one algorithm for each.</p>
 <p>New to OLL? Don't start here. Learn <a href="{pg.link('guides/2-look-oll/')}">2-look OLL</a> first. It needs only 10 algs and solves every case in two steps.</p>
+<p>Want them on paper? Get the <a href="{pg.link('oll-algorithms/printable/')}">one-page OLL cheat sheet</a> to print or save as a PDF.</p>
 <div class="note"><p><b>How to read the pictures.</b> You are looking down at the top, with yellow on top. Yellow squares are yellow stickers. The strips around the edge are yellow stickers on the sides of the top layer. Turn the top until your cube matches the picture, then do the alg. Not sure what the letters mean? See <a href="{pg.link('guides/cube-notation/')}">how to read cube moves</a>.</p></div>
 <p>The groups are named after the shape the yellow stickers make on top. Jump to: ''' + ', '.join(f'<a href="#{n.split()[0].lower()}">{esc(names[n])}</a>' for n in order) + '.</p>'
     for g, cases in groups(cs, 'fam', order):
@@ -1040,6 +1041,7 @@ def p_pll(pg):
     body = f'''
 <p class="lede">PLL (Permute the Last Layer) is the last step of CFOP. The top is already yellow, and PLL moves the top pieces into their right places to solve the cube. There are 21 PLL cases, each named after a letter, like the T perm or the Ua perm.</p>
 <p>New to PLL? Start with <a href="{pg.link('guides/2-look-pll/')}">2-look PLL</a>. It solves every case with just 6 algs. Most cubers learn full PLL before full OLL, because there are fewer cases and they come up in every solve.</p>
+<p>Want them on paper? Get the <a href="{pg.link('pll-algorithms/printable/')}">one-page PLL cheat sheet</a> to print or save as a PDF.</p>
 <div class="note"><p><b>How to read the pictures.</b> You are looking down at the top. The coloured strips around the edge are the side stickers of the top layer. Turn the top until your cube matches, then do the alg. At the end, you may need one more turn of the top.</p></div>'''
     for g, cases in groups(cs, 'fam', order):
         body += f'<h2>{esc(names[g])}</h2><p>{notes[g]}</p>'
@@ -1129,6 +1131,62 @@ def p_resources(pg):
 # ---------- one page per PLL case (recognition facts are computed from the picture) ----------
 PLL_ODDS = {'H': 72, 'E': 36, 'Na': 36, 'Nb': 36, 'Z': 36}  # everything else: 1 in 18
 PLL_ORDER = [c['n'] for c in PLLC.values()]
+
+
+PRINT_CSS = '''<style>
+.ps{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--w,128px),1fr));gap:8px;margin:14px 0}
+.ps>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;display:flex;gap:8px;align-items:center;break-inside:avoid}
+.ps .pp{background:var(--pl);border-radius:8px;padding:5px;width:52px;flex:none}.ps .pp svg{display:block;width:100%;height:auto}
+.ps b{display:block;font-size:12px;line-height:1.2}.ps span{display:block;font-size:12px;line-height:1.3;word-spacing:.15em;font-weight:500}
+.ps h2{grid-column:1/-1;font-size:13px;margin:6px 0 0;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.pbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.pfoot{font-size:12px;color:var(--mute)}
+@media print{@page{margin:9mm}
+:root{color-scheme:light}body{background:#fff!important;color:#000}
+.bar,.foot,.crumbs,.np,.next,.go{display:none!important}main,article{padding:0!important;margin:0!important;max-width:none!important}
+h1{font-size:18px;margin:0 0 4px}.ps{gap:4px;margin:4px 0;grid-template-columns:repeat(var(--pc),1fr)}
+.ps>div{background:#fff;border:1px solid #ccc;border-radius:6px;padding:3px 5px;gap:5px;box-shadow:none}
+.ps .pp{background:#fff;border:1px solid #bbb;width:var(--pw,40px);padding:2px}.ps b{font-size:var(--pf,9px)}.ps span{font-size:var(--pf,9px)}.ps h2{font-size:9px;margin:2px 0 0;color:#555}
+.ps rect[fill="#464953"]{fill:#e4e4e4}.ps rect[fill="#2c2f36"]{fill:#f2f2f2}.pfoot{font-size:9px;color:#555;margin:2px 0 0}}
+</style>'''
+
+
+def print_sheet(pg, intro, cells, cols, pw, pf, back, back_t):
+    js = "<script>document.getElementById('pr').addEventListener('click',function(){print()})</script>"
+    return (PRINT_CSS + f'<div class="np"><p class="lede">{intro}</p>'
+            f'<div class="pbar"><button class="btn" id="pr" type="button">Print or save as PDF</button>'
+            f'<a class="btn alt" href="{pg.link(back)}">{esc(back_t)}</a></div>'
+            '<p>On a phone or computer, press the button and pick <b>Save as PDF</b> to keep a copy. The sheet fits on one page. '
+            'Free to print and share, as long as the cfop.io line at the bottom stays on it.</p></div>'
+            f'<div class="ps" style="--pc:{cols};--pw:{pw}px;--pf:{pf}px">{cells}</div>'
+            f'<p class="pfoot">Free from cfop.io · learn and drill every case at {SITE.replace("https://", "")} · every alg checked with a cube simulator</p>{js}')
+
+
+def pcell(pic, name, alg):
+    return f'<div><div class="pp">{pic}</div><div><b>{esc(name)}</b><span>{esc(alg)}</span></div></div>'
+
+
+@algpage('oll-algorithms/printable/', 'Printable OLL cheat sheet: all 57 algorithms on one page (free PDF) · cfop.io',
+         'A free one-page OLL cheat sheet with all 57 OLL algorithms and a picture of each case. Print it or save it as a PDF. Every alg is checked with a cube simulator.',
+         'OLL cheat sheet', 'All 57 OLL algs with pictures on one printable page.')
+def p_oll_print(pg):
+    cs = [dict(c, _o=c['n']) for c in OLL.values()]
+    order = ['Cross (OCLL)', 'Corners done', 'T', 'P', 'C', 'W', 'Square', 'Lightning', 'Fish', 'Knight move', 'Awkward', 'L', 'I', 'Dot']
+    cells = ''.join(pcell(oll_svg(c['p'], f'OLL {c["n"]} {c["name"]}'), f'{c["n"]} {c["name"]}', c['alg'])
+                    for g, cases in groups(cs, 'fam', order) for c in cases)
+    return print_sheet(pg, 'All 57 OLL algorithms on one page, grouped by shape, with a picture of each case. Yellow is on top. Turn the top until your cube matches the picture, then do the alg.',
+                       cells, 4, 46, 10, 'oll-algorithms/', 'Full OLL page with tips')
+
+
+@algpage('pll-algorithms/printable/', 'Printable PLL cheat sheet: all 21 algorithms on one page (free PDF) · cfop.io',
+         'A free one-page PLL cheat sheet with all 21 PLL algorithms, from the A perm to the Z perm, with a picture of each case. Print it or save it as a PDF.',
+         'PLL cheat sheet', 'All 21 PLL algs with pictures on one printable page.')
+def p_pll_print(pg):
+    cs = [dict(c, _o=i) for i, c in enumerate(PLLC.values())]
+    order = ['Edges only', 'Corners only', 'Adjacent swap', 'Diagonal swap', 'G perms']
+    cells = ''.join(pcell(pll_svg(c['p'], c['name']), c['name'], c['alg'])
+                    for g, cases in groups(cs, 'fam', order) for c in cases)
+    return print_sheet(pg, 'All 21 PLL algorithms on one page, with a picture of each case. The top is already yellow. Turn the top until your cube matches the picture, do the alg, then turn the top once more if needed.',
+                       cells, 3, 72, 13, 'pll-algorithms/', 'Full PLL page with tips')
 
 
 def pll_slug(n, lang='en'):
