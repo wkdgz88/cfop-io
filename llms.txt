@@ -26,6 +26,8 @@
 - [OLL algorithms](https://cfop.io/oll-algorithms/): All 57 cases with pictures, grouped by shape.
 - [PLL algorithms](https://cfop.io/pll-algorithms/): All 21 cases with pictures, grouped by how they look.
 - [F2L algorithms](https://cfop.io/f2l-algorithms/): All 41 cases with pictures, grouped by where the pieces are.
+- [OLL cheat sheet](https://cfop.io/oll-algorithms/printable/): All 57 OLL algs with pictures on one printable page.
+- [PLL cheat sheet](https://cfop.io/pll-algorithms/printable/): All 21 PLL algs with pictures on one printable page.
 
 ## Case pages
 
