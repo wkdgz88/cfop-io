@@ -747,3 +747,4 @@ Pair goes in the front-right slot	Sa front-right slot papunta ang pair
 Pair goes in the front-left slot	Sa front-left slot papunta ang pair
 Pair goes in the back-right slot	Sa back-right slot papunta ang pair
 Pair goes in the back-left slot	Sa back-left slot papunta ang pair
+The method most speedcubers use, taught a few cases a day. Free, no account needed.	Ang method na gamit ng karamihan ng speedcubers, ilang cases lang kada araw. Libre, walang account.

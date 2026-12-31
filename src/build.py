@@ -16,7 +16,7 @@ def ren(o):
         return o
     return o
 html = open(os.path.join(S, 'page2.html')).read()
-html = html.replace('__LANGJS__', raw('lang.js'))
+html = html.replace('__LANGJS__', raw('lang.js')).replace('__FONTS__', raw('fonts.html')).replace('/*__THEME__*/', raw('theme.css'))
 for k, v in [('__DATA__', raw('oll.json')), ('__PLL__', dump(pll)), ('__SHORT__', raw('short.json')),
              ('__F2L__', dump(ren(f2l))), ('__PLLC__', raw('pll_cases.json'))]:
     html = html.replace(k, v)

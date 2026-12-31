@@ -749,3 +749,4 @@ Pair goes in the front-right slot	La pareja va en el hueco de delante a la derec
 Pair goes in the front-left slot	La pareja va en el hueco de delante a la izquierda
 Pair goes in the back-right slot	La pareja va en el hueco de atrás a la derecha
 Pair goes in the back-left slot	La pareja va en el hueco de atrás a la izquierda
+The method most speedcubers use, taught a few cases a day. Free, no account needed.	El método que usan casi todos los speedcubers, enseñado con unos pocos casos al día. Gratis y sin cuenta.

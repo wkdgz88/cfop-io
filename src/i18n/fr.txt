@@ -747,3 +747,4 @@ Pair goes in the front-right slot	La paire va dans le slot avant droit
 Pair goes in the front-left slot	La paire va dans le slot avant gauche
 Pair goes in the back-right slot	La paire va dans le slot arrière droit
 Pair goes in the back-left slot	La paire va dans le slot arrière gauche
+The method most speedcubers use, taught a few cases a day. Free, no account needed.	La méthode de la plupart des speedcubers, apprise quelques cas par jour. Gratuit, sans compte.

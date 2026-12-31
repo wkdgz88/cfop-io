@@ -747,3 +747,4 @@ Pair goes in the front-right slot	Pair masuk ke slot depan-kanan
 Pair goes in the front-left slot	Pair masuk ke slot depan-kiri
 Pair goes in the back-right slot	Pair masuk ke slot belakang-kanan
 Pair goes in the back-left slot	Pair masuk ke slot belakang-kiri
+The method most speedcubers use, taught a few cases a day. Free, no account needed.	Metode yang dipakai kebanyakan speedcuber, diajarkan beberapa kasus per hari. Gratis, tanpa akun.

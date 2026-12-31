@@ -12,21 +12,21 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://cfop.io/#website","name":"cfop.io","alternateName":["cfop io","CFOP trainer"],"url":"https://cfop.io/","inLanguage":["en","es"],"publisher":{"@id":"https://cfop.io/#org"}},{"@type":"Organization","@id":"https://cfop.io/#org","name":"cfop.io","url":"https://cfop.io/","logo":{"@type":"ImageObject","url":"https://cfop.io/favicon-192.png","width":192,"height":192},"description":"cfop.io is a free trainer for learning the CFOP speedcubing method: guided beginner solves, then F2L, OLL and PLL drills with spaced repetition."},{"@type":"WebApplication","name":"cfop.io","url":"https://cfop.io/","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","description":"Free trainer for the CFOP method on the 3x3 Rubik's Cube: learn and drill F2L, OLL and PLL with spaced repetition, endless scrambles and a timer.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"image":"https://cfop.io/og.png"}]}</script>
 <meta name="claude:search" content="A CFOP practice hub for the 3x3 Rubik's cube with F2L, OLL and PLL sections. F2L and PLL have endless scramble drills and case libraries. Learn mode is a spaced-repetition flashcard deck of top-face sticker patterns; Time mode gives scrambles from solved with a timer and shows the solution; Library lists every case by stage with algorithms.">
-<link rel="preload" href="/fonts/rubik-latin.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:Rubik;font-style:normal;font-weight:300 900;font-display:swap;src:url(/fonts/rubik-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Rubik;font-style:normal;font-weight:300 900;font-display:swap;src:url(/fonts/rubik-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}</style>
+__FONTS__
 <style>
 /* VOICE: a quiet practice tool; nothing on screen you don't need right now.
    IDEA: a speedcube on the desk: black plastic, yellow stickers.
    PICTURE: in every mode the cube top is the biggest thing on screen.
-   COLOUR and TYPE: warm paper or night, charcoal plastic, sticker yellow, red only for focus. Rubik.
+   COLOUR and TYPE: warm paper or night, charcoal plastic, sticker yellow, red only for focus. Inter.
    LAYOUT: sticky bar with four modes, one centred workspace, keys shown beside buttons. */
 :root{color-scheme:light dark;--bg:light-dark(#f3f1eb,#111216);--ink:light-dark(#16171b,#ecebe6);--mute:light-dark(#6a6c73,#9a9ca5);--line:light-dark(#e0ddd4,#272930);--card:light-dark(#fff,#1a1c21);--soft:light-dark(#ebe8e0,#22242b);--pl:#1c1e24;--pl2:#272a32;--y:#ffd21f;--g:#464953;--red:#e23b2e;--ok:#2f9e5b;--warm:#f08a24}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;border-radius:12px;min-height:44px;padding:0 16px}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
-kbd{font:500 11px/1 Rubik,sans-serif;border:1px solid currentColor;border-radius:5px;padding:2px 5px;opacity:.55;margin-left:6px}
+kbd{font:500 11px/1 Inter,sans-serif;border:1px solid currentColor;border-radius:5px;padding:2px 5px;opacity:.55;margin-left:6px}
 @media(hover:none){kbd{display:none}}
 .bar{position:sticky;top:0;z-index:4;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .bar>div{max-width:1080px;margin:0 auto;padding:10px max(3vw,12px);display:flex;align-items:center;gap:12px}
@@ -175,7 +175,7 @@ details.help div{padding:0 16px 14px;display:grid;gap:8px;font-size:15px}
 .nhold{display:flex;gap:20px;align-items:center;margin:4px 0 16px}.nhold p{margin:0;font-size:15px;line-height:1.5;color:#c9cad0}.nhold b{color:#f0efe9}.nhc{position:relative;flex:none;width:120px;height:120px}.nlab{position:absolute;inset:0;pointer-events:none}.nlab span{position:absolute;font-size:11px;font-weight:600;color:#16171b;background:#f0efe9;border-radius:6px;padding:2px 6px}.nlab .t{left:44px;top:6px}.nlab .f{left:4px;top:84px}.nlab .r{left:78px;top:84px}
 .c3w.big{width:120px;height:120px}.c3w.big .c3{transform:rotateX(-30deg) rotateY(-38deg) scale(1.3)}
 .c3.back{transform:rotateX(-30deg) rotateY(142deg)}.c3w:not(.big):not(.huge) .c3>i b::after{filter:brightness(.42) saturate(.6)}
-.c3a{position:absolute;left:-33px;top:-33px;width:66px;height:66px}.c3a svg{display:block}.c3a em{position:absolute;right:-14px;top:-12px;font:800 14px/1 Rubik,sans-serif;font-style:normal;background:#ffd21f;color:#16171b;border-radius:6px;padding:3px 5px}
+.c3a{position:absolute;left:-33px;top:-33px;width:66px;height:66px}.c3a svg{display:block}.c3a em{position:absolute;right:-14px;top:-12px;font:800 14px/1 Inter,sans-serif;font-style:normal;background:#ffd21f;color:#16171b;border-radius:6px;padding:3px 5px}
 .tstart{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#ffd21f;color:#16171b;border-radius:14px;padding:14px 18px;margin:4px 0 18px}.tstart b{display:block;font-size:16px}.tstart small{display:block;font-size:13px;opacity:.75;margin-top:2px}.tstart .tsi{width:34px;height:34px;flex:none;border-radius:50%;background:#16171b;color:#ffd21f;display:grid;place-items:center;font-size:12px}.tstart .tsa{margin-left:auto;font-size:20px}.tstart:hover{filter:brightness(1.05)}
 .tut{display:grid;gap:18px}.tbk{justify-self:start;color:#a9abb3;font-size:14px;padding:6px 8px;margin:-6px 0 0 -8px;border-radius:8px}.tbk:hover{color:#fff;background:#ffffff12}.tbar{height:4px;border-radius:4px;background:#ffffff14;margin-right:110px}.tbar i{display:block;height:100%;border-radius:4px;background:#ffd21f;transition:width .3s}
 .tmain{display:flex;gap:28px;align-items:center;min-height:250px}.tcw{position:relative;flex:none;width:240px;height:240px;display:grid;place-items:center}.c3w.huge{width:240px;height:240px}.tl{position:absolute;left:0;top:0;transform-style:preserve-3d}
@@ -415,7 +415,7 @@ body.running .bar{visibility:hidden}
 .hows{display:flex;flex-direction:column;gap:6px}
 .hows button{display:flex;gap:14px;align-items:flex-start;text-align:left;border-radius:16px;padding:14px 16px;color:var(--ink)}
 .hows button:hover{background:var(--soft)}.hows button[aria-pressed=true]{background:var(--soft)}
-.hows i{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font:700 14px Rubik,sans-serif;background:var(--line)}
+.hows i{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font:700 14px Inter,sans-serif;background:var(--line)}
 .hows button[aria-pressed=true] i{background:var(--y);color:#16171b}
 .hows b{display:block;font-size:18px;font-weight:700}.hows span{display:block;color:var(--mute);font-size:15px;line-height:1.45;margin-top:2px}
 .howp{background:var(--soft);border-radius:20px;min-height:380px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;text-align:center}
@@ -529,7 +529,7 @@ body.running .bar{visibility:hidden}
 .hbl{transform-box:fill-box;transform-origin:center;transition:transform .08s}.hcw.blink .hbl{transform:scaleY(.12)}
 .hsp{animation:hspin 3s linear infinite}@keyframes hspin{to{transform:rotate(360deg)}}
 .hcw[data-m=s] .hfloat{animation-duration:8s}.hcw[data-m=s] .hlook{transform:none}
-.hcw[data-m=s]::after{content:"z";position:absolute;right:46px;top:34px;font:700 18px/1 Rubik,sans-serif;color:#8d909a;animation:hz 3.2s ease-in-out infinite}
+.hcw[data-m=s]::after{content:"z";position:absolute;right:46px;top:34px;font:700 18px/1 Inter,sans-serif;color:#8d909a;animation:hz 3.2s ease-in-out infinite}
 @keyframes hz{0%{opacity:0;transform:translate(0,6px) scale(.8)}30%,70%{opacity:1}100%{opacity:0;transform:translate(10px,-14px) scale(1.1)}}
 .hcap{min-height:30px;display:flex;align-items:center;gap:10px;font-size:13px;color:#8d909a}
 .hcap button{min-height:28px;padding:0 10px;border-radius:8px;border:1px solid #ffffff26;color:#c9cad0;font-size:13px}.hcap button:hover{color:#fff;border-color:#ffffff66}
@@ -628,7 +628,8 @@ body.running .bar{visibility:hidden}
 .lang summary{width:auto!important;height:auto;min-height:36px;padding:0 10px 0 9px;gap:6px;display:flex!important;align-items:center;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:500;letter-spacing:.02em;color:var(--ink)}.lang summary::after{content:none!important}.lang summary .lchev{opacity:.55;transition:transform .2s}.lang[open] summary .lchev{transform:rotate(180deg)}@media(max-width:480px){.lang summary{padding:0 7px;gap:4px}.lang summary .lchev{display:none}}
 @media(prefers-reduced-motion:reduce){.lmenu,.lsug{animation:none}}
 @media(max-width:480px){.nfaq{display:none}}@media(max-width:400px){.bar .nav button{padding:0 5px;font-size:14px}.bar>div{gap:4px}.bar .logo{flex:none;margin-right:4px}}@media(max-width:430px){html:not([lang=en]) .bar .logo span{display:none}}
-</style></head><body>
+
+/*__THEME__*/</style></head><body>
 <header class="bar"><div>
  <a class="logo" href="#home" data-go="home" aria-label="cfop.io home"><svg viewBox="0 0 26 26"><rect width="26" height="26" rx="6" fill="#1c1e24"/><g fill="#ffd21f"><rect x="4" y="4" width="5" height="5" rx="1"/><rect x="10.5" y="4" width="5" height="5" rx="1" fill="#464953"/><rect x="17" y="4" width="5" height="5" rx="1"/><rect x="4" y="10.5" width="5" height="5" rx="1" fill="#464953"/><rect x="10.5" y="10.5" width="5" height="5" rx="1"/><rect x="17" y="10.5" width="5" height="5" rx="1" fill="#464953"/><rect x="4" y="17" width="5" height="5" rx="1"/><rect x="10.5" y="17" width="5" height="5" rx="1" fill="#464953"/><rect x="17" y="17" width="5" height="5" rx="1"/></g></svg><span>cfop.io</span></a>
  <nav class="nav" aria-label="Steps"><button data-go="beginner">Beginner</button><button data-go="f2l">F2L</button><button data-go="oll">OLL</button><button data-go="pll">PLL</button><a class="nfaq" href="faq/">FAQ</a></nav>
@@ -1092,9 +1093,9 @@ const DDFROM={f2l:'White bottom, green front',oll:'Yellow top, green front',pll:
 function ddLeft(){const d=new Date(),m=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)-d,h=Math.floor(m/36e5),mm=Math.floor(m%36e5/6e4);return h?`${h}h ${mm}m`:`${mm}m`}
 function ddWeek(){const t=today(),days=new Set(S.days||[]),L=['S','M','T','W','T','F','S'];let o='';for(let i=6;i>=0;i--){const d=t-i,dt=new Date((d)*864e5),wd=dt.getUTCDay();o+=`<span class="${days.has(d)?'on':''}${i===0?' now':''}"><i></i>${L[wd]}</span>`}return o}
 function ddSquares(cls){const r=ddRec().r,set=ddSet().set;return `<div class="ddsq ${cls||''}">${set.map((x,i)=>{const t=ddTile(r[i]);return `<span class="${t}${i===r.length&&!ddDone()?' cur':''}"><b>${SECT[x.k].t}</b>${r[i]?`<em>${r[i].h?'learned':fmtT(r[i].t)}</em>`:''}</span>`}).join('')}</div>`}
-function ddCard(){const n=ddNo(),done=ddDone(),st=streak(),r=ddRec().r,started=r.length&&!done;
- return `<section class="ddc${done?' fin':''}" aria-label="Daily drill"><div class="ddbg" aria-hidden="true">${Array.from({length:7},(_,i)=>`<i style="--x:${(i*37)%100}%;--d:${16+(i*7)%12}s;--o:${-(i*5)%20}s;--c:${['#ffd21f','#2f9e5b','#2f6fd6','#e23b2e','#f08a24','#f4f4f0'][i%6]}"></i>`).join('')}</div>
- <div class="ddcube"><div class="hcw" id="hcw" tabindex="0" role="button" aria-label="Cube buddy: tap a side to turn it, drag to spin"><div class="hsway"><div class="hfloat"><div class="hpop"><div class="c3w huge" id="hcube"></div></div></div></div><span class="hshadow"></span><span class="hsay" id="hsay"></span><div class="hcap" id="hcap"></div></div></div>
+function ddCard(joke){const n=ddNo(),done=ddDone(),st=streak(),r=ddRec().r,started=r.length&&!done;
+ return `<section class="ddc${done?' fin':''}" aria-label="Daily drill">
+ <div class="ddcube"><div class="ddbg" aria-hidden="true">${Array.from({length:7},(_,i)=>`<i style="--x:${(i*37)%100}%;--d:${16+(i*7)%12}s;--o:${-(i*5)%20}s;--c:${['#ffd21f','#2f9e5b','#2f6fd6','#e23b2e','#f08a24','#f4f4f0'][i%6]}"></i>`).join('')}</div>${joke||''}<div class="hcw" id="hcw" tabindex="0" role="button" aria-label="Cube buddy: tap a side to turn it, drag to spin"><div class="hsway"><div class="hfloat"><div class="hpop"><div class="c3w huge" id="hcube"></div></div></div></div><span class="hshadow"></span><span class="hsay" id="hsay"></span><div class="hcap" id="hcap"></div></div></div>
  <div class="ddtx"><div class="ddeb">Daily drill #${n}<span>${new Date().toLocaleDateString(document.documentElement.lang,{weekday:'short',day:'numeric',month:'short'})}</span>${st?`<span class="ddst on"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 2c1 3.5 5 6 5 11a5 5 0 0 1-10 0c0-2.2 1-3.8 2.3-5 .2 1.6 1 2.8 2.2 3.3C11 8.5 11.3 5 12 2z" fill="currentColor"/></svg><b>${st}</b> day streak</span>`:''}</div>
  <h2>${done?`Done in ${fmtT(ddTotal())}s`:started?`${r.length} of 5 done`:'Five cases. Same for everyone.'}</h2>
  ${ddSquares()}</div>
@@ -1154,7 +1155,7 @@ let AC=null;function sfx(k){if(S.sfx===false||matchMedia('(prefers-reduced-motio
  else if(k==='click'){tone(360,230,.08,.07,'triangle',0);noise(.025,1300,0,.05,1.5)}
  else if(k==='solve'){tone(523,0,.5,.05,'sine',0);tone(784,0,.7,.04,'sine',.12)}}
 /* soft UI sounds on the big cards: low tick on hover (mouse only, after the first tap), soft thock on press */
-const SFXSEL='.hstep,.mi,.ctile,.ddgo';let SFXH=null,SFXT=0;
+const SFXSEL='.pst,.hstep,.mi,.ctile,.ddgo';let SFXH=null,SFXT=0;
 document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||!AC)return;const el=e.target.closest&&e.target.closest(SFXSEL);if(!el||el===SFXH)return;SFXH=el;const n=performance.now();if(n-SFXT<70)return;SFXT=n;sfx('hover')},{passive:true});
 document.addEventListener('pointerout',e=>{if(SFXH&&!SFXH.contains(e.relatedTarget))SFXH=null},{passive:true});
 document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest(SFXSEL))sfx('click');else if(!AC&&S.sfx!==false){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(_){}}},{passive:true});
@@ -1205,13 +1206,12 @@ function ddStop(){if(DD.st!=='run')return;cancelAnimationFrame(DD.raf);document.
 function ddNext(){DD.st='ready';DD.last=null;render()}
 function ddBind(){if(DD.st==='done'&&!DD.last)DD.st='ready';const c=$('ddclk');if(c)c.onclick=()=>DD.st==='run'?ddStop():ddStart();if($('ddhelp'))$('ddhelp').onclick=()=>ddRecord({t:0,h:1});if($('ddnext'))$('ddnext').onclick=ddNext;if($('ddshare'))$('ddshare').onclick=ddShare}
 function ddKey(e){if(DD.st==='run'){e.preventDefault();ddStop();return}if(e.key===' '||e.key==='Enter'){e.preventDefault();if(e.repeat)return;if(DD.st==='done')ddNext();else if(!ddDone())ddStart()}else if((e.key==='s'||e.key==='S')&&DD.st==='ready'&&!ddDone())ddRecord({t:0,h:1})}
-function homeView(){
- return `<div class="home2"><div class="hhead"><div>${S.days&&S.days.length?`<h1>Welcome back.</h1><p class="lead">Pick up where you left off, or try something new.</p>`:`<h1>Learn to solve the cube. Then get fast.</h1><p class="lead">cfop.io teaches CFOP, the method most speedcubers use. New to the cube? Start with the beginner method. Already solving? Learn F2L, OLL and PLL a few cases a day. Free, no account needed.</p>`}</div></div>
- ${ddCard().replace('<div class="ddtx">',`<div class="ddtx"><button class="hjoke" id="hjoke" title="Tap for another one">${JOKES[JOKE]}</button>`)}
- <div class="hsteps">${['f2l','oll','pll'].map(k=>{const s=SECT[k],l=nlearned(k),t=TOTAL[k];
-  return `<button class="hstep" data-go="${k}"><span class="hband" style="background:${s.c}"><span class="hart">${s.art()}</span></span><div class="hbody"><h2>${s.t}</h2><p>${STEPT[k]}</p>
-  </div></button>`}).join('')}</div>
- <button class="hbeg" data-go="beginner"><span class="hart">${BEGART}</span><span class="hbt"><b>New to the cube?</b><span>Solve it for real with your own cube, one step at a time.</span></span><em>${S.gs&&S.gs.at?'Keep going':'Start here'} →</em></button>
+function homeView(){const back=S.days&&S.days.length;
+ return `<div class="home2"><div class="hero"><div class="hhead"><div>${back?`<h1>Welcome back.</h1><p class="lead">Pick up where you left off, or try something new.</p>`:`<h1>Learn to solve the cube. Then get fast.</h1><p class="lead">The method most speedcubers use, taught a few cases a day. Free, no account needed.</p>`}</div></div>
+ ${ddCard(`<button class="hjoke" id="hjoke" title="Tap for another one">${JOKES[JOKE]}</button>`)}</div>
+ <ol class="path"><li><button class="pst" data-go="beginner" data-k="beginner"><span class="hart">${BEGART}</span><b>Beginner</b><p>Solve it for real with your own cube, one step at a time.</p><span class="pm"><em>${S.gs&&S.gs.at?'Keep going':'Start here'} →</em></span></button></li>
+ ${['f2l','oll','pll'].map(k=>{const s=SECT[k],l=nlearned(k),t=TOTAL[k];
+  return `<li><button class="pst" data-go="${k}" data-k="${k}"><span class="hart">${s.art()}</span><b>${s.t}</b><p>${STEPT[k]}</p><span class="pm"><span class="pbar"><i style="width:${Math.round(100*l/t)}%"></i></span><span class="pn" data-noi18n>${l} / ${t}</span></span></button></li>`}).join('')}</ol>
  <button class="tease" data-go="coll"><span>Done the basics?</span> <b>Looking for COLL?</b> <i>See what’s next →</i></button>
 </div>${footer()}`}
 function homeBind(){ddHomeBind();const j=$('hjoke');if(j)j.onclick=()=>{JOKE=(JOKE+1)%JOKES.length;j.classList.remove('jin');void j.offsetWidth;j.textContent=JOKES[JOKE];j.classList.add('jin')}}
@@ -1223,8 +1223,8 @@ function gLearnSub(k){const q=gqueue(k),due=q.due.length+q.fresh.length;return d
 const SHORT2={unl:'Endless scrambles',time:'Timed solves',scan:'Point your camera at the top',library:'All 57 cases','f2l-unl':'Endless scrambles','f2l-time':'Timed solves','f2l-lib':'All 41 cases','pll-unl':'Endless scrambles','pll-time':'Timed solves','pll-lib':'All 21 cases'};
 function sectView(k){const s=SECT[k],l=nlearned(k),t=TOTAL[k];
  const learnSub=()=>{const q=dueOf(k),due=q.due.length+q.fresh.length;return due?`${q.fresh.length?q.fresh.length+' new':''}${q.fresh.length&&q.due.length?' and ':''}${q.due.length?q.due.length+' to review':''} today`:'All done for today'};
- return `<div class="sect"><div class="shead"><div class="hart sm">${s.art()}</div><div><h1>${s.t}</h1><p>${STEPT[k]}</p></div>${(()=>{const q=dueOf(k),due=q.due.length+q.fresh.length;return l>=t&&!due?bline('h','You learned them all. Legend.'):!due?bline('s','All done today. Come back tomorrow!'):!l?bline('',`Ready for your first ${s.t} case?`):bline('h',`${due} waiting for you today. Let's go!`)})()}</div>
- <div class="hbar"><i style="width:${l/t*100}%"></i></div><div class="hpr">${l} of ${t} learned</div>
+ return `<div class="sect"><div class="shead"><div class="shrow"><div class="hart sm">${s.art()}</div><div><h1>${s.t}</h1><p>${STEPT[k]}</p></div>${(()=>{const q=dueOf(k),due=q.due.length+q.fresh.length;return l>=t&&!due?bline('h','You learned them all. Legend.'):!due?bline('s','All done today. Come back tomorrow!'):!l?bline('',`Ready for your first ${s.t} case?`):bline('h',`${due} waiting for you today. Let's go!`)})()}</div>
+ <div class="shprog"><div class="hbar"><i style="width:${l/t*100}%"></i></div><div class="hpr">${l} of ${t} learned</div></div></div>
  <div class="menu">${s.modes.map(([m,t,dsc,art],i)=>{const big=i===0,d=big?lxNextLine(k):SHORT2[m]||dsc;
   return `<button class="mi${big?' big':''}" data-go="${m}"><div><b>${t}</b><span>${d}</span></div><div class="tile">${art()}</div></button>`}).join('')}</div>
  </div>${footer()}`}
@@ -1429,7 +1429,7 @@ function begView(){const g=S.gs||{},at=g.at&&gsIx(g.at)>0?GS[gsIx(g.at)]:null,n=
 function begBind(){const sc=$('bscroll');if(sc)sc.onclick=()=>$('bparts').scrollIntoView({behavior:'smooth',block:'start'});$('gsgo').onclick=()=>gsOpen((S.gs&&S.gs.at)||null);if($('gsnew'))$('gsnew').onclick=()=>gsOpen(null);$('gsmoves').onclick=()=>{TUT=TUT_MOVES;TU.hist=[];tuGo(0)};document.querySelectorAll('[data-gs]').forEach(b=>b.onclick=()=>gsOpen(b.dataset.gs))}
 
 const PNAME={home:'Home',oll:'OLL',f2l:'F2L',pll:'PLL'};const MNAME={daily:'Daily drill',coll:'COLL',beginner:'Beginner method'};Object.values(SECT).forEach(x=>x.modes.forEach(([m,t])=>MNAME[m]=t));
-function render(){const [v,b]=MODES[mode];const sec=mode==='beginner'?'beginner':SECT[mode]?mode:SECT[PARENT[mode]]?PARENT[mode]:'';document.querySelectorAll('.nav button').forEach(x=>x.dataset.go===sec?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));$('helpb').classList.toggle('on',mode==='home');const par=PARENT[mode]||'home';
+function render(){const [v,b]=MODES[mode];const sec=mode==='beginner'?'beginner':SECT[mode]?mode:SECT[PARENT[mode]]?PARENT[mode]:'';document.querySelectorAll('.nav button').forEach(x=>x.dataset.go===sec?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));$('helpb').classList.toggle('on',mode==='home');document.documentElement.dataset.sec=sec;document.documentElement.dataset.mode=mode;const par=PARENT[mode]||'home';
  $('main').innerHTML=(mode==='home'?'':`<div class="top"><button class="back" data-go="${par}" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>${PNAME[par]}<kbd>Esc</kbd></button>${SECT[mode]?'':`<span class="crumb">${MNAME[mode]||''}</span>`}<div class="grow"></div><span class="ctr" id="ctr"></span>${SOLVE.has(mode)?`<button class="nota" id="nota" aria-label="Notation guide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.4"/><circle cx="12" cy="16.9" r=".6" fill="currentColor"/></svg><span class="nl">How to read moves</span><span class="ns">Moves</span><kbd>X</kbd></button>`:''}</div>`)+v();b();if($('nota'))$('nota').onclick=openNota;{const mn=$('main');mn.classList.remove('nav-fwd','nav-back');if(NAVDIR){void mn.offsetWidth;mn.classList.add('nav-'+NAVDIR);NAVDIR=''}}document.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>x.classList.contains('back')?back():go(x.dataset.go));}
 function go(m,how){if(!MODES[m])m='home';if(DD.st==='run'){cancelAnimationFrame(DD.raf);DD.st='ready';document.body.classList.remove('running')}if(m!=='home'){HC.tok++;HC.busy=0;HC.q=[]}['oll','f2l','pll'].forEach(x=>{if(LX[x].raf)lxStop(x);if(LX[x].step==='run')LX[x].step='ready'});if(T.st!=='idle'){cancelAnimationFrame(T.raf);clearTimeout(T.hto);T.st='idle';document.body.classList.remove('running')}if(mode==='scan'&&m!=='scan')stopLive();if(m==='time')useT('oll');else if(m==='f2l-time')useT('f2l');else if(m==='pll-time')useT('pll');const prevMode=mode;NAVDIR=m===prevMode?'':(how==='pop'||how==='replace'||PARENT[prevMode]===m||m==='home')?'back':'fwd';mode=m;{const sk=SECT[m]?m:PARENT[m]&&SECT[PARENT[m]]?PARENT[m]:'';if(sk&&S.last!==sk){S.last=sk;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}}try{if(how==='pop'){}else if(how==='init'||!history.state)history.replaceState({m,d:0},'','#'+m);else if(m!==prevMode)history.pushState({m,d:(history.state.d||0)+1},'','#'+m)}catch(e){}render();window.scrollTo(0,0)}
 function back(){if($('sheet').classList.contains('on')){closeSheet();return}const par=PARENT[mode]||'home';if(mode==='home')return;

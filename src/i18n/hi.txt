@@ -747,3 +747,4 @@ Pair goes in the front-right slot	पेयर सामने-दाएँ स�
 Pair goes in the front-left slot	पेयर सामने-बाएँ स्लॉट में जाएगा
 Pair goes in the back-right slot	पेयर पीछे-दाएँ स्लॉट में जाएगा
 Pair goes in the back-left slot	पेयर पीछे-बाएँ स्लॉट में जाएगा
+The method most speedcubers use, taught a few cases a day. Free, no account needed.	ज़्यादातर speedcubers का method, रोज़ बस कुछ cases में सीखो। मुफ़्त, बिना अकाउंट के।

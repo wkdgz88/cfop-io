@@ -747,3 +747,4 @@ Pair goes in the front-right slot	Pár jde do slotu vpředu vpravo
 Pair goes in the front-left slot	Pár jde do slotu vpředu vlevo
 Pair goes in the back-right slot	Pár jde do slotu vzadu vpravo
 Pair goes in the back-left slot	Pár jde do slotu vzadu vlevo
+The method most speedcubers use, taught a few cases a day. Free, no account needed.	Metoda, kterou používá většina speedcuberů, po pár případech denně. Zdarma a bez účtu.
